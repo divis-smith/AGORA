@@ -2,6 +2,9 @@
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
+# Largo mínimo de la contraseña al registrarse (RF-01).
+MIN_PASSWORD = 6
+
 ROLES = ('estudiante', 'moderador', 'admin')
 
 

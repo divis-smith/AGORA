@@ -64,6 +64,10 @@ def crear_blueprint(get_db):
                 flash('Completa todos los campos.', 'error')
                 return render_template('autenticacion/registro.html')
 
+            if len(password) < cuentas.MIN_PASSWORD:
+                flash(f'La contraseña debe tener al menos {cuentas.MIN_PASSWORD} caracteres.', 'error')
+                return render_template('autenticacion/registro.html')
+
             if password != confirmar:
                 flash('Las contraseñas no coinciden.', 'error')
                 return render_template('autenticacion/registro.html')
