@@ -134,12 +134,44 @@ def listar_respuestas(conn, pregunta_id, usuario_id):
     return respuestas
 
 
-def crear_respuesta(conn, pregunta_id, autor_id, contenido, es_anonimo):
+def crear_respuesta(conn, pregunta_id, autor_id, contenido, es_anonimo, url):
+    """Guarda la respuesta y notifica al autor de la pregunta si corresponde."""
+    pregunta = conn.execute(
+        "SELECT autor_id FROM preguntas_foro WHERE id = ?", (pregunta_id,)
+    ).fetchone()
+    if pregunta is None:
+        raise ValueError('La pregunta no existe.')
+
     conn.execute(
         "INSERT INTO respuestas_foro (pregunta_id, autor_id, contenido, es_anonimo) VALUES (?,?,?,?)",
         (pregunta_id, autor_id, contenido, es_anonimo),
     )
+
+    notificacion = None
+    dueno_id = pregunta['autor_id']
+    if dueno_id is not None and dueno_id != autor_id:
+        if es_anonimo:
+            mensaje = 'Alguien respondió tu pregunta en el foro.'
+        else:
+            respondiente = conn.execute(
+                "SELECT nombre FROM usuarios WHERE id = ?", (autor_id,)
+            ).fetchone()
+            mensaje = f"{respondiente['nombre']} respondió tu pregunta en el foro."
+
+        notificacion = {
+            'usuario_id': dueno_id,
+            'tipo': 'respuesta_foro',
+            'mensaje': mensaje,
+            'url': url,
+        }
+        conn.execute(
+            "INSERT INTO notificaciones (usuario_id, tipo, mensaje, url) VALUES (?, ?, ?, ?)",
+            (notificacion['usuario_id'], notificacion['tipo'],
+             notificacion['mensaje'], notificacion['url']),
+        )
+
     conn.commit()
+    return notificacion
 
 
 def obtener_autoria_pregunta(conn, pregunta_id):

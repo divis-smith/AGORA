@@ -1,12 +1,14 @@
 """Rutas de foros, preguntas y respuestas."""
 
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import (
+    Blueprint, current_app, flash, jsonify, redirect, render_template, request, session, url_for,
+)
 
 from backend.rutas.decoradores import login_required
 from backend.servicios import foros as servicio
 
 
-def crear_blueprint(get_db):
+def crear_blueprint(get_db, socketio):
     """Crea el Blueprint de foros."""
     blueprint = Blueprint('foros', __name__)
 
@@ -98,13 +100,27 @@ def crear_blueprint(get_db):
             return redirect(url_for('foros.foro_pregunta', foro_id=foro_id, pregunta_id=pregunta_id))
 
         conn = get_db()
+        notificacion = None
         try:
-            servicio.crear_respuesta(conn, pregunta_id, session['user_id'], contenido, es_anonimo)
+            url = url_for('foros.foro_pregunta', foro_id=foro_id, pregunta_id=pregunta_id)
+            notificacion = servicio.crear_respuesta(
+                conn, pregunta_id, session['user_id'], contenido, es_anonimo, url,
+            )
             flash('Respuesta publicada.', 'success')
         except Exception as e:
             flash(f'Error al responder: {e}', 'error')
         finally:
             conn.close()
+
+        if notificacion:
+            try:
+                socketio.emit('notificacion', {
+                    'mensaje': notificacion['mensaje'],
+                    'tipo': notificacion['tipo'],
+                    'url': notificacion['url'],
+                }, room=f"user_{notificacion['usuario_id']}")
+            except Exception:
+                current_app.logger.exception('No se pudo enviar el aviso en vivo de la respuesta')
 
         return redirect(url_for('foros.foro_pregunta', foro_id=foro_id, pregunta_id=pregunta_id))
 
