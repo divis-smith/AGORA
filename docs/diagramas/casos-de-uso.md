@@ -100,5 +100,5 @@ flowchart LR
     A --> U101 & U102 & U103
 
     classDef pendiente stroke-dasharray: 5 5
-    class U13,U14,U25,U34,U44,U52,U53,U63,U81,U82,U93,U101,U102,U103,U112 pendiente
+    class U13,U14,U25,U34,U44,U53,U63,U81,U82,U93,U101,U102,U103,U112 pendiente
 ```
