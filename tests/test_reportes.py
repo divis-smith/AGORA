@@ -232,12 +232,13 @@ class CasosLimite(ModeracionBase):
         reporte = self.crear_reporte('comentario', COMENTARIO)
         self.ejecutar("DELETE FROM comentarios WHERE id = ?", COMENTARIO)
 
-        self.resolver(MODERADOR, reporte, accion='ignorar')
+        respuesta = self.resolver(MODERADOR, reporte, accion='ignorar')
 
         fila = self.consulta(
             "SELECT estado, revisado_por, resolucion, resuelto_en FROM reportes WHERE id = ?",
             reporte,
         )
+        self.assertIn(f'Reporte #{reporte} descartado', respuesta.get_data(as_text=True))
         self.assertEqual(fila['estado'], 'descartado')
         self.assertEqual(fila['revisado_por'], MODERADOR)
         self.assertIsNone(fila['resolucion'])

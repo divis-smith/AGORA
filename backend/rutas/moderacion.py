@@ -94,7 +94,11 @@ def crear_blueprint(get_db):
                     return redirect(url_for('moderacion.moderacion'))
                 servicio.suspender_usuario(conn, objetivo['id'])
             servicio.cerrar_reporte(conn, reporte_id, session['user_id'], accion)
-            flash(f'Reporte #{reporte_id} resuelto ({accion}).', 'success')
+            if accion == 'ignorar':
+                mensaje = f'Reporte #{reporte_id} descartado'
+            else:
+                mensaje = f'Reporte #{reporte_id} resuelto ({accion})'
+            flash(mensaje, 'success')
         finally:
             conn.close()
         return redirect(url_for('moderacion.moderacion'))
