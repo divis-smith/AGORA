@@ -67,12 +67,28 @@ def eliminar_foro(conn, foro_id):
     return True
 
 
-def listar_foros(conn):
+def listar_categorias(conn):
+    """Categorías que tienen al menos un foro, para los botones del filtro.
+
+    Salen de todos los foros y no del resultado filtrado, para que los botones
+    sigan disponibles al filtrar.
+    """
     filas = conn.execute("""
+        SELECT DISTINCT categoria FROM foros
+        WHERE categoria IS NOT NULL AND categoria != ''
+        ORDER BY categoria
+    """).fetchall()
+    return [r['categoria'] for r in filas]
+
+
+def listar_foros(conn, categoria=None):
+    """Lista los foros; con `categoria` devuelve solo los de esa categoría."""
+    filtro = "WHERE f.categoria = ?" if categoria else ""
+    filas = conn.execute(f"""
         SELECT f.id, f.nombre, f.descripcion, f.categoria,
                (SELECT COUNT(*) FROM preguntas_foro pf WHERE pf.foro_id = f.id) AS total_preguntas
-        FROM foros f ORDER BY total_preguntas DESC
-    """).fetchall()
+        FROM foros f {filtro} ORDER BY total_preguntas DESC
+    """, (categoria,) if categoria else ()).fetchall()
     return [dict(r) for r in filas]
 
 

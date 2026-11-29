@@ -25,14 +25,11 @@
 
     <!-- Filtros por categoría -->
     <div class="cat-filtros">
-      {% set categorias = foros | map(attribute='categoria') | unique | list %}
-      <a class="cat-btn active" href="{{ url_for('foros.foros') }}">Todos</a>
+      <a class="cat-btn {% if not categoria %}active{% endif %}" href="{{ url_for('foros.foros') }}">Todos</a>
       {% for cat in categorias %}
-        {% if cat %}
-          <a class="cat-btn" href="{{ url_for('foros.foros') }}?cat={{ cat }}">
-            {{ cat | capitalize }}
-          </a>
-        {% endif %}
+        <a class="cat-btn {% if cat == categoria %}active{% endif %}" href="{{ url_for('foros.foros', cat=cat) }}">
+          {{ cat | capitalize }}
+        </a>
       {% endfor %}
     </div>
 
