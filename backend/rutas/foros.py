@@ -13,10 +13,15 @@ def crear_blueprint(get_db):
     @blueprint.route('/foros')
     @login_required
     def foros():
+        categoria = request.args.get('cat', '').strip()
         conn = get_db()
-        foros_lista = servicio.listar_foros(conn)
+        categorias = servicio.listar_categorias(conn)
+        if categoria not in categorias:
+            categoria = ''
+        foros_lista = servicio.listar_foros(conn, categoria or None)
         conn.close()
-        return render_template('foros/lista.html', foros=foros_lista)
+        return render_template('foros/lista.html', foros=foros_lista,
+                               categorias=categorias, categoria=categoria)
 
     @blueprint.route('/foros/<int:foro_id>')
     @login_required
