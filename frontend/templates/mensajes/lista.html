@@ -49,6 +49,7 @@
             <!-- Archivar (detiene el click del enlace) -->
             <form method="POST"
                   action="{{ url_for('mensajes.archivar_conversacion', conv_id=c.id) }}" data-archivar-conversacion>
+              {{ csrf_campo() }}
               <button class="conv-archivar" type="submit">✕</button>
             </form>
 

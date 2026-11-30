@@ -16,6 +16,7 @@
     <div class="reg-divider"></div>
 
     <form class="reg-form" method="POST" action="{{ url_for('autenticacion.registro') }}">
+      {{ csrf_campo() }}
 
       <!-- 1. Nombre -->
       <div class="campo">

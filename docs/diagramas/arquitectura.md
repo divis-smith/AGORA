@@ -52,6 +52,7 @@ flowchart TB
 
 ## Cosas que tener en cuenta
 - Cada módulo funcional tiene un Blueprint en `backend/rutas/`, un servicio en `backend/servicios/` (con las consultas SQL) y su carpeta en `frontend/templates/` y `frontend/static/`. Así se agrega un módulo sin tocar el núcleo (RNF-05).
+- Protección CSRF (`nucleo/csrf.py`): cada sesión tiene un token. Los formularios POST lo mandan en un campo oculto y los `fetch` en la cabecera `X-CSRFToken` (`static/js/compartidos/csrf.js`); antes de cada petición que cambia datos se compara con el de la sesión. Socket.IO solo acepta conexiones del mismo sitio.
 - La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`); la aplicación no lee el archivo `.env` por sí sola. Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.
 - Las imágenes subidas se validan, se vuelven a codificar con Pillow y se guardan en `frontend/static/uploads/` (que Git ignora).
 - Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). `before_request` expulsa las sesiones de cuentas suspendidas.

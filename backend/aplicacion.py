@@ -8,6 +8,7 @@ from flask_socketio import SocketIO
 from backend.nucleo import imagenes
 from backend.nucleo.base_datos import abrir_conexion
 from backend.nucleo.configuracion import obtener_configuracion
+from backend.nucleo.csrf import registrar_csrf
 from backend.rutas.ajustes import crear_blueprint as crear_blueprint_ajustes
 from backend.rutas.autenticacion import crear_blueprint as crear_blueprint_autenticacion
 from backend.rutas.eventos import crear_blueprint as crear_blueprint_eventos
@@ -29,13 +30,17 @@ app = Flask(
     template_folder='../frontend/templates',
     static_folder='../frontend/static',
 )
-socketio = SocketIO(app, async_mode='threading', cors_allowed_origins='*')
+# Sin cors_allowed_origins='*': Socket.IO solo acepta conexiones desde el mismo sitio (Issue #38).
+socketio = SocketIO(app, async_mode='threading')
 CONFIGURACION = obtener_configuracion()
 app.config['SECRET_KEY'] = CONFIGURACION['SECRET_KEY']
 # Tope de la petición completa: una imagen (2 MB) más 1 MB para el resto del formulario.
 app.config['MAX_CONTENT_LENGTH'] = imagenes.MAX_BYTES + 1024 * 1024
 
 DB = CONFIGURACION['DATABASE_PATH']
+
+# Token CSRF en formularios y peticiones que cambian datos (Issue #38).
+registrar_csrf(app)
 
 
 def get_db():

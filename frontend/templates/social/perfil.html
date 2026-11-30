@@ -122,6 +122,7 @@
     <div class="modal-eliminar-acciones">
       <button class="btn-secondary" data-cerrar-eliminar>Cancelar</button>
       <form id="form-eliminar" method="POST" action="">
+        {{ csrf_campo() }}
         <button type="submit" class="btn-primary u-boton-peligro">
           Eliminar →
         </button>

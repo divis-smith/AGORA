@@ -116,6 +116,7 @@
     </div>
 
     <form method="POST" action="{{ url_for('publicaciones.nueva_publicacion') }}" enctype="multipart/form-data">
+      {{ csrf_campo() }}
 
       <!-- Título -->
       <div class="campo">

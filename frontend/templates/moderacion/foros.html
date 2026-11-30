@@ -13,6 +13,7 @@
     <div class="crear-card">
       <div class="crear-titulo">Crear nuevo foro</div>
       <form method="POST">
+        {{ csrf_campo() }}
         <input type="hidden" name="accion" value="crear">
         <div class="campo-fila">
           <div class="campo">
@@ -51,6 +52,7 @@
             <td>{{ f.total_preguntas }}</td>
             <td>
               <form method="POST" data-confirmar="¿Eliminar el foro «{{ f.nombre }}»? Esto eliminará todas sus preguntas y respuestas.">
+                {{ csrf_campo() }}
                 <input type="hidden" name="accion" value="eliminar">
                 <input type="hidden" name="foro_id" value="{{ f.id }}">
                 <button type="submit" class="del-btn">✕ Eliminar</button>

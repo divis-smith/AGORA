@@ -20,6 +20,7 @@
 
       <!-- Formulario -->
       <form class="login-form" method="POST" action="{{ url_for('autenticacion.login') }}">
+        {{ csrf_campo() }}
 
         <div class="campo">
           <label for="correo">Correo</label>
