@@ -1,5 +1,5 @@
 """
-Pruebas del issue #39: SECRET_KEY obligatoria fuera del modo desarrollo.
+Pruebas del issue #39: SECRET_KEY obligatoria y FLASK_DEBUG apagado fuera del modo desarrollo.
 Ejecutar desde la raíz del proyecto: python -m unittest discover -s tests -v
 
 No arrancan la aplicación: prueban la función que lee la configuración
@@ -30,6 +30,10 @@ class ModoDesarrollo(unittest.TestCase):
         config = obtener_configuracion({'SECRET_KEY': CLAVE_BUENA})
         self.assertEqual(config['SECRET_KEY'], CLAVE_BUENA)
 
+    def test_en_desarrollo_se_puede_activar_flask_debug(self):
+        config = obtener_configuracion({'FLASK_DEBUG': '1'})
+        self.assertTrue(config['FLASK_DEBUG'])
+
 
 class ModoProduccion(unittest.TestCase):
     def test_sin_secret_key_no_arranca(self):
@@ -57,6 +61,20 @@ class ModoProduccion(unittest.TestCase):
     def test_acepta_mayusculas_y_espacios_en_el_entorno(self):
         config = obtener_configuracion({'AGORA_ENTORNO': ' Produccion ', 'SECRET_KEY': CLAVE_BUENA})
         self.assertEqual(config['ENTORNO'], 'produccion')
+
+    def test_con_flask_debug_activo_no_arranca(self):
+        for valor in ('1', 'true', 'YES', ' 1 '):
+            with self.subTest(FLASK_DEBUG=valor):
+                with self.assertRaises(ConfiguracionInvalida):
+                    obtener_configuracion({'AGORA_ENTORNO': 'produccion',
+                                           'SECRET_KEY': CLAVE_BUENA,
+                                           'FLASK_DEBUG': valor})
+
+    def test_con_flask_debug_en_cero_arranca_sin_depurador(self):
+        config = obtener_configuracion({'AGORA_ENTORNO': 'produccion',
+                                        'SECRET_KEY': CLAVE_BUENA,
+                                        'FLASK_DEBUG': '0'})
+        self.assertFalse(config['FLASK_DEBUG'])
 
 
 class EntornoDesconocido(unittest.TestCase):

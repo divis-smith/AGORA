@@ -29,3 +29,11 @@ Característica: SECRET_KEY obligatoria fuera del modo desarrollo
     Y SECRET_KEY es una clave aleatoria de 64 caracteres
     Cuando arranco la aplicación
     Entonces arranca en modo producción
+
+  Escenario: Arrancar en producción con el depurador activo
+    Dado que definí AGORA_ENTORNO=produccion
+    Y SECRET_KEY es una clave aleatoria de 64 caracteres
+    Y FLASK_DEBUG=1
+    Cuando arranco la aplicación
+    Entonces no arranca
+    Y el mensaje dice que hay que quitar FLASK_DEBUG o ponerlo en 0

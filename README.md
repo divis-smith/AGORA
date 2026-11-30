@@ -78,7 +78,7 @@ La aplicación lee estas variables del entorno. **No carga el archivo `.env` por
 | `AGORA_ENTORNO` | `desarrollo` o `produccion`. En `produccion` la aplicación no arranca si `SECRET_KEY` falta, es un valor de ejemplo o tiene menos de 32 caracteres. | `desarrollo` |
 | `SECRET_KEY` | Firma las sesiones. En desarrollo se usa un valor fijo; en producción es obligatoria y debe ser aleatoria. Puedes generarla con `python -c "import secrets; print(secrets.token_hex(32))"`. | `dev-only-change-me` (solo en desarrollo) |
 | `DATABASE_PATH` | Ruta del archivo SQLite. | `data/agora.db` |
-| `FLASK_DEBUG` | `1` activa el modo de depuración. | apagado |
+| `FLASK_DEBUG` | `1` activa el modo de depuración. Solo en desarrollo: con `AGORA_ENTORNO=produccion` la aplicación no arranca si está activo. | apagado |
 
 ## Pruebas
 
