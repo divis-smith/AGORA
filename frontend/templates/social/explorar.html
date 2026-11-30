@@ -26,7 +26,7 @@
           type="text"
           name="q"
           value="{{ q }}"
-          placeholder="Busca posts, personas, foros…"
+          placeholder="Busca posts, personas, foros, proyectos…"
           autocomplete="off"
           autofocus
         />
@@ -37,7 +37,7 @@
 
       <!-- ── TABS DE FILTRO ── -->
       <div class="filtros-row">
-        {% for tab_id, tab_label in [('todo','Todo'), ('posts','Posts'), ('personas','Personas'), ('foros','Foros')] %}
+        {% for tab_id, tab_label in [('todo','Todo'), ('posts','Posts'), ('personas','Personas'), ('foros','Foros'), ('proyectos','Proyectos')] %}
           <a class="filtro-tab {% if tipo == tab_id %}active{% endif %}"
              href="{{ url_for('social.explorar', q=q, tipo=tab_id) }}">
             {{ tab_label }}
@@ -53,7 +53,7 @@
     {% if q %}
 
       {# ── Calculamos el total de resultados para el estado vacío ── #}
-      {% set total = posts|length + personas|length + foros|length %}
+      {% set total = posts|length + personas|length + foros|length + proyectos|length %}
 
       {% if total == 0 %}
         <!-- Estado vacío -->
@@ -134,6 +134,23 @@
               </div>
               <div class="foro-stat">{{ f.total_preguntas }} preguntas</div>
             </div>
+          {% endfor %}
+        {% endif %}
+
+        <!-- ── SECCIÓN PROYECTOS ── -->
+        {% if proyectos %}
+          <div class="seccion-titulo">Proyectos ({{ proyectos|length }})</div>
+          {% for pr in proyectos %}
+            <a class="post-card" href="{{ url_for('portafolio.ver_proyecto', proy_id=pr.id) }}">
+              <div class="post-cat-badge">PROYECTO</div>
+              <div class="post-card-titulo">{{ pr.titulo }}</div>
+              {% if pr.descripcion %}<div class="post-card-snippet">{{ pr.descripcion }}</div>{% endif %}
+              <div class="post-card-meta">
+                <span>{{ pr.autor_nombre }}</span>
+                {% if pr.materia %}<span>·</span><span>{{ pr.materia }}</span>{% endif %}
+                {% if pr.tecnologias_lista %}<span>·</span><span>{{ pr.tecnologias_lista|join(', ') }}</span>{% endif %}
+              </div>
+            </a>
           {% endfor %}
         {% endif %}
 

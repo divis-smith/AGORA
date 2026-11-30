@@ -36,12 +36,14 @@ def crear_blueprint(get_db, socketio):
 
         conn = get_db()
         if q:
-            posts, personas, foros = servicio.buscar(conn, q, tipo)
+            posts, personas, foros, proyectos = servicio.buscar(conn, q, tipo)
         else:
             posts, personas, foros = servicio.destacados(conn, session['user_id'])
+            proyectos = []
         conn.close()
 
-        return render_template('social/explorar.html', q=q, tipo=tipo, posts=posts, personas=personas, foros=foros)
+        return render_template('social/explorar.html', q=q, tipo=tipo, posts=posts, personas=personas, foros=foros,
+                               proyectos=proyectos)
 
     @blueprint.route('/tendencias')
     @login_required

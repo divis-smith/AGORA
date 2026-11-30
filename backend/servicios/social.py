@@ -1,8 +1,8 @@
 """Consultas de perfiles, exploración, seguimiento y notificaciones."""
 
-from backend.nucleo.utilidades import con_tiempo_relativo
+from backend.nucleo.utilidades import con_tiempo_relativo, parsear_tecnologias
 
-TIPOS_BUSQUEDA = ('todo', 'posts', 'personas', 'foros')
+TIPOS_BUSQUEDA = ('todo', 'posts', 'personas', 'foros', 'proyectos')
 
 _SUBCONSULTAS_TOTALES = """
     (SELECT COUNT(*) FROM reacciones_publicacion r WHERE r.publicacion_id = p.id) AS total_reacciones,
@@ -69,9 +69,12 @@ def publicaciones_recientes(conn, usuario_id, incluir_anonimas=True):
 
 
 def buscar(conn, q, tipo):
-    """Busca publicaciones, personas y foros. Devuelve (posts, personas, foros)."""
+    """Busca publicaciones, personas, foros y proyectos.
+
+    Devuelve (posts, personas, foros, proyectos).
+    """
     termino = f'%{q}%'
-    posts, personas, foros = [], [], []
+    posts, personas, foros, proyectos = [], [], [], []
 
     if tipo in ('todo', 'posts'):
         filas = conn.execute(f"""
@@ -101,7 +104,21 @@ def buscar(conn, q, tipo):
         """, (termino, termino)).fetchall()
         foros = [dict(r) for r in filas]
 
-    return posts, personas, foros
+    if tipo in ('todo', 'proyectos'):
+        filas = conn.execute("""
+            SELECT p.id, p.titulo, p.descripcion, p.tecnologias, p.materia,
+                   u.nombre AS autor_nombre
+            FROM proyectos p JOIN usuarios u ON u.id = p.autor_id
+            WHERE p.titulo LIKE ? OR p.descripcion LIKE ?
+                  OR p.tecnologias LIKE ? OR p.materia LIKE ?
+            ORDER BY p.creado_en DESC LIMIT 20
+        """, (termino,) * 4).fetchall()
+        for fila in filas:
+            proyecto = dict(fila)
+            proyecto['tecnologias_lista'] = parsear_tecnologias(proyecto['tecnologias'])
+            proyectos.append(proyecto)
+
+    return posts, personas, foros, proyectos
 
 
 def destacados(conn, usuario_id):

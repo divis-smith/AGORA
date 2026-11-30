@@ -25,7 +25,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-17 | Foros | El sistema debe permitir responder preguntas, votar las respuestas y que el autor marque una como aceptada. | Sí |
 | RF-18 | Foros | El sistema debe permitir suscribirse a un foro. | No |
 | RF-19 | Explorar | El sistema debe permitir buscar publicaciones, personas y foros por texto. | Sí |
-| RF-20 | Explorar | El sistema debe permitir buscar proyectos. | No: la búsqueda solo cubre publicaciones, personas y foros |
+| RF-20 | Explorar | El sistema debe permitir buscar proyectos. | Sí |
 | RF-21 | Explorar | El sistema debe mostrar tendencias y el detalle de cada tendencia. | Parcial: lista las publicaciones en tendencia; la sección de hashtags populares queda vacía y no hay vista de detalle |
 | RF-22 | Ajustes | El sistema debe permitir modificar el perfil (nombre, biografía, carrera, universidad y foto). | Sí |
 | RF-23 | Ajustes | El sistema debe permitir cambiar el correo y la contraseña, pidiendo la contraseña actual. | Sí |
