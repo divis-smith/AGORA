@@ -246,6 +246,15 @@
   color: var(--texto-dim);
   margin-left: auto;
 }
+.com-boton-reportar {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid var(--borde);
+  color: var(--texto-dim);
+  font-size: 9px;
+  cursor: pointer;
+}
+.com-boton-reportar:hover { color: var(--texto); }
 .com-texto {
   font-size: 12px;
   line-height: 1.7;
