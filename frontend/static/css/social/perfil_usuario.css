@@ -167,3 +167,46 @@
 
 /* Ajustes puntuales de la página */
 .perfil-enlace-mensaje { margin-left: 8px; text-decoration: none; }
+.btn-reportar-usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  background: transparent;
+  color: var(--texto-dim);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.btn-reportar-usuario:hover { color: #cf6f6f; border-color: #5a2a2a; }
+
+.perfil-reporte-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.7);
+}
+.perfil-reporte-overlay.visible { display: flex; }
+.perfil-reporte-caja {
+  width: 100%;
+  max-width: 380px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+}
+.perfil-reporte-titulo { font-size: 15px; font-weight: 700; color: var(--texto); }
+.perfil-reporte-texto { margin: 12px 0 20px; font-size: 11px; color: var(--texto-dim); }
+.perfil-reporte-motivos { display: grid; gap: 8px; margin-bottom: 16px; }
+.perfil-reporte-motivos label { font-size: 12px; color: var(--texto-dim); cursor: pointer; }
+.perfil-reporte-mensaje { min-height: 16px; margin-bottom: 16px; font-size: 11px; }
+.perfil-reporte-mensaje.ok { color: #6fcf8f; }
+.perfil-reporte-mensaje.error { color: #cf6f6f; }
+.perfil-reporte-acciones { display: flex; justify-content: flex-end; gap: 8px; }

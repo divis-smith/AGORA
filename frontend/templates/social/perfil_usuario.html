@@ -44,6 +44,11 @@
                class="btn-seguir perfil-enlace-mensaje">
               💬 Mensaje
             </a>
+            <button type="button" class="btn-reportar-usuario"
+                    data-abrir-modal="modal-reportar-usuario"
+                    data-usuario-reportar="{{ usuario.id }}">
+              ⚑ Reportar
+            </button>
           {% endif %}
         </div>
       </div>
@@ -88,6 +93,39 @@
 
   </main>
 </div>
+
+{% if not es_propio %}
+<div class="perfil-reporte-overlay" id="modal-reportar-usuario">
+  <div class="perfil-reporte-caja">
+    <div class="perfil-reporte-titulo">⚑ Reportar usuario</div>
+    <p class="perfil-reporte-texto">
+      Elige un motivo. Los moderadores revisarán tu reporte.
+    </p>
+    <form id="form-reportar-usuario" data-reportar-usuario="{{ usuario.id }}">
+      <div class="perfil-reporte-motivos">
+        {% for valor, etiqueta in [
+          ('spam', 'Spam'),
+          ('acoso', 'Acoso'),
+          ('contenido_inapropiado', 'Contenido inapropiado'),
+          ('desinformacion', 'Desinformación'),
+          ('plagio', 'Plagio'),
+          ('otro', 'Otro')
+        ] %}
+        <label>
+          <input type="radio" name="motivo" value="{{ valor }}" required> {{ etiqueta }}
+        </label>
+        {% endfor %}
+      </div>
+      <div class="perfil-reporte-mensaje" role="status"></div>
+      <div class="perfil-reporte-acciones">
+        <button type="button" class="btn-secondary"
+                data-cerrar-modal="modal-reportar-usuario">Cancelar</button>
+        <button type="submit" class="btn-primary">Enviar reporte</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
 {% endblock %}
 
 {% block extra_scripts %}

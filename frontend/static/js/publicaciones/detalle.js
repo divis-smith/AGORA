@@ -32,13 +32,13 @@ document.addEventListener('keydown', function (e) {
   });
 });
 
-// ── Reportar publicación (AJAX) ─────────────────────────
-async function enviarReporte(form) {
-  const mensaje = document.getElementById('reporte-mensaje');
+// ── Reportar contenido (AJAX) ────────────────────────────
+async function enviarReporte(form, tipo, contenidoId) {
+  const mensaje = form.querySelector('.reporte-mensaje');
   const boton = form.querySelector('button[type="submit"]');
   const cuerpo = new URLSearchParams({
-    tipo: 'publicacion',
-    contenido_id: form.dataset.reportarPublicacion,
+    tipo,
+    contenido_id: contenidoId,
     motivo: form.elements.motivo.value
   });
 
@@ -65,6 +65,15 @@ async function enviarReporte(form) {
   boton.disabled = false;
 }
 
+delegar('click', '[data-abrir-modal][data-reportar-comentario]', function (boton) {
+  const form = document.getElementById('form-reportar-comentario');
+  form.dataset.reportarComentario = boton.dataset.reportarComentario;
+  form.reset();
+  form.querySelector('.reporte-mensaje').textContent = '';
+  form.querySelector('.reporte-mensaje').className = 'reporte-mensaje';
+  form.querySelector('button[type="submit"]').disabled = false;
+});
+
 delegar('click', '[data-reaccionar]', function (el) {
   reaccionar(Number(el.dataset.reaccionar));
 });
@@ -72,5 +81,10 @@ delegar('click', '[data-reaccionar]', function (el) {
 
 delegar('submit', 'form[data-reportar-publicacion]', function (form, e) {
   e.preventDefault();
-  enviarReporte(form);
+  enviarReporte(form, 'publicacion', form.dataset.reportarPublicacion);
+});
+
+delegar('submit', 'form[data-reportar-comentario]', function (form, e) {
+  e.preventDefault();
+  enviarReporte(form, 'comentario', form.dataset.reportarComentario);
 });
