@@ -38,7 +38,10 @@ def token_valido():
     enviado = request.form.get(CAMPO) or request.headers.get(CABECERA)
     if not esperado or not enviado:
         return False
-    return hmac.compare_digest(str(esperado), str(enviado))
+    # Se comparan como bytes: con texto, compare_digest lanza TypeError si el
+    # token enviado trae caracteres no ASCII (p. ej. "ñ").
+    return hmac.compare_digest(str(esperado).encode('utf-8', 'replace'),
+                               str(enviado).encode('utf-8', 'replace'))
 
 
 def _es_peticion_js():

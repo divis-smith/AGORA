@@ -90,7 +90,9 @@ def crear_blueprint(get_db):
 
         return render_template('autenticacion/registro.html')
 
-    @blueprint.route('/logout')
+    # Solo POST y con token CSRF (Issue #38): un enlace o una imagen de otra
+    # página no puede cerrar la sesión.
+    @blueprint.route('/logout', methods=['POST'])
     def logout():
         session.clear()
         flash('Sesión cerrada.', 'success')

@@ -26,3 +26,13 @@ Característica: Protección CSRF en los formularios y peticiones
   Escenario: Las páginas que solo se leen
     Cuando abro cualquier página con GET
     Entonces no se pide el token
+
+  Escenario: Un token con caracteres raros
+    Cuando llega una petición con un token que tiene tildes o eñes
+    Entonces Ágora responde con error 400 sin fallar
+
+  Escenario: Cerrar sesión
+    Dado que tengo la sesión iniciada
+    Cuando le doy "Salir" en el menú o "Sí, cerrar" en mi perfil
+    Entonces se manda un formulario POST con el token y se cierra mi sesión
+    Pero si otra página abre /logout con un enlace o una imagen, mi sesión sigue abierta
