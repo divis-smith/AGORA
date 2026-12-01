@@ -49,6 +49,10 @@ CREATE TABLE reportes (
     creado_en DATETIME DEFAULT CURRENT_TIMESTAMP, resuelto_en DATETIME
 );
 CREATE TABLE eventos (id INTEGER PRIMARY KEY, fecha DATE NOT NULL);
+CREATE TABLE seguidores (
+    seguidor_id INTEGER NOT NULL, seguido_id INTEGER NOT NULL,
+    PRIMARY KEY (seguidor_id, seguido_id)
+);
 """
 
 USUARIOS = [
@@ -358,6 +362,48 @@ class ReportarComentarioEnPublicacion(ModeracionBase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertIn(f'data-reportar-comentario="{COMENTARIO}"', contenido)
         self.assertNotIn('data-reportar-comentario="4"', contenido)
+
+
+class ReportarUsuarioDesdePerfil(ModeracionBase):
+    def enviar(self, reportado=AUTOR, motivo='acoso'):
+        return self.cliente(TESTIGO).post(
+            '/reporte/nuevo',
+            data={'tipo': 'usuario', 'contenido_id': reportado, 'motivo': motivo},
+        )
+
+    def test_perfil_ajeno_muestra_la_accion_y_el_formulario_de_reporte(self):
+        respuesta = self.cliente(TESTIGO).get(f'/perfil/{AUTOR}')
+        contenido = respuesta.get_data(as_text=True)
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn('data-usuario-reportar="4"', contenido)
+        self.assertIn('data-reportar-usuario="4"', contenido)
+
+    def test_perfil_propio_no_muestra_la_accion_ni_el_formulario_de_reporte(self):
+        respuesta = self.cliente(TESTIGO).get(f'/perfil/{TESTIGO}')
+        contenido = respuesta.get_data(as_text=True)
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertNotIn('data-usuario-reportar=', contenido)
+        self.assertNotIn('data-reportar-usuario=', contenido)
+
+    def test_reporte_de_usuario_aparece_en_moderacion_con_su_tipo(self):
+        respuesta = self.enviar()
+        self.assertTrue(respuesta.get_json()['ok'])
+
+        contenido = self.cliente(MODERADOR).get('/moderacion').get_data(as_text=True)
+        self.assertIn('reporte-tipo usuario', contenido)
+        self.assertIn(f'ID #{AUTOR}', contenido)
+
+    def test_no_permite_duplicar_el_reporte_abierto_del_usuario(self):
+        self.assertTrue(self.enviar().get_json()['ok'])
+        respuesta = self.enviar()
+        self.assertEqual(respuesta.get_json(), {
+            'ok': False, 'error': 'Ya reportaste este contenido.',
+        })
+        self.assertEqual(self.consulta(
+            "SELECT COUNT(*) AS n FROM reportes WHERE tipo = 'usuario' "
+            "AND referencia_id = ? AND reportado_por = ?",
+            AUTOR, TESTIGO,
+        )['n'], 1)
 
 
 class PantallaDeModeracion(ModeracionBase):
