@@ -28,11 +28,19 @@ CREATE TABLE usuarios (
 );
 CREATE TABLE publicaciones (
     id INTEGER PRIMARY KEY, autor_id INTEGER NOT NULL, titulo TEXT NOT NULL,
-    contenido TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'publicado'
+    contenido TEXT NOT NULL, categoria TEXT DEFAULT 'general', imagen_url TEXT,
+    es_anonimo INTEGER NOT NULL DEFAULT 0,
+    estado TEXT NOT NULL DEFAULT 'publicado',
+    creado_en DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE comentarios (
     id INTEGER PRIMARY KEY, publicacion_id INTEGER NOT NULL,
-    autor_id INTEGER NOT NULL, contenido TEXT NOT NULL
+    autor_id INTEGER NOT NULL, contenido TEXT NOT NULL,
+    creado_en DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE reacciones_publicacion (
+    publicacion_id INTEGER NOT NULL, usuario_id INTEGER NOT NULL,
+    PRIMARY KEY (publicacion_id, usuario_id)
 );
 CREATE TABLE reportes (
     id INTEGER PRIMARY KEY AUTOINCREMENT, reportado_por INTEGER NOT NULL, tipo TEXT NOT NULL,
@@ -73,6 +81,10 @@ class ModeracionBase(unittest.TestCase):
         conn.execute(
             "INSERT INTO comentarios (id, publicacion_id, autor_id, contenido) VALUES (?, ?, ?, 'c')",
             (COMENTARIO, PUBLICACION, AUTOR),
+        )
+        conn.execute(
+            "INSERT INTO comentarios (id, publicacion_id, autor_id, contenido) VALUES (?, ?, ?, 'mi comentario')",
+            (4, PUBLICACION, TESTIGO),
         )
         conn.commit()
         conn.close()
@@ -312,6 +324,14 @@ class CrearReporte(ModeracionBase):
         self.assertFalse(self.enviar('publicacion', PUBLICACION).get_json()['ok'])
         self.assertEqual(self.consulta("SELECT COUNT(*) AS n FROM reportes")['n'], 1)
 
+    def test_no_permite_duplicar_un_reporte_abierto_de_comentario(self):
+        self.enviar('comentario', COMENTARIO)
+        respuesta = self.enviar('comentario', COMENTARIO)
+        self.assertEqual(respuesta.get_json(), {
+            'ok': False, 'error': 'Ya reportaste este contenido.',
+        })
+        self.assertEqual(self.consulta("SELECT COUNT(*) AS n FROM reportes")['n'], 1)
+
     def test_no_permite_reportar_contenido_propio(self):
         for tipo, referencia in (('publicacion', PUBLICACION), ('comentario', COMENTARIO), ('usuario', AUTOR)):
             with self.subTest(tipo=tipo):
@@ -321,6 +341,24 @@ class CrearReporte(ModeracionBase):
                 self.assertEqual(respuesta.status_code, 400)
                 self.assertFalse(respuesta.get_json()['ok'])
         self.assertEqual(self.consulta("SELECT COUNT(*) AS n FROM reportes")['n'], 0)
+
+    def test_comentario_reportado_aparece_en_moderacion_como_comentario(self):
+        self.enviar('comentario', COMENTARIO)
+        respuesta = self.cliente(MODERADOR).get('/moderacion')
+        contenido = respuesta.get_data(as_text=True)
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn('reporte-tipo comentario', contenido)
+        self.assertIn(f'ID #{COMENTARIO}', contenido)
+
+
+class ReportarComentarioEnPublicacion(ModeracionBase):
+    def test_se_muestra_reportar_en_comentarios_ajenos_pero_no_en_los_propios(self):
+        respuesta = self.cliente(TESTIGO).get(f'/post/{PUBLICACION}')
+        contenido = respuesta.get_data(as_text=True)
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn(f'data-reportar-comentario="{COMENTARIO}"', contenido)
+        self.assertNotIn('data-reportar-comentario="4"', contenido)
+
 
 class PantallaDeModeracion(ModeracionBase):
     def html(self):

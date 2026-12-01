@@ -132,6 +132,13 @@
             {% endif %}
           </span>
           <span class="com-tiempo">{{ c.tiempo_relativo }}</span>
+          {% if c.autor_id != session['user_id'] %}
+          <button type="button" class="com-boton-reportar"
+                  data-abrir-modal="modal-reportar-comentario"
+                  data-reportar-comentario="{{ c.id }}">
+            ⚑ Reportar
+          </button>
+          {% endif %}
         </div>
         <div class="com-texto">{{ c.contenido }}</div>
       </div>
@@ -201,6 +208,38 @@
   </div>
 </div>
 {% endif %}
+
+<!-- ══ MODAL REPORTAR COMENTARIO ══ -->
+<div class="modal-overlay modal-eliminar-capa" id="modal-reportar-comentario">
+  <div class="modal-box modal-eliminar-caja">
+    <div class="modal-eliminar-titulo">⚑ Reportar comentario</div>
+    <p class="modal-eliminar-texto">
+      Elige un motivo. Los moderadores revisarán tu reporte.
+    </p>
+    <form id="form-reportar-comentario" data-reportar-comentario="">
+      <div class="reporte-motivos">
+        {% for valor, etiqueta in [
+          ('spam', 'Spam'),
+          ('acoso', 'Acoso'),
+          ('contenido_inapropiado', 'Contenido inapropiado'),
+          ('desinformacion', 'Desinformación'),
+          ('plagio', 'Plagio'),
+          ('otro', 'Otro')
+        ] %}
+        <label class="reporte-motivo">
+          <input type="radio" name="motivo" value="{{ valor }}" required> {{ etiqueta }}
+        </label>
+        {% endfor %}
+      </div>
+      <div class="reporte-mensaje" role="status"></div>
+      <div class="modal-eliminar-acciones">
+        <button type="button" class="btn-secondary"
+                data-cerrar-modal="modal-reportar-comentario">Cancelar</button>
+        <button type="submit" class="btn-primary">Enviar reporte</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 {% endblock %}
 

@@ -71,7 +71,8 @@ def obtener_detalle(conn, post_id):
 
 def listar_comentarios(conn, post_id):
     filas = conn.execute("""
-        SELECT c.id, c.contenido, c.creado_en, 0 AS es_anonimo, u.nombre AS autor_nombre
+        SELECT c.id, c.autor_id, c.contenido, c.creado_en,
+               0 AS es_anonimo, u.nombre AS autor_nombre
         FROM comentarios c
         JOIN usuarios u ON u.id = c.autor_id
         WHERE c.publicacion_id = ?
