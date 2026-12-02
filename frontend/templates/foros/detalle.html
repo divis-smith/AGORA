@@ -91,6 +91,7 @@
 
     <form method="POST"
           action="{{ url_for('foros.foro_nueva_pregunta', foro_id=foro.id) }}">
+      {{ csrf_campo() }}
 
       <!-- Tipo -->
       <div class="campo">

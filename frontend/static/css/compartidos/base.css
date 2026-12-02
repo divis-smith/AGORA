@@ -247,6 +247,17 @@ a {
   transition: background 0.12s, color 0.12s;
   opacity: 0.6;                /* más apagado que los ítems normales */
 }
+/* Cerrar sesión es un formulario POST (Issue #38): el botón se ve igual que el enlace */
+.sidebar-logout-form { margin: 0; }
+button.sidebar-logout {
+  width: 100%;
+  background: none;
+  border-right: 0;
+  border-bottom: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .sidebar-logout:hover {
   background: var(--superficie);
   color: #cf6f6f;              /* rojo suave al hacer hover */

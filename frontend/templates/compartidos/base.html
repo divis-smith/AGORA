@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/compartidos/base.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/compartidos/sidebar.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/compartidos/componentes.css') }}"/>
+  <!-- Token CSRF para las peticiones fetch (Issue #38) -->
+  <meta name="csrf-token" content="{{ csrf_token() }}"/>
+  <script src="{{ url_for('static', filename='js/compartidos/csrf.js') }}"></script>
   <script src="{{ url_for('static', filename='js/compartidos/interaccion.js') }}"></script>
 
   <!-- Estilos adicionales por página (cada template los define) -->

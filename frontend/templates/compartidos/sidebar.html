@@ -85,9 +85,12 @@
   <div class="sidebar-bottom">
 
     <!-- Botón Salir separado del nav -->
-    <a class="sidebar-logout" href="{{ url_for('autenticacion.logout') }}" data-confirmar="¿Cerrar sesión?">
-      <span class="nav-icon">⏻</span> Salir
-    </a>
+    <form method="post" action="{{ url_for('autenticacion.logout') }}" class="sidebar-logout-form" data-confirmar="¿Cerrar sesión?">
+      {{ csrf_campo() }}
+      <button type="submit" class="sidebar-logout">
+        <span class="nav-icon">⏻</span> Salir
+      </button>
+    </form>
 
     <!-- Usuario al pie -->
       <div class="sidebar-user">

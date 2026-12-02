@@ -20,6 +20,7 @@
     <div class="editar-titulo">Editar publicación</div>
 
     <form method="POST" action="{{ url_for('publicaciones.editar_publicacion', post_id=post.id) }}" enctype="multipart/form-data">
+      {{ csrf_campo() }}
 
       <!-- Título -->
       <div class="campo">

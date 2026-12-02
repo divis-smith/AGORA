@@ -37,6 +37,7 @@
     </div>
 
     <form method="POST" action="{{ url_for('enviar_reporte') }}">
+      {{ csrf_campo() }}
       <!-- Campos ocultos -->
       <input type="hidden" name="tipo" value="publicacion">
       <input type="hidden" name="referencia_id" value="{{ post.id if post else '' }}">

@@ -27,6 +27,7 @@
       <div class="seccion-titulo">Información de perfil</div>
 
       <form method="POST" action="{{ url_for('ajustes.ajustes_perfil') }}" enctype="multipart/form-data">
+        {{ csrf_campo() }}
         <div class="seccion-body">
 
           <!-- Preview del avatar actual -->
@@ -105,6 +106,7 @@
       <div class="seccion-titulo">Correo electrónico</div>
 
       <form method="POST" action="{{ url_for('ajustes.ajustes_correo') }}">
+        {{ csrf_campo() }}
         <div class="seccion-body">
 
           <div class="campo">
@@ -137,6 +139,7 @@
       <div class="seccion-titulo">Cambiar contraseña</div>
 
       <form method="POST" action="{{ url_for('ajustes.ajustes_password') }}">
+        {{ csrf_campo() }}
         <div class="seccion-body">
 
           <div class="campo">

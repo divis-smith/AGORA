@@ -166,6 +166,7 @@
     <div class="modal-titulo">Nuevo proyecto</div>
 
     <form method="POST" action="{{ url_for('portafolio.nuevo_proyecto') }}" enctype="multipart/form-data">
+      {{ csrf_campo() }}
 
       <div class="campo">
         <label for="titulo">Título del proyecto *</label>

@@ -92,6 +92,7 @@
             {% if es_autor_pregunta and not r.aceptada %}
               <form class="u-en-linea" method="POST"
                     action="{{ url_for('foros.aceptar_respuesta', pregunta_id=pregunta.id, respuesta_id=r.id) }}">
+                {{ csrf_campo() }}
                 <button type="submit" class="btn-aceptar">✓ Marcar como correcta</button>
               </form>
             {% endif %}
@@ -110,6 +111,7 @@
     <!-- ══ FORMULARIO NUEVA RESPUESTA ══ -->
     <form class="resp-form" method="POST"
           action="{{ url_for('foros.nueva_respuesta', foro_id=foro.id, pregunta_id=pregunta.id) }}">
+      {{ csrf_campo() }}
       <textarea name="contenido" maxlength="2000" required
                 placeholder="Escribe tu respuesta…"></textarea>
       <div class="resp-form-footer">

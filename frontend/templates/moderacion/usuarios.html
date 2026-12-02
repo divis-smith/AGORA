@@ -36,6 +36,7 @@
                 <span class="u-texto-tenue">Tú</span>
               {% else %}
                 <form class="acc-form" method="POST" action="{{ url_for('moderacion.admin_cambiar_rol', usuario_id=u.id) }}">
+                  {{ csrf_campo() }}
                   <select name="rol" aria-label="Rol de {{ u.nombre }}">
                     {% for rol in roles %}
                       <option value="{{ rol }}" {% if u.rol == rol %}selected{% endif %}>{{ rol|capitalize }}</option>
@@ -45,6 +46,7 @@
                 </form>
                 <form class="acc-form" method="POST" action="{{ url_for('moderacion.admin_cambiar_estado', usuario_id=u.id) }}"
                       data-confirmar="{{ '¿Suspender la cuenta de ' ~ u.nombre ~ '? No podrá iniciar sesión.' if u.activo else '¿Reactivar la cuenta de ' ~ u.nombre ~ '?' }}">
+                  {{ csrf_campo() }}
                   {% if u.activo %}
                     <input type="hidden" name="accion" value="suspender">
                     <button type="submit" class="acc-btn danger">Suspender</button>

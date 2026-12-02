@@ -37,6 +37,7 @@
     </div>
 
     <form method="POST" action="{{ url_for('enviar_reporte') }}">
+      {{ csrf_campo() }}
       <input type="hidden" name="tipo" value="comentario">
       <input type="hidden" name="referencia_id" value="{{ comentario.id if comentario else '' }}">
 

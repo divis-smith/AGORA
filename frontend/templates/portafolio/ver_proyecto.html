@@ -120,6 +120,7 @@
     <div class="vp-nuevo-com">
       <label for="contenido-comentario">Añadir comentario</label>
       <form method="POST" action="{{ url_for('portafolio.comentar_proyecto', proy_id=proyecto.id) }}">
+        {{ csrf_campo() }}
         <textarea id="contenido-comentario" name="contenido"
                   placeholder="¿Qué te parece este proyecto? Deja tu retroalimentación…"
                   maxlength="1000"

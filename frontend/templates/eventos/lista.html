@@ -106,6 +106,7 @@
     <div class="modal-titulo">Crear nuevo evento</div>
 
     <form method="POST" action="{{ url_for('eventos.nuevo_evento') }}">
+      {{ csrf_campo() }}
 
       <div class="campo">
         <label for="titulo">Título del evento *</label>

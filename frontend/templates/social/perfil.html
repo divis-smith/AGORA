@@ -106,7 +106,10 @@
     </p>
     <div class="modal-acciones">
       <button class="btn-secondary" data-cerrar-logout>Cancelar</button>
-      <a class="btn-primary" href="{{ url_for('autenticacion.logout') }}">Sí, cerrar →</a>
+      <form method="post" action="{{ url_for('autenticacion.logout') }}">
+        {{ csrf_campo() }}
+        <button type="submit" class="btn-primary">Sí, cerrar →</button>
+      </form>
     </div>
   </div>
 </div>
@@ -122,6 +125,7 @@
     <div class="modal-eliminar-acciones">
       <button class="btn-secondary" data-cerrar-eliminar>Cancelar</button>
       <form id="form-eliminar" method="POST" action="">
+        {{ csrf_campo() }}
         <button type="submit" class="btn-primary u-boton-peligro">
           Eliminar →
         </button>
