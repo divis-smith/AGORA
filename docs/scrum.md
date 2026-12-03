@@ -29,33 +29,43 @@ Cada grupo es dueño de su proyecto y desarrolla el del otro, así que cada uno 
 - En el proyecto propio hay un Product Owner. Los demás son Code Owners: revisan y aprueban los Pull Requests y ayudan al PO a aclarar el backlog.
 - En el proyecto del otro grupo hay un Scrum Master y los demás son desarrolladores.
 
-Un solo PO por proyecto, el PO y el Scrum Master no pueden ser la misma persona, el Scrum Master también programa y el Scrum Master rota cada sprint.
+Un solo PO por proyecto, el PO y el Scrum Master no pueden ser la misma persona, el Scrum Master también programa y el Scrum Master es fijo durante todo el proyecto.
 
-### Grupo Agora (dueño de este repositorio, Sprint 1)
+### Grupo Agora (dueño de este repositorio)
 
-Los tres Code Owners están en `.github/CODEOWNERS`. Divis es el Product Owner de Agora y no figura en esa lista: el PO define y prioriza el backlog, y los Code Owners revisan y aprueban los Pull Requests.
+Los Code Owners de Agora están en .github/CODEOWNERS: Cristian y Juan Cardona. Durante el Sprint 3 también figura Divis, con las condiciones de la tabla "Cambios en el equipo". Divis es el Product Owner de Agora: define y prioriza el backlog, y los Code Owners revisan y aprueban los Pull Requests.
 
 | Integrante | Usuario de GitHub | En Agora | En Galezarzal |
 |---|---|---|---|
-| Valentina Montaño | `montanovalentina-cyber` | Code Owner | Desarrollador (Scrum Master en el Sprint 2) |
-| Divis Smith Ramírez | `divis-smith` | Product Owner | Desarrollador |
+| Divis Smith Ramírez | `divis-smith` | Product Owner | Desarrollador |Product Owner (también revisa PR en el Sprint 3)|
 | Cristian Felipe Arango Gómez | `cristianfelipearango-cmyk` | Code Owner | Scrum Master (Sprint 1) |
-| Juan Cardona | `Juacoelseco` | Code Owner | Desarrollador (Scrum Master en el Sprint 3) |
+| Juan Cardona | `Juacoelseco` | Code Owner | Desarrollador|
 
-El Scrum Master de Galezarzal rota así: Sprint 1 Cristian, Sprint 2 Valentina, Sprint 3 Juan Cardona.
+El Scrum Master de Galezarzal: Cristian
 
-### Grupo Galezarzal (desarrolla en este repositorio, Sprint 1)
+### Grupo Galezarzal (desarrolla en este repositorio)
 
 | Integrante | Usuario de GitHub | En Agora | En Galezarzal |
 |---|---|---|---|
 | Michael Calderon | `mihzuk` | Desarrollador | Product Owner |
-| Johan Vallecilla | `Johan-v-p` | Desarrollador (Scrum Master en el Sprint 2) | Code Owner |
-| José David Vergara | `Josdaver3000` | Scrum Master (Sprint 1) | Code Owner |
-| Carlos Lizarazo | `lizarazo2005` | Desarrollador (Scrum Master en el Sprint 3) | Code Owner |
+| Johan Vallecilla | `Johan-v-p` | Desarrollador | Code Owner |
+| José David Vergara | `Josdaver3000` | Scrum Master | Code Owner |
+| Carlos Lizarazo | `lizarazo2005` | Desarrollador Code Owner |
 
 El Scrum Master de Agora rota así: Sprint 1 José David, Sprint 2 Johan, Sprint 3 Carlos.
 
 Falta confirmar con el profe si el PO y el Scrum Master de cada proyecto salen del grupo dueño o del que desarrolla, y quién asiste a cada ceremonia. Si responde otra cosa, ajustamos este reparto.
+
+### Cambios en el equipo
+
+Cada cambio en el equipo se registra acá, sin borrar los anteriores. Lo aprueba el Product Owner, y el Scrum Master lo deja también en el acta de Planning del sprint en curso.
+
+| Fecha | Cambio | Motivo | Qué se hizo con su trabajo |
+|---|---|---|---|
+| 2026-11-17 | Valentina deja el equipo. En Agora era Code Owner y en Galezarzal desarrolladora. | Deja el equipo. | Se le quitó el acceso. Ya no figura en `CODEOWNERS`. |
+| 2026-11-17 | El Scrum Master deja de rotar. José David queda fijo en Agora y Cristian queda fijo en Galezarzal. | Decisión de los dos grupos. Con la salida de Valentina, la rotación ya no se podía cumplir. | Se quitó la rotación. |
+| 2026-12-02 | Durante el Sprint 3, el Product Owner (Divis) también puede revisar y aprobar Pull Requests de Agora, y se suma a `CODEOWNERS`. Nadie aprueba un PR que escribió él mismo. | Falta de personal en el último sprint. El profe lo aceptó. | Vale solo hasta el cierre del Sprint 3. Después se vuelve a la regla normal y el PO sale de `CODEOWNERS`. |
+
 
 ## Ceremonias
 
