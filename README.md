@@ -108,7 +108,7 @@ features/           criterios de aceptación en Gherkin
 
 ## Equipo
 
-Mantenemos el repositorio [@divis-smith](https://github.com/divis-smith), [@cristianfelipearango-cmyk](https://github.com/cristianfelipearango-cmyk), [@montanovalentina-cyber](https://github.com/montanovalentina-cyber) y [@Juacoelseco](https://github.com/Juacoelseco). El grupo de Galezarzal desarrolla sobre este repositorio y nosotros desarrollamos el suyo.
+Mantenemos el repositorio [@divis-smith](https://github.com/divis-smith), [@cristianfelipearango-cmyk](https://github.com/cristianfelipearango-cmyk) y [@Juacoelseco](https://github.com/Juacoelseco). El grupo de Galezarzal desarrolla sobre este repositorio y nosotros desarrollamos el suyo.
 
 ## Proceso Scrum y documentación
 
