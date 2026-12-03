@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Ceremonia | Daily (acta semanal, una fila por día) |
-| Fecha y hora | Semana del 2026-11-25 al 2026-11-30, todos los días de trabajo a las 10:40 p. m. (15 minutos) |
+| Fecha y hora | Semana del 2026-11-25 al 2026-12-01, todos los días de trabajo a las 10:40 p. m. (15 minutos) |
 | Lugar o medio | Meet |
 | Scrum Master | José David Vergara Zapata |
 | Product Owner | Divis Smith Ramírez |
@@ -20,6 +20,7 @@
 | sáb 2026-11-28 | todos | Michael actualizó y fusionó el PR #55, dejando el #33 en Done; terminó el #29 y abrió el PR #59. Johan abrió los PR #61 para el #37 y #62 para el #36. Carlos esperó la revisión del #57. José David abrió el PR #60 para el #23. | Esperar revisión de los PR abiertos y atender comentarios. | Se acordó no cambiar el conteo de pruebas del README para evitar conflictos entre PR. |
 | dom 2026-11-29 | todos | Michael esperó revisión del PR #59. Johan abrió el PR #63 para el #41; con esto completó el desarrollo de sus Issues del sprint. Carlos continuó esperando revisión del #57 y analizó el #38. | Atender las revisiones pendientes; Carlos continuar con el análisis del #38. | Ninguno reportado. |
 | lun 2026-11-30 | todos | Michael recibió aprobación y merge del PR #59; el #29 quedó en Done y terminó sus Issues del sprint. Johan recibió aprobación y merge de los PR #62 y #63; terminó sus Issues del sprint. Carlos recibió merge del PR #57 y completó el #39; empezó la protección CSRF del #38. José David recibió merge de los PR #58 (#27), #60 (#23) y #64 (#21), y abrió el PR #66 para el #22. | Revisar el PR #66 de José David y continuar la implementación y pruebas del #38 antes del cierre del sprint. Michael apoyar al equipo en lo necesario. | El PR #66 y el trabajo del #38 aún requerían seguimiento según las últimas actualizaciones disponibles. |
+| mar 2026-12-01 | todos | Se cerraron todos los Issues del Sprint 2. | Sprint cerrado el 2026-12-02. | Ninguno. |
 
 Si un día no hubo Daily, se deja la fila con "No hubo Daily" y el motivo abajo en detalles de la daily.
 
@@ -65,6 +66,10 @@ Si un día no hubo Daily, se deja la fila con "No hubo Daily" y el motivo abajo 
 - **Carlos Enrique Lizarazo:** durante la revisión del PR #57 le pidieron bloquear `FLASK_DEBUG` en producción; agregó esa validación y 3 pruebas, la probó manualmente y el PR se fusionó. El Issue #39 quedó en Done. Empezó la protección CSRF del #38: token en formularios POST y peticiones `fetch`, y Socket.IO acepta solo conexiones del mismo sitio. Siguiente: probar, subir la rama y abrir el PR antes del cierre del sprint (1 de diciembre). Sin impedimentos.
 - **José David Vergara Zapata:** se fusionaron los PR #58 (#27), #60 (#23) y #64 (#21). Abrió el PR #66 para el Issue [#22](https://github.com/divis-smith/AGORA/issues/22), completando su implementación. El Issue #26 ya había quedado terminado la semana anterior. Su disponibilidad fue reducida por problemas de conectividad y el fallecimiento de un familiar; aun así, esto no limitó su productividad y completó el trabajo de sus Issues asignados. El PR #66 quedó pendiente de revisión.
 
+### Daily mar 2026-12-01
+
+Se cerraron todos los Issues del Sprint 2.
+
 ## Issues revisados
 
 - Issues del Sprint Backlog mencionados en los reportes de la semana: #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #32, #33, #34, #35, #36, #37, #38, #39, #40 y #41.
@@ -78,14 +83,10 @@ Si un día no hubo Daily, se deja la fila con "No hubo Daily" y el motivo abajo 
 
 ## Impedimentos o riesgos
 
-- **José David Vergara Zapata:** disponibilidad reducida por problemas de conectividad y el fallecimiento de un familiar; no limitó su productividad ni el avance de sus Issues.
-- **Carlos Enrique Lizarazo:** la protección CSRF del Issue #38 seguía en pruebas y pendiente de PR según la última actualización; debía completarse antes del cierre del sprint.
-- **Revisiones pendientes:** el PR #66 del Issue #22 quedó abierto para revisión.
+- Al cierre del sprint, todos los Issues del Sprint Backlog quedaron cerrados.
 
 ## Qué sigue
 
 | Acción | Responsable | Fecha límite |
 | --- | --- | --- |
-| Revisar el PR #66 del Issue #22 y atender los comentarios. | José David Vergara Zapata | Antes del cierre del sprint |
-| Probar y abrir el PR del Issue #38. | Carlos Enrique Lizarazo | 2026-12-01 |
-| Apoyar al equipo antes del cierre del sprint. | jose david vergara y divis smith ramirez | 2026-12-01 |
+| Ninguna; el Sprint 2 cerró con todos los Issues del Sprint Backlog terminados. | todos | 2026-12-02 |
