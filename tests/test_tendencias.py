@@ -105,6 +105,16 @@ class TendenciasTest(unittest.TestCase):
         self.assertIn('👏 2', html)
         self.assertIn('💬 1', html)
 
+    def test_los_totales_no_se_multiplican_con_reacciones_y_comentarios(self):
+        pub = self.publicar('Con ambos')
+        for usuario in (1, 2, 3):
+            self.reaccionar(pub, usuario)
+        for usuario in (1, 2, 3, 1):
+            self.comentar(pub, usuario)
+        html = self.abrir()
+        self.assertIn('👏 3', html)
+        self.assertIn('💬 4', html)
+
     def test_cada_tarjeta_enlaza_al_detalle_de_la_publicacion(self):
         pub = self.publicar('Enlazada')
         self.assertIn(f'/post/{pub}', self.abrir())
