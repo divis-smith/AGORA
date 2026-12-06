@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Sprint | 2 |
-| Fecha y hora | 2026-12-05, 11:00pm |
+| Fecha y hora | 2026-12-04, 11:00pm |
 | Lugar o medio | meet |
 | Scrum Master | José David Vergara Zapata |
 | Product Owner | Divis Smith Ramírez |
