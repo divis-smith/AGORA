@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Sprint | 3 |
-| Fecha y hora de la reunión | 2026-12-05, 11:00pm |
+| Fecha y hora de la reunión | 2026-12-04, 11:00pm |
 | Duración del sprint | 2026-12-02 a no definido |
 | Lugar o medio | meet |
 | Scrum Master | José David Vergara Zapata |
