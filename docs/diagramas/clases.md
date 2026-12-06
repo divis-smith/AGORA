@@ -121,10 +121,11 @@ classDiagram
     Usuario "1" --> "*" Mensaje : envía
     Usuario "1" --> "*" Notificacion : recibe
     Usuario "1" --> "*" Reporte : reporta
+    Usuario "*" --> "*" Publicacion : guarda
     Reporte "*" --> "1" Usuario : revisa un moderador
 ```
 
 ## Cosas que tener en cuenta
 - `Hashtag` y `Perfil` aparecen en el diagrama de dominio original, pero no existen como entidades en el código: los hashtags son una columna de `publicaciones` que todavía no se usa y el perfil son los campos de `usuarios`.
 - Un `Reporte` apunta a una publicación, un comentario o un usuario según su `tipo` (`referencia_id`), por eso no se dibuja como una asociación fija.
-- Los comentarios de proyectos (`comentarios_proyecto`) y las publicaciones guardadas (`guardados`) existen en la base de datos, pero el código no los usa todavía.
+- Las publicaciones guardadas (`guardados`) se manejan con `alternar_guardado` en `servicios/publicaciones.py` (#92).

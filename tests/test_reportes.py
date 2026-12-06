@@ -48,6 +48,11 @@ CREATE TABLE reportes (
     estado TEXT NOT NULL DEFAULT 'enviado', revisado_por INTEGER, resolucion TEXT,
     creado_en DATETIME DEFAULT CURRENT_TIMESTAMP, resuelto_en DATETIME
 );
+CREATE TABLE guardados (
+    usuario_id INTEGER NOT NULL, publicacion_id INTEGER NOT NULL,
+    creado_en DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (usuario_id, publicacion_id)
+);
 CREATE TABLE eventos (id INTEGER PRIMARY KEY, fecha DATE NOT NULL);
 CREATE TABLE seguidores (
     seguidor_id INTEGER NOT NULL, seguido_id INTEGER NOT NULL,

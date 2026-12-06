@@ -72,6 +72,15 @@
         💬 {{ comentarios | length }} comentario{{ 's' if comentarios | length != 1 else '' }}
       </span>
 
+      <!-- Guardar / quitar de guardados (Issue #92) -->
+      <button class="reaccion-btn post-boton-compacto post-boton-guardar {% if ya_guarde %}activa{% endif %}"
+              id="btn-guardar" data-guardar="{{ post.id }}"
+              aria-pressed="{{ 'true' if ya_guarde else 'false' }}">
+        <span aria-hidden="true">🔖</span>
+        <span id="texto-guardar">{{ 'Guardado' if ya_guarde else 'Guardar' }}</span>
+      </button>
+      <span class="post-nota-edicion guardar-mensaje" id="guardar-mensaje" role="status"></span>
+
       <!-- FIX 1: botones de editar/eliminar solo para el autor -->
       {% if es_propio %}
       <div class="post-acciones-propias">

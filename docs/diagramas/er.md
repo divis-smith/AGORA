@@ -222,7 +222,6 @@ erDiagram
 
 ## Cosas que tener en cuenta
 - Las columnas `publicaciones.hashtags` y `publicaciones.visibilidad` existen en la base de datos, pero el código todavía no las usa (RF-10).
-- La tabla `guardados` (publicaciones guardadas) existe en el esquema, pero el código no la usa todavía.
 - `usuarios.verificado` tampoco tiene un flujo que lo cambie (RF-03).
 - Los reportes (`reportes.referencia_id`) apuntan a una publicación, un comentario o un usuario según `reportes.tipo`, así que esa relación no la puede forzar la base de datos y no aparece como línea en el diagrama.
 - `ON DELETE CASCADE` está en casi todas las claves foráneas: borrar un usuario borra también sus publicaciones, comentarios, mensajes y reacciones.
