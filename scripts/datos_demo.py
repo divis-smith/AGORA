@@ -61,7 +61,6 @@ def insertar_datos_demo(conn):
     U_LAURA  = user_ids['laura@correounivalle.edu']
     U_ANDRES = user_ids['andres@correounivalle.edu']
     U_SOFIA  = user_ids['sofia@correounivalle.edu']
-    U_MOD    = user_ids['mod@agora.edu']
 
     # ── Seguidores ──────────────────────────────────────────────
     follows = [

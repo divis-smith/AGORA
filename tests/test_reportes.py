@@ -446,7 +446,7 @@ class PantallaDeMisReportes(ModeracionBase):
         resuelto = self.crear_reporte(
             'comentario', COMENTARIO, reportado_por=TESTIGO,
         )
-        enviado = self.crear_reporte(
+        self.crear_reporte(  # queda en estado 'enviado'
             'usuario', AUTOR, reportado_por=TESTIGO,
         )
         self.ejecutar(
