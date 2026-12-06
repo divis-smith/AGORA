@@ -147,21 +147,19 @@ def destacados(conn, usuario_id):
 
 
 def listar_tendencias(conn):
-    return conn.execute("""
-        SELECT p.id, p.titulo, p.categoria, p.creado_en,
+    """Publicaciones más populares de los últimos 7 días (reacciones + comentarios)."""
+    filas = conn.execute(f"""
+        SELECT p.id, p.titulo, p.categoria, p.es_anonimo, p.creado_en,
                u.nombre AS autor,
-               COUNT(DISTINCT r.usuario_id) AS total_reacciones,
-               COUNT(DISTINCT c.id) AS total_comentarios
+               {_SUBCONSULTAS_TOTALES}
         FROM publicaciones p
         JOIN usuarios u ON u.id = p.autor_id
-        LEFT JOIN reacciones_publicacion r ON r.publicacion_id = p.id
-        LEFT JOIN comentarios c ON c.publicacion_id = p.id
         WHERE p.estado = 'publicado'
           AND p.creado_en >= datetime('now', '-7 days')
-        GROUP BY p.id
-        ORDER BY (COUNT(DISTINCT r.usuario_id) + COUNT(DISTINCT c.id)) DESC
+        ORDER BY (total_reacciones + total_comentarios) DESC, p.creado_en DESC
         LIMIT 20
     """).fetchall()
+    return con_tiempo_relativo(filas)
 
 
 def contar_seguidores(conn, usuario_id):
