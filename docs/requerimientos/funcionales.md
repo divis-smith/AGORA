@@ -50,6 +50,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-42 | Notificaciones | El sistema debe permitir eliminar notificaciones. | Sí: botón ✕ en cada notificación de `/notificaciones` |
 | RF-43 | Mensajería | El sistema debe permitir consultar las conversaciones, con el contador de no leídos, y archivarlas. | Sí |
 | RF-44 | Mensajería | El sistema debe permitir enviar y recibir mensajes privados en tiempo real. | Sí: usa Socket.IO |
+| RF-45 | Feed | El sistema debe permitir al estudiante guardar una publicación para verla después, quitarla de sus guardados y consultar la lista de lo que guardó. | Parcial: en el detalle de una publicación el botón "Guardar" la guarda y "Guardado" la quita (#92). Falta la lista de guardados (#93) |
 
 Las pantallas de administración de publicaciones y de eventos que aparecen en el documento (10.2 y 10.4) hoy se cubren con la moderación de reportes (RF-35) y con la eliminación de eventos por moderador (RF-29); no existen como pantallas propias.
 

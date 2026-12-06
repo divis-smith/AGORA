@@ -85,12 +85,14 @@ def crear_blueprint(get_db, socketio):
 
         comentarios = servicio.listar_comentarios(conn, post_id)
         ya_reaccione = servicio.ya_reacciono(conn, post_id, session['user_id'])
+        ya_guarde = servicio.ya_guardo(conn, post_id, session['user_id'])
         conn.close()
 
         return render_template('publicaciones/detalle.html',
                                post=post,
                                comentarios=comentarios,
                                ya_reaccione=ya_reaccione,
+                               ya_guarde=ya_guarde,
                                es_propio=(post.get('autor_id') == session['user_id']))
 
     @blueprint.route('/comentar/<int:post_id>', methods=['POST'])
@@ -142,6 +144,19 @@ def crear_blueprint(get_db, socketio):
             return jsonify({'ok': True, 'activa': activa, 'total': total})
         except Exception as e:
             return jsonify({'ok': False, 'error': str(e)}), 500
+        finally:
+            conn.close()
+
+    # Guardar o quitar de guardados (Issue #92). Mismo patrón que reaccionar.
+    @blueprint.route('/guardar/<int:post_id>', methods=['POST'])
+    @login_required
+    def guardar(post_id):
+        conn = get_db()
+        try:
+            guardado = servicio.alternar_guardado(conn, post_id, session['user_id'])
+            return jsonify({'ok': True, 'guardado': guardado})
+        except LookupError as e:
+            return jsonify({'ok': False, 'error': str(e)}), 404
         finally:
             conn.close()
 

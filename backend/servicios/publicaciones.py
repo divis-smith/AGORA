@@ -88,6 +88,37 @@ def ya_reacciono(conn, post_id, usuario_id):
     ).fetchone() is not None
 
 
+def ya_guardo(conn, post_id, usuario_id):
+    """True si el usuario tiene la publicación en sus guardados (RF-45)."""
+    return conn.execute(
+        "SELECT 1 FROM guardados WHERE publicacion_id = ? AND usuario_id = ?",
+        (post_id, usuario_id),
+    ).fetchone() is not None
+
+
+def alternar_guardado(conn, post_id, usuario_id):
+    """Guarda la publicación o la quita de los guardados (Issue #92).
+
+    Devuelve True si quedó guardada y False si se quitó. Lanza LookupError si
+    la publicación no existe o fue eliminada; en ese caso no se guarda nada.
+    """
+    if ya_guardo(conn, post_id, usuario_id):
+        conn.execute(
+            "DELETE FROM guardados WHERE publicacion_id = ? AND usuario_id = ?",
+            (post_id, usuario_id),
+        )
+        conn.commit()
+        return False
+    if not esta_publicada(conn, post_id):
+        raise LookupError('La publicación no existe.')
+    conn.execute(
+        "INSERT INTO guardados (usuario_id, publicacion_id) VALUES (?, ?)",
+        (usuario_id, post_id),
+    )
+    conn.commit()
+    return True
+
+
 def esta_publicada(conn, post_id):
     return conn.execute(
         "SELECT id FROM publicaciones WHERE id = ? AND estado = 'publicado'", (post_id,)

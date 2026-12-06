@@ -282,6 +282,8 @@
 .post-nota-edicion { font-size: 10px; color: var(--texto-dim); margin-left: 4px; }
 .post-acciones-propias { margin-left: auto; display: flex; gap: 8px; }
 .post-boton-compacto { font-size: 10px; padding: 8px 14px; }
+/* Mensaje de error al guardar (Issue #92) */
+.guardar-mensaje:empty { display: none; }
 .post-boton-eliminar { font-size: 10px; padding: 8px 14px; color: #cf6f6f; border-color: #5a2a2a; }
 .modal-eliminar-capa { z-index: 900; }
 .modal-eliminar-caja { max-width: 380px; }

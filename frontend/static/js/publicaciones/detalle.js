@@ -20,6 +20,35 @@ async function reaccionar(postId) {
   }
 }
 
+// ── Guardar / quitar de guardados (Issue #92) ────────────
+async function guardar(postId) {
+  const btn = document.getElementById('btn-guardar');
+  const texto = document.getElementById('texto-guardar');
+  const mensaje = document.getElementById('guardar-mensaje');
+  mensaje.textContent = '';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(`/guardar/${postId}`, {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      btn.classList.toggle('activa', data.guardado);
+      btn.setAttribute('aria-pressed', data.guardado ? 'true' : 'false');
+      texto.textContent = data.guardado ? 'Guardado' : 'Guardar';
+    } else {
+      mensaje.textContent = data.error || 'No se pudo guardar la publicación.';
+    }
+  } catch (e) {
+    mensaje.textContent = 'No se pudo guardar la publicación.';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 // ── Cerrar modales al hacer clic fuera o con Escape ──────
 document.addEventListener('click', function (e) {
   if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('visible');
@@ -76,6 +105,10 @@ delegar('click', '[data-abrir-modal][data-reportar-comentario]', function (boton
 
 delegar('click', '[data-reaccionar]', function (el) {
   reaccionar(Number(el.dataset.reaccionar));
+});
+
+delegar('click', '[data-guardar]', function (el) {
+  guardar(Number(el.dataset.guardar));
 });
 
 
