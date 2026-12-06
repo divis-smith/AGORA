@@ -26,7 +26,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-18 | Foros | El sistema debe permitir suscribirse a un foro. | No |
 | RF-19 | Explorar | El sistema debe permitir buscar publicaciones, personas y foros por texto. | Sí |
 | RF-20 | Explorar | El sistema debe permitir buscar proyectos. | Sí |
-| RF-21 | Explorar | El sistema debe mostrar tendencias y el detalle de cada tendencia. | Parcial: lista las publicaciones en tendencia; la sección de hashtags populares queda vacía y no hay vista de detalle |
+| RF-21 | Explorar | El sistema debe mostrar tendencias y el detalle de cada tendencia. | Parcial: lista las publicaciones más populares de la semana y se llega desde el menú; los hashtags populares y la vista de detalle de cada tendencia quedan pendientes (#90 y #91) |
 | RF-22 | Ajustes | El sistema debe permitir modificar el perfil (nombre, biografía, carrera, universidad y foto). | Sí |
 | RF-23 | Ajustes | El sistema debe permitir cambiar el correo y la contraseña, pidiendo la contraseña actual. | Sí |
 | RF-24 | Ajustes | El sistema debe permitir configurar la privacidad, las notificaciones, la apariencia y el idioma. | No: la pantalla de ajustes no tiene estas secciones ni hay tablas para guardarlas |
