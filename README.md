@@ -20,7 +20,7 @@ Python con Flask 3.1 y Flask-SocketIO (mensajes y avisos en tiempo real), SQLite
 
 ## Instalación en local
 
-Necesitas Python (el CI usa la 3.13) y Git.
+Necesitas Python (el CI prueba la 3.13 y la 3.14) y Git.
 
 **1. Copia el proyecto y entra a la carpeta.**
 
