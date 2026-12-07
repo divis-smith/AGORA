@@ -87,6 +87,19 @@ python -m unittest discover -s tests -v
 ```
 
 Son 217 pruebas. Cubren reportes, suspensión de cuentas, el panel de administración, la gestión de usuarios y roles, suspender y reactivar cuentas desde el panel, la gestión de foros, el detalle de proyectos del portafolio, los comentarios en proyectos, la agenda de los eventos, ajustes de cuenta, subida de imágenes, notificaciones por comentarios, marcar y eliminar notificaciones, que el perfil público no muestre publicaciones anónimas, abrir el chat con la propia cuenta y que la SECRET_KEY sea obligatoria en producción; todavía no hay pruebas de registro, preguntas y respuestas de los foros, el resto de los eventos, el resto de los mensajes ni búsqueda.
+
+### Cobertura
+
+El CI mide qué porcentaje del código de `backend/` cubren las pruebas, lo muestra en el resumen del job y falla si baja del 60 %. Para medirla en local:
+
+```
+python -m pip install -r backend/requirements-dev.txt
+coverage run -m unittest discover -s tests
+coverage report
+```
+
+El mínimo está en `.coveragerc` (`fail_under`).
+
 ## Estructura del proyecto
 
 ```
