@@ -30,6 +30,21 @@ Ruleset `proteger-main`, activo:
 - [x] Exigir Pull Request antes de fusionar, con al menos una aprobación.
 - [x] Exigir revisión de los Code Owners, para que solo aprueben los que están en `.github/CODEOWNERS`.
 - [x] Bloquear los force push y el borrado de la rama.
+- [ ] Exigir que pasen los checks `test (3.13)`, `test (3.14)`, `Lint` y `Audit` antes de fusionar (ver la sección siguiente).
+
+### Checks obligatorios
+
+Los checks salen de los workflows de `.github/workflows/`:
+
+| Check | Workflow | Qué revisa |
+|---|---|---|
+| `test (3.13)` y `test (3.14)` | `tests.yml` | Las pruebas y la cobertura mínima, una vez por cada versión de Python de la matriz |
+| `Lint` | `lint.yml` | El estilo del código con ruff |
+| `Audit` | `auditoria.yml` | Vulnerabilidades conocidas en `backend/requirements.txt` |
+
+Lo activa el dueño del repositorio: Settings, Rules, Rulesets, `proteger-main`, activar "Require status checks to pass" y agregar los cuatro checks con esos nombres exactos. GitHub solo deja elegir un check que ya haya corrido en el repositorio. Con la regla activa, si un check falla o no corre, el botón de fusionar queda bloqueado aunque un Code Owner haya aprobado.
+
+Si cambia la matriz de Python o el nombre de un workflow, cambia el nombre del check y hay que actualizar el ruleset. Si no, los PR quedan esperando un check que nunca llega.
 
 ## Project (tablero Kanban)
 
