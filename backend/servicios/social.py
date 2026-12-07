@@ -1,6 +1,7 @@
 """Consultas de perfiles, exploración, seguimiento y notificaciones."""
 
 from backend.nucleo.utilidades import con_tiempo_relativo, parsear_tecnologias
+from backend.servicios import preferencias_notificacion as preferencias
 
 TIPOS_BUSQUEDA = ('todo', 'posts', 'personas', 'foros', 'proyectos')
 
@@ -182,16 +183,23 @@ def ya_sigue(conn, seguidor_id, seguido_id):
 
 
 def seguir(conn, seguidor_id, seguido_id, mensaje, url):
-    """Registra el seguimiento y su notificación."""
+    """Registra el seguimiento y su notificación.
+
+    Devuelve True si se creó la notificación y False si el seguido desactivó
+    "Nuevos seguidores" en Ajustes (#94); en ese caso tampoco hay aviso en vivo.
+    """
     conn.execute(
         "INSERT INTO seguidores (seguidor_id, seguido_id) VALUES (?, ?)",
         (seguidor_id, seguido_id),
     )
-    conn.execute(
-        "INSERT INTO notificaciones (usuario_id, tipo, mensaje, url) VALUES (?, 'seguidor', ?, ?)",
-        (seguido_id, mensaje, url),
-    )
+    notificar = preferencias.quiere_recibir(conn, seguido_id, 'seguidor')
+    if notificar:
+        conn.execute(
+            "INSERT INTO notificaciones (usuario_id, tipo, mensaje, url) VALUES (?, 'seguidor', ?, ?)",
+            (seguido_id, mensaje, url),
+        )
     conn.commit()
+    return notificar
 
 
 def dejar_de_seguir(conn, seguidor_id, seguido_id):

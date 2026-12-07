@@ -29,7 +29,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-21 | Explorar | El sistema debe mostrar tendencias y el detalle de cada tendencia. | Parcial: lista las publicaciones más populares de la semana y se llega desde el menú; los hashtags populares y la vista de detalle de cada tendencia quedan pendientes (#90 y #91) |
 | RF-22 | Ajustes | El sistema debe permitir modificar el perfil (nombre, biografía, carrera, universidad y foto). | Sí |
 | RF-23 | Ajustes | El sistema debe permitir cambiar el correo y la contraseña, pidiendo la contraseña actual. | Sí |
-| RF-24 | Ajustes | El sistema debe permitir configurar la privacidad, las notificaciones, la apariencia y el idioma. | No: la pantalla de ajustes no tiene estas secciones ni hay tablas para guardarlas |
+| RF-24 | Ajustes | El sistema debe permitir configurar la privacidad, las notificaciones, la apariencia y el idioma. | Parcial: en Ajustes, sección "Notificaciones", se elige si recibir avisos de nuevos seguidores, comentarios y respuestas en foros (#94); se guarda en `preferencias_notificacion`. Faltan privacidad, apariencia e idioma |
 | RF-25 | Ayuda | El sistema debe ofrecer una sección de ayuda y soporte con preguntas frecuentes y un canal de contacto. | Parcial: la página `/ayuda` tiene preguntas frecuentes y un correo de contacto; no hay formulario de soporte |
 | RF-26 | Eventos | El sistema debe permitir consultar los eventos próximos por categoría y ver el detalle de cada uno. | Sí |
 | RF-27 | Eventos | El sistema debe permitir crear un evento con fecha, hora, lugar, cupos y organizador. | Sí |

@@ -5,6 +5,7 @@ from flask import Blueprint, flash, redirect, render_template, request, session,
 from backend.nucleo import imagenes
 from backend.rutas.decoradores import login_required
 from backend.servicios import cuentas as servicio
+from backend.servicios import preferencias_notificacion
 
 
 def crear_blueprint(get_db):
@@ -16,8 +17,26 @@ def crear_blueprint(get_db):
     def ajustes():
         conn = get_db()
         usuario = servicio.obtener_por_id(conn, session['user_id'])
+        preferencias = preferencias_notificacion.obtener(conn, session['user_id'])
         conn.close()
-        return render_template('ajustes/ajustes.html', usuario=usuario, pagina_activa='ajustes')
+        return render_template('ajustes/ajustes.html', usuario=usuario,
+                               preferencias=preferencias,
+                               tipos_notificacion=preferencias_notificacion.TIPOS,
+                               pagina_activa='ajustes')
+
+    # Elegir qué notificaciones recibo (Issue #94). Las casillas marcadas llegan
+    # en "tipos"; las desmarcadas no llegan y quedan desactivadas.
+    @blueprint.route('/ajustes/notificaciones', methods=['POST'])
+    @login_required
+    def ajustes_notificaciones():
+        conn = get_db()
+        try:
+            preferencias_notificacion.guardar(conn, session['user_id'],
+                                              request.form.getlist('tipos'))
+        finally:
+            conn.close()
+        flash('Preferencias guardadas.', 'success')
+        return redirect(url_for('ajustes.ajustes') + '#notificaciones')
 
     @blueprint.route('/ajustes/perfil', methods=['POST'])
     @login_required

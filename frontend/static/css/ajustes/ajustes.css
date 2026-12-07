@@ -171,3 +171,29 @@
 /* Ajustes puntuales de la página */
 .mensaje-coincidencia { font-size: 10px; margin-top: -10px; display: none; }
 .avatar-img-previa { width: 100%; height: 100%; object-fit: cover; }
+
+/* Preferencias de notificaciones (Issue #94) */
+.preferencias-notificacion {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preferencias-notificacion legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--texto-dim);
+}
+
+.check-preferencia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--texto);
+  cursor: pointer;
+}

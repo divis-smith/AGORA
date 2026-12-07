@@ -1,6 +1,7 @@
 """Consultas y reglas de foros, preguntas, respuestas y votos."""
 
 from backend.nucleo.utilidades import con_tiempo_relativo, tiempo_relativo
+from backend.servicios import preferencias_notificacion as preferencias
 
 TIPOS_PREGUNTA = ('pregunta', 'duda', 'apuntes', 'recurso', 'debate')
 
@@ -165,7 +166,9 @@ def crear_respuesta(conn, pregunta_id, autor_id, contenido, es_anonimo, url):
 
     notificacion = None
     dueno_id = pregunta['autor_id']
-    if dueno_id is not None and dueno_id != autor_id:
+    # Sin notificación si el dueño desactivó las respuestas de foros en Ajustes (#94).
+    if (dueno_id is not None and dueno_id != autor_id
+            and preferencias.quiere_recibir(conn, dueno_id, 'respuesta_foro')):
         if es_anonimo:
             mensaje = 'Alguien respondió tu pregunta en el foro.'
         else:

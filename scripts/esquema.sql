@@ -240,3 +240,13 @@ CREATE TABLE IF NOT EXISTS guardados (
     creado_en       DATETIME DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (usuario_id, publicacion_id)
 );
+
+-- 21. PREFERENCIAS DE NOTIFICACIÓN (Issue #94)
+-- Una fila por tipo cuando el usuario guarda sus preferencias en Ajustes.
+-- Si no hay fila, el usuario recibe ese tipo de notificación.
+CREATE TABLE IF NOT EXISTS preferencias_notificacion (
+    usuario_id  INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    tipo        TEXT    NOT NULL,   -- 'seguidor' | 'comentario' | 'respuesta_foro'
+    activa      INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (usuario_id, tipo)
+);
