@@ -1,0 +1,16 @@
+# Configuración de ruff: revisión de estilo del CI (Issue #124, RNF-07).
+# Se corre con: ruff check .
+# Solo busca errores reales; no reformatea el código ni exige un estilo de formato.
+target-version = "py313"
+
+[lint]
+# E4, E7, E9: errores de importaciones, de sentencias y de sintaxis.
+# F: errores de pyflakes (importaciones o variables sin usar, nombres sin definir).
+# Se listan a mano para que no cambien si ruff actualiza sus reglas por defecto.
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# Los tests agregan la raíz del proyecto a sys.path y recién después importan
+# "backend". Por eso se permite E402 (importación fuera de la parte superior)
+# en tests/, sin necesidad de "# noqa: E402" en cada importación.
+"tests/*" = ["E402"]
