@@ -1,0 +1,3 @@
+# Herramientas para desarrollar y probar. No hacen falta para ejecutar la app.
+-r requirements.txt
+coverage==7.18.0

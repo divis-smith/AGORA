@@ -1,0 +1,9 @@
+[run]
+source = backend
+
+[report]
+# Mínimo de cobertura del CI. Hoy el proyecto cubre 77 %: arrancamos en 60 %
+# para dejar margen y lo vamos subiendo a medida que se agreguen pruebas.
+fail_under = 60
+show_missing = True
+skip_empty = True

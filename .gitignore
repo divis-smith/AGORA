@@ -6,6 +6,9 @@ venv/
 *.db
 !.gitkeep
 .pytest_cache/
+# Resultados de cobertura
+.coverage
+htmlcov/
 # Imágenes subidas por los usuarios
 frontend/static/uploads/
 
