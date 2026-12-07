@@ -100,6 +100,34 @@
     </section>
 
     <!-- ═══════════════════════════════════════
+         NOTIFICACIONES (Issue #94)
+    ════════════════════════════════════════ -->
+    <section class="ajustes-seccion" id="notificaciones">
+      <div class="seccion-titulo">Notificaciones</div>
+
+      <form method="POST" action="{{ url_for('ajustes.ajustes_notificaciones') }}">
+        {{ csrf_campo() }}
+        <div class="seccion-body">
+          <fieldset class="preferencias-notificacion">
+            <legend>Elige qué avisos quieres recibir.</legend>
+            {% for tipo, etiqueta in tipos_notificacion %}
+              <label class="check-preferencia">
+                <input type="checkbox" name="tipos" value="{{ tipo }}"
+                       {% if preferencias[tipo] %}checked{% endif %}>
+                {{ etiqueta }}
+              </label>
+            {% endfor %}
+          </fieldset>
+        </div>
+
+        <div class="seccion-footer">
+          <span>Los mensajes privados siempre avisan.</span>
+          <button type="submit" class="btn-primary">Guardar preferencias</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ═══════════════════════════════════════
          SECCIÓN 2 — CORREO ELECTRÓNICO
     ════════════════════════════════════════ -->
     <section class="ajustes-seccion">

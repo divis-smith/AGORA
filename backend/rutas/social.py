@@ -64,12 +64,12 @@ def crear_blueprint(get_db, socketio):
             if not servicio.ya_sigue(conn, user_id, objetivo_id):
                 mensaje = f"{session['nombre']} comenzó a seguirte."
                 url = url_for('social.ver_perfil_usuario', usuario_id=user_id)
-                servicio.seguir(conn, user_id, objetivo_id, mensaje, url)
-                socketio.emit('notificacion', {
-                    'mensaje': mensaje,
-                    'tipo': 'seguidor',
-                    'url': url,
-                }, room=f'user_{objetivo_id}')
+                if servicio.seguir(conn, user_id, objetivo_id, mensaje, url):
+                    socketio.emit('notificacion', {
+                        'mensaje': mensaje,
+                        'tipo': 'seguidor',
+                        'url': url,
+                    }, room=f'user_{objetivo_id}')
             total = servicio.contar_seguidores(conn, objetivo_id)
             return jsonify({'ok': True, 'siguiendo': True, 'total_seguidores': total})
         finally:

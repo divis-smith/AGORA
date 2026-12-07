@@ -38,6 +38,7 @@ erDiagram
     USUARIOS |o--o{ REPORTES : "revisado_por"
     USUARIOS ||--o{ GUARDADOS : "usuario_id"
     PUBLICACIONES ||--o{ GUARDADOS : "publicacion_id"
+    USUARIOS ||--o{ PREFERENCIAS_NOTIFICACION : "usuario_id"
 
     USUARIOS {
         int id PK
@@ -218,9 +219,15 @@ erDiagram
         int publicacion_id PK, FK
         datetime creado_en
     }
+    PREFERENCIAS_NOTIFICACION {
+        int usuario_id PK, FK
+        string tipo PK "seguidor, comentario, respuesta_foro"
+        int activa
+    }
 ```
 
 ## Cosas que tener en cuenta
+- `preferencias_notificacion` solo tiene filas de quien guardó sus preferencias en Ajustes; si no hay fila para un tipo, el usuario recibe esa notificación (#94).
 - Las columnas `publicaciones.hashtags` y `publicaciones.visibilidad` existen en la base de datos, pero el código todavía no las usa (RF-10).
 - `usuarios.verificado` tampoco tiene un flujo que lo cambie (RF-03).
 - Los reportes (`reportes.referencia_id`) apuntan a una publicación, un comentario o un usuario según `reportes.tipo`, así que esa relación no la puede forzar la base de datos y no aparece como línea en el diagrama.

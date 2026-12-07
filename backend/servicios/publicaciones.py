@@ -1,6 +1,7 @@
 """Consultas y reglas de las publicaciones, comentarios y reacciones."""
 
 from backend.nucleo.utilidades import con_tiempo_relativo, tiempo_relativo
+from backend.servicios import preferencias_notificacion as preferencias
 
 CATEGORIAS = ('general', 'academico', 'foro', 'meme', 'portafolio')
 FILTROS_FEED = ('academico', 'meme', 'foro', 'portafolio', 'general')
@@ -146,7 +147,8 @@ def comentar(conn, post_id, autor_id, contenido, url):
 
     notificacion = None
     dueno_id = publicacion['autor_id']
-    if dueno_id != autor_id:
+    # Sin notificación si el dueño desactivó "Comentarios" en Ajustes (#94).
+    if dueno_id != autor_id and preferencias.quiere_recibir(conn, dueno_id, 'comentario'):
         comentarista = conn.execute(
             "SELECT nombre FROM usuarios WHERE id = ?", (autor_id,)
         ).fetchone()
