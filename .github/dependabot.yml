@@ -1,0 +1,22 @@
+# Dependabot propone las actualizaciones de dependencias como Pull Requests.
+# Pasan por el mismo CI y por la misma revisión de Code Owners que cualquier otro PR.
+version: 2
+updates:
+  # Librerías de Python. Las versiones están fijadas en backend/requirements.txt.
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Bogota
+    # Máximo de PR abiertos a la vez, para no saturar a los Code Owners.
+    open-pull-requests-limit: 3
+
+  # Acciones de GitHub que usan los workflows de .github/workflows/.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Bogota
+    open-pull-requests-limit: 3
