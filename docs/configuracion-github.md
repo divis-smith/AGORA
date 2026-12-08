@@ -8,6 +8,7 @@ Lista de lo que hay que dejar listo en el repositorio. Marcamos cada punto cuand
 - [x] Plantillas de Issues, plantilla de Pull Request y `CODEOWNERS` (`.github/`).
 - [x] Documentación de Scrum en `docs/` (guía, DoD, DoR y plantillas de actas), plantilla de Gherkin en `features/` y script de etiquetas en `scripts/`.
 - [x] Roles de Agora anotados en `docs/scrum.md`: Divis es Product Owner y el Scrum Master de Galezarzal rota entre Valentina, Cristian y Juan Cardona.
+- [x] Cuando se agregue un check nuevo al CI (por ejemplo el de la imagen de Docker, Issue #132), también se agrega al ruleset. Dos cosas que se dejan como están: "Require branches to be up to date before merging" queda desactivado, para no obligar a actualizar cada rama cuando se fusiona otra, y la lista de bypass queda vacía, para que la regla valga para todos, incluido el dueño.
 
 ## Etiquetas
 
