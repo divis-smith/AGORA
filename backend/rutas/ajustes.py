@@ -6,6 +6,7 @@ from backend.nucleo import imagenes
 from backend.rutas.decoradores import login_required
 from backend.servicios import cuentas as servicio
 from backend.servicios import preferencias_notificacion
+from backend.servicios import soporte
 
 
 def crear_blueprint(get_db):
@@ -128,6 +129,26 @@ def crear_blueprint(get_db):
     @blueprint.route('/ayuda')
     @login_required
     def ayuda():
-        return render_template('ajustes/ayuda.html', pagina_activa='ayuda')
+        return render_template('ajustes/ayuda.html', pagina_activa='ayuda',
+                               soporte=soporte, asunto='', mensaje='')
+
+    # Solicitud de soporte desde Ayuda (Issue #95). Si algo falla se vuelve a
+    # mostrar la página con lo que el usuario escribió.
+    @blueprint.route('/ayuda/soporte', methods=['POST'])
+    @login_required
+    def enviar_soporte():
+        asunto = request.form.get('asunto', '')
+        mensaje = request.form.get('mensaje', '')
+        conn = get_db()
+        try:
+            soporte.crear(conn, session['user_id'], asunto, mensaje)
+        except ValueError as error:
+            flash(str(error), 'error')
+            return render_template('ajustes/ayuda.html', pagina_activa='ayuda',
+                                   soporte=soporte, asunto=asunto, mensaje=mensaje), 400
+        finally:
+            conn.close()
+        flash('Solicitud enviada. El equipo la revisará.', 'success')
+        return redirect(url_for('ajustes.ayuda') + '#soporte')
 
     return blueprint
