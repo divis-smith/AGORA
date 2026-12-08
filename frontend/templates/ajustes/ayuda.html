@@ -68,11 +68,28 @@
       </div>
     </section>
 
-    <div class="contacto">
+    <!-- Solicitud de soporte (Issue #95) -->
+    <section class="contacto" id="soporte">
       <h3>¿No encontraste tu respuesta?</h3>
-      <p>Escríbenos directamente. Respondemos en menos de 48 horas hábiles.</p>
-      <p>📧 <a href="mailto:soporte@agora.edu.co">soporte@agora.edu.co</a></p>
-    </div>
+      <p>Envíanos una solicitud de soporte y el equipo la revisará.</p>
+
+      <form method="post" action="{{ url_for('ajustes.enviar_soporte') }}" class="soporte-form">
+        {{ csrf_campo() }}
+        <div class="soporte-campo">
+          <label for="soporte-asunto">Asunto</label>
+          <input type="text" id="soporte-asunto" name="asunto" value="{{ asunto }}"
+                 maxlength="{{ soporte.LARGO_MAXIMO_ASUNTO }}" required>
+        </div>
+        <div class="soporte-campo">
+          <label for="soporte-mensaje">Mensaje</label>
+          <textarea id="soporte-mensaje" name="mensaje" rows="5" required>{{ mensaje }}</textarea>
+          <span class="soporte-hint">Máximo {{ soporte.LARGO_MAXIMO_MENSAJE }} caracteres.</span>
+        </div>
+        <button type="submit" class="btn-primary">Enviar</button>
+      </form>
+
+      <p class="soporte-correo">También puedes escribir a 📧 <a href="mailto:soporte@agora.edu.co">soporte@agora.edu.co</a></p>
+    </section>
   </main>
 </div>
 {% endblock %}

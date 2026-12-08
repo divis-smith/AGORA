@@ -39,6 +39,7 @@ erDiagram
     USUARIOS ||--o{ GUARDADOS : "usuario_id"
     PUBLICACIONES ||--o{ GUARDADOS : "publicacion_id"
     USUARIOS ||--o{ PREFERENCIAS_NOTIFICACION : "usuario_id"
+    USUARIOS ||--o{ SOLICITUDES_SOPORTE : "usuario_id"
 
     USUARIOS {
         int id PK
@@ -223,6 +224,14 @@ erDiagram
         int usuario_id PK, FK
         string tipo PK "seguidor, comentario, respuesta_foro"
         int activa
+    }
+    SOLICITUDES_SOPORTE {
+        int id PK
+        int usuario_id FK
+        string asunto "hasta 100 caracteres"
+        text mensaje "hasta 1000 caracteres"
+        string estado "pendiente"
+        datetime creado_en
     }
 ```
 

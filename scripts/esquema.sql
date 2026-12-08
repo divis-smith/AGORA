@@ -250,3 +250,14 @@ CREATE TABLE IF NOT EXISTS preferencias_notificacion (
     activa      INTEGER NOT NULL DEFAULT 1,
     PRIMARY KEY (usuario_id, tipo)
 );
+
+-- 22. SOLICITUDES DE SOPORTE (Issue #95)
+-- Se envían desde la página de Ayuda. El panel de administración las mostrará (#96).
+CREATE TABLE IF NOT EXISTS solicitudes_soporte (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id  INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    asunto      TEXT    NOT NULL,   -- hasta 100 caracteres
+    mensaje     TEXT    NOT NULL,   -- hasta 1000 caracteres
+    estado      TEXT    NOT NULL DEFAULT 'pendiente',
+    creado_en   DATETIME DEFAULT CURRENT_TIMESTAMP
+);

@@ -30,7 +30,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-22 | Ajustes | El sistema debe permitir modificar el perfil (nombre, biografía, carrera, universidad y foto). | Sí |
 | RF-23 | Ajustes | El sistema debe permitir cambiar el correo y la contraseña, pidiendo la contraseña actual. | Sí |
 | RF-24 | Ajustes | El sistema debe permitir configurar la privacidad, las notificaciones, la apariencia y el idioma. | Parcial: en Ajustes, sección "Notificaciones", se elige si recibir avisos de nuevos seguidores, comentarios y respuestas en foros (#94); se guarda en `preferencias_notificacion`. Faltan privacidad, apariencia e idioma |
-| RF-25 | Ayuda | El sistema debe ofrecer una sección de ayuda y soporte con preguntas frecuentes y un canal de contacto. | Parcial: la página `/ayuda` tiene preguntas frecuentes y un correo de contacto; no hay formulario de soporte |
+| RF-25 | Ayuda | El sistema debe ofrecer una sección de ayuda y soporte con preguntas frecuentes y un canal de contacto. | Parcial: la página `/ayuda` tiene preguntas frecuentes, un correo de contacto y un formulario para enviar una solicitud de soporte, que queda en `solicitudes_soporte` con estado "pendiente" (#95). Falta verlas desde el panel (#96) |
 | RF-26 | Eventos | El sistema debe permitir consultar los eventos próximos por categoría y ver el detalle de cada uno. | Sí |
 | RF-27 | Eventos | El sistema debe permitir crear un evento con fecha, hora, lugar, cupos y organizador. | Sí |
 | RF-28 | Eventos | El sistema debe permitir al creador editar su evento. | Sí |
