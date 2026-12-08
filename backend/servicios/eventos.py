@@ -1,8 +1,58 @@
 """Consultas y reglas de eventos e inscripciones."""
 
+from datetime import date, datetime, time
+
 from backend.nucleo.utilidades import procesar_evento
 
 CATEGORIAS = ('academico', 'cultural', 'deportivo', 'bienestar')
+
+
+def validar(fecha, hora_inicio, hora_fin, cupos, inscritos=0, hoy=None, fecha_actual=None):
+    """Revisa la fecha, las horas y los cupos de un evento (Issue #101, RF-27, RF-28).
+
+    Devuelve (fecha, hora_inicio, hora_fin, cupos) ya limpios, con None donde el
+    campo vino vacío, o lanza ValueError con el mensaje que ve el usuario.
+
+    - fecha: AAAA-MM-DD y no anterior a hoy. Al editar, si no se cambió
+      (fecha_actual), se acepta aunque ya haya pasado, para poder corregir otros datos.
+    - hora_inicio y hora_fin: HH:MM; si están las dos, la de fin va después.
+    - cupos: vacío significa sin límite; si hay un valor, entero mayor que cero y
+      no menor que los inscritos.
+    """
+    fecha = (fecha or '').strip()
+    hora_inicio = (hora_inicio or '').strip() or None
+    hora_fin = (hora_fin or '').strip() or None
+    cupos = str(cupos if cupos is not None else '').strip()
+
+    try:
+        dia = datetime.strptime(fecha, '%Y-%m-%d').date()
+    except ValueError:
+        raise ValueError('La fecha del evento no es válida.') from None
+    if fecha != fecha_actual and dia < (hoy or date.today()):
+        raise ValueError('La fecha del evento no puede ser anterior a hoy.')
+
+    inicio = _leer_hora(hora_inicio)
+    fin = _leer_hora(hora_fin)
+    if inicio and fin and fin <= inicio:
+        raise ValueError('La hora de fin debe ser posterior a la de inicio.')
+
+    if not cupos:
+        return fecha, hora_inicio, hora_fin, None
+    if not (cupos.isascii() and cupos.isdigit()) or int(cupos) < 1:
+        raise ValueError('Los cupos deben ser un número entero mayor que cero.')
+    cupos = int(cupos)
+    if cupos < inscritos:
+        raise ValueError(f'Los cupos no pueden ser menores que los {inscritos} inscritos.')
+    return fecha, hora_inicio, hora_fin, cupos
+
+
+def _leer_hora(texto):
+    if texto is None:
+        return None
+    try:
+        return time.fromisoformat(texto)
+    except ValueError:
+        raise ValueError('La hora del evento no es válida.') from None
 
 
 def listar_proximos(conn, usuario_id, categoria):
@@ -39,7 +89,7 @@ def obtener_cupos(conn, evento_id):
     return conn.execute("SELECT cupos FROM eventos WHERE id = ?", (evento_id,)).fetchone()
 
 
-def _contar_inscritos(conn, evento_id):
+def contar_inscritos(conn, evento_id):
     return conn.execute(
         "SELECT COUNT(*) AS n FROM inscripciones_evento WHERE evento_id = ?", (evento_id,)
     ).fetchone()['n']
@@ -58,7 +108,7 @@ def alternar_inscripcion(conn, evento_id, usuario_id, cupos):
         )
         resultado = False
     else:
-        if cupos is not None and _contar_inscritos(conn, evento_id) >= cupos:
+        if cupos is not None and contar_inscritos(conn, evento_id) >= cupos:
             return None
         conn.execute(
             "INSERT INTO inscripciones_evento (evento_id, usuario_id) VALUES (?,?)",
@@ -72,7 +122,7 @@ def alternar_inscripcion(conn, evento_id, usuario_id, cupos):
 def calcular_cupos_libres(conn, evento_id, cupos):
     if cupos is None:
         return None
-    return cupos - _contar_inscritos(conn, evento_id)
+    return cupos - contar_inscritos(conn, evento_id)
 
 
 def obtener_detalle(conn, evento_id, usuario_id):
