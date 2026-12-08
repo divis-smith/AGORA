@@ -22,3 +22,14 @@ Característica: Release automático
     Dado que ya existe el release de ese tag
     Cuando vuelve a correr el workflow
     Entonces no se duplica
+
+  Escenario: Las notas parten del sprint anterior
+    Dado que existen los tags "v1.0-baseline", "sprint-1", "borrador-2" y "sprint-2"
+    Cuando creo el tag "sprint-3"
+    Entonces las notas listan los cambios desde "sprint-2"
+    Y el tag "borrador-2" no se usa como punto de partida
+
+  Escenario: Primer sprint con release
+    Dado que existe el tag "v1.0-baseline" y ningún tag sprint-N anterior
+    Cuando creo el tag "sprint-1"
+    Entonces las notas listan los cambios desde "v1.0-baseline"

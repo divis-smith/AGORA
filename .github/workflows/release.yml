@@ -39,8 +39,13 @@ jobs:
             echo "Ya existe el release de $TAG: no se duplica."
             exit 0
           fi
-          # Tag anterior: el más cercano hacia atrás en el historial.
-          ANTERIOR="$(git describe --tags --abbrev=0 "$TAG^" 2> /dev/null || true)"
+          # Tag anterior: el sprint-N más alto que ya esté en el historial. Los demás
+          # tags (borrador-1, por ejemplo) no cuentan. Si todavía no hay ninguno,
+          # se parte de v1.0-baseline.
+          ANTERIOR="$(git tag --merged "$TAG^" --list 'sprint-*' | grep -E '^sprint-[0-9]+$' | sort -t- -k2 -n | tail -n 1 || true)"
+          if [ -z "$ANTERIOR" ] && git rev-parse -q --verify "refs/tags/v1.0-baseline" > /dev/null; then
+            ANTERIOR="v1.0-baseline"
+          fi
           ARGS=(--title "Sprint $NUMERO" --generate-notes --verify-tag)
           if [ -n "$ANTERIOR" ]; then
             echo "Notas desde $ANTERIOR."
