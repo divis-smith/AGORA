@@ -27,3 +27,8 @@ Característica: Pruebas de eventos
     Dado que un evento con un solo cupo lo tiene ocupado
     Cuando la persona inscrita cancela su inscripción
     Entonces otra persona puede inscribirse
+
+  Escenario: Un evento lleno muestra cero cupos libres
+    Dado que un evento tiene todos sus cupos ocupados
+    Cuando otra persona ve la lista de eventos
+    Entonces ve "0" cupos libres y no el símbolo de infinito

@@ -18,6 +18,7 @@ from werkzeug.security import generate_password_hash
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 from backend import aplicacion as agora  # noqa: E402
+from backend.nucleo.utilidades import procesar_evento  # noqa: E402
 
 PASSWORD = 'clave-de-prueba'
 SIN_CUPOS = 'Sin cupos disponibles'
@@ -279,6 +280,21 @@ class InscripcionTest(EventosBase):
         html = self.cliente(ANA).get(f'/eventos/{evento_id}/participantes').get_data(as_text=True)
         self.assertIn('Beto', html)
         self.assertIn('Cami', html)
+
+
+class CuposLibresEnPantallaTest(EventosBase):
+    def test_un_evento_sin_limite_muestra_infinito(self):
+        self.assertEqual(procesar_evento({'fecha': '2099-05-01', 'cupos_libres': None})['cupos_libres'], '∞')
+
+    def test_un_evento_lleno_muestra_cero_y_no_infinito(self):
+        self.assertEqual(procesar_evento({'fecha': '2099-05-01', 'cupos_libres': 0})['cupos_libres'], 0)
+
+    def test_la_lista_muestra_los_cupos_libres_de_un_evento_lleno(self):
+        evento_id = self.crear_evento(cupos=1)
+        self.inscribir(self.cliente(BETO), evento_id)
+        html = self.cliente(CAMI).get('/eventos').get_data(as_text=True)
+        self.assertIn('<strong>0</strong>', html)
+        self.assertNotIn('∞', html)
 
 
 if __name__ == '__main__':
