@@ -80,7 +80,9 @@ def procesar_evento(row):
         evento['fecha_dia'] = '--'
         evento['fecha_mes'] = '---'
     evento['inscrito'] = bool(evento.get('inscrito'))
-    evento['cupos_libres'] = evento.get('cupos_libres') or '∞'
+    libres = evento.get('cupos_libres')
+    # Sin límite de cupos es None. Un evento lleno tiene 0, que no es lo mismo que infinito.
+    evento['cupos_libres'] = '∞' if libres is None else libres
     evento['agenda_items'], evento['agenda_texto'] = parsear_agenda(evento.get('agenda'))
     return evento
 
