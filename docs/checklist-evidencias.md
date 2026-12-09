@@ -71,7 +71,7 @@ Estado revisado el 2026-12-09. **Se vuelve a revisar en el ensayo**, porque vari
 
 | Escenario | SÍ | Parcial | Por confirmar | NO |
 |---|---:|---:|---:|---|
-| Hoy en `main` | 10 | 13 | 1 (14) | 6 (3, 5, 6, 16, 25, 29) |
+| Hoy en `main` | 10 | 12 | 1 (14) | 7 (3, 5, 6, 9, 16, 25, 29) |
 | Con los PR #195, #196, #198 y #200 fusionados | 15 | 12 | 1 (14) | 2 (25, 29) |
 
 Interpretación de la checklist: 27 a 30 excelente, 22 a 26 bueno con ajustes menores, 17 a 21 aceptable pero con fallas de contenido, menos de 17 necesita corrección.
