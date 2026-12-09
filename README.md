@@ -18,6 +18,8 @@ Falta por hacer, entre otras cosas: verificar la cuenta y recuperar la contrase�
 
 Python con Flask 3.1 y Flask-SocketIO (mensajes y avisos en tiempo real), SQLite como base de datos, Pillow para validar y redimensionar las imágenes, plantillas Jinja2 y HTML, CSS y JavaScript escritos a mano. Las pruebas usan `unittest` y corren en GitHub Actions en cada push y en cada Pull Request.
 
+Por qué Flask y no FastAPI: Ágora genera sus páginas en el servidor con Jinja2, usa sesiones, mensajes flash y Socket.IO, y Flask con Flask-SocketIO resuelve todo eso sin piezas extra. FastAPI está pensado para APIs JSON asíncronas, que Ágora no tiene. La decisión y sus razones están en [arquitectura](docs/diagramas/arquitectura.md#por-qué-flask-y-no-fastapi) (#159).
+
 ## Instalación en local
 
 Necesitas Python (el CI prueba la 3.13 y la 3.14) y Git.
