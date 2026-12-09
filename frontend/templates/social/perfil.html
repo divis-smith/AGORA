@@ -39,12 +39,12 @@
               </div>
             </div>
             <div class="mini-card-acciones">
-              <a class="mini-card-btn" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">VER →</a>
-              <a class="mini-card-btn btn-editar" href="{{ url_for('publicaciones.editar_publicacion', post_id=p.id) }}">✎</a>
+              <a class="mini-card-btn" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">Ver publicación →</a>
+              <a class="mini-card-btn btn-editar" href="{{ url_for('publicaciones.editar_publicacion', post_id=p.id) }}">✎ Editar</a>
               <!-- data-id y data-titulo evitan el problema de comillas anidadas en onclick -->
               <button class="mini-card-btn btn-eliminar js-eliminar"
                       data-id="{{ p.id }}"
-                      data-titulo="{{ p.titulo }}">✕</button>
+                      data-titulo="{{ p.titulo }}">✕ Eliminar</button>
             </div>
           </div>
           {% endfor %}
@@ -76,7 +76,7 @@
         <div class="perfil-stats">
           <div class="stat-item">
             <span class="stat-num">{{ stats.total_posts }}</span>
-            <span class="stat-lbl">Posts</span>
+            <span class="stat-lbl">Publicaciones</span>
           </div>
           <div class="stat-item">
             <span class="stat-num">{{ stats.total_reacciones }}</span>

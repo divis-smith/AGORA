@@ -42,7 +42,7 @@
                       <option value="{{ rol }}" {% if u.rol == rol %}selected{% endif %}>{{ rol|capitalize }}</option>
                     {% endfor %}
                   </select>
-                  <button type="submit" class="acc-btn">Cambiar</button>
+                  <button type="submit" class="acc-btn">Cambiar rol</button>
                 </form>
                 <form class="acc-form" method="POST" action="{{ url_for('moderacion.admin_cambiar_estado', usuario_id=u.id) }}"
                       data-confirmar="{{ '¿Suspender la cuenta de ' ~ u.nombre ~ '? No podrá iniciar sesión.' if u.activo else '¿Reactivar la cuenta de ' ~ u.nombre ~ '?' }}">

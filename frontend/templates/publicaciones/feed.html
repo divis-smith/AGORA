@@ -19,7 +19,7 @@
     <div class="feed-header">
       <span class="feed-titulo">Feed</span>
       <div class="filtros">
-        <button class="filtro-btn {% if not filtro or filtro == 'todo' %}active{% endif %}" data-filtrar="todo">Todo</button>
+        <button class="filtro-btn {% if not filtro or filtro == 'todo' %}active{% endif %}" data-filtrar="todo">Todas</button>
         <button class="filtro-btn {% if filtro == 'academico' %}active{% endif %}" data-filtrar="academico">Académico</button>
         <button class="filtro-btn {% if filtro == 'foro' %}active{% endif %}" data-filtrar="foro">Foros</button>
       </div>
@@ -88,7 +88,7 @@
               </span>
               <span>💬 {{ post.total_comentarios }}</span>
             </div>
-            <a class="btn-ver" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">VER →</a>
+            <a class="btn-ver" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">Ver publicación →</a>
           </div>
 
         </div>

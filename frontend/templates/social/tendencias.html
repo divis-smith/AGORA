@@ -14,7 +14,7 @@
 
     <!-- Las publicaciones más populares de la semana. Los hashtags populares se
          mostrarán cuando existan los Issues #90 y #91. -->
-    <div class="sec-titulo">📈 Posts más populares esta semana</div>
+    <div class="sec-titulo">📈 Publicaciones más populares esta semana</div>
     {% if posts %}
       {% for p in posts %}
         <a href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}" class="post-card">
