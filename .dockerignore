@@ -1,0 +1,19 @@
+# Lo que no entra en la imagen de Docker (#116).
+.git
+.github
+.venv
+venv
+__pycache__
+*.pyc
+.env
+data/
+logs/
+frontend/static/uploads/
+tests/
+features/
+docs/
+htmlcov/
+.coverage
+.pytest_cache
+.vscode
+.idea
