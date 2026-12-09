@@ -116,6 +116,7 @@ def crear_blueprint(get_db, socketio):
 
             url = url_for('publicaciones.post_detalle', post_id=post_id)
             notificacion = servicio.comentar(conn, post_id, session['user_id'], contenido, url)
+            flash('Comentario publicado.', 'success')
         except Exception as e:
             flash(f'Error al comentar: {e}', 'error')
         finally:
@@ -133,7 +134,7 @@ def crear_blueprint(get_db, socketio):
             except Exception:
                 current_app.logger.exception('No se pudo enviar el aviso en vivo del comentario')
 
-        return redirect(url_for('publicaciones.post_detalle', post_id=post_id))
+        return redirect(url_for('publicaciones.post_detalle', post_id=post_id, _anchor='comentarios'))
 
     @blueprint.route('/reaccionar/<int:post_id>', methods=['POST'])
     @login_required
