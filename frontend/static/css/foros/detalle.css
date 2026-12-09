@@ -206,7 +206,6 @@
 
 /* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 640px) {
-  .sidebar        { display: none; }
   .foro-det-main  { padding: 18px 16px 40px; }
   .foro-header    { flex-direction: column; }
   .pregunta-respuestas { display: none; }
