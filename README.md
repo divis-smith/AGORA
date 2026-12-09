@@ -49,6 +49,20 @@ python scripts/crear_db.py
 
 Esto crea `data/agora.db` con las tablas de `scripts/esquema.sql` y contenido de ejemplo. Las fechas de los eventos de ejemplo se calculan desde el día en que ejecutas el comando (entre 7 y 20 días después), así que siempre aparecen como próximos. Si quieres empezar de cero, borra ese archivo y vuelve a ejecutar el comando.
 
+Para un sitio publicado no uses los datos de demostración: crea la base solo con tu cuenta de administrador (#73).
+
+```
+ADMIN_CORREO=tu@correo.edu ADMIN_PASSWORD=una-clave-larga python scripts/crear_db.py --sin-demo
+```
+
+En PowerShell define antes las variables con `$env:ADMIN_CORREO="tu@correo.edu"` y `$env:ADMIN_PASSWORD="una-clave-larga"`. La contraseña debe tener al menos 6 caracteres y el comando no reemplaza una base que ya exista.
+
+Si ya tienes una base creada con una versión anterior, no la borres para recibir las tablas nuevas: aplica las migraciones que le faltan (#126). Los datos se conservan.
+
+```
+python scripts/migrar_db.py
+```
+
 **4. Arranca la aplicación.**
 
 ```
