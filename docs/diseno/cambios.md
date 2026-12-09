@@ -1,0 +1,30 @@
+# Del boceto al prototipo
+
+Qué cambió entre el boceto inicial de las pantallas y la aplicación actual, y por qué (Issue #158, RNF-07).
+
+## El boceto inicial
+
+El boceto es del curso Desarrollo de Software I y está en [`docs/legacy/Diagramas_ICONIX.drawio`](../legacy/Diagramas_ICONIX.drawio), en las páginas de pantallas (01 a 12). Los CSS del prototipo lo citan: `login.css` y `registro.css` («detalle del draw.io») y `feed.css` («Layout fiel al draw.io»).
+
+Las cinco pantallas exportadas de ese archivo, sin retocar:
+
+| Pantalla | Página del .drawio | Imagen |
+|---|---|---|
+| Inicio de sesión | `01 — Login` | [bocetos/01-login.png](bocetos/01-login.png) |
+| Registro | `1.1 — Registro` | [bocetos/01-1-registro.png](bocetos/01-1-registro.png) |
+| Feed | `02 — Feed` | [bocetos/02-feed.png](bocetos/02-feed.png) |
+| Foros | `2.3 — Foros` | [bocetos/02-3-foros.png](bocetos/02-3-foros.png) |
+| Eventos | `7 — Eventos` | [bocetos/07-eventos.png](bocetos/07-eventos.png) |
+
+Cómo exportarlas: abrir el `.drawio` en [diagrams.net](https://app.diagrams.net) o en draw.io de escritorio, ir a la página, *Archivo → Exportar como → PNG*, con «Página actual» y zoom al 100 %.
+
+## Cambios
+
+| Pantalla | En el boceto | En el prototipo | Por qué | Evidencia |
+|---|---|---|---|---|
+| Menú lateral (todas) | Feed, Explorar, Foros, Portafolio, Perfil, Ajustes, Eventos, Notificaciones y Mensajería (`02 — Feed`). | Además, Tendencias, Mis Reportes y Ayuda, y Moderación solo para moderadores y administradores. El mismo menú en todas las pantallas. | Cada función nueva tiene que poder encontrarse desde el menú: el estado de los reportes (RF-35), las tendencias (RF-21) y la ayuda (RF-25). | PR #48 (Mis Reportes), PR #166 (Tendencias, #102), PR #167 (menú consistente, #83) |
+| Eventos | Pestañas TODOS, PRÓXIMOS y MIS INSCRIPCIONES. Fechas fijas («15 Jun 2026») (`7 — Eventos`). | Filtros por categoría y «+ Crear evento». Los eventos de demostración se crean con fechas relativas al día en que se crea la base. | Con fechas fijas, la demo dejaba de mostrar eventos en cuanto pasaba junio de 2026: la lista salía vacía. | PR #59 (#29), commit `b44ff90` |
+| Foros | Tarjetas con «2.4k posts», sin filtros (`2.3 — Foros`). | Filtro por categoría (Todos, Matemáticas…), ícono por categoría y contador de **preguntas**. | En un foro se publican preguntas, no posts (RF-15 a RF-17). El filtro no funcionaba y se corrigió. | PR #63 (#41), `features/filtro-categorias-foros.feature` |
+| Feed | Publicaciones solo de texto, con una reacción distinta por tipo (👏, 💀, 🙌, ⭐) (`02 — Feed`). | Publicaciones con imagen (JPG, PNG o WebP de hasta 2 MB, validadas y recodificadas), y Guardar para leer después. | La imagen apareció en el primer prototipo. Se validan en el servidor por seguridad (RNF-03). Guardar viene de RF-45. | Primer commit `0edfb2a` (`backend/nucleo/imagenes.py`), PR #162 (#92) |
+| Ayuda | Preguntas frecuentes (`06 — Ayuda & Soporte`). | Además, un formulario de solicitud de soporte. Las respuestas se corrigieron para que solo describan lo que existe. | RF-25 pide un canal de contacto. La ayuda explicaba funciones que no había (hashtags) y botones con otro nombre. | PR #179 (#95), PR #195 (#156) |
+| Inicio de sesión | Cifras «12k estudiantes, 340 foros, 89k posts» y la frase de tendencia (`01 — Login`). | **Sin cambios todavía:** las cifras siguen fijas, copiadas del boceto. | Se cambian por las cifras reales de la base en #112. | Issue #112 |
