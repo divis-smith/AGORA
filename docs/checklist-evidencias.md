@@ -34,7 +34,7 @@ Estado revisado el 2026-12-09. **Se vuelve a revisar en el ensayo**, porque vari
 | 6 | ¿Mis títulos y botones dejan claro qué va a pasar? | SÍ al fusionar #198 | «Enviar mensaje» (chat), «Cambiar rol» (Administración → Usuarios), «Ver publicación →» (feed), «Enviar solicitud» (Ayuda). Una prueba automática falla si vuelve un botón genérico. | #152 (PR #198), #156 (PR #195) |
 | 7 | ¿Evité jerga, ambigüedad y textos genéricos? | Parcial | Bueno: el glosario quita «post», «upvote» y «downvote» de toda la interfaz. Falla: «Acción no válida.» y los errores con detalle técnico. | #152 (PR #198), #153, #81 |
 | 8 | ¿Mis palabras ayudan a decidir sin dudar? | Parcial | Bueno: el modal de eliminar publicación dice que no se puede deshacer, y la confirmación de eliminar un foro dice que borra sus preguntas y respuestas. Falla: «¿Eliminar este contenido?» en Moderación no dice qué contenido. | #153 |
-| 9 | ¿En cada pantalla se entiende dónde estoy y qué sigue? | Parcial | El menú lateral resalta la sección actual (`pagina_activa`) y cada pantalla tiene su encabezado. Falta revisar todas las pantallas y que cada lista vacía ofrezca una acción. | #154 |
+| 9 | ¿En cada pantalla se entiende dónde estoy y qué sigue? | SÍ al fusionar #200 | La pestaña dice la sección («Feria · Eventos») y el menú la resalta. Las listas vacías tienen su botón: Eventos sin eventos → «Crear evento», Notificaciones vacías → «Buscar personas para seguir». Al comentar: «Comentario publicado.». Una prueba recorre 30 pantallas. | #154 (PR #200) |
 | 10 | ¿Puedo explicar el propósito de mi app en 30 segundos? | SÍ (oral) | Guion del punto 10, abajo. Pantalla: inicio de sesión («La plaza de tu universidad»). | — |
 
 ## 2. Microcopias, diseño y prototipo
@@ -72,14 +72,14 @@ Estado revisado el 2026-12-09. **Se vuelve a revisar en el ensayo**, porque vari
 | Escenario | SÍ | Parcial | Por confirmar | NO |
 |---|---:|---:|---:|---|
 | Hoy en `main` | 10 | 13 | 1 (14) | 6 (3, 5, 6, 16, 25, 29) |
-| Con los PR #195, #196 y #198 fusionados | 14 | 13 | 1 (14) | 2 (25, 29) |
+| Con los PR #195, #196, #198 y #200 fusionados | 15 | 12 | 1 (14) | 2 (25, 29) |
 
 Interpretación de la checklist: 27 a 30 excelente, 22 a 26 bueno con ajustes menores, 17 a 21 aceptable pero con fallas de contenido, menos de 17 necesita corrección.
 
 - **Si los «Parcial» se defienden bien** (se señala el ejemplo bueno y se explica la falla) y se confirma el 14: 28 SÍ y 2 NO, excelente.
-- **Si los «Parcial» se cuentan como NO:** 15 SÍ, por debajo de 17.
+- **Si los «Parcial» se cuentan como NO:** 16 SÍ, por debajo de 17.
 
-Por eso lo que más puntos mueve es, primero, fusionar los PR abiertos y, después, cerrar las Issues de los «Parcial» (#153, #154, #155, #140, #142, #157).
+Por eso lo que más puntos mueve es, primero, fusionar los PR abiertos y, después, cerrar las Issues de los «Parcial» (#153, #155, #140, #142, #157).
 
 ## Mi cierre (borrador para la hoja)
 
