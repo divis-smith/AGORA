@@ -127,7 +127,7 @@ Estas decisiones son del Product Owner (Divis). Hasta que las apruebe, la interf
 
 ## Textos que hoy no siguen la guía
 
-Revisión del 2026-12-09. Es el punto de partida de #152 (botones y términos), #153 (permisos y confirmaciones) y #81 (errores técnicos).
+Revisión del 2026-12-09, antes de #152. Es el punto de partida de #152 (botones y términos), #153 (permisos y confirmaciones) y #81 (errores técnicos). Las filas de #152 las corrige el PR #198 en las plantillas.
 
 | Dónde | Hoy | Debería ser | Issue |
 |---|---|---|---|
@@ -136,7 +136,8 @@ Revisión del 2026-12-09. Es el punto de partida de #152 (botones y términos), 
 | Tendencias | «Posts más populares esta semana» | «Publicaciones más populares esta semana» | #152 |
 | Panel y estadísticas | «Posts por categoría» | «Publicaciones por categoría» | #152 |
 | Editar publicación | «← Volver al post» | «← Volver a la publicación» | #152 |
-| Detalle de publicación | «✕ Eliminar» | «Eliminar publicación» | #152 |
+| Mensajes, perfil, administración | «✕» (archivar, eliminar), «Enviar», «Cambiar», «VER →» | «Archivar», «✕ Eliminar», «Enviar mensaje», «Cambiar rol», «Ver publicación →» | #152 |
+| Confirmación de eliminar publicación | «Eliminar →» | «Eliminar publicación» | #153 |
 | Mis reportes | estado «en revision» (sin tilde) | «en revisión» | #152 |
 | Rutas de foros y eventos | «Sin permiso.», «Acción no válida.» | Explicar quién puede hacerlo | #153 |
 | Rutas varias | «Error al publicar: {e}», «Error: {e}» | Mensaje sin detalles técnicos | #81 |
