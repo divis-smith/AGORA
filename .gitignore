@@ -18,3 +18,6 @@ Thumbs.db
 Desktop.ini
 .vscode/
 .idea/
+
+# Registros de la aplicación (Issue #118)
+logs/
