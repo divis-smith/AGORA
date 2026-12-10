@@ -28,6 +28,7 @@ Los dos usan las mismas variables de entorno y los mismos scripts.
 | `LOG_LEVEL` | No | Qué se guarda en `logs/agora.log` (#118). Por defecto, `INFO`. |
 | `ADMIN_CORREO` y `ADMIN_PASSWORD` | Solo para crear la base | La cuenta de administrador de la base de producción (#73). La contraseña debe tener al menos 6 caracteres. |
 | `ADMIN_NOMBRE` | No | Nombre visible del administrador. Por defecto, "Administrador". |
+| `SITIO_HTTPS` | No | `1` cuando el sitio va por HTTPS detrás de un proxy, como en Render: la cookie de sesión lleva la marca `Secure`, la app lee `X-Forwarded-Proto` y responde con HSTS (#128). Por defecto es `1` en producción y `0` en desarrollo. `docker-compose.yml` lo pone en `0` para probar por `http://localhost`. Sin un proxy delante no se activa, porque cualquiera podría mandar esas cabeceras. |
 
 Si en el servidor existe un archivo `.env` en la raíz del proyecto, la app lo carga sola. Las variables definidas en el sistema tienen prioridad (#117). Para empezar, copia `.env.example` como `.env` y cambia los valores.
 
@@ -184,7 +185,13 @@ docker compose start agora
 
 ## 8. Producción en Render
 
-Render entrega el HTTPS, el certificado y el WebSocket. No hace falta Caddy ni Nginx (#128). El servicio está descrito en [`render.yaml`](../render.yaml): Docker, plan gratis, `/salud` como Health Check y las variables de abajo.
+**HTTPS (#128).** Render es el proxy inverso: entrega el certificado (el candado), redirige `http://` a `https://` y pasa el WebSocket, así que no hace falta Caddy ni Nginx. A la app le llega la petición por HTTP con `X-Forwarded-Proto: https`. Con `SITIO_HTTPS=1` (el valor por defecto en producción), la app:
+
+- marca la cookie de sesión como `Secure`, `HttpOnly` y `SameSite=Lax`;
+- lee las cabeceras del proxy, así que sabe que la petición fue `https://`, y Socket.IO acepta el origen `https://<sitio>` (#38);
+- responde con `Strict-Transport-Security`, para que el navegador use siempre `https://`.
+
+El servicio está descrito en [`render.yaml`](../render.yaml): Docker, plan gratis, `/salud` como Health Check y las variables de abajo.
 
 Hay dos momentos:
 
@@ -237,7 +244,7 @@ Las imágenes subidas (`/app/frontend/static/uploads`) siguen la misma regla.
 
 **Antes de una presentación**, abre el sitio unos minutos antes: en el plan gratis el servicio tarda cerca de un minuto en despertar.
 
-**Si no se usa Render** (otro servidor con Docker), la app va detrás de un proxy inverso que recibe el 443 y pasa el tráfico a `localhost:5000`, reenviando `Host`, `Upgrade` y `Connection` (#38). Con Caddy basta con:
+**Si no se usa Render** (otro servidor con Docker), la app va detrás de un proxy inverso que recibe el 443 y pasa el tráfico a `localhost:5000`, reenviando `Host`, `X-Forwarded-Proto`, `Upgrade` y `Connection` (#38). `SITIO_HTTPS` se deja en `1`. Con Caddy basta con lo siguiente, porque Caddy ya manda esas cabeceras y redirige `http://` a `https://`:
 
 ```
 <dominio> {
@@ -262,6 +269,13 @@ Se llena al hacer el primer despliegue (#129).
 - [ ] `https://<dirección>/salud` responde 200 y `/login` carga.
 - [ ] El administrador de `ADMIN_CORREO` entra como administrador, y en Administración → Usuarios no hay cuentas de demostración.
 - [ ] Publicar con imagen, comentar y enviar un mensaje a otra cuenta funciona. La imagen se sigue viendo al recargar (hasta el siguiente reinicio, por el plan gratis).
+
+**Comprobaciones de #128 (HTTPS):**
+
+- [ ] `https://<dirección>/login` muestra el candado y carga.
+- [ ] `http://<dirección>/` lleva a `https://<dirección>/`. Se puede ver con `curl -sI http://<dirección>/`: responde con una redirección y `Location: https://...`.
+- [ ] Con dos cuentas en dos navegadores, un mensaje llega sin recargar la página (el WebSocket pasa por el proxy).
+- [ ] En las herramientas del navegador (Application → Cookies), la cookie `session` tiene marcada la columna Secure.
 
 **Problemas encontrados y su solución:**
 
