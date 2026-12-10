@@ -10,6 +10,8 @@ function filtrar(cat) {
 async function verMas(boton) {
   const pagina = Number(boton.dataset.pagina);
   const params = new URLSearchParams({ f: boton.dataset.filtro || 'todo', pagina });
+  const aviso = document.getElementById('feed-mas-error');
+  aviso.hidden = true;
   boton.disabled = true;
   try {
     const res = await fetch('/feed/mas?' + params.toString());
@@ -24,7 +26,7 @@ async function verMas(boton) {
     }
   } catch (e) {
     boton.disabled = false;
-    alert('No se pudieron cargar más publicaciones. Intenta de nuevo.');
+    aviso.hidden = false;
   }
 }
 

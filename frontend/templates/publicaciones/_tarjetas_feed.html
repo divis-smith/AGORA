@@ -21,7 +21,7 @@
   <div class="post-titulo">{{ post.titulo }}</div>
 
   {% if post.imagen_url %}
-    <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="" loading="lazy">
+    <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="{{ post.titulo }}" loading="lazy">
   {% endif %}
 
   <!-- Autor · tiempo -->
@@ -53,7 +53,7 @@
       </span>
       <span>💬 {{ post.total_comentarios }}</span>
     </div>
-    <a class="btn-ver" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">VER →</a>
+    <a class="btn-ver" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">Ver publicación →</a>
   </div>
 
 </div>

@@ -105,6 +105,19 @@ class PrimeraPagina(FeedPaginacionBase):
         self.assertIn('El feed está vacío', html)
         self.assertNotIn('data-ver-mas', html)
 
+    def test_el_boton_dice_ver_mas_publicaciones_y_tiene_un_aviso_de_error_oculto(self):
+        self.publicar(25)
+        html = self.feed()
+        self.assertIn('Ver más publicaciones</button>', html)
+        self.assertRegex(html, r'id="feed-mas-error"[^>]*hidden')
+        self.assertIn('No pudimos cargar más publicaciones. Intenta de nuevo.', html)
+
+    def test_las_tarjetas_de_ver_mas_usan_los_textos_de_la_guia_de_voz(self):
+        self.publicar(25)
+        html = self.mas(pagina=2).get_json()['html']
+        self.assertIn('Ver publicación →', html)
+        self.assertNotIn('VER →', html)
+
     def test_el_boton_pide_la_pagina_2_con_el_filtro_actual(self):
         self.publicar(25, categoria='academico')
         html = self.feed(f='academico')
