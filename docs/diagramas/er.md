@@ -198,7 +198,7 @@ erDiagram
     NOTIFICACIONES {
         int id PK
         int usuario_id FK
-        string tipo "like, comentario, seguidor, mencion, foro, proyecto, evento, reporte"
+        string tipo "reaccion, comentario, seguidor, mencion, foro, proyecto, evento, reporte"
         string mensaje
         int leida
         string url
@@ -224,7 +224,7 @@ erDiagram
     }
     PREFERENCIAS_NOTIFICACION {
         int usuario_id PK, FK
-        string tipo PK "seguidor, comentario, respuesta_foro"
+        string tipo PK "seguidor, comentario, reaccion, respuesta_foro"
         int activa
     }
     SOLICITUDES_SOPORTE {
@@ -249,3 +249,4 @@ erDiagram
 - `usuarios.verificado` tampoco tiene un flujo que lo cambie (RF-03).
 - Los reportes (`reportes.referencia_id`) apuntan a una publicación, un comentario o un usuario según `reportes.tipo`, así que esa relación no la puede forzar la base de datos y no aparece como línea en el diagrama.
 - `ON DELETE CASCADE` está en casi todas las claves foráneas: borrar un usuario borra también sus publicaciones, comentarios, mensajes y reacciones.
+- La tabla `migraciones_aplicadas (nombre, aplicada_en)` no aparece en el diagrama porque no es del dominio: la crea `scripts/migrar_db.py` para saber qué archivos de `scripts/migraciones/` ya se aplicaron (#126). `crear_db.py` registra todas al crear una base nueva, porque `esquema.sql` ya tiene el estado completo.

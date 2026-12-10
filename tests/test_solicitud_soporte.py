@@ -66,7 +66,7 @@ class EnviarSolicitud(SoporteBase):
         self.assertIn('action="/ayuda/soporte"', html)
         self.assertIn('name="asunto"', html)
         self.assertIn('name="mensaje"', html)
-        self.assertIn('>Enviar<', html)
+        self.assertIn('>Enviar solicitud<', html)
 
     def test_enviar_muestra_el_mensaje_y_queda_pendiente(self):
         respuesta = self.enviar('  No puedo subir mi foto  ', 'Me sale un error al subirla.')

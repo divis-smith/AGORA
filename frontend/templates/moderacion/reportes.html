@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}Mis Reportes{% endblock %}
+{% block title %}Mis reportes{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/moderacion/reportes.css') }}"/>
@@ -49,7 +49,7 @@
             {% endif %}
           </div>
           <span class="estado-badge estado-{{ r.estado }}">
-            {{ r.estado.replace('_', ' ') if r.estado else 'enviado' }}
+            {{ r.estado.replace('en_revision', 'en revisión').replace('_', ' ') if r.estado else 'enviado' }}
           </span>
         </div>
       {% endfor %}

@@ -149,13 +149,13 @@ class CambiarRolAModerador(GestionBase):
     def test_un_rol_inventado_se_rechaza(self):
         client = self.cliente(ADMIN)
         self.cambiar_rol(client, PEDRO, 'superadmin')
-        self.assertIn('Rol no válido.', self.mensajes_flash(client))
+        self.assertIn('Elige un rol de la lista: estudiante, moderador o administrador.', self.mensajes_flash(client))
         self.assertEqual(self.rol_de(PEDRO), 'estudiante')
 
     def test_un_usuario_que_no_existe_da_mensaje(self):
         client = self.cliente(ADMIN)
         self.cambiar_rol(client, 999, 'moderador')
-        self.assertIn('El usuario no existe.', self.mensajes_flash(client))
+        self.assertIn('No encontramos a esa persona.', self.mensajes_flash(client))
 
 
 class CambiarMiPropioRol(GestionBase):

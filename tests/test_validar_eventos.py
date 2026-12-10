@@ -203,13 +203,13 @@ class FormulariosDeEventosTest(unittest.TestCase):
 
     def test_editar_con_datos_correctos_guarda_los_cambios(self):
         html = self._editar(titulo='Charla 2', cupos='2', hora_fin='11:00').get_data(as_text=True)
-        self.assertIn('Evento actualizado correctamente.', html)
+        self.assertIn('Evento actualizado.', html)
         self.assertEqual(self._eventos()[0], ('Charla 2', '2099-05-01', '09:00', '11:00', 2))
 
     def test_un_evento_que_ya_paso_se_puede_editar_sin_cambiar_su_fecha(self):
         html = self._editar(evento_id=2, titulo='Charla vieja corregida', fecha='2020-05-01',
                             hora_inicio='', hora_fin='', cupos='').get_data(as_text=True)
-        self.assertIn('Evento actualizado correctamente.', html)
+        self.assertIn('Evento actualizado.', html)
         self.assertEqual(self._eventos()[1][0], 'Charla vieja corregida')
 
 

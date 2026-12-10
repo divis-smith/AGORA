@@ -133,7 +133,7 @@ class VerLasEstadisticas(EstadisticasBase):
 
     def test_muestra_las_tres_secciones_sin_error(self):
         html = self.html()
-        for titulo in ('Posts por categoría', 'Top publicadores', 'Nuevos usuarios — últimos 7 días'):
+        for titulo in ('Publicaciones por categoría', 'Top publicadores', 'Nuevos usuarios — últimos 7 días'):
             self.assertIn(titulo, html)
 
     def test_muestra_los_valores_de_la_base(self):
@@ -142,7 +142,7 @@ class VerLasEstadisticas(EstadisticasBase):
         self.registrar('Nuevo', 0)
         html = self.html()
 
-        categorias = self.seccion(html, 'Posts por categoría')
+        categorias = self.seccion(html, 'Publicaciones por categoría')
         self.assertRegex(categorias, r'(?s)academico</span>.*?bar-num">3<')
         self.assertRegex(categorias, r'(?s)meme</span>.*?bar-num">1<')
 

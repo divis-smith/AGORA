@@ -20,7 +20,7 @@ from backend import aplicacion as agora  # noqa: E402
 
 CORREO = 'ana@test.edu'
 PASSWORD = 'clave-de-prueba'
-VACIO = 'No hay tendencias esta semana. ¡Publica algo!'
+VACIO = 'No hay tendencias esta semana: aquí aparecen las publicaciones de los últimos 7 días'
 
 
 class TendenciasTest(unittest.TestCase):

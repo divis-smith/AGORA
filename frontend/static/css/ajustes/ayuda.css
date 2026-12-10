@@ -25,4 +25,3 @@
 .soporte-campo input:focus,.soporte-campo textarea:focus{border-color:var(--texto)}
 .soporte-campo textarea{resize:vertical;min-height:110px}
 .soporte-hint{display:block;font-size:11px;color:var(--texto-dim);margin-top:6px}
-.contacto p.soporte-correo{margin:18px 0 0}

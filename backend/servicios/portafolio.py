@@ -6,6 +6,8 @@ from backend.nucleo.utilidades import parsear_tecnologias
 
 ESTADOS = ('en_desarrollo', 'completado', 'pausado')
 
+PROYECTO_NO_ENCONTRADO = 'No encontramos ese proyecto. Puede que lo hayan eliminado.'
+
 
 def _con_tecnologias(filas):
     proyectos = []
@@ -118,7 +120,7 @@ def comentar(conn, proyecto_id, autor_id, contenido):
     """Guarda un comentario en el proyecto. Lanza ValueError si el proyecto no existe."""
     existe = conn.execute("SELECT 1 FROM proyectos WHERE id = ?", (proyecto_id,)).fetchone()
     if existe is None:
-        raise ValueError('Proyecto no encontrado.')
+        raise ValueError(PROYECTO_NO_ENCONTRADO)
     conn.execute(
         "INSERT INTO comentarios_proyecto (proyecto_id, autor_id, contenido) VALUES (?,?,?)",
         (proyecto_id, autor_id, contenido),

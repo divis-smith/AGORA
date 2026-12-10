@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}Editar publicación{% endblock %}
+{% block title %}Editar publicación · Perfil{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/editar.css') }}"/>
@@ -15,7 +15,7 @@
   <!-- ══ ÁREA CENTRAL ══ -->
   <main class="editar-main">
 
-    <a class="btn-back" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">← Volver al post</a>
+    <a class="btn-back" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">← Volver a la publicación</a>
 
     <div class="editar-titulo">Editar publicación</div>
 

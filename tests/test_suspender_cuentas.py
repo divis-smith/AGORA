@@ -127,7 +127,7 @@ class CasosBorde(EstadoBase):
     def test_un_usuario_que_no_existe_da_mensaje(self):
         client = self.cliente(ADMIN)
         self.cambiar_estado(client, 999, 'suspender')
-        self.assertIn('El usuario no existe.', self.mensajes_flash(client))
+        self.assertIn('No encontramos a esa persona.', self.mensajes_flash(client))
 
 
 class SoloElAdministradorCambiaEstados(EstadoBase):

@@ -17,7 +17,7 @@ Característica: Autenticación de usuarios
   Escenario: Registro con correo ya usado
     Dado que ya existe una cuenta con el correo "vale@correounivalle.edu"
     Cuando intento registrarme con ese correo
-    Entonces veo el mensaje "Ese correo ya está registrado."
+    Entonces veo el mensaje "Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo."
     Y no se crea una cuenta nueva
 
   Escenario: Registro con una contraseña demasiado corta
@@ -47,7 +47,7 @@ Característica: Autenticación de usuarios
   Escenario: Inicio de sesión con contraseña incorrecta
     Dado que tengo una cuenta activa
     Cuando ingreso mi correo con una contraseña incorrecta
-    Entonces veo el mensaje "Correo o contraseña incorrectos."
+    Entonces veo el mensaje "El correo o la contraseña no son correctos. Revísalos e intenta de nuevo."
     Y no se inicia sesión
 
   Escenario: Inicio de sesión con una cuenta suspendida

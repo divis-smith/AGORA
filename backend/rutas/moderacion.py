@@ -44,14 +44,14 @@ def crear_blueprint(get_db):
         contenido_id = request.form.get('contenido_id', 0, type=int)
         motivo = request.form.get('motivo', '').strip()
         if tipo not in servicio.TIPOS_REPORTE:
-            return jsonify({'ok': False, 'error': 'Tipo de reporte no válido'}), 400
+            return jsonify({'ok': False, 'error': 'Ese tipo de contenido no se puede reportar.'}), 400
         if not contenido_id or not motivo:
-            return jsonify({'ok': False, 'error': 'Datos incompletos'}), 400
+            return jsonify({'ok': False, 'error': 'Escribe el motivo del reporte.'}), 400
         conn = get_db()
         try:
             objetivo = servicio.obtener_usuario_reportado(conn, tipo, contenido_id)
             if not objetivo:
-                return jsonify({'ok': False, 'error': 'El contenido reportado no existe.'}), 404
+                return jsonify({'ok': False, 'error': 'Ese contenido ya no existe. Puede que su autor lo haya eliminado.'}), 404
             if objetivo['id'] == session['user_id']:
                 return jsonify({'ok': False, 'error': 'No puedes reportar tu propio contenido.'}), 400
             # Evitar reportes duplicados del mismo usuario
@@ -74,7 +74,7 @@ def crear_blueprint(get_db):
         try:
             reporte = servicio.obtener_reporte(conn, reporte_id)
             if not reporte:
-                flash('Reporte no encontrado.', 'error')
+                flash('No encontramos ese reporte.', 'error')
                 return redirect(url_for('moderacion.moderacion'))
             if reporte['estado'] not in servicio.ESTADOS_ABIERTOS:
                 flash('Este reporte ya estaba cerrado.', 'error')
@@ -152,7 +152,7 @@ def crear_blueprint(get_db):
                     if foros.eliminar_foro(conn, request.form.get('foro_id', 0, type=int)):
                         flash('Foro eliminado.', 'success')
                     else:
-                        flash('El foro no existe.', 'error')
+                        flash(foros.FORO_NO_ENCONTRADO, 'error')
                 else:
                     flash('Acción no válida.', 'error')
                 return redirect(url_for('moderacion.admin_foros'))

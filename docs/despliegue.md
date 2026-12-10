@@ -1,0 +1,270 @@
+# Guía de despliegue
+
+Cómo publicar Ágora, paso a paso, para que cualquiera del equipo pueda hacerlo (Issue #72, RNF-02). El dibujo de cómo queda todo está en el [diagrama de despliegue](diagramas/despliegue.md).
+
+Ágora se publica en **Render** con la imagen de Docker que se guarda en **GitHub Container Registry (GHCR)**. Así queda el flujo:
+
+1. Se fusiona un PR en `main` y pasan lint y pruebas.
+2. GitHub Actions construye la imagen y la publica en `ghcr.io/divis-smith/agora` (#132, #133).
+3. Actions llama al Deploy Hook de Render y Render descarga la imagen nueva (#131).
+
+La sección 8 explica cómo se configura Render. Para probar en local o en otro servidor hay dos caminos:
+
+- **A. Con Docker (recomendado).** La imagen ya trae el servidor de producción, crea la base la primera vez, aplica las migraciones en cada arranque y guarda los datos en volúmenes.
+- **B. Sin Docker,** en un Linux con Python 3.13 y Git.
+
+Los dos usan las mismas variables de entorno y los mismos scripts.
+
+> **Estado (2026-12-10):** Render es el hosting que pide el curso, y GHCR el registro de la imagen. Mientras no exista la imagen en GHCR (#133), Render la construye desde el repositorio con `render.yaml` (sección 8.1). La guía de Docker se probó en local. La dirección del sitio y los problemas del primer despliegue (#129) van en la sección 9.
+
+## 1. Variables de entorno
+
+| Variable | Obligatoria | Para qué sirve |
+|---|---|---|
+| `AGORA_ENTORNO` | Sí, `produccion` | En producción la app no arranca si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo (#39). La imagen de Docker ya la trae fija. |
+| `SECRET_KEY` | Sí | Firma las sesiones. Al menos 32 caracteres aleatorios. Genérala con `python -c "import secrets; print(secrets.token_hex(32))"` y no la subas a Git. |
+| `DATABASE_PATH` | No | Ruta del archivo SQLite. Por defecto, `data/agora.db`. En Docker es `/app/data/agora.db`, dentro del volumen. |
+| `FLASK_DEBUG` | No | Debe quedar apagado (`0`) en producción. |
+| `LOG_LEVEL` | No | Qué se guarda en `logs/agora.log` (#118). Por defecto, `INFO`. |
+| `ADMIN_CORREO` y `ADMIN_PASSWORD` | Solo para crear la base | La cuenta de administrador de la base de producción (#73). La contraseña debe tener al menos 6 caracteres. |
+| `ADMIN_NOMBRE` | No | Nombre visible del administrador. Por defecto, "Administrador". |
+
+Si en el servidor existe un archivo `.env` en la raíz del proyecto, la app lo carga sola. Las variables definidas en el sistema tienen prioridad (#117). Para empezar, copia `.env.example` como `.env` y cambia los valores.
+
+Cuando exista #79, se agrega aquí `ORIGENES_PERMITIDOS`.
+
+## 2. Camino A: con Docker
+
+Necesitas Docker con Compose (Docker Desktop en Windows o Mac; `docker` y `docker compose` en Linux) y Git.
+
+**1. Copia el proyecto.**
+
+```
+git clone https://github.com/divis-smith/AGORA.git
+cd AGORA
+```
+
+**2. Crea el `.env`** con al menos estas tres variables. El compose ya fija `AGORA_ENTORNO=produccion`, `DATABASE_PATH` y `FLASK_DEBUG=0`.
+
+```
+SECRET_KEY=<64 caracteres de secrets.token_hex(32)>
+ADMIN_CORREO=admin@tu-dominio.edu
+ADMIN_PASSWORD=<una contraseña larga>
+```
+
+**3. Construye y arranca.**
+
+```
+docker compose up -d --build
+```
+
+En el primer arranque, `scripts/iniciar_contenedor.py` hace esto:
+
+1. Valida la configuración.
+2. Crea la base sin datos de demostración, con la cuenta de `ADMIN_CORREO`.
+3. Arranca gunicorn en el puerto 5000.
+
+Míralo con `docker compose logs -f agora`. Debe decir `Base de datos creada en /app/data/agora.db sin datos de demostración.` y `Starting gunicorn`.
+
+**4. Comprueba que quedó funcionando** (ver la sección 4): `http://localhost:5000/salud` responde `{"estado": "ok"}` y `docker compose ps` muestra el contenedor `(healthy)`.
+
+**5. Entra** en `http://localhost:5000/login` con `ADMIN_CORREO` y `ADMIN_PASSWORD`.
+
+Después del primer arranque puedes quitar `ADMIN_PASSWORD` del `.env`: solo se usa para crear la base.
+
+### Volúmenes: dónde quedan los datos
+
+| Volumen | Ruta en el contenedor | Qué guarda |
+|---|---|---|
+| `agora-datos` | `/app/data` | `agora.db` y la carpeta `respaldos/` |
+| `agora-imagenes` | `/app/frontend/static/uploads` | Las imágenes que suben los usuarios |
+| `agora-logs` | `/app/logs` | `agora.log` y sus rotaciones |
+
+`docker compose down` y `docker compose up -d` **no** borran los volúmenes. `docker compose down -v` sí los borra: no lo uses en el servidor.
+
+### Actualizar a una versión nueva
+
+```
+git pull
+docker compose up -d --build
+```
+
+Al arrancar, el contenedor aplica las migraciones que falten (#126). Los datos se conservan.
+
+## 3. Camino B: sin Docker (Linux)
+
+Necesitas Python 3.13 (la del CI) y Git. Gunicorn no funciona en Windows: en Windows usa Docker, o `python backend/app.py` solo para desarrollo.
+
+```
+git clone https://github.com/divis-smith/AGORA.git
+cd AGORA
+python3.13 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+```
+
+Crea el `.env` con `AGORA_ENTORNO=produccion`, `SECRET_KEY`, `FLASK_DEBUG=0` y, para crear la base, `ADMIN_CORREO` y `ADMIN_PASSWORD`. `crear_db.py` no lee el `.env`, así que exporta esas dos en la terminal:
+
+```
+export ADMIN_CORREO=admin@tu-dominio.edu ADMIN_PASSWORD='<una contraseña larga>'
+python scripts/crear_db.py --sin-demo
+```
+
+**No uses `python scripts/crear_db.py` sin `--sin-demo` en un servidor:** crea las cuentas de demostración, con contraseñas conocidas (admin123, mod123...).
+
+Arranca con el servidor de producción (#115):
+
+```
+gunicorn --worker-class gthread --workers 1 --threads 100 --bind 0.0.0.0:5000 backend.aplicacion:app
+```
+
+- **Un solo worker:** Flask-SocketIO, en modo `threading`, guarda en memoria las salas de cada usuario. Con más workers, los mensajes en tiempo real se pierden entre procesos. Para atender más gente se suben los hilos, no los workers.
+- WebSocket funciona con `simple-websocket`, que instala Flask-SocketIO.
+- **No uses `python backend/app.py` en producción.** Es el servidor de desarrollo y lo avisa al arrancar.
+
+Para que siga corriendo después de cerrar la terminal y al reiniciar el servidor, usa un servicio de systemd (o Docker).
+
+Para actualizar: `git pull`, `pip install -r backend/requirements.txt` y `python scripts/migrar_db.py`, y reinicia gunicorn.
+
+## 4. Comprobar el despliegue
+
+- **`/salud`** (#75): responde `200 {"estado": "ok"}` si la app y la base responden, y `503 {"estado": "error"}` si la base no se puede abrir. No pide sesión. La usan el healthcheck de Docker y el monitoreo (#135).
+- **Prueba de humo** (#119): desde cualquier máquina con Python, ejecuta lo siguiente.
+
+  ```
+  python scripts/prueba_humo.py https://<dominio>
+  ```
+
+  Debe decir `Prueba de humo: 3/3 correctas` (código 0). Si dice `Prueba de humo: falló /salud`, la app o la base no responden: revisa los registros.
+
+## 5. Errores frecuentes al arrancar
+
+| Lo que ves | Por qué | Cómo se arregla |
+|---|---|---|
+| `AGORA_ENTORNO=produccion exige definir SECRET_KEY. Genera una con: python -c "import secrets; print(secrets.token_hex(32))"` | No definiste `SECRET_KEY`. | Genera una con ese comando y ponla en el `.env` o en el entorno. En Docker, el contenedor se reinicia hasta que la definas (`docker compose logs agora`). |
+| `SECRET_KEY tiene un valor de ejemplo o de desarrollo` | Dejaste el valor de `.env.example`. | Cámbialo por una clave aleatoria tuya. |
+| `SECRET_KEY es muy corta: en producción debe tener al menos 32 caracteres.` | La clave es corta. | Usa `secrets.token_hex(32)` (64 caracteres). |
+| `En producción no se puede activar FLASK_DEBUG` | `FLASK_DEBUG=1`. | Quítala o ponla en `0`. |
+| `Define ADMIN_CORREO y ADMIN_PASSWORD para crear el administrador.` | Es el primer arranque (no hay base) y faltan los datos del administrador. | Defínelos y vuelve a arrancar. |
+| `Ya existe una base en ...` | `crear_db.py --sin-demo` no reemplaza una base. | Si de verdad quieres empezar de cero, haz un respaldo y mueve el archivo. |
+| `/salud` responde 503 | La app no encuentra la base o no puede abrirla. | Revisa `DATABASE_PATH` y que el volumen o la carpeta `data/` existan. |
+
+## 6. Copias de seguridad y restauración
+
+**Respaldar** (#74). La copia se puede hacer con la app en marcha y queda en `data/respaldos/agora-AAAA-MM-DD-HHMMSS.db`:
+
+```
+python scripts/respaldar_db.py                                  # sin Docker
+docker compose exec agora python scripts/respaldar_db.py        # con Docker
+docker compose cp agora:/app/data/respaldos ./respaldos         # sacar las copias del servidor
+```
+
+Las copias quedan en el mismo disco que la base. Guarda también una fuera del servidor: si el disco falla, se pierden las dos.
+
+**Restaurar** (#130). **La app debe estar detenida**, porque si no, puede escribir en la base mientras se reemplaza. El script guarda antes una copia de la base actual y rechaza archivos que no sean una copia válida de Ágora.
+
+Sin Docker: detén gunicorn y ejecuta lo siguiente.
+
+```
+python scripts/restaurar_db.py data/respaldos/<archivo>.db
+```
+
+Con Docker:
+
+```
+docker compose stop agora
+docker compose run --rm --entrypoint python agora scripts/restaurar_db.py data/respaldos/<archivo>.db
+docker compose start agora
+```
+
+## 7. Imágenes subidas y registros
+
+- Las imágenes van a `frontend/static/uploads/`. Git ignora esa carpeta y tiene que persistir entre versiones: en Docker es el volumen `agora-imagenes`; sin Docker, no la borres al actualizar. Las copias de la base no incluyen las imágenes: respáldalas aparte (por ejemplo, con `docker compose cp agora:/app/frontend/static/uploads ./uploads`).
+- Los errores quedan en `logs/agora.log`, con fecha, hora y traza. El archivo rota al pasar 1 MB y se guardan 5 anteriores (#118). En Docker: `docker compose exec agora tail -n 50 logs/agora.log`. Gunicorn además escribe cada petición en la salida del contenedor (`docker compose logs agora`).
+
+## 8. Producción en Render
+
+Render entrega el HTTPS, el certificado y el WebSocket. No hace falta Caddy ni Nginx (#128). El servicio está descrito en [`render.yaml`](../render.yaml): Docker, plan gratis, `/salud` como Health Check y las variables de abajo.
+
+Hay dos momentos:
+
+- **Hoy (#129):** Render construye la imagen con el `Dockerfile` del repositorio.
+- **Cuando estén #133 y #131:** Render usa la imagen publicada en GHCR y Actions la despliega al fusionar en `main`.
+
+### 8.1 Crear el servicio desde el repositorio
+
+Elige una de las dos formas. Las dos dan el mismo servicio.
+
+**Forma 1: Blueprint (la hace el dueño del repositorio, Divis).** Lee `render.yaml`, así que no hay que escribir nada a mano.
+
+1. En Render: **New → Blueprint**, conecta GitHub y elige `divis-smith/AGORA`. Render pide permiso para instalar su app de GitHub en el repositorio, y eso solo lo puede aprobar el dueño.
+2. Render muestra el servicio `agora` y pide `ADMIN_CORREO` y `ADMIN_PASSWORD` (al menos 6 caracteres). `SECRET_KEY` la genera Render.
+3. **Apply.** La primera construcción tarda unos minutos.
+
+**Forma 2: a mano (la puede hacer cualquiera del equipo).** El repositorio es público, así que no hace falta instalar nada en GitHub.
+
+1. En Render: **New → Web Service → Public Git Repository**: `https://github.com/divis-smith/AGORA`.
+2. **Language:** Docker. **Branch:** `main`. **Instance type:** Free.
+3. **Environment Variables:**
+   - `SECRET_KEY`: 64 caracteres de `python -c "import secrets; print(secrets.token_hex(32))"`.
+   - `ADMIN_CORREO` y `ADMIN_PASSWORD`: la cuenta de administrador.
+   - `PORT=5000`: el puerto donde escucha gunicorn, para que Render le mande el tráfico.
+   - La imagen ya trae `AGORA_ENTORNO=produccion`, `DATABASE_PATH` y `FLASK_DEBUG=0`.
+4. **Advanced → Health Check Path:** `/salud`. **Auto-Deploy:** No (el despliegue automático es de #131).
+5. **Create Web Service.**
+
+**Después, en las dos formas:**
+
+1. Copia la dirección que da Render (`https://<nombre>.onrender.com`) y anótala en la sección 9.
+2. Comprueba el sitio con la prueba de humo (#119):
+   ```
+   python scripts/prueba_humo.py https://<nombre>.onrender.com
+   ```
+3. En **Settings → Deploy Hook**, copia la URL y guárdala en GitHub (**Settings → Secrets and variables → Actions**) como `RENDER_DEPLOY_HOOK`. La usa el workflow de CD (#131). Es una clave: no la pegues en Issues ni en el chat.
+
+### 8.2 Cuando exista la imagen en GHCR (#133)
+
+1. En GitHub, abre el paquete `agora` (pestaña Packages del repositorio) y ponlo en público. Así Render lo descarga sin credenciales.
+2. En el servicio de Render: **Settings → Image** y cambia a la imagen `ghcr.io/divis-smith/agora:latest`. Las variables y el Health Check se conservan.
+3. Actualiza `render.yaml` con `image: url: ghcr.io/divis-smith/agora:latest` en lugar de `dockerfilePath`, para que el archivo siga diciendo cómo está el servicio.
+
+**La base en Render.** SQLite es un archivo dentro del contenedor:
+
+- **Con disco de Render** (plan de pago): monta un disco en `/app/data`. La base y los respaldos se conservan entre despliegues y reinicios.
+- **Sin disco** (plan gratis): el disco del contenedor se borra al desplegar, al reiniciar o cuando el servicio se duerme por inactividad. En cada arranque `iniciar_contenedor.py` crea una base nueva con la cuenta de `ADMIN_CORREO`, por eso esas variables se dejan definidas. Sirve para la demostración, no para guardar datos reales.
+
+Las imágenes subidas (`/app/frontend/static/uploads`) siguen la misma regla.
+
+**Antes de una presentación**, abre el sitio unos minutos antes: en el plan gratis el servicio tarda cerca de un minuto en despertar.
+
+**Si no se usa Render** (otro servidor con Docker), la app va detrás de un proxy inverso que recibe el 443 y pasa el tráfico a `localhost:5000`, reenviando `Host`, `Upgrade` y `Connection` (#38). Con Caddy basta con:
+
+```
+<dominio> {
+    reverse_proxy localhost:5000
+}
+```
+
+## 9. Primer despliegue: dirección y problemas encontrados
+
+Se llena al hacer el primer despliegue (#129).
+
+| Dato | Valor |
+|---|---|
+| Dirección del sitio | (pendiente) |
+| Fecha | (pendiente) |
+| Quién lo hizo | (pendiente) |
+| Forma usada (8.1) | (pendiente) |
+| Prueba de humo | (pendiente: pega aquí la salida de `prueba_humo.py`) |
+
+**Comprobaciones de #129:**
+
+- [ ] `https://<dirección>/salud` responde 200 y `/login` carga.
+- [ ] El administrador de `ADMIN_CORREO` entra como administrador, y en Administración → Usuarios no hay cuentas de demostración.
+- [ ] Publicar con imagen, comentar y enviar un mensaje a otra cuenta funciona. La imagen se sigue viendo al recargar (hasta el siguiente reinicio, por el plan gratis).
+
+**Problemas encontrados y su solución:**
+
+| Problema | Solución |
+|---|---|
+| (se agregan al desplegar) | |

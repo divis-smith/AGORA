@@ -41,7 +41,7 @@ def crear_blueprint(get_db, socketio):
             return redirect(url_for('publicaciones.feed'))
 
         if categoria not in servicio.CATEGORIAS:
-            flash('Categoría no válida.', 'error')
+            flash('Elige una categoría de la lista.', 'error')
             return redirect(url_for('publicaciones.feed'))
 
         if len(titulo) > 120:
@@ -80,7 +80,7 @@ def crear_blueprint(get_db, socketio):
 
         if not post:
             conn.close()
-            flash('Publicación no encontrada.', 'error')
+            flash(servicio.PUBLICACION_NO_ENCONTRADA, 'error')
             return redirect(url_for('publicaciones.feed'))
 
         comentarios = servicio.listar_comentarios(conn, post_id)
@@ -111,11 +111,12 @@ def crear_blueprint(get_db, socketio):
         notificacion = None
         try:
             if not servicio.esta_publicada(conn, post_id):
-                flash('Publicación no encontrada.', 'error')
+                flash(servicio.PUBLICACION_NO_ENCONTRADA, 'error')
                 return redirect(url_for('publicaciones.feed'))
 
             url = url_for('publicaciones.post_detalle', post_id=post_id)
             notificacion = servicio.comentar(conn, post_id, session['user_id'], contenido, url)
+            flash('Comentario publicado.', 'success')
         except Exception as e:
             flash(f'Error al comentar: {e}', 'error')
         finally:
@@ -133,19 +134,37 @@ def crear_blueprint(get_db, socketio):
             except Exception:
                 current_app.logger.exception('No se pudo enviar el aviso en vivo del comentario')
 
-        return redirect(url_for('publicaciones.post_detalle', post_id=post_id))
+        return redirect(url_for('publicaciones.post_detalle', post_id=post_id, _anchor='comentarios'))
 
     @blueprint.route('/reaccionar/<int:post_id>', methods=['POST'])
     @login_required
     def reaccionar(post_id):
         conn = get_db()
         try:
-            activa, total = servicio.alternar_reaccion(conn, post_id, session['user_id'])
-            return jsonify({'ok': True, 'activa': activa, 'total': total})
-        except Exception as e:
-            return jsonify({'ok': False, 'error': str(e)}), 500
+            url = url_for('publicaciones.post_detalle', post_id=post_id)
+            activa, total, notificacion = servicio.alternar_reaccion(
+                conn, post_id, session['user_id'], url)
+        except LookupError as e:
+            return jsonify({'ok': False, 'error': str(e)}), 404
+        except Exception:
+            current_app.logger.exception('No se pudo registrar la reacción')
+            return jsonify({'ok': False, 'error': 'No se pudo registrar la reacción. Inténtalo de nuevo.'}), 500
         finally:
             conn.close()
+
+        # Aviso en vivo al dueño (Issue #98), igual que con los comentarios: la
+        # reacción ya quedó guardada aunque falle el aviso.
+        if notificacion:
+            try:
+                socketio.emit('notificacion', {
+                    'mensaje': notificacion['mensaje'],
+                    'tipo': notificacion['tipo'],
+                    'url': notificacion['url'],
+                }, room=f"user_{notificacion['usuario_id']}")
+            except Exception:
+                current_app.logger.exception('No se pudo enviar el aviso en vivo de la reacción')
+
+        return jsonify({'ok': True, 'activa': activa, 'total': total})
 
     # Lista de mis publicaciones guardadas (Issue #93).
     @blueprint.route('/guardados')
@@ -191,13 +210,18 @@ def crear_blueprint(get_db, socketio):
                 conn.close()
                 return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
 
-            if len(titulo) > 120 or len(contenido) > 2000:
-                flash('El contenido supera el límite de caracteres.', 'error')
+            if len(titulo) > 120:
+                flash('El título no puede superar 120 caracteres.', 'error')
+                conn.close()
+                return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
+
+            if len(contenido) > 2000:
+                flash('El contenido no puede superar 2000 caracteres.', 'error')
                 conn.close()
                 return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
 
             if categoria not in servicio.CATEGORIAS:
-                flash('Categoría no válida.', 'error')
+                flash('Elige una categoría de la lista.', 'error')
                 conn.close()
                 return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
 

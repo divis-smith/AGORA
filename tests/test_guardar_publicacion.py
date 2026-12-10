@@ -108,7 +108,7 @@ class PublicacionQueNoExiste(GuardarBase):
         respuesta = self.cliente().post(f'/guardar/{ELIMINADA}')
         self.assertEqual(respuesta.status_code, 404)
         self.assertEqual(respuesta.get_json(),
-                         {'ok': False, 'error': 'La publicación no existe.'})
+                         {'ok': False, 'error': 'No encontramos esa publicación. Puede que la hayan eliminado.'})
         self.assertEqual(self.guardados(), [])
 
     def test_id_inexistente_responde_404_y_no_guarda(self):
