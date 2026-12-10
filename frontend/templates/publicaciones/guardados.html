@@ -1,0 +1,45 @@
+{% extends "compartidos/base.html" %}
+{% block title %}Guardados{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/guardados.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="guard-layout">
+
+  {% include 'compartidos/sidebar.html' %}
+
+  <main class="guard-main">
+
+    <div class="guard-header">
+      <h1 class="guard-titulo">Guardados</h1>
+      <p class="guard-sub">Las publicaciones que guardaste, la última primero.</p>
+    </div>
+
+    {% if publicaciones %}
+      <ul class="guard-lista">
+        {% for p in publicaciones %}
+          <li>
+            <a class="guard-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
+              <span class="guard-meta">
+                {{ p.autor_nombre }}{% if p.categoria %} · {{ p.categoria }}{% endif %} · {{ p.tiempo_relativo }}
+              </span>
+              <span class="guard-card-titulo">{{ p.titulo or 'Sin título' }}</span>
+              {% if p.contenido %}
+                <span class="guard-extracto">{{ p.contenido[:160] }}{% if p.contenido|length > 160 %}…{% endif %}</span>
+              {% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="guard-vacio">
+        <strong>Aún no has guardado publicaciones.</strong>
+        Abre una publicación y pulsa "Guardar" para encontrarla aquí después.
+      </div>
+    {% endif %}
+
+  </main>
+</div>
+{% endblock %}

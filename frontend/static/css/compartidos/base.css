@@ -318,10 +318,99 @@ button.sidebar-logout {
   text-overflow: ellipsis;
 }
 
-/* ── RESPONSIVE: ocultar sidebar en móvil ── */
+.mobile-menu-toggle,
+.sidebar-backdrop,
+.sidebar-close {
+  display: none;
+}
+
+/* ── MENÚ RESPONSIVE ───────────────────────── */
 @media (max-width: 640px) {
+  body:has(.mobile-menu-toggle) {
+    padding-top: 48px;
+  }
+
+  .mobile-menu-toggle {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    background: var(--panel);
+    border: 0;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto);
+    font: 600 12px var(--fuente-body);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle span {
+    font-size: 20px;
+    line-height: 1;
+  }
+
   .sidebar {
-    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1200;
+    width: min(300px, calc(100vw - 48px));
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding-top: 16px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .sidebar-logo {
+    position: relative;
+    padding-right: 48px;
+  }
+
+  .sidebar-close {
+    position: absolute;
+    top: -4px;
+    right: 12px;
+    display: block;
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    color: var(--texto-dim);
+    font: 24px/1 var(--fuente-body);
+    cursor: pointer;
+  }
+
+  .sidebar-close:hover {
+    color: var(--texto);
+  }
+
+  .sidebar-backdrop:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1199;
+    display: block;
+    background: rgba(0, 0, 0, 0.68);
+    border: 0;
+    cursor: pointer;
+  }
+
+  body.mobile-menu-open {
+    overflow: hidden;
   }
 }
 

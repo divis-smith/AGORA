@@ -68,6 +68,22 @@
   justify-content: space-between;
   margin-bottom: 20px;
 }
+/* Suscribirse + Nueva pregunta (Issue #97) */
+.nueva-preg-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.btn-suscribir.activo {
+  border-color: var(--texto);
+}
+.suscripcion-mensaje {
+  font-size: 11px;
+  color: #cf6f6f;
+}
+.suscripcion-mensaje:empty { display: none; }
 .seccion-label {
   font-size: 9px; font-weight: 700;
   letter-spacing: 2px; text-transform: uppercase;
@@ -206,7 +222,6 @@
 
 /* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 640px) {
-  .sidebar        { display: none; }
   .foro-det-main  { padding: 18px 16px 40px; }
   .foro-header    { flex-direction: column; }
   .pregunta-respuestas { display: none; }

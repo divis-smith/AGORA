@@ -261,3 +261,13 @@ CREATE TABLE IF NOT EXISTS solicitudes_soporte (
     estado      TEXT    NOT NULL DEFAULT 'pendiente',
     creado_en   DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 23. SUSCRIPCIONES A FOROS (Issue #97)
+-- Al eliminar un foro, servicios/foros.py borra también sus suscripciones
+-- (las claves foráneas no se aplican porque PRAGMA foreign_keys está apagado).
+CREATE TABLE IF NOT EXISTS suscripciones_foro (
+    usuario_id  INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    foro_id     INTEGER NOT NULL REFERENCES foros(id) ON DELETE CASCADE,
+    creado_en   DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (usuario_id, foro_id)
+);
