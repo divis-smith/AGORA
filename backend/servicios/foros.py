@@ -51,19 +51,21 @@ def crear_foro(conn, nombre, descripcion, categoria, creado_por):
 
 
 def eliminar_foro(conn, foro_id):
-    """Elimina el foro con sus preguntas, respuestas y votos. Devuelve False si no existía.
+    """Elimina el foro con sus preguntas, respuestas, votos y suscripciones. Devuelve False si no existía.
 
     `abrir_conexion` no activa PRAGMA foreign_keys, así que el ON DELETE CASCADE
     del esquema no se aplica: se borra de las tablas hijas a la tabla padre.
     """
     if obtener_foro(conn, foro_id) is None:
         return False
+    _asegurar_tabla_suscripciones(conn)
     preguntas = "SELECT id FROM preguntas_foro WHERE foro_id = ?"
     respuestas = f"SELECT id FROM respuestas_foro WHERE pregunta_id IN ({preguntas})"
     with conn:  # una sola transacción: o se borra todo o nada
         conn.execute(f"DELETE FROM votos_respuesta WHERE respuesta_id IN ({respuestas})", (foro_id,))
         conn.execute(f"DELETE FROM respuestas_foro WHERE pregunta_id IN ({preguntas})", (foro_id,))
         conn.execute("DELETE FROM preguntas_foro WHERE foro_id = ?", (foro_id,))
+        conn.execute("DELETE FROM suscripciones_foro WHERE foro_id = ?", (foro_id,))  # #97
         conn.execute("DELETE FROM foros WHERE id = ?", (foro_id,))
     return True
 
@@ -95,6 +97,55 @@ def listar_foros(conn, categoria=None):
 
 def obtener_foro(conn, foro_id):
     return conn.execute("SELECT * FROM foros WHERE id = ?", (foro_id,)).fetchone()
+
+
+# ── Suscripciones a foros (Issue #97, RF-18) ─────────────────────────────
+# Igual que en scripts/esquema.sql. Se crea si falta para que una base creada
+# antes de este cambio siga funcionando sin volver a generarla.
+_ESQUEMA_SUSCRIPCIONES = """
+CREATE TABLE IF NOT EXISTS suscripciones_foro (
+    usuario_id  INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    foro_id     INTEGER NOT NULL REFERENCES foros(id) ON DELETE CASCADE,
+    creado_en   DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (usuario_id, foro_id)
+)
+"""
+
+
+def _asegurar_tabla_suscripciones(conn):
+    conn.execute(_ESQUEMA_SUSCRIPCIONES)
+
+
+def esta_suscrito(conn, foro_id, usuario_id):
+    """True si el usuario está suscrito al foro."""
+    _asegurar_tabla_suscripciones(conn)
+    return conn.execute(
+        "SELECT 1 FROM suscripciones_foro WHERE foro_id = ? AND usuario_id = ?",
+        (foro_id, usuario_id),
+    ).fetchone() is not None
+
+
+def alternar_suscripcion(conn, foro_id, usuario_id):
+    """Suscribe al usuario o cancela su suscripción.
+
+    Devuelve True si quedó suscrito y False si se canceló. Lanza LookupError si
+    el foro no existe; en ese caso no se guarda nada.
+    """
+    if obtener_foro(conn, foro_id) is None:
+        raise LookupError('Foro no encontrado.')
+    if esta_suscrito(conn, foro_id, usuario_id):
+        conn.execute(
+            "DELETE FROM suscripciones_foro WHERE foro_id = ? AND usuario_id = ?",
+            (foro_id, usuario_id),
+        )
+        conn.commit()
+        return False
+    conn.execute(
+        "INSERT INTO suscripciones_foro (usuario_id, foro_id) VALUES (?, ?)",
+        (usuario_id, foro_id),
+    )
+    conn.commit()
+    return True
 
 
 def listar_preguntas(conn, foro_id):

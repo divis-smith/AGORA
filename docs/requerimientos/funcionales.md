@@ -23,7 +23,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-15 | Foros | El sistema debe permitir consultar los foros y las preguntas de cada uno. | Sí |
 | RF-16 | Foros | El sistema debe permitir crear preguntas en un foro (tipos: pregunta, apuntes, duda, recurso y debate), con opción anónima. | Sí |
 | RF-17 | Foros | El sistema debe permitir responder preguntas, votar las respuestas y que el autor marque una como aceptada. | Sí |
-| RF-18 | Foros | El sistema debe permitir suscribirse a un foro. | No |
+| RF-18 | Foros | El sistema debe permitir suscribirse a un foro. | Sí: en el detalle de un foro el botón "Suscribirme" suscribe y "Suscrito ✓" cancela; se guarda en `suscripciones_foro` (#97). Avisar de preguntas nuevas a los suscritos queda para otra historia |
 | RF-19 | Explorar | El sistema debe permitir buscar publicaciones, personas y foros por texto. | Sí |
 | RF-20 | Explorar | El sistema debe permitir buscar proyectos. | Sí |
 | RF-21 | Explorar | El sistema debe mostrar tendencias y el detalle de cada tendencia. | Parcial: lista las publicaciones más populares de la semana y se llega desde el menú; los hashtags populares y la vista de detalle de cada tendencia quedan pendientes (#90 y #91) |

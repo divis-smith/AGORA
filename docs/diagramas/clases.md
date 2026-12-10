@@ -109,6 +109,7 @@ classDiagram
     Usuario "*" --> "*" Publicacion : reacciona
     Usuario "*" --> "*" Usuario : sigue
     Usuario "1" --> "*" Foro : crea
+    Usuario "*" --> "*" Foro : se suscribe
     Foro "1" --> "*" PreguntaForo : contiene
     PreguntaForo "1" --> "*" RespuestaForo : recibe
     Usuario "*" --> "*" RespuestaForo : vota
@@ -131,3 +132,4 @@ classDiagram
 - Las publicaciones guardadas (`guardados`) se manejan con `alternar_guardado` en `servicios/publicaciones.py` (#92).
 - Las preferencias de notificaciones de cada `Usuario` (`preferencias_notificacion`) se manejan en `servicios/preferencias_notificacion.py`; antes de crear una notificación de seguidor, comentario o respuesta en foro se revisa si el usuario la quiere recibir (#94).
 - Las solicitudes de soporte de cada `Usuario` (`solicitudes_soporte`) se crean desde Ayuda con `servicios/soporte.py` y quedan con estado "pendiente" (#95).
+- Las suscripciones de un `Usuario` a un `Foro` (`suscripciones_foro`) se manejan con `alternar_suscripcion` en `servicios/foros.py`; `eliminar_foro` también las borra (#97).
