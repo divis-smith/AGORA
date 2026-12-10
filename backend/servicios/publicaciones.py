@@ -6,6 +6,8 @@ from backend.servicios import preferencias_notificacion as preferencias
 CATEGORIAS = ('general', 'academico', 'foro', 'meme', 'portafolio')
 FILTROS_FEED = ('academico', 'meme', 'foro', 'portafolio', 'general')
 
+PUBLICACION_NO_ENCONTRADA = 'No encontramos esa publicación. Puede que la hayan eliminado.'
+
 _CONSULTA_FEED = """
     SELECT
         p.id,
@@ -111,7 +113,7 @@ def alternar_guardado(conn, post_id, usuario_id):
         conn.commit()
         return False
     if not esta_publicada(conn, post_id):
-        raise LookupError('La publicación no existe.')
+        raise LookupError(PUBLICACION_NO_ENCONTRADA)
     conn.execute(
         "INSERT INTO guardados (usuario_id, publicacion_id) VALUES (?, ?)",
         (usuario_id, post_id),
@@ -157,7 +159,7 @@ def comentar(conn, post_id, autor_id, contenido, url):
         "SELECT autor_id FROM publicaciones WHERE id = ?", (post_id,)
     ).fetchone()
     if publicacion is None:
-        raise ValueError('La publicación no existe.')
+        raise ValueError(PUBLICACION_NO_ENCONTRADA)
 
     conn.execute(
         "INSERT INTO comentarios (publicacion_id, autor_id, contenido) VALUES (?, ?, ?)",

@@ -105,7 +105,7 @@ class ForoQueNoExiste(SuscripcionBase):
     def test_responde_foro_no_encontrado_y_no_guarda(self):
         respuesta = self.cliente().post('/foros/999/suscribir')
         self.assertEqual(respuesta.status_code, 404)
-        self.assertEqual(respuesta.get_json(), {'ok': False, 'error': 'Foro no encontrado.'})
+        self.assertEqual(respuesta.get_json(), {'ok': False, 'error': 'No encontramos ese foro. Puede que lo hayan eliminado.'})
         self.assertEqual(self.suscripciones(999), [])
 
     def test_eliminar_el_foro_borra_sus_suscripciones(self):
@@ -116,7 +116,7 @@ class ForoQueNoExiste(SuscripcionBase):
         conn.close()
         self.assertEqual(self.suscripciones(), [])
         respuesta = self.cliente().post(f'/foros/{FORO}/suscribir')
-        self.assertEqual(respuesta.get_json()['error'], 'Foro no encontrado.')
+        self.assertEqual(respuesta.get_json()['error'], 'No encontramos ese foro. Puede que lo hayan eliminado.')
 
 
 class SinSesion(SuscripcionBase):

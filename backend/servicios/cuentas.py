@@ -7,6 +7,8 @@ MIN_PASSWORD = 6
 
 ROLES = ('estudiante', 'moderador', 'admin')
 
+USUARIO_NO_ENCONTRADO = 'No encontramos a esa persona.'
+
 
 def obtener_por_id(conn, usuario_id):
     return conn.execute("SELECT * FROM usuarios WHERE id = ?", (usuario_id,)).fetchone()
@@ -82,9 +84,9 @@ def cambiar_rol(conn, admin_id, usuario_id, rol):
     if usuario_id == admin_id:
         return 'No puedes cambiar tu propio rol.'
     if rol not in ROLES:
-        return 'Rol no válido.'
+        return 'Elige un rol de la lista: estudiante, moderador o administrador.'
     if obtener_rol(conn, usuario_id) is None:
-        return 'El usuario no existe.'
+        return USUARIO_NO_ENCONTRADO
     conn.execute("UPDATE usuarios SET rol = ? WHERE id = ?", (rol, usuario_id))
     conn.commit()
     return None
@@ -99,7 +101,7 @@ def cambiar_activo(conn, admin_id, usuario_id, activo):
     if usuario_id == admin_id:
         return 'No puedes suspender tu propia cuenta.'
     if obtener_estado(conn, usuario_id) is None:
-        return 'El usuario no existe.'
+        return USUARIO_NO_ENCONTRADO
     conn.execute("UPDATE usuarios SET activo = ? WHERE id = ?", (int(activo), usuario_id))
     conn.commit()
     return None

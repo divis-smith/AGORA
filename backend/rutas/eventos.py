@@ -65,11 +65,11 @@ def crear_blueprint(get_db):
         try:
             evento = servicio.obtener_cupos(conn, evento_id)
             if not evento:
-                return jsonify({'ok': False, 'error': 'Evento no encontrado'}), 404
+                return jsonify({'ok': False, 'error': servicio.EVENTO_NO_ENCONTRADO}), 404
 
             inscrito = servicio.alternar_inscripcion(conn, evento_id, session['user_id'], evento['cupos'])
             if inscrito is None:
-                return jsonify({'ok': False, 'error': 'Sin cupos disponibles'}), 400
+                return jsonify({'ok': False, 'error': 'Ya no quedan cupos en este evento.'}), 400
 
             cupos_libres = servicio.calcular_cupos_libres(conn, evento_id, evento['cupos'])
             return jsonify({'ok': True, 'inscrito': inscrito, 'cupos_libres': cupos_libres})
@@ -88,7 +88,7 @@ def crear_blueprint(get_db):
 
         if not evento:
             conn.close()
-            flash('Evento no encontrado.', 'error')
+            flash(servicio.EVENTO_NO_ENCONTRADO, 'error')
             return redirect(url_for('eventos.eventos'))
 
         participantes = servicio.listar_participantes_resumen(conn, evento_id)
@@ -109,7 +109,7 @@ def crear_blueprint(get_db):
 
         if not evento:
             conn.close()
-            flash('Evento no encontrado.', 'error')
+            flash(servicio.EVENTO_NO_ENCONTRADO, 'error')
             return redirect(url_for('eventos.eventos'))
 
         if evento['creador_id'] != session['user_id']:
@@ -152,7 +152,7 @@ def crear_blueprint(get_db):
             servicio.actualizar(conn, evento_id, titulo, descripcion or None, categoria, fecha,
                                 hora_inicio, hora_fin, lugar, organizador, cupos)
             conn.close()
-            flash('Evento actualizado correctamente.', 'success')
+            flash('Evento actualizado.', 'success')
             return redirect(url_for('eventos.ver_evento', evento_id=evento_id))
 
         conn.close()
@@ -170,7 +170,7 @@ def crear_blueprint(get_db):
 
         if not evento:
             conn.close()
-            flash('Evento no encontrado.', 'error')
+            flash(servicio.EVENTO_NO_ENCONTRADO, 'error')
             return redirect(url_for('eventos.eventos'))
 
         usuario = cuentas.obtener_rol(conn, user_id)
@@ -196,7 +196,7 @@ def crear_blueprint(get_db):
 
         if not evento:
             conn.close()
-            flash('Evento no encontrado.', 'error')
+            flash(servicio.EVENTO_NO_ENCONTRADO, 'error')
             return redirect(url_for('eventos.eventos'))
 
         participantes = servicio.listar_participantes(conn, evento_id)
