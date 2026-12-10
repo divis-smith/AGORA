@@ -55,7 +55,8 @@ flowchart TB
 - El menú lateral se define una sola vez en `frontend/static/css/compartidos/base.css`; las hojas de cada página solo contienen sus propios estilos y reglas de distribución.
 - En pantallas de hasta 640 px, el menú compartido se abre como cajón superpuesto; en escritorio conserva su posición lateral fija.
 - Protección CSRF (`nucleo/csrf.py`): cada sesión tiene un token. Los formularios POST lo mandan en un campo oculto y los `fetch` en la cabecera `X-CSRFToken` (`static/js/compartidos/csrf.js`); antes de cada petición que cambia datos se compara con el de la sesión. Socket.IO solo acepta conexiones del mismo sitio. Cerrar sesión (`/logout`) también es POST con token.
-- La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`); la aplicación no lee el archivo `.env` por sí sola. Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.
+- La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`, `LOG_LEVEL`); si existe un `.env` en la raíz, `nucleo/configuracion.py` lo carga sin pisar las variables ya definidas (#117). Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.
 - Las imágenes subidas se validan, se vuelven a codificar con Pillow y se guardan en `frontend/static/uploads/` (que Git ignora).
 - Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). `before_request` expulsa las sesiones de cuentas suspendidas.
 - Los tests (`tests/`) y el workflow de CI (`.github/workflows/tests.yml`) corren con `unittest`.
+- `nucleo/registro.py` agrega a `app.logger` el archivo `logs/agora.log`, que rota cada 1 MB y guarda 5 anteriores; los errores no manejados quedan con fecha, hora y traza (#118).

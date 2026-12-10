@@ -85,7 +85,7 @@ Los datos de `scripts/datos_demo.py` son inventados y solo sirven para trabajar 
 
 ### Variables de entorno
 
-La aplicación lee estas variables del entorno. **No carga el archivo `.env` por sí sola**: `.env.example` es solo una referencia de los nombres, así que si quieres cambiarlas, defínelas en tu terminal antes de arrancar.
+La aplicación lee estas variables del entorno y, si existe, del archivo `.env` de la raíz del proyecto (#117). Para usarlo, copia `.env.example` como `.env` y cambia los valores; Git no lo sube. Si una variable está definida en la terminal y también en el `.env`, gana la de la terminal.
 
 | Variable | Para qué sirve | Valor por defecto |
 |---|---|---|
@@ -93,6 +93,7 @@ La aplicación lee estas variables del entorno. **No carga el archivo `.env` por
 | `SECRET_KEY` | Firma las sesiones. En desarrollo se usa un valor fijo; en producción es obligatoria y debe ser aleatoria. Puedes generarla con `python -c "import secrets; print(secrets.token_hex(32))"`. | `dev-only-change-me` (solo en desarrollo) |
 | `DATABASE_PATH` | Ruta del archivo SQLite. | `data/agora.db` |
 | `FLASK_DEBUG` | `1` activa el modo de depuración. Solo en desarrollo: con `AGORA_ENTORNO=produccion` la aplicación no arranca si está activo. | apagado |
+| `LOG_LEVEL` | Qué se guarda en `logs/agora.log`: `DEBUG`, `INFO`, `WARNING`, `ERROR` o `CRITICAL`. El archivo rota al pasar 1 MB y se guardan 5 anteriores (`agora.log.1` a `agora.log.5`); la carpeta `logs/` se crea sola y Git la ignora (#118). | `INFO` |
 
 ## Pruebas
 
