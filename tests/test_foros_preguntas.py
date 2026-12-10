@@ -115,6 +115,10 @@ class CrearPregunta(ForosPreguntasBase):
         self.publicar(titulo='Tipo raro', tipo='inventado')
         self.assertEqual(self.preguntas()[-1]['tipo'], 'pregunta')
 
+    def test_no_se_puede_publicar_en_un_foro_que_no_existe(self):
+        html = self.publicar(foro_id=999, titulo='Huérfana').get_data(as_text=True)
+        self.assertEqual(len(self.preguntas()), 2)
+        self.assertIn('Foro no encontrado.', html)
 
     def test_sin_sesion_no_se_publica(self):
         respuesta = agora.app.test_client().post(f'/foros/{FORO}/nueva', data={'titulo': 'Hola'})
@@ -227,6 +231,10 @@ class VotarRespuesta(ForosPreguntasBase):
                 self.assertEqual(self.votar(ANA, valor=valor).status_code, 400)
         self.assertEqual(self.votos(), [])
 
+    def test_no_se_vota_una_respuesta_que_no_existe(self):
+        respuesta = self.votar(ANA, respuesta_id=999)
+        self.assertEqual(respuesta.status_code, 404)
+        self.assertEqual(self.filas("SELECT COUNT(*) AS n FROM votos_respuesta")[0]['n'], 0)
 
     def test_sin_sesion_no_se_vota(self):
         respuesta = agora.app.test_client().post(f'/foros/respuesta/{RESP_BETO}/votar', json={'valor': 1})
@@ -264,6 +272,11 @@ class AceptarRespuesta(ForosPreguntasBase):
         self.assertIn('/aceptar/', self.pagina_pregunta(ANA))
         self.assertNotIn('/aceptar/', self.pagina_pregunta(CARLA))
 
+    def test_una_respuesta_de_otra_pregunta_no_cambia_la_aceptada(self):
+        self.aceptar(ANA, RESP_BETO)
+        self.aceptar(ANA, RESP_AJENA)  # RESP_AJENA pertenece a PREGUNTA_OTRA
+        self.assertEqual(self.aceptadas(), [RESP_BETO])
+        self.assertEqual(self.aceptadas(PREGUNTA_OTRA), [])
 
     def test_sin_sesion_no_se_acepta(self):
         respuesta = agora.app.test_client().post(f'/foros/pregunta/{PREGUNTA}/aceptar/{RESP_BETO}')
