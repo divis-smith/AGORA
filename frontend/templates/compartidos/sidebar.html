@@ -37,6 +37,11 @@
          href="{{ url_for('social.perfil') }}">
         <span class="nav-icon">◎</span> Perfil
       </a>
+      <!-- Mis publicaciones guardadas (Issue #93) -->
+      <a class="nav-item {% if pagina_activa == 'guardados' %}active{% endif %}"
+         href="{{ url_for('publicaciones.guardados') }}">
+        <span class="nav-icon">▤</span> Guardados
+      </a>
       <a class="nav-item {% if pagina_activa == 'reportes' %}active{% endif %}"
          href="{{ url_for('moderacion.reportes') }}">
         <span class="nav-icon">⚑</span> Mis Reportes
