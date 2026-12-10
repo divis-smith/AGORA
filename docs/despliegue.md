@@ -1,15 +1,21 @@
 # Guía de despliegue
 
-Cómo publicar Ágora en un servidor, paso a paso, para que cualquiera del equipo pueda hacerlo (Issue #72, RNF-02). El dibujo de cómo queda todo está en el [diagrama de despliegue](diagramas/despliegue.md).
+Cómo publicar Ágora, paso a paso, para que cualquiera del equipo pueda hacerlo (Issue #72, RNF-02). El dibujo de cómo queda todo está en el [diagrama de despliegue](diagramas/despliegue.md).
 
-Hay dos caminos:
+Ágora se publica en **Render** con la imagen de Docker que se guarda en **GitHub Container Registry (GHCR)**. Así queda el flujo:
+
+1. Se fusiona un PR en `main` y pasan lint y pruebas.
+2. GitHub Actions construye la imagen y la publica en `ghcr.io/divis-smith/agora` (#132, #133).
+3. Actions llama al Deploy Hook de Render y Render descarga la imagen nueva (#131).
+
+La sección 8 explica cómo se configura Render. Para probar en local o en otro servidor hay dos caminos:
 
 - **A. Con Docker (recomendado).** La imagen ya trae el servidor de producción, crea la base la primera vez, aplica las migraciones en cada arranque y guarda los datos en volúmenes.
 - **B. Sin Docker,** en un Linux con Python 3.13 y Git.
 
 Los dos usan las mismas variables de entorno y los mismos scripts.
 
-> **Estado (2026-12-09):** el servidor, el dominio y el HTTPS todavía no están decididos. Los decide el PO en #128 y #129. Esta guía se probó en local con Docker Desktop. Cuando se haga el primer despliegue (#129), se anotan abajo la dirección del sitio y los problemas encontrados.
+> **Estado (2026-12-10):** se decidió Render como hosting y GHCR como registro de la imagen. La guía de Docker se probó en local. Cuando se haga el primer despliegue (#129), se anotan abajo la dirección del sitio y los problemas encontrados.
 
 ## 1. Variables de entorno
 
@@ -176,15 +182,32 @@ docker compose start agora
 - Las imágenes van a `frontend/static/uploads/`. Git ignora esa carpeta y tiene que persistir entre versiones: en Docker es el volumen `agora-imagenes`; sin Docker, no la borres al actualizar. Las copias de la base no incluyen las imágenes: respáldalas aparte (por ejemplo, con `docker compose cp agora:/app/frontend/static/uploads ./uploads`).
 - Los errores quedan en `logs/agora.log`, con fecha, hora y traza. El archivo rota al pasar 1 MB y se guardan 5 anteriores (#118). En Docker: `docker compose exec agora tail -n 50 logs/agora.log`. Gunicorn además escribe cada petición en la salida del contenedor (`docker compose logs agora`).
 
-## 8. HTTPS y proxy inverso
+## 8. Producción en Render con la imagen de GHCR
 
-La app no maneja HTTPS: va detrás de un proxy inverso (#128) que recibe el tráfico en el puerto 443 y lo pasa a `localhost:5000`. El proxy debe:
+Render entrega el HTTPS, el certificado y el WebSocket. No hace falta Caddy ni Nginx (#128).
 
-- reenviar la cabecera `Host`, porque Socket.IO solo acepta conexiones del mismo sitio (#38);
-- reenviar `Upgrade` y `Connection`, para que funcione el WebSocket del chat;
-- redirigir `http://` a `https://`.
+**Una sola vez, el PO:**
 
-Caddy hace las tres cosas y saca el certificado solo. Este ejemplo **todavía no se probó en un servidor** (#128):
+1. En GitHub, abre el paquete `agora` (pestaña Packages del repositorio) y ponlo en público. Así Render lo descarga sin credenciales.
+2. En Render: **New → Web Service → Deploy an existing image from a registry**. Imagen: `ghcr.io/divis-smith/agora:latest`.
+3. Variables de entorno del servicio:
+   - `SECRET_KEY`: 64 caracteres de `secrets.token_hex(32)`.
+   - `ADMIN_CORREO` y `ADMIN_PASSWORD`: se dejan definidas (ver "La base en Render").
+   - `PORT=5000`: el puerto donde escucha gunicorn, para que Render le mande el tráfico.
+   - La imagen ya trae `AGORA_ENTORNO=produccion`, `DATABASE_PATH` y `FLASK_DEBUG=0`.
+4. **Health Check Path:** `/salud`.
+5. En **Settings → Deploy Hook**, copia la URL y guárdala en GitHub (**Settings → Secrets and variables → Actions**) como `RENDER_DEPLOY_HOOK`. La usa el workflow de CD (#131).
+
+**La base en Render.** SQLite es un archivo dentro del contenedor:
+
+- **Con disco de Render** (plan de pago): monta un disco en `/app/data`. La base y los respaldos se conservan entre despliegues y reinicios.
+- **Sin disco** (plan gratis): el disco del contenedor se borra al desplegar, al reiniciar o cuando el servicio se duerme por inactividad. En cada arranque `iniciar_contenedor.py` crea una base nueva con la cuenta de `ADMIN_CORREO`, por eso esas variables se dejan definidas. Sirve para la demostración, no para guardar datos reales.
+
+Las imágenes subidas (`/app/frontend/static/uploads`) siguen la misma regla.
+
+**Antes de una presentación**, abre el sitio unos minutos antes: en el plan gratis el servicio tarda cerca de un minuto en despertar.
+
+**Si no se usa Render** (otro servidor con Docker), la app va detrás de un proxy inverso que recibe el 443 y pasa el tráfico a `localhost:5000`, reenviando `Host`, `Upgrade` y `Connection` (#38). Con Caddy basta con:
 
 ```
 <dominio> {
@@ -192,8 +215,6 @@ Caddy hace las tres cosas y saca el certificado solo. Este ejemplo **todavía no
 }
 ```
 
-Si la plataforma elegida ya entrega HTTPS, esta sección se cambia por su configuración (decisión pendiente del PO).
-
 ## 9. Primer despliegue: dirección y problemas encontrados
 
-Pendiente de #129. Al hacerlo se anota aquí la dirección del sitio, la plataforma, la fecha y cada problema con su solución. Al terminar se ejecuta la prueba de humo contra el sitio.
+Pendiente de #129. Al hacerlo se anota aquí la dirección del sitio en Render, la fecha y cada problema con su solución. Al terminar se ejecuta la prueba de humo contra el sitio.

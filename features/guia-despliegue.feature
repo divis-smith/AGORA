@@ -16,3 +16,9 @@ Característica: Guía de despliegue
     Dado que sigo la guía pero no defino SECRET_KEY
     Cuando arranco la aplicación
     Entonces la guía ya me explicó qué mensaje veo y cómo corregirlo
+
+  Escenario: Publicar en Render
+    Dado que la imagen está publicada en GHCR
+    Cuando sigo la sección 8 de `docs/despliegue.md`
+    Entonces el sitio de Render responde 200 en /salud
+    Y el chat en tiempo real funciona por HTTPS

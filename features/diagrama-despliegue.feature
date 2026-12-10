@@ -10,7 +10,7 @@ Característica: Diagrama de despliegue
     Dado que abro docs/diagramas/despliegue.md en GitHub
     Cuando se muestra la página
     Entonces el diagrama Mermaid se dibuja sin errores
-    Y muestra el navegador, el servidor de la aplicación, el archivo SQLite y la carpeta de imágenes subidas
+    Y muestra GitHub Actions, GHCR, Render, el contenedor de la aplicación y el archivo SQLite
 
   Escenario: Coincide con la guía
     Dado que existe docs/despliegue.md
