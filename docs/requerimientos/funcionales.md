@@ -32,8 +32,8 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-24 | Ajustes | El sistema debe permitir configurar la privacidad, las notificaciones, la apariencia y el idioma. | Parcial: en Ajustes, sección "Notificaciones", se elige si recibir avisos de nuevos seguidores, comentarios y respuestas en foros (#94); se guarda en `preferencias_notificacion`. Faltan privacidad, apariencia e idioma |
 | RF-25 | Ayuda | El sistema debe ofrecer una sección de ayuda y soporte con preguntas frecuentes y un canal de contacto. | Parcial: la página `/ayuda` tiene preguntas frecuentes, un correo de contacto y un formulario para enviar una solicitud de soporte, que queda en `solicitudes_soporte` con estado "pendiente" (#95). Falta verlas desde el panel (#96) |
 | RF-26 | Eventos | El sistema debe permitir consultar los eventos próximos por categoría y ver el detalle de cada uno. | Sí |
-| RF-27 | Eventos | El sistema debe permitir crear un evento con fecha, hora, lugar, cupos y organizador. | Sí |
-| RF-28 | Eventos | El sistema debe permitir al creador editar su evento. | Sí |
+| RF-27 | Eventos | El sistema debe permitir crear un evento con fecha, hora, lugar, cupos y organizador, validando que la fecha no sea anterior a hoy (hora de Colombia), que la hora de fin sea posterior a la de inicio y que los cupos sean un entero mayor que cero. | Sí |
+| RF-28 | Eventos | El sistema debe permitir al creador editar su evento, con las mismas validaciones de fecha, hora y cupos, y sin bajar los cupos por debajo de los inscritos. | Sí |
 | RF-29 | Eventos | El sistema debe permitir eliminar un evento al creador, al moderador o al administrador. | Sí |
 | RF-30 | Eventos | El sistema debe permitir inscribirse a un evento y cancelar la inscripción, respetando el cupo. | Sí |
 | RF-31 | Eventos | El sistema debe permitir ver los participantes de un evento. | Sí |
