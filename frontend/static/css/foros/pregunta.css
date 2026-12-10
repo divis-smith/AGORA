@@ -37,11 +37,11 @@
   margin-bottom: 12px;
 }
 /* Colores por tipo — mismos que foro_detalle */
-.preg-tipo-badge.pregunta  { border-color: #4a7a9b; color: #7ab0d0; }
-.preg-tipo-badge.duda      { border-color: #9b6a4a; color: #d0a07a; }
-.preg-tipo-badge.apuntes   { border-color: #4a9b6a; color: #7ad0a0; }
-.preg-tipo-badge.recurso   { border-color: #7a4a9b; color: #a07ad0; }
-.preg-tipo-badge.debate    { border-color: #9b4a4a; color: #d07a7a; }
+.preg-tipo-badge.pregunta  { border-color: var(--info-borde); color: var(--info); }
+.preg-tipo-badge.duda      { border-color: var(--aviso-borde); color: var(--aviso); }
+.preg-tipo-badge.apuntes   { border-color: var(--exito-borde); color: var(--exito); }
+.preg-tipo-badge.recurso   { border-color: var(--morado-borde); color: var(--morado); }
+.preg-tipo-badge.debate    { border-color: var(--peligro-borde); color: var(--peligro); }
 
 .preg-titulo-grande {
   font-size: 20px; font-weight: 700;
@@ -62,7 +62,7 @@
 }
 .preg-cuerpo {
   font-size: 13px; line-height: 1.8;
-  color: #DDDDDD; white-space: pre-wrap;
+  color: var(--texto-suave); white-space: pre-wrap;
   word-break: break-word;
 }
 
@@ -115,13 +115,13 @@
 
 /* Badge "Respuesta correcta" */
 .resp-card.aceptada {
-  border-left: 3px solid #6fcf6f;
+  border-left: 3px solid var(--exito);
   padding-left: 16px;
 }
 .badge-aceptada {
   font-size: 8px; font-weight: 700;
   letter-spacing: 1.5px; text-transform: uppercase;
-  color: #6fcf6f; margin-bottom: 8px;
+  color: var(--exito); margin-bottom: 8px;
   display: flex; align-items: center; gap: 6px;
 }
 
@@ -147,7 +147,7 @@
 }
 .resp-texto {
   font-size: 12px; line-height: 1.75;
-  color: #CCCCCC; word-break: break-word;
+  color: var(--texto-suave); word-break: break-word;
   padding-left: 36px;
 }
 
@@ -167,8 +167,8 @@
   transition: color 0.12s;
 }
 .voto-btn:hover { color: var(--texto); }
-.voto-btn.up.activo   { color: #6fcf6f; }
-.voto-btn.down.activo { color: #cf6f6f; }
+.voto-btn.up.activo   { color: var(--exito); }
+.voto-btn.down.activo { color: var(--peligro); }
 .voto-total {
   font-family: var(--fuente-display);
   font-size: 14px; font-weight: bold;
@@ -184,7 +184,7 @@
   font-family: var(--fuente-body);
 }
 .btn-aceptar:hover {
-  background: #1a2e1a; border-color: #6fcf6f; color: #6fcf6f;
+  background: var(--exito-fondo); border-color: var(--exito); color: var(--exito);
 }
 
 /* Sin respuestas */

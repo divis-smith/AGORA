@@ -13,4 +13,4 @@ table{width:100%;border-collapse:collapse}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borde);font-size:12px}
 th{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--texto-dim);background:var(--superficie)}
 tr:hover td{background:var(--panel)}
-.del-btn{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;background:transparent;color:#cf6f6f;border:1px solid #3a1a1a;cursor:pointer;font-family:var(--fuente-body)}
+.del-btn{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;background:transparent;color:var(--peligro);border:1px solid var(--peligro-borde);cursor:pointer;font-family:var(--fuente-body)}
