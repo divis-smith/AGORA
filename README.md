@@ -171,7 +171,7 @@ La rama `main` está protegida: nadie sube cambios directo, todo entra con un pu
 
    Usamos `feat/...` para funciones nuevas, `fix/...` para correcciones, `refactor/...` y `chore/...` para mantenimiento, y `docs/...` para documentación.
 
-3. Haz los cambios, corre las pruebas (`python -m unittest discover -s tests`) y sube la rama:
+3. Haz los cambios, corre las pruebas (`python -m unittest discover -s tests`) y sube la rama. Si agregas o cambias textos de la interfaz, sigue la [guía de voz y tono](docs/guia-voz-y-tono.md).
 
    ```
    git add .
