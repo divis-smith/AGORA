@@ -8,7 +8,8 @@ import sqlite3
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
+from unittest import mock
 from pathlib import Path
 
 from werkzeug.security import generate_password_hash
@@ -33,6 +34,22 @@ class ValidarEventoTest(unittest.TestCase):
 
     def test_hoy_es_una_fecha_valida(self):
         self.assertEqual(self.validar('2026-12-08')[0], '2026-12-08')
+
+    def test_hoy_se_calcula_con_la_hora_de_colombia_y_no_la_del_servidor(self):
+        # 02:00 UTC del 9 de diciembre son las 9 p. m. del 8 en Colombia.
+        ahora = datetime(2026, 12, 9, 2, 0, tzinfo=timezone.utc)
+        with mock.patch.object(servicio, '_ahora_utc', return_value=ahora):
+            self.assertEqual(servicio.hoy_colombia(), date(2026, 12, 8))
+            self.assertEqual(servicio.validar('2026-12-08', '', '', '')[0], '2026-12-08')
+            with self.assertRaisesRegex(ValueError, 'no puede ser anterior a hoy'):
+                servicio.validar('2026-12-07', '', '', '')
+
+    def test_pasada_la_medianoche_de_colombia_hoy_cambia_de_dia(self):
+        ahora = datetime(2026, 12, 9, 5, 0, tzinfo=timezone.utc)  # 00:00 en Colombia
+        with mock.patch.object(servicio, '_ahora_utc', return_value=ahora):
+            self.assertEqual(servicio.hoy_colombia(), date(2026, 12, 9))
+            with self.assertRaisesRegex(ValueError, 'no puede ser anterior a hoy'):
+                servicio.validar('2026-12-08', '', '', '')
 
     def test_una_fecha_de_ayer_se_rechaza(self):
         with self.assertRaisesRegex(ValueError, 'no puede ser anterior a hoy'):

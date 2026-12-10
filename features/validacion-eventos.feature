@@ -13,6 +13,12 @@ Característica: Validaciones de eventos
     Entonces veo el mensaje "La fecha del evento no puede ser anterior a hoy."
     Y no se crea el evento
 
+  Escenario: La fecha de hoy es la de Colombia
+    Dado que en Colombia son las 9 p. m. del 8 de diciembre
+    Y que el servidor ya marca el 9 de diciembre
+    Cuando creo un evento con fecha 8 de diciembre
+    Entonces el evento se acepta porque todavía es hoy en Colombia
+
   Escenario: Hora de fin antes de la de inicio
     Dado que estoy creando un evento
     Cuando escribo hora de inicio 10:00 y hora de fin 09:00

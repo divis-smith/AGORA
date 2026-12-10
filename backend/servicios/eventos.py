@@ -1,10 +1,23 @@
 """Consultas y reglas de eventos e inscripciones."""
 
-from datetime import date, datetime, time
+from datetime import datetime, time, timedelta, timezone
 
 from backend.nucleo.utilidades import procesar_evento
 
 CATEGORIAS = ('academico', 'cultural', 'deportivo', 'bienestar')
+
+# Colombia no usa horario de verano: siempre es UTC-5. Se usa un desfase fijo para
+# no depender de la base de datos de zonas horarias del sistema (Docker, Windows).
+ZONA_COLOMBIA = timezone(timedelta(hours=-5), 'America/Bogota')
+
+
+def _ahora_utc():
+    return datetime.now(timezone.utc)
+
+
+def hoy_colombia():
+    """Fecha de hoy en Colombia, sin importar la zona horaria del servidor."""
+    return _ahora_utc().astimezone(ZONA_COLOMBIA).date()
 
 
 def validar(fecha, hora_inicio, hora_fin, cupos, inscritos=0, hoy=None, fecha_actual=None):
@@ -13,7 +26,7 @@ def validar(fecha, hora_inicio, hora_fin, cupos, inscritos=0, hoy=None, fecha_ac
     Devuelve (fecha, hora_inicio, hora_fin, cupos) ya limpios, con None donde el
     campo vino vacío, o lanza ValueError con el mensaje que ve el usuario.
 
-    - fecha: AAAA-MM-DD y no anterior a hoy. Al editar, si no se cambió
+    - fecha: AAAA-MM-DD y no anterior a hoy (la fecha de Colombia, UTC-5). Al editar, si no se cambió
       (fecha_actual), se acepta aunque ya haya pasado, para poder corregir otros datos.
     - hora_inicio y hora_fin: HH:MM; si están las dos, la de fin va después.
     - cupos: vacío significa sin límite; si hay un valor, entero mayor que cero y
@@ -28,7 +41,7 @@ def validar(fecha, hora_inicio, hora_fin, cupos, inscritos=0, hoy=None, fecha_ac
         dia = datetime.strptime(fecha, '%Y-%m-%d').date()
     except ValueError:
         raise ValueError('La fecha del evento no es válida.') from None
-    if fecha != fecha_actual and dia < (hoy or date.today()):
+    if fecha != fecha_actual and dia < (hoy or hoy_colombia()):
         raise ValueError('La fecha del evento no puede ser anterior a hoy.')
 
     inicio = _leer_hora(hora_inicio)
