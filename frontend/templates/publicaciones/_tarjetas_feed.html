@@ -1,0 +1,67 @@
+{# Tarjetas del feed: las usan feed.html y la ruta /feed/mas (Issue #104). #}
+{% for post in posts %}
+<div class="post-card">
+
+  <!-- Categoría -->
+  <div class="post-cat">
+    {% if post.categoria == 'academico' %}
+      ACADÉMICO
+    {% elif post.categoria == 'meme' %}
+      {{ post.autor_nombre.upper() if not post.es_anonimo else 'ANÓNIMO' }} · MEME
+    {% elif post.categoria == 'foro' %}
+      FORO
+    {% elif post.categoria == 'portafolio' %}
+      PORTAFOLIO
+    {% else %}
+      GENERAL
+    {% endif %}
+  </div>
+
+  <!-- Título -->
+  <div class="post-titulo">{{ post.titulo }}</div>
+
+  {% if post.etiquetas %}
+    <!-- Hashtags (Issue #90) -->
+    <ul class="post-etiquetas" aria-label="Hashtags">
+      {% for etiqueta in post.etiquetas %}<li>{{ etiqueta }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if post.imagen_url %}
+    <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="{{ post.titulo }}" loading="lazy">
+  {% endif %}
+
+  <!-- Autor · tiempo -->
+  <div class="post-meta">
+    {% if post.es_anonimo %}
+      ANÓNIMO
+    {% else %}
+      {% if post.autor_id %}
+        <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=post.autor_id) }}">{{ post.autor_nombre.upper() }}</a>
+      {% else %}
+        {{ post.autor_nombre.upper() }}
+      {% endif %}
+    {% endif %}
+    · {{ post.tiempo_relativo }}
+  </div>
+
+  <div class="post-sep"></div>
+
+  <!-- Footer: reacciones + botón -->
+  <div class="post-footer">
+    <div class="post-reacciones">
+      <span>
+        {% if post.categoria == 'meme' %}💀
+        {% elif post.categoria == 'foro' %}🙌
+        {% elif post.categoria == 'portafolio' %}⭐
+        {% else %}👏
+        {% endif %}
+        {{ post.total_reacciones }}
+      </span>
+      <span>💬 {{ post.total_comentarios }}</span>
+    </div>
+    <a class="btn-ver" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">Ver publicación →</a>
+  </div>
+
+</div>
+{% endfor %}

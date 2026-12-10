@@ -11,7 +11,7 @@ Para cada punto de la *Checklist de Autoevaluación — Exposición de App Web* 
 | Integrantes | Johan Andrés Vallecilla, Divis Smith Ramírez, Carlos Enrique Lizarazo, Michael Stivens Calderón Ulloa y José David Vergara Zapata |
 | App web | Ágora — La plaza de tu universidad |
 | Fecha de exposición | (por definir) |
-| Enlace a la app | Pendiente del primer despliegue (#129). Mientras tanto, en local con `python backend/app.py` y las cuentas de demostración del README. |
+| Enlace a la app | https://agora-rgtd.onrender.com (Render, plan gratis, #129). Abrirlo un minuto antes de exponer, porque se duerme sin visitas. No tiene datos de demostración: para mostrar contenido, se crea en vivo o se usa la versión local con `python backend/app.py`. |
 
 ## Cómo leer la tabla
 

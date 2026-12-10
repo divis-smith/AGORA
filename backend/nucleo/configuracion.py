@@ -14,6 +14,7 @@ CLAVE_DESARROLLO = 'dev-only-change-me'
 CLAVES_INSEGURAS = {CLAVE_DESARROLLO, 'replace-with-a-random-value'}
 LARGO_MINIMO_CLAVE = 32
 VALORES_ACTIVOS = {'1', 'true', 'yes'}
+VALORES_INACTIVOS = {'0', 'false', 'no'}
 NIVELES_REGISTRO = {'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'}
 
 
@@ -116,6 +117,13 @@ def obtener_configuracion(entorno=None) -> dict[str, object]:
     else:
         clave = clave or CLAVE_DESARROLLO
 
+    # HTTPS detrás de un proxy (#128): activo por defecto en producción, porque Render
+    # entrega el sitio por https://. Se apaga con SITIO_HTTPS=0 para probar en http://.
+    https = variables.get('SITIO_HTTPS', '').strip().lower()
+    if https and https not in VALORES_ACTIVOS | VALORES_INACTIVOS:
+        raise ConfiguracionInvalida(f'SITIO_HTTPS debe ser 1 o 0, no "{https}".')
+    sitio_https = https in VALORES_ACTIVOS if https else modo == 'produccion'
+
     nivel_registro = variables.get('LOG_LEVEL', 'INFO').strip().upper()
     if nivel_registro not in NIVELES_REGISTRO:
         raise ConfiguracionInvalida(
@@ -128,4 +136,5 @@ def obtener_configuracion(entorno=None) -> dict[str, object]:
         'DATABASE_PATH': variables.get('DATABASE_PATH', str(RUTA_BASE_DATOS)),
         'FLASK_DEBUG': depuracion,
         'LOG_LEVEL': nivel_registro,
+        'SITIO_HTTPS': sitio_https,
     }

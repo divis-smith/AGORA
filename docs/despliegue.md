@@ -15,7 +15,7 @@ La sección 8 explica cómo se configura Render. Para probar en local o en otro 
 
 Los dos usan las mismas variables de entorno y los mismos scripts.
 
-> **Estado (2026-12-10):** Render es el hosting que pide el curso, y GHCR el registro de la imagen. Mientras no exista la imagen en GHCR (#133), Render la construye desde el repositorio con `render.yaml` (sección 8.1). La guía de Docker se probó en local. La dirección del sitio y los problemas del primer despliegue (#129) van en la sección 9.
+> **Estado (2026-12-10):** Ágora está publicada en **https://agora-rgtd.onrender.com** (#129). Mientras no exista la imagen en GHCR (#133), Render la construye desde el repositorio (sección 8.1). Los datos del primer despliegue están en la sección 9.
 
 ## 1. Variables de entorno
 
@@ -28,6 +28,7 @@ Los dos usan las mismas variables de entorno y los mismos scripts.
 | `LOG_LEVEL` | No | Qué se guarda en `logs/agora.log` (#118). Por defecto, `INFO`. |
 | `ADMIN_CORREO` y `ADMIN_PASSWORD` | Solo para crear la base | La cuenta de administrador de la base de producción (#73). La contraseña debe tener al menos 6 caracteres. |
 | `ADMIN_NOMBRE` | No | Nombre visible del administrador. Por defecto, "Administrador". |
+| `SITIO_HTTPS` | No | `1` cuando el sitio va por HTTPS detrás de un proxy, como en Render: la cookie de sesión lleva la marca `Secure`, la app lee `X-Forwarded-Proto` y responde con HSTS (#128). Por defecto es `1` en producción y `0` en desarrollo. `docker-compose.yml` lo pone en `0` para probar por `http://localhost`. Sin un proxy delante no se activa, porque cualquiera podría mandar esas cabeceras. |
 
 Si en el servidor existe un archivo `.env` en la raíz del proyecto, la app lo carga sola. Las variables definidas en el sistema tienen prioridad (#117). Para empezar, copia `.env.example` como `.env` y cambia los valores.
 
@@ -184,7 +185,13 @@ docker compose start agora
 
 ## 8. Producción en Render
 
-Render entrega el HTTPS, el certificado y el WebSocket. No hace falta Caddy ni Nginx (#128). El servicio está descrito en [`render.yaml`](../render.yaml): Docker, plan gratis, `/salud` como Health Check y las variables de abajo.
+**HTTPS (#128).** Render es el proxy inverso: entrega el certificado (el candado), redirige `http://` a `https://` y pasa el WebSocket, así que no hace falta Caddy ni Nginx. A la app le llega la petición por HTTP con `X-Forwarded-Proto: https`. Con `SITIO_HTTPS=1` (el valor por defecto en producción), la app:
+
+- marca la cookie de sesión como `Secure`, `HttpOnly` y `SameSite=Lax`;
+- lee las cabeceras del proxy, así que sabe que la petición fue `https://`, y Socket.IO acepta el origen `https://<sitio>` (#38);
+- responde con `Strict-Transport-Security`, para que el navegador use siempre `https://`.
+
+El servicio está descrito en [`render.yaml`](../render.yaml): Docker, plan gratis, `/salud` como Health Check y las variables de abajo.
 
 Hay dos momentos:
 
@@ -237,7 +244,7 @@ Las imágenes subidas (`/app/frontend/static/uploads`) siguen la misma regla.
 
 **Antes de una presentación**, abre el sitio unos minutos antes: en el plan gratis el servicio tarda cerca de un minuto en despertar.
 
-**Si no se usa Render** (otro servidor con Docker), la app va detrás de un proxy inverso que recibe el 443 y pasa el tráfico a `localhost:5000`, reenviando `Host`, `Upgrade` y `Connection` (#38). Con Caddy basta con:
+**Si no se usa Render** (otro servidor con Docker), la app va detrás de un proxy inverso que recibe el 443 y pasa el tráfico a `localhost:5000`, reenviando `Host`, `X-Forwarded-Proto`, `Upgrade` y `Connection` (#38). `SITIO_HTTPS` se deja en `1`. Con Caddy basta con lo siguiente, porque Caddy ya manda esas cabeceras y redirige `http://` a `https://`:
 
 ```
 <dominio> {
@@ -251,20 +258,30 @@ Se llena al hacer el primer despliegue (#129).
 
 | Dato | Valor |
 |---|---|
-| Dirección del sitio | (pendiente) |
-| Fecha | (pendiente) |
-| Quién lo hizo | (pendiente) |
-| Forma usada (8.1) | (pendiente) |
-| Prueba de humo | (pendiente: pega aquí la salida de `prueba_humo.py`) |
+| Dirección del sitio | https://agora-rgtd.onrender.com |
+| Fecha | 2026-12-10 |
+| Quién lo hizo | mihzuk |
+| Forma usada (8.1) | Forma 2 (desde el repositorio público), creada con la API de Render con los mismos valores de `render.yaml`: Docker, plan Free, región Oregon, Health Check `/salud`, Auto-Deploy apagado. La primera construcción tardó menos de un minuto. |
+| Administrador | `admin@agora.edu`. La contraseña está solo en las variables del servicio en Render. |
+| Prueba de humo | `python scripts/prueba_humo.py https://agora-rgtd.onrender.com` → `Prueba de humo: 3/3 correctas` |
 
 **Comprobaciones de #129:**
 
-- [ ] `https://<dirección>/salud` responde 200 y `/login` carga.
-- [ ] El administrador de `ADMIN_CORREO` entra como administrador, y en Administración → Usuarios no hay cuentas de demostración.
+- [x] `https://<dirección>/salud` responde 200 (`{"estado":"ok"}`) y `/login` carga.
+- [x] El administrador de `ADMIN_CORREO` entra como administrador, y en Administración → Usuarios solo aparece `admin@agora.edu`: no hay cuentas de demostración.
 - [ ] Publicar con imagen, comentar y enviar un mensaje a otra cuenta funciona. La imagen se sigue viendo al recargar (hasta el siguiente reinicio, por el plan gratis).
+
+**Comprobaciones de #128 (HTTPS):**
+
+- [ ] `https://<dirección>/login` muestra el candado y carga.
+- [ ] `http://<dirección>/` lleva a `https://<dirección>/`. Se puede ver con `curl -sI http://<dirección>/`: responde con una redirección y `Location: https://...`.
+- [ ] Con dos cuentas en dos navegadores, un mensaje llega sin recargar la página (el WebSocket pasa por el proxy).
+- [ ] En las herramientas del navegador (Application → Cookies), la cookie `session` tiene marcada la columna Secure.
 
 **Problemas encontrados y su solución:**
 
 | Problema | Solución |
 |---|---|
-| (se agregan al desplegar) | |
+| La API de Render no muestra el Deploy Hook. | Se copia a mano en el panel: servicio `agora` → **Settings → Deploy Hook**, y se guarda como secreto `RENDER_DEPLOY_HOOK` en GitHub (#131). |
+| La cookie de sesión sale sin `Secure` (`Set-Cookie: session=…; HttpOnly; Path=/`). | La resuelve #128 (PR #209): con `SITIO_HTTPS=1`, que ya está definido en el servicio, sale `Secure; HttpOnly; SameSite=Lax` y con HSTS. Hay que volver a desplegar cuando se fusione. |
+| Plan gratis: la base y las imágenes se borran en cada despliegue o reinicio, y el servicio se duerme sin visitas. | Es lo esperado (sección 8). Antes de la exposición, abrir el sitio un minuto antes y no desplegar durante la presentación. |

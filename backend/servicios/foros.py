@@ -255,7 +255,17 @@ def obtener_autoria_pregunta(conn, pregunta_id):
 
 
 def aceptar_respuesta(conn, pregunta_id, respuesta_id):
-    """Marca una respuesta como la aceptada de su pregunta."""
+    """Marca una respuesta como la aceptada de su pregunta.
+
+    Lanza LookupError si la respuesta no es de esa pregunta; en ese caso no cambia
+    nada (antes se perdía la respuesta aceptada que ya tenía la pregunta).
+    """
+    de_la_pregunta = conn.execute(
+        "SELECT 1 FROM respuestas_foro WHERE id = ? AND pregunta_id = ?",
+        (respuesta_id, pregunta_id),
+    ).fetchone()
+    if de_la_pregunta is None:
+        raise LookupError('Esa respuesta no pertenece a la pregunta.')
     conn.execute("UPDATE respuestas_foro SET aceptada = 0 WHERE pregunta_id = ?", (pregunta_id,))
     conn.execute(
         "UPDATE respuestas_foro SET aceptada = 1 WHERE id = ? AND pregunta_id = ?",
@@ -265,7 +275,12 @@ def aceptar_respuesta(conn, pregunta_id, respuesta_id):
 
 
 def votar_respuesta(conn, respuesta_id, usuario_id, valor):
-    """Aplica el voto: el mismo voto lo quita y el opuesto lo cambia. Devuelve (total, mi_voto)."""
+    """Aplica el voto: el mismo voto lo quita y el opuesto lo cambia. Devuelve (total, mi_voto).
+
+    Lanza LookupError si la respuesta no existe; en ese caso no se guarda nada.
+    """
+    if conn.execute("SELECT 1 FROM respuestas_foro WHERE id = ?", (respuesta_id,)).fetchone() is None:
+        raise LookupError('Respuesta no encontrada.')
     existente = conn.execute(
         "SELECT valor FROM votos_respuesta WHERE respuesta_id = ? AND usuario_id = ?",
         (respuesta_id, usuario_id),

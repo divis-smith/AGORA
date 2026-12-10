@@ -243,6 +243,7 @@ erDiagram
 ```
 
 ## Cosas que tener en cuenta
+- Hay 10 índices (`esquema.sql`, sección ÍNDICES, Issue #105): publicaciones por `(estado, creado_en)` y por `autor_id`, comentarios y reacciones por `publicacion_id`, notificaciones por `(usuario_id, leida)`, mensajes por `(conversacion_id, creado_en)`, preguntas de foro por `foro_id`, respuestas por `pregunta_id`, reportes por `estado` y eventos por `fecha`. No cambian las tablas ni el diagrama. Una base ya creada los recibe con `python scripts/migrar_db.py` (migración `002_indices.sql`); si agregas uno, hazlo en `esquema.sql` y en una migración nueva.
 - Al eliminar un foro, `eliminar_foro` borra también sus filas de `suscripciones_foro` (#97), porque el ON DELETE CASCADE no se aplica.
 - `preferencias_notificacion` solo tiene filas de quien guardó sus preferencias en Ajustes; si no hay fila para un tipo, el usuario recibe esa notificación (#94).
 - `publicaciones.hashtags` guarda en JSON los hashtags que se escriben como #tema en el contenido, por ejemplo `["#cálculo","#python"]`, o NULL si no hay (#90). `publicaciones.visibilidad` existe pero el código todavía no la usa (RF-10).

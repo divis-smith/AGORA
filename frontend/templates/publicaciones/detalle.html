@@ -202,7 +202,7 @@
     <p class="modal-eliminar-texto">
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
-    <form id="form-reportar" data-reportar-publicacion="{{ post.id }}">
+    <form id="form-reportar" data-reportar-publicacion="{{ post.id }}" data-sin-bloqueo>
       <div class="reporte-motivos">
         {% for valor, etiqueta in [
           ('spam', 'Spam'),
@@ -234,7 +234,7 @@
     <p class="modal-eliminar-texto">
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
-    <form id="form-reportar-comentario" data-reportar-comentario="">
+    <form id="form-reportar-comentario" data-reportar-comentario="" data-sin-bloqueo>
       <div class="reporte-motivos">
         {% for valor, etiqueta in [
           ('spam', 'Spam'),
