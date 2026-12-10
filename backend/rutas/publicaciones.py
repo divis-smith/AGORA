@@ -141,12 +141,30 @@ def crear_blueprint(get_db, socketio):
     def reaccionar(post_id):
         conn = get_db()
         try:
-            activa, total = servicio.alternar_reaccion(conn, post_id, session['user_id'])
-            return jsonify({'ok': True, 'activa': activa, 'total': total})
-        except Exception as e:
-            return jsonify({'ok': False, 'error': str(e)}), 500
+            url = url_for('publicaciones.post_detalle', post_id=post_id)
+            activa, total, notificacion = servicio.alternar_reaccion(
+                conn, post_id, session['user_id'], url)
+        except LookupError as e:
+            return jsonify({'ok': False, 'error': str(e)}), 404
+        except Exception:
+            current_app.logger.exception('No se pudo registrar la reacción')
+            return jsonify({'ok': False, 'error': 'No se pudo registrar la reacción. Inténtalo de nuevo.'}), 500
         finally:
             conn.close()
+
+        # Aviso en vivo al dueño (Issue #98), igual que con los comentarios: la
+        # reacción ya quedó guardada aunque falle el aviso.
+        if notificacion:
+            try:
+                socketio.emit('notificacion', {
+                    'mensaje': notificacion['mensaje'],
+                    'tipo': notificacion['tipo'],
+                    'url': notificacion['url'],
+                }, room=f"user_{notificacion['usuario_id']}")
+            except Exception:
+                current_app.logger.exception('No se pudo enviar el aviso en vivo de la reacción')
+
+        return jsonify({'ok': True, 'activa': activa, 'total': total})
 
     # Lista de mis publicaciones guardadas (Issue #93).
     @blueprint.route('/guardados')
