@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}{{ post.titulo }}{% endblock %}
+{% block title %}{{ post.titulo }} · Feed{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/detalle.css') }}"/>
@@ -105,7 +105,7 @@
     <div class="sep"></div>
 
     <!-- ══ COMENTARIOS ══ -->
-    <div class="comentarios-titulo">
+    <div class="comentarios-titulo" id="comentarios">
       Comentarios ({{ comentarios | length }})
     </div>
 

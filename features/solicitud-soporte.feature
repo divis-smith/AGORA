@@ -8,7 +8,7 @@ Característica: Solicitud de soporte
 
   Escenario: Enviar una solicitud
     Dado que estoy en Ayuda
-    Cuando escribo un asunto y un mensaje y pulso "Enviar"
+    Cuando escribo un asunto y un mensaje y pulso "Enviar solicitud"
     Entonces veo el mensaje "Solicitud enviada. El equipo la revisará."
     Y la solicitud queda registrada con estado "pendiente"
 

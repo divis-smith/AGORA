@@ -24,10 +24,10 @@ CORREO_NUEVO = 'nueva.persona@correounivalle.edu'
 PASSWORD = 'clave-de-prueba'
 
 CUENTA_CREADA = '¡Cuenta creada! Ya puedes entrar.'
-CORREO_REPETIDO = 'Ese correo ya está registrado.'
+CORREO_REPETIDO = 'Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.'
 PASSWORD_CORTA = 'La contraseña debe tener al menos 6 caracteres.'
 PASSWORD_DISTINTA = 'Las contraseñas no coinciden.'
-CREDENCIALES = 'Correo o contraseña incorrectos.'
+CREDENCIALES = 'El correo o la contraseña no son correctos. Revísalos e intenta de nuevo.'
 SUSPENDIDA = 'Tu cuenta está suspendida. Contacta a un administrador.'
 
 

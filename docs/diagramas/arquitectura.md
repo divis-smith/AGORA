@@ -2,6 +2,17 @@
 
 Es una aplicación web en Python con Flask, sin base de datos externa (SQLite en `data/agora.db`), con mensajería en tiempo real por Socket.IO. El navegador recibe páginas HTML generadas con Jinja2 y archivos estáticos (CSS y JS) organizados por módulo.
 
+## Por qué Flask y no FastAPI
+
+Propuesta del equipo de desarrollo, el 2026-12-09 (#159): **Ágora sigue en Flask 3.1 con Flask-SocketIO**. No se migra a FastAPI.
+
+> **Pendiente:** la confirmación del profe por escrito. El punto 29 de la checklist del curso se evalúa contra FastAPI. Cuando el profe responda, se anota aquí y en #159 quién lo confirmó, cuándo y por qué.
+
+- **Encaja con lo que es Ágora.** Las páginas se generan en el servidor con Jinja2 (casi 40 plantillas). Flask trae las piezas que usa la app: sesión firmada, `flash`, `url_for` y Blueprints. Flask-SocketIO da el chat y las notificaciones en tiempo real sobre la misma sesión. FastAPI rinde mejor en APIs JSON asíncronas, y Ágora casi no tiene: sus pocas respuestas JSON son para `fetch` desde sus propias páginas.
+- **Cumple los requerimientos.** RNF-05 pide agregar módulos sin tocar el núcleo, y eso lo dan los Blueprints (un módulo por carpeta en `rutas/`, `servicios/` y `nucleo/`). Ningún requerimiento pide un framework en particular.
+- **Migrar costaría todo lo hecho.** Habría que reescribir unas 70 rutas y eventos de Socket.IO, la sesión, la protección CSRF (#38), la validación de la configuración (#39), el servidor de producción (#115) y más de 500 pruebas que usan el `test_client` de Flask. También chocaría con todos los PR abiertos. En el último sprint, ese riesgo no deja ninguna mejora visible para el usuario.
+- **La arquitectura no depende del framework.** Las consultas y reglas están en `servicios/` y no importan Flask. Si algún día hiciera falta una API pública, se podría exponer esa capa sin reescribirla.
+
 ```mermaid
 flowchart TB
     B[Navegador: móvil o escritorio]
@@ -9,7 +20,7 @@ flowchart TB
     subgraph FRONT[frontend/]
         direction LR
         TPL[templates/<br/>una carpeta por módulo<br/>+ compartidos/base.html]
-        STA[static/<br/>css y js por módulo<br/>+ css/compartidos/base.css<br/>incluye estilos globales y menú lateral<br/>+ uploads/ de imágenes]
+        STA[static/<br/>css y js por módulo<br/>+ css/compartidos/base.css<br/>menú lateral y cajón móvil<br/>+ uploads/ de imágenes]
     end
 
     subgraph BACK[backend/ · Flask]
@@ -21,13 +32,13 @@ flowchart TB
             R2[publicaciones · portafolio]
             R3[foros · eventos]
             R4[social · mensajes]
-            R5[moderacion · decoradores]
+            R5[moderacion · salud · decoradores]
         end
         subgraph SER[servicios/ · consultas y reglas]
             direction LR
             S1[cuentas · publicaciones]
             S2[portafolio · foros · eventos]
-            S3[social · mensajes · moderacion]
+            S3[social · mensajes · moderacion · salud]
         end
         subgraph NUC[nucleo/ · utilidades compartidas]
             direction LR
@@ -53,8 +64,10 @@ flowchart TB
 ## Cosas que tener en cuenta
 - Cada módulo funcional tiene un Blueprint en `backend/rutas/`, un servicio en `backend/servicios/` (con las consultas SQL) y su carpeta en `frontend/templates/` y `frontend/static/`. Así se agrega un módulo sin tocar el núcleo (RNF-05).
 - El menú lateral se define una sola vez en `frontend/static/css/compartidos/base.css`; las hojas de cada página solo contienen sus propios estilos y reglas de distribución.
+- En pantallas de hasta 640 px, el menú compartido se abre como cajón superpuesto; en escritorio conserva su posición lateral fija.
 - Protección CSRF (`nucleo/csrf.py`): cada sesión tiene un token. Los formularios POST lo mandan en un campo oculto y los `fetch` en la cabecera `X-CSRFToken` (`static/js/compartidos/csrf.js`); antes de cada petición que cambia datos se compara con el de la sesión. Socket.IO solo acepta conexiones del mismo sitio. Cerrar sesión (`/logout`) también es POST con token.
-- La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`); la aplicación no lee el archivo `.env` por sí sola. Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.
+- La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`, `LOG_LEVEL`); si existe un `.env` en la raíz, `nucleo/configuracion.py` lo carga sin pisar las variables ya definidas (#117). Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.
 - Las imágenes subidas se validan, se vuelven a codificar con Pillow y se guardan en `frontend/static/uploads/` (que Git ignora).
 - Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). `before_request` expulsa las sesiones de cuentas suspendidas.
 - Los tests (`tests/`) y el workflow de CI (`.github/workflows/tests.yml`) corren con `unittest`.
+- `nucleo/registro.py` agrega a `app.logger` el archivo `logs/agora.log`, que rota cada 1 MB y guarda 5 anteriores; los errores no manejados quedan con fecha, hora y traza (#118).

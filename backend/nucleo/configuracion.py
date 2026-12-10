@@ -6,6 +6,7 @@ from pathlib import Path
 
 RAIZ_PROYECTO = Path(__file__).resolve().parents[2]
 RUTA_BASE_DATOS = RAIZ_PROYECTO / 'data' / 'agora.db'
+RUTA_ENV = RAIZ_PROYECTO / '.env'
 
 ENTORNOS = {'desarrollo', 'produccion'}
 CLAVE_DESARROLLO = 'dev-only-change-me'
@@ -13,10 +14,55 @@ CLAVE_DESARROLLO = 'dev-only-change-me'
 CLAVES_INSEGURAS = {CLAVE_DESARROLLO, 'replace-with-a-random-value'}
 LARGO_MINIMO_CLAVE = 32
 VALORES_ACTIVOS = {'1', 'true', 'yes'}
+NIVELES_REGISTRO = {'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'}
 
 
 class ConfiguracionInvalida(RuntimeError):
     """La configuración no permite arrancar la aplicación de forma segura."""
+
+
+def leer_archivo_env(ruta):
+    """Lee un archivo .env y devuelve sus variables como diccionario (Issue #117).
+
+    Formato: una VARIABLE=valor por línea. Ignora líneas vacías, comentarios (#)
+    y el prefijo "export ". Quita las comillas que rodean el valor. Sin comillas,
+    un " #" empieza un comentario al final de la línea.
+    """
+    variables = {}
+    for linea in Path(ruta).read_text(encoding='utf-8-sig').splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith('#'):
+            continue
+        if linea.startswith('export '):
+            linea = linea[len('export '):].lstrip()
+        nombre, separador, valor = linea.partition('=')
+        nombre, valor = nombre.strip(), valor.strip()
+        if not separador or not nombre:
+            continue
+        if len(valor) >= 2 and valor[0] == valor[-1] and valor[0] in ('"', "'"):
+            valor = valor[1:-1]
+        else:
+            valor = valor.split(' #', 1)[0].rstrip()
+        variables[nombre] = valor
+    return variables
+
+
+def cargar_archivo_env(ruta=None, entorno=None):
+    """Copia al entorno las variables del .env que no estén ya definidas.
+
+    La variable del sistema siempre gana. Si el archivo no existe, no hace nada.
+    Devuelve los nombres que se cargaron.
+    """
+    ruta = RUTA_ENV if ruta is None else ruta
+    entorno = os.environ if entorno is None else entorno
+    if not Path(ruta).is_file():
+        return []
+    cargadas = []
+    for nombre, valor in leer_archivo_env(ruta).items():
+        if nombre not in entorno:
+            entorno[nombre] = valor
+            cargadas.append(nombre)
+    return cargadas
 
 
 def _validar_clave_produccion(clave):
@@ -43,7 +89,12 @@ def obtener_configuracion(entorno=None) -> dict[str, object]:
     un valor de ejemplo, y FLASK_DEBUG no puede estar activo (Issue #39).
     En desarrollo se mantiene la clave
     por defecto para que el proyecto arranque sin configurar nada.
+
+    Sin argumentos lee el entorno real, después de cargar el archivo .env de
+    la raíz si existe (Issue #117).
     """
+    if entorno is None:
+        cargar_archivo_env()
     variables = os.environ if entorno is None else entorno
 
     modo = variables.get('AGORA_ENTORNO', 'desarrollo').strip().lower()
@@ -65,9 +116,16 @@ def obtener_configuracion(entorno=None) -> dict[str, object]:
     else:
         clave = clave or CLAVE_DESARROLLO
 
+    nivel_registro = variables.get('LOG_LEVEL', 'INFO').strip().upper()
+    if nivel_registro not in NIVELES_REGISTRO:
+        raise ConfiguracionInvalida(
+            f'LOG_LEVEL debe ser uno de {", ".join(sorted(NIVELES_REGISTRO))}, no "{nivel_registro}".'
+        )
+
     return {
         'ENTORNO': modo,
         'SECRET_KEY': clave,
         'DATABASE_PATH': variables.get('DATABASE_PATH', str(RUTA_BASE_DATOS)),
         'FLASK_DEBUG': depuracion,
+        'LOG_LEVEL': nivel_registro,
     }

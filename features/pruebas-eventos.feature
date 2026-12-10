@@ -16,7 +16,7 @@ Característica: Pruebas de eventos
   Escenario: Cupo lleno
     Dado que un evento tiene todos sus cupos ocupados
     Cuando otra persona intenta inscribirse
-    Entonces la prueba comprueba que recibe "Sin cupos disponibles" y no queda inscrita
+    Entonces la prueba comprueba que recibe "Ya no quedan cupos en este evento." y no queda inscrita
 
   Escenario: Evento sin límite de cupos
     Dado que un evento no tiene límite de cupos

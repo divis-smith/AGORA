@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}{{ usuario.nombre }}{% endblock %}
+{% block title %}Perfil de {{ usuario.nombre }} · {{ 'Perfil' if es_propio else 'Explorar' }}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/social/perfil_usuario.css') }}"/>
@@ -62,7 +62,7 @@
       <div class="perfil-stats">
         <div class="stat-item">
           <span class="stat-num">{{ stats.total_posts }}</span>
-          <span class="stat-label">Posts</span>
+          <span class="stat-label">Publicaciones</span>
         </div>
         <a class="stat-item" href="{{ url_for('social.ver_seguidores', usuario_id=usuario.id) }}">
           <span class="stat-num" id="contador-seguidores">{{ stats.total_seguidores }}</span>

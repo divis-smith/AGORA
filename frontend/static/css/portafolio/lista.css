@@ -224,7 +224,6 @@
 }
 
 @media (max-width: 640px) {
-  .sidebar        { display: none; }
   .port-main      { padding: 18px 16px 40px; }
   .proyectos-grid { grid-template-columns: 1fr; }
 }

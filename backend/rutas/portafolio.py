@@ -31,7 +31,7 @@ def crear_blueprint(get_db):
         finally:
             conn.close()
         if proyecto is None:
-            flash('Proyecto no encontrado.', 'error')
+            flash(servicio.PROYECTO_NO_ENCONTRADO, 'error')
             return redirect(url_for('portafolio.portafolio'))
         return render_template('portafolio/ver_proyecto.html', proyecto=proyecto,
                                comentarios=comentarios, ya_aplaudi=bool(proyecto['ya_aplaudi']))
@@ -52,7 +52,7 @@ def crear_blueprint(get_db):
         try:
             servicio.comentar(conn, proy_id, session['user_id'], contenido)
         except ValueError:
-            flash('Proyecto no encontrado.', 'error')
+            flash(servicio.PROYECTO_NO_ENCONTRADO, 'error')
             return redirect(url_for('portafolio.portafolio'))
         finally:
             conn.close()

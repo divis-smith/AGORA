@@ -7,6 +7,8 @@ CATEGORIAS = ('general', 'academico', 'foro', 'meme', 'portafolio')
 FILTROS_FEED = ('academico', 'meme', 'foro', 'portafolio', 'general')
 POR_PAGINA = 20
 
+PUBLICACION_NO_ENCONTRADA = 'No encontramos esa publicación. Puede que la hayan eliminado.'
+
 _CONSULTA_FEED = """
     SELECT
         p.id,
@@ -130,7 +132,7 @@ def alternar_guardado(conn, post_id, usuario_id):
         conn.commit()
         return False
     if not esta_publicada(conn, post_id):
-        raise LookupError('La publicación no existe.')
+        raise LookupError(PUBLICACION_NO_ENCONTRADA)
     conn.execute(
         "INSERT INTO guardados (usuario_id, publicacion_id) VALUES (?, ?)",
         (usuario_id, post_id),
@@ -176,7 +178,7 @@ def comentar(conn, post_id, autor_id, contenido, url):
         "SELECT autor_id FROM publicaciones WHERE id = ?", (post_id,)
     ).fetchone()
     if publicacion is None:
-        raise ValueError('La publicación no existe.')
+        raise ValueError(PUBLICACION_NO_ENCONTRADA)
 
     conn.execute(
         "INSERT INTO comentarios (publicacion_id, autor_id, contenido) VALUES (?, ?, ?)",
@@ -205,8 +207,22 @@ def comentar(conn, post_id, autor_id, contenido, url):
     return notificacion
 
 
-def alternar_reaccion(conn, post_id, usuario_id):
-    """Pone o quita la reacción del usuario. Devuelve (activa, total)."""
+def alternar_reaccion(conn, post_id, usuario_id, url=None):
+    """Pone o quita la reacción del usuario. Devuelve (activa, total, notificacion).
+
+    Al poner la reacción se notifica al dueño de la publicación (Issue #98),
+    salvo que reaccione a su propia publicación o haya desactivado "Reacciones"
+    en Ajustes (#94). Quitar la reacción no notifica. `notificacion` son los
+    datos de la notificación creada (usuario_id, tipo, mensaje, url) o None.
+    Lanza LookupError si la publicación no existe.
+    """
+    publicacion = conn.execute(
+        "SELECT autor_id FROM publicaciones WHERE id = ?", (post_id,)
+    ).fetchone()
+    if publicacion is None:
+        raise LookupError('La publicación no existe.')
+
+    notificacion = None
     if ya_reacciono(conn, post_id, usuario_id):
         conn.execute(
             "DELETE FROM reacciones_publicacion WHERE publicacion_id = ? AND usuario_id = ?",
@@ -219,12 +235,28 @@ def alternar_reaccion(conn, post_id, usuario_id):
             (post_id, usuario_id),
         )
         activa = True
+        dueno_id = publicacion['autor_id']
+        if dueno_id != usuario_id and preferencias.quiere_recibir(conn, dueno_id, 'reaccion'):
+            nombre = conn.execute(
+                "SELECT nombre FROM usuarios WHERE id = ?", (usuario_id,)
+            ).fetchone()['nombre']
+            notificacion = {
+                'usuario_id': dueno_id,
+                'tipo': 'reaccion',
+                'mensaje': f"{nombre} reaccionó a tu publicación.",
+                'url': url,
+            }
+            conn.execute(
+                "INSERT INTO notificaciones (usuario_id, tipo, mensaje, url) VALUES (?, ?, ?, ?)",
+                (notificacion['usuario_id'], notificacion['tipo'],
+                 notificacion['mensaje'], notificacion['url']),
+            )
     conn.commit()
     total = conn.execute(
         "SELECT COUNT(*) AS total FROM reacciones_publicacion WHERE publicacion_id = ?",
         (post_id,),
     ).fetchone()['total']
-    return activa, total
+    return activa, total, notificacion
 
 
 def obtener_propia(conn, post_id, autor_id):

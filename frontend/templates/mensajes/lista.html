@@ -50,7 +50,7 @@
             <form method="POST"
                   action="{{ url_for('mensajes.archivar_conversacion', conv_id=c.id) }}" data-archivar-conversacion>
               {{ csrf_campo() }}
-              <button class="conv-archivar" type="submit">✕</button>
+              <button class="conv-archivar" type="submit">Archivar</button>
             </form>
 
           </a>
@@ -62,6 +62,7 @@
         <span>💬</span>
         <p>Aún no tienes conversaciones.<br>
            Visita el perfil de alguien y escríbele desde ahí.</p>
+        <a class="btn-secondary vacio-accion" href="{{ url_for('social.explorar', tipo='personas') }}">Buscar personas</a>
       </div>
     {% endif %}
 

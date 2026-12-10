@@ -21,7 +21,7 @@ from backend import aplicacion as agora  # noqa: E402
 from backend.nucleo.utilidades import procesar_evento  # noqa: E402
 
 PASSWORD = 'clave-de-prueba'
-SIN_CUPOS = 'Sin cupos disponibles'
+SIN_CUPOS = 'Ya no quedan cupos en este evento.'
 
 # id de cada cuenta de prueba, en el orden en que se crean.
 ANA, BETO, CAMI, MODERADOR, ADMIN = 1, 2, 3, 4, 5
@@ -142,7 +142,7 @@ class EditarEventoTest(EventosBase):
     def test_el_creador_edita_su_evento(self):
         evento_id = self.crear_evento()
         html = self.editar(self.cliente(ANA), evento_id).get_data(as_text=True)
-        self.assertIn('Evento actualizado correctamente.', html)
+        self.assertIn('Evento actualizado.', html)
         evento = self.evento(evento_id)
         self.assertEqual((evento['titulo'], evento['categoria'], evento['fecha'], evento['cupos']),
                          ('Charla nueva', 'cultural', '2099-07-01', 20))
@@ -164,7 +164,7 @@ class EditarEventoTest(EventosBase):
 
     def test_editar_un_evento_que_no_existe(self):
         html = self.editar(self.cliente(ANA), 999).get_data(as_text=True)
-        self.assertIn('Evento no encontrado.', html)
+        self.assertIn('No encontramos ese evento. Puede que lo hayan eliminado.', html)
 
     def test_editar_sin_titulo_no_cambia_nada(self):
         evento_id = self.crear_evento()
@@ -200,7 +200,7 @@ class EliminarEventoTest(EventosBase):
 
     def test_eliminar_un_evento_que_no_existe(self):
         html = self.eliminar(self.cliente(ANA), 999).get_data(as_text=True)
-        self.assertIn('Evento no encontrado.', html)
+        self.assertIn('No encontramos ese evento. Puede que lo hayan eliminado.', html)
 
     def test_eliminar_solo_acepta_post(self):
         evento_id = self.crear_evento()
@@ -265,7 +265,7 @@ class InscripcionTest(EventosBase):
     def test_inscribirse_a_un_evento_que_no_existe(self):
         respuesta = self.inscribir(self.cliente(BETO), 999)
         self.assertEqual(respuesta.status_code, 404)
-        self.assertEqual(respuesta.get_json(), {'ok': False, 'error': 'Evento no encontrado'})
+        self.assertEqual(respuesta.get_json(), {'ok': False, 'error': 'No encontramos ese evento. Puede que lo hayan eliminado.'})
 
     def test_sin_sesion_no_se_puede_inscribir(self):
         evento_id = self.crear_evento()

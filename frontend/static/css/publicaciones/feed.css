@@ -197,7 +197,6 @@
   .posts-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .sidebar { display: none; }
   .feed-main { padding: 14px 16px 30px; }
 }
 

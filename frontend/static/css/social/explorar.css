@@ -288,7 +288,6 @@
 
 /* ── RESPONSIVE ────────────────────────────────────── */
 @media (max-width: 640px) {
-  .sidebar         { display: none; }
   .explorar-main   { padding: 18px 16px 40px; }
   .personas-grid   { grid-template-columns: 1fr 1fr; }
 }

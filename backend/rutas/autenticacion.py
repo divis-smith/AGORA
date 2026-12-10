@@ -43,7 +43,7 @@ def crear_blueprint(get_db):
                 session['universidad'] = usuario['universidad']
                 session['rol'] = usuario['rol']
                 return redirect(url_for('publicaciones.feed'))
-            flash('Correo o contraseña incorrectos.', 'error')
+            flash('El correo o la contraseña no son correctos. Revísalos e intenta de nuevo.', 'error')
 
         return render_template('autenticacion/login.html')
 
@@ -79,7 +79,7 @@ def crear_blueprint(get_db):
                 flash('¡Cuenta creada! Ya puedes entrar.', 'success')
                 return redirect(url_for('autenticacion.login'))
             except sqlite3.IntegrityError:
-                flash('Ese correo ya está registrado.', 'error')
+                flash('Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.', 'error')
                 return render_template('autenticacion/registro.html')
             except Exception as error:
                 flash(f'Error inesperado: {error}', 'error')

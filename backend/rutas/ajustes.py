@@ -74,7 +74,7 @@ def crear_blueprint(get_db):
         session['nombre'] = nombre
         session['carrera'] = carrera
         session['universidad'] = universidad
-        flash('Perfil actualizado correctamente.', 'success')
+        flash('Perfil actualizado.', 'success')
         return redirect(url_for('ajustes.ajustes'))
 
     @blueprint.route('/ajustes/correo', methods=['POST'])
@@ -89,15 +89,15 @@ def crear_blueprint(get_db):
         usuario = servicio.obtener_por_id(conn, session['user_id'])
         if not servicio.verificar_password(usuario, password_conf):
             conn.close()
-            flash('Contraseña incorrecta.', 'error')
+            flash('La contraseña no es correcta. Escribe la que usas para iniciar sesión.', 'error')
             return redirect(url_for('ajustes.ajustes'))
         if servicio.correo_en_uso(conn, nuevo_correo, session['user_id']):
             conn.close()
-            flash('Ese correo ya está en uso.', 'error')
+            flash('Ese correo ya lo usa otra cuenta. Escribe uno distinto.', 'error')
             return redirect(url_for('ajustes.ajustes'))
         servicio.actualizar_correo(conn, session['user_id'], nuevo_correo)
         conn.close()
-        flash('Correo actualizado correctamente.', 'success')
+        flash('Correo actualizado.', 'success')
         return redirect(url_for('ajustes.ajustes'))
 
     @blueprint.route('/ajustes/password', methods=['POST'])
@@ -112,14 +112,14 @@ def crear_blueprint(get_db):
         if password_nueva != password_conf:
             flash('Las contraseñas no coinciden.', 'error')
             return redirect(url_for('ajustes.ajustes'))
-        if len(password_nueva) < 6:
-            flash('Mínimo 6 caracteres.', 'error')
+        if len(password_nueva) < servicio.MIN_PASSWORD:
+            flash(f'La contraseña nueva debe tener al menos {servicio.MIN_PASSWORD} caracteres.', 'error')
             return redirect(url_for('ajustes.ajustes'))
         conn = get_db()
         usuario = servicio.obtener_por_id(conn, session['user_id'])
         if not servicio.verificar_password(usuario, password_actual):
             conn.close()
-            flash('Contraseña actual incorrecta.', 'error')
+            flash('La contraseña actual no es correcta.', 'error')
             return redirect(url_for('ajustes.ajustes'))
         servicio.actualizar_password(conn, session['user_id'], password_nueva)
         conn.close()

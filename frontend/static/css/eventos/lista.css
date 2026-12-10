@@ -218,7 +218,6 @@
 }
 
 @media (max-width: 640px) {
-  .sidebar       { display: none; }
   .eventos-main  { padding: 18px 16px 40px; }
   .evento-card   { flex-direction: column; gap: 12px; }
   .evento-fecha-bloque { border-right: none; border-bottom: 1px solid var(--borde); padding: 0 0 12px; width: auto; display: flex; gap: 8px; align-items: baseline; }

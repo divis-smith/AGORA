@@ -208,7 +208,7 @@ CREATE TABLE IF NOT EXISTS notificaciones (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     usuario_id   INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
     tipo         TEXT    NOT NULL,
-                         -- 'like' | 'comentario' | 'seguidor' | 'mencion'
+                         -- 'reaccion' | 'comentario' | 'seguidor' | 'mencion'
                          -- 'foro' | 'proyecto' | 'evento' | 'reporte'
     mensaje      TEXT    NOT NULL,
     leida        INTEGER NOT NULL DEFAULT 0,
@@ -246,7 +246,7 @@ CREATE TABLE IF NOT EXISTS guardados (
 -- Si no hay fila, el usuario recibe ese tipo de notificación.
 CREATE TABLE IF NOT EXISTS preferencias_notificacion (
     usuario_id  INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
-    tipo        TEXT    NOT NULL,   -- 'seguidor' | 'comentario' | 'respuesta_foro'
+    tipo        TEXT    NOT NULL,   -- 'seguidor' | 'comentario' | 'reaccion' | 'respuesta_foro'
     activa      INTEGER NOT NULL DEFAULT 1,
     PRIMARY KEY (usuario_id, tipo)
 );

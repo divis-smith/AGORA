@@ -1,6 +1,26 @@
-<aside class="sidebar">
+<button
+  type="button"
+  class="mobile-menu-toggle"
+  id="mobile-menu-toggle"
+  aria-controls="main-sidebar"
+  aria-expanded="false"
+  aria-label="Abrir menú de navegación">
+  <span aria-hidden="true">☰</span>
+  Menú
+</button>
+<button
+  type="button"
+  class="sidebar-backdrop"
+  id="sidebar-backdrop"
+  aria-label="Cerrar menú de navegación"
+  hidden></button>
+
+<aside class="sidebar" id="main-sidebar" aria-label="Navegación principal">
   <div class="sidebar-top">
-    <div class="sidebar-logo">Ágora</div>
+    <div class="sidebar-logo">
+      Ágora
+      <button type="button" class="sidebar-close" aria-label="Cerrar menú">×</button>
+    </div>
     <nav class="sidebar-nav">
 
       <a class="nav-item {% if pagina_activa == 'feed' %}active{% endif %}"
@@ -120,6 +140,8 @@
 
   </div><!-- /sidebar-bottom -->
 </aside>
+
+<script src="{{ url_for('static', filename='js/compartidos/menu-movil.js') }}"></script>
 
 <!-- ══ SOCKET.IO — badges en tiempo real ══ -->
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>

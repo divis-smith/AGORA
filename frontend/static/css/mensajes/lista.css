@@ -75,6 +75,8 @@
 }
 .conv-archivar:hover { color:#cf6f6f; }
 .conv-item:hover .conv-archivar { display:block; }
+/* «Archivar» ocupa el lugar de la fecha al pasar el mouse, en vez de quedar encima (#152). */
+.conv-item:hover .conv-tiempo { visibility:hidden; }
 
 /* Vacío */
 .msgs-vacio {

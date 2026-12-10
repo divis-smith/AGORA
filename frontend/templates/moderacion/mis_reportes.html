@@ -34,7 +34,7 @@
               <div class="rep-desc u-nota">Resolución: {{ r.resolucion }}</div>
             {% endif %}
           </div>
-          <span class="estado-badge estado-{{ r.estado }}">{{ r.estado.replace('_',' ') }}</span>
+          <span class="estado-badge estado-{{ r.estado }}">{{ r.estado.replace('en_revision', 'en revisión').replace('_', ' ') }}</span>
         </div>
       {% endfor %}
     {% else %}

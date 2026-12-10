@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}{{ evento.titulo }}{% endblock %}
+{% block title %}{{ evento.titulo }} · Eventos{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/eventos/ver_evento.css') }}"/>
 {% endblock %}
@@ -7,6 +7,7 @@
 <div class="ve-layout">
   {% include 'compartidos/sidebar.html' %}
   <main class="ve-main">
+    <a class="back-link" href="{{ url_for('eventos.eventos') }}">← Volver a eventos</a>
 
     <div class="ve-card">
       <div class="ve-head">

@@ -16,6 +16,10 @@ CATEGORIAS_FORO = (
 MAX_NOMBRE_FORO = 80
 MAX_DESCRIPCION_FORO = 200
 
+# Mensajes que ve el usuario cuando el foro o la pregunta ya no existen (#152).
+FORO_NO_ENCONTRADO = 'No encontramos ese foro. Puede que lo hayan eliminado.'
+PREGUNTA_NO_ENCONTRADA = 'No encontramos esa pregunta. Puede que la hayan eliminado.'
+
 
 def nombre_foro_en_uso(conn, nombre):
     """Indica si ya hay un foro con ese nombre, sin distinguir mayúsculas.
@@ -39,7 +43,7 @@ def crear_foro(conn, nombre, descripcion, categoria, creado_por):
     if len(descripcion) > MAX_DESCRIPCION_FORO:
         return f'La descripción no puede tener más de {MAX_DESCRIPCION_FORO} caracteres.'
     if categoria not in dict(CATEGORIAS_FORO):
-        return 'Categoría no válida.'
+        return 'Elige una categoría de la lista.'
     if nombre_foro_en_uso(conn, nombre):
         return 'Ya existe un foro con ese nombre.'
     conn.execute(
@@ -132,7 +136,7 @@ def alternar_suscripcion(conn, foro_id, usuario_id):
     el foro no existe; en ese caso no se guarda nada.
     """
     if obtener_foro(conn, foro_id) is None:
-        raise LookupError('Foro no encontrado.')
+        raise LookupError(FORO_NO_ENCONTRADO)
     if esta_suscrito(conn, foro_id, usuario_id):
         conn.execute(
             "DELETE FROM suscripciones_foro WHERE foro_id = ? AND usuario_id = ?",
@@ -208,7 +212,7 @@ def crear_respuesta(conn, pregunta_id, autor_id, contenido, es_anonimo, url):
         "SELECT autor_id FROM preguntas_foro WHERE id = ?", (pregunta_id,)
     ).fetchone()
     if pregunta is None:
-        raise ValueError('La pregunta no existe.')
+        raise ValueError(PREGUNTA_NO_ENCONTRADA)
 
     conn.execute(
         "INSERT INTO respuestas_foro (pregunta_id, autor_id, contenido, es_anonimo) VALUES (?,?,?,?)",
