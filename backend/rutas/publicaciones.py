@@ -147,6 +147,16 @@ def crear_blueprint(get_db, socketio):
         finally:
             conn.close()
 
+    # Lista de mis publicaciones guardadas (Issue #93).
+    @blueprint.route('/guardados')
+    @login_required
+    def guardados():
+        conn = get_db()
+        publicaciones = servicio.listar_guardadas(conn, session['user_id'])
+        conn.close()
+        return render_template('publicaciones/guardados.html',
+                               publicaciones=publicaciones, pagina_activa='guardados')
+
     # Guardar o quitar de guardados (Issue #92). Mismo patrón que reaccionar.
     @blueprint.route('/guardar/<int:post_id>', methods=['POST'])
     @login_required

@@ -49,6 +49,20 @@ python scripts/crear_db.py
 
 Esto crea `data/agora.db` con las tablas de `scripts/esquema.sql` y contenido de ejemplo. Las fechas de los eventos de ejemplo se calculan desde el día en que ejecutas el comando (entre 7 y 20 días después), así que siempre aparecen como próximos. Si quieres empezar de cero, borra ese archivo y vuelve a ejecutar el comando.
 
+Para un sitio publicado no uses los datos de demostración: crea la base solo con tu cuenta de administrador (#73).
+
+```
+ADMIN_CORREO=tu@correo.edu ADMIN_PASSWORD=una-clave-larga python scripts/crear_db.py --sin-demo
+```
+
+En PowerShell define antes las variables con `$env:ADMIN_CORREO="tu@correo.edu"` y `$env:ADMIN_PASSWORD="una-clave-larga"`. La contraseña debe tener al menos 6 caracteres y el comando no reemplaza una base que ya exista.
+
+Si ya tienes una base creada con una versión anterior, no la borres para recibir las tablas nuevas: aplica las migraciones que le faltan (#126). Los datos se conservan.
+
+```
+python scripts/migrar_db.py
+```
+
 **4. Arranca la aplicación.**
 
 ```
@@ -71,7 +85,7 @@ Los datos de `scripts/datos_demo.py` son inventados y solo sirven para trabajar 
 
 ### Variables de entorno
 
-La aplicación lee estas variables del entorno. **No carga el archivo `.env` por sí sola**: `.env.example` es solo una referencia de los nombres, así que si quieres cambiarlas, defínelas en tu terminal antes de arrancar.
+La aplicación lee estas variables del entorno y, si existe, del archivo `.env` de la raíz del proyecto (#117). Para usarlo, copia `.env.example` como `.env` y cambia los valores; Git no lo sube. Si una variable está definida en la terminal y también en el `.env`, gana la de la terminal.
 
 | Variable | Para qué sirve | Valor por defecto |
 |---|---|---|
@@ -79,6 +93,7 @@ La aplicación lee estas variables del entorno. **No carga el archivo `.env` por
 | `SECRET_KEY` | Firma las sesiones. En desarrollo se usa un valor fijo; en producción es obligatoria y debe ser aleatoria. Puedes generarla con `python -c "import secrets; print(secrets.token_hex(32))"`. | `dev-only-change-me` (solo en desarrollo) |
 | `DATABASE_PATH` | Ruta del archivo SQLite. | `data/agora.db` |
 | `FLASK_DEBUG` | `1` activa el modo de depuración. Solo en desarrollo: con `AGORA_ENTORNO=produccion` la aplicación no arranca si está activo. | apagado |
+| `LOG_LEVEL` | Qué se guarda en `logs/agora.log`: `DEBUG`, `INFO`, `WARNING`, `ERROR` o `CRITICAL`. El archivo rota al pasar 1 MB y se guardan 5 anteriores (`agora.log.1` a `agora.log.5`); la carpeta `logs/` se crea sola y Git la ignora (#118). | `INFO` |
 
 ## Pruebas
 
@@ -86,7 +101,7 @@ La aplicación lee estas variables del entorno. **No carga el archivo `.env` por
 python -m unittest discover -s tests -v
 ```
 
-Son 217 pruebas. Cubren reportes, suspensión de cuentas, el panel de administración, la gestión de usuarios y roles, suspender y reactivar cuentas desde el panel, la gestión de foros, el detalle de proyectos del portafolio, los comentarios en proyectos, la agenda de los eventos, ajustes de cuenta, subida de imágenes, notificaciones por comentarios, marcar y eliminar notificaciones, que el perfil público no muestre publicaciones anónimas, abrir el chat con la propia cuenta y que la SECRET_KEY sea obligatoria en producción; todavía no hay pruebas de registro, preguntas y respuestas de los foros, el resto de los eventos, el resto de los mensajes ni búsqueda.
+Son 519 pruebas. Cubren reportes, suspensión de cuentas, el panel de administración, la gestión de usuarios y roles, suspender y reactivar cuentas desde el panel, la gestión de foros, el detalle de proyectos del portafolio, los comentarios en proyectos, la agenda de los eventos, las validaciones de fecha, hora y cupos de los eventos, ajustes de cuenta, subida de imágenes, notificaciones por comentarios, marcar y eliminar notificaciones, que el perfil público no muestre publicaciones anónimas, abrir el chat con la propia cuenta, el registro y el inicio de sesión, que la SECRET_KEY sea obligatoria en producción y que las publicaciones anónimas no revelen a su autor en ninguna pantalla; todavía no hay pruebas de preguntas y respuestas de los foros, el resto de los eventos, el resto de los mensajes ni búsqueda.
 
 ### Cobertura
 

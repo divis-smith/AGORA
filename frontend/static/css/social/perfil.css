@@ -296,7 +296,6 @@
   .perfil-aside { width: 100%; min-width: unset; position: static; }
 }
 @media (max-width: 640px) {
-  .sidebar { display: none; }
   .perfil-stats { gap: 16px; }
   .perfil-acciones { flex-wrap: wrap; }
 }
