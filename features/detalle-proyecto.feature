@@ -22,5 +22,5 @@ Característica: Detalle de un proyecto
   Escenario: Proyecto que no existe
     Dado que inicié sesión como estudiante
     Cuando abro el detalle de un proyecto que no existe
-    Entonces veo el mensaje "Proyecto no encontrado."
+    Entonces veo el mensaje "No encontramos ese proyecto. Puede que lo hayan eliminado."
     Y soy llevado al portafolio

@@ -21,4 +21,4 @@ Característica: Suscripción a un foro
   Escenario: Foro que no existe
     Dado que un foro fue eliminado
     Cuando intento suscribirme
-    Entonces veo el mensaje "Foro no encontrado."
+    Entonces veo el mensaje "No encontramos ese foro. Puede que lo hayan eliminado."

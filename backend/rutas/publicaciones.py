@@ -41,7 +41,7 @@ def crear_blueprint(get_db, socketio):
             return redirect(url_for('publicaciones.feed'))
 
         if categoria not in servicio.CATEGORIAS:
-            flash('Categoría no válida.', 'error')
+            flash('Elige una categoría de la lista.', 'error')
             return redirect(url_for('publicaciones.feed'))
 
         if len(titulo) > 120:
@@ -80,7 +80,7 @@ def crear_blueprint(get_db, socketio):
 
         if not post:
             conn.close()
-            flash('Publicación no encontrada.', 'error')
+            flash(servicio.PUBLICACION_NO_ENCONTRADA, 'error')
             return redirect(url_for('publicaciones.feed'))
 
         comentarios = servicio.listar_comentarios(conn, post_id)
@@ -111,7 +111,7 @@ def crear_blueprint(get_db, socketio):
         notificacion = None
         try:
             if not servicio.esta_publicada(conn, post_id):
-                flash('Publicación no encontrada.', 'error')
+                flash(servicio.PUBLICACION_NO_ENCONTRADA, 'error')
                 return redirect(url_for('publicaciones.feed'))
 
             url = url_for('publicaciones.post_detalle', post_id=post_id)
@@ -210,13 +210,18 @@ def crear_blueprint(get_db, socketio):
                 conn.close()
                 return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
 
-            if len(titulo) > 120 or len(contenido) > 2000:
-                flash('El contenido supera el límite de caracteres.', 'error')
+            if len(titulo) > 120:
+                flash('El título no puede superar 120 caracteres.', 'error')
+                conn.close()
+                return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
+
+            if len(contenido) > 2000:
+                flash('El contenido no puede superar 2000 caracteres.', 'error')
                 conn.close()
                 return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
 
             if categoria not in servicio.CATEGORIAS:
-                flash('Categoría no válida.', 'error')
+                flash('Elige una categoría de la lista.', 'error')
                 conn.close()
                 return redirect(url_for('publicaciones.editar_publicacion', post_id=post_id))
 

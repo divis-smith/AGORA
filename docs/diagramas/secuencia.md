@@ -23,7 +23,7 @@ sequenceDiagram
         else cuenta suspendida
             R-->>U: "Tu cuenta está suspendida. Contacta a un administrador."
         else credenciales incorrectas
-            R-->>U: "Correo o contraseña incorrectos."
+            R-->>U: "El correo o la contraseña no son correctos. Revísalos e intenta de nuevo."
         end
     end
 ```
@@ -44,7 +44,7 @@ sequenceDiagram
     R->>R: valida tipo (publicación, comentario o usuario) y datos
     R->>S: obtener_usuario_reportado(tipo, contenido_id)
     alt el contenido no existe
-        R-->>E: 404 "El contenido reportado no existe."
+        R-->>E: 404 "Ese contenido ya no existe. Puede que su autor lo haya eliminado."
     else el contenido es del propio usuario
         R-->>E: 400 "No puedes reportar tu propio contenido."
     else ya hay un reporte abierto del mismo usuario
@@ -89,7 +89,7 @@ sequenceDiagram
     R->>S: marcar_notificacion_leida(usuario_id, id) o eliminar_notificacion(usuario_id, id)
     S->>DB: UPDATE (o DELETE) ... WHERE id = ? AND usuario_id = ?
     alt no existe o es de otro usuario (0 filas)
-        R-->>E: 404 "La notificación no existe."
+        R-->>E: 404 "Esa notificación ya no existe. Recarga la página."
     else es del usuario
         R->>S: contar_notificaciones_no_leidas(usuario_id)
         S->>DB: SELECT COUNT(*) ... WHERE usuario_id = ? AND leida = 0
@@ -110,7 +110,7 @@ sequenceDiagram
     E->>R: POST /eventos/id/inscribir
     R->>S: obtener_cupos(id)
     alt el evento no existe
-        R-->>E: 404 "Evento no encontrado"
+        R-->>E: 404 "No encontramos ese evento. Puede que lo hayan eliminado."
     else existe
         R->>S: alternar_inscripcion(id, usuario, cupos)
         S->>DB: ¿ya está inscrito?
@@ -123,7 +123,7 @@ sequenceDiagram
                 S-->>R: True (quedó inscrito)
             else el cupo está lleno
                 S-->>R: None
-                R-->>E: 400 "Sin cupos disponibles"
+                R-->>E: 400 "Ya no quedan cupos en este evento."
             end
         end
         R-->>E: ok, inscrito y cupos libres

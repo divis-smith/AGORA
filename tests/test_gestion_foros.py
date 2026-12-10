@@ -159,7 +159,7 @@ class ValidacionesAlCrear(ForosBase):
     def test_una_categoria_inventada_se_rechaza(self):
         client = self.cliente(ADMIN)
         self.crear(client, 'Física II', 'inventada')
-        self.assertIn('Categoría no válida.', self.mensajes_flash(client))
+        self.assertIn('Elige una categoría de la lista.', self.mensajes_flash(client))
         self.assertEqual(self.contar("SELECT COUNT(*) FROM foros"), 2)
 
     def test_una_accion_inventada_se_rechaza(self):
@@ -191,12 +191,12 @@ class EliminarForo(ForosBase):
         estudiante = self.cliente(ESTUDIANTE)
         self.assertNotIn('Cálculo III', estudiante.get('/foros').get_data(as_text=True))
         respuesta = estudiante.get(f'/foros/{FORO_CALCULO}')
-        self.assertEqual(respuesta.status_code, 302)  # "Foro no encontrado."
+        self.assertEqual(respuesta.status_code, 302)  # "No encontramos ese foro. Puede que lo hayan eliminado."
 
     def test_un_foro_que_no_existe_da_mensaje(self):
         client = self.cliente(ADMIN)
         self.eliminar(client, 999)
-        self.assertIn('El foro no existe.', self.mensajes_flash(client))
+        self.assertIn('No encontramos ese foro. Puede que lo hayan eliminado.', self.mensajes_flash(client))
         self.assertEqual(self.contar("SELECT COUNT(*) FROM foros"), 2)
 
 

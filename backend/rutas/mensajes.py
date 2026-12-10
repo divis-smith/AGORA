@@ -38,7 +38,7 @@ def crear_blueprint(get_db, socketio):
         otro = servicio.obtener_destinatario(conn, otro_id)
         if not otro:
             conn.close()
-            flash('Usuario no encontrado.', 'error')
+            flash('No encontramos a esa persona.', 'error')
             return redirect(url_for('mensajes.mensajes'))
 
         me = session['user_id']

@@ -32,7 +32,7 @@ def crear_blueprint(get_db, socketio):
         foro = servicio.obtener_foro(conn, foro_id)
         if not foro:
             conn.close()
-            flash('Foro no encontrado.', 'error')
+            flash(servicio.FORO_NO_ENCONTRADO, 'error')
             return redirect(url_for('foros.foros'))
 
         preguntas = servicio.listar_preguntas(conn, foro_id)
@@ -88,13 +88,13 @@ def crear_blueprint(get_db, socketio):
         foro = servicio.obtener_foro(conn, foro_id)
         if not foro:
             conn.close()
-            flash('Foro no encontrado.', 'error')
+            flash(servicio.FORO_NO_ENCONTRADO, 'error')
             return redirect(url_for('foros.foros'))
 
         pregunta = servicio.obtener_pregunta(conn, pregunta_id, foro_id)
         if not pregunta:
             conn.close()
-            flash('Pregunta no encontrada.', 'error')
+            flash(servicio.PREGUNTA_NO_ENCONTRADA, 'error')
             return redirect(url_for('foros.foro_detalle', foro_id=foro_id))
 
         respuestas = servicio.listar_respuestas(conn, pregunta_id, session['user_id'])
