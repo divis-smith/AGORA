@@ -8,10 +8,12 @@ No necesitan Docker: prueban lo que hace el script antes de arrancar el servidor
 import contextlib
 import io
 import os
+import re
 import sqlite3
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -104,8 +106,12 @@ class TestReinicio(Contenedor):
 
     def test_una_base_vieja_recibe_las_migraciones(self):
         os.makedirs(os.path.dirname(self.db))
+        # Una base del Sprint 2: el esquema actual sin los índices (#105) ni las tablas de #94 y #95.
+        esquema = (Path(__file__).resolve().parent.parent / 'scripts' / 'esquema.sql').read_text(encoding='utf-8')
+        esquema = re.sub(r'^CREATE INDEX[^;]*;\n?', '', esquema, flags=re.MULTILINE)
         conn = sqlite3.connect(self.db)
-        conn.execute('CREATE TABLE usuarios (id INTEGER PRIMARY KEY)')
+        conn.executescript(esquema)
+        conn.executescript('DROP TABLE preferencias_notificacion; DROP TABLE solicitudes_soporte;')
         conn.close()
         codigo, salida, _, _ = self.arrancar(PRODUCCION)
         self.assertEqual(codigo, 0)

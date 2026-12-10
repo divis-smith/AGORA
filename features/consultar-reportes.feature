@@ -33,6 +33,12 @@ Característica: Resolución visible de mis reportes
     Entonces veo ese reporte con el estado "resuelto"
     Y veo la resolución "Se tomó acción sobre el contenido reportado."
 
+  Escenario: Se aplica la acción elegida en moderación
+    Dado que hay un reporte pendiente sobre una publicación
+    Cuando el moderador elige "Eliminar contenido"
+    Entonces la publicación queda eliminada
+    Y el reporte queda con el estado "resuelto"
+
   Escenario: Mi reporte sigue abierto
     Dado que reporté una publicación y ningún moderador la ha revisado
     Cuando abro mis reportes
