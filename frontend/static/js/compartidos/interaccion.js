@@ -26,6 +26,16 @@ delegar('submit', 'form[data-confirmar]', function (el, e) {
   if (!confirm(el.dataset.confirmar)) e.preventDefault();
 });
 
+delegar('submit', 'form', function (el, e) {
+  if (e.defaultPrevented || !el.checkValidity()) return;
+
+  el.querySelectorAll(
+    'button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]'
+  ).forEach(function (boton) {
+    boton.disabled = true;
+  });
+});
+
 /* ── Avatares rotos: el evento error no burbujea, se captura ── */
 document.addEventListener('error', function (e) {
   const img = e.target;
