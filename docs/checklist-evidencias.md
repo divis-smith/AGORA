@@ -64,22 +64,22 @@ Estado revisado el 2026-12-10, después de fusionar #195, #196 y #200. **Se vuel
 | 26 | ¿Usé una paleta definida y la mantuve en toda mi app? | Parcial | Las variables de `base.css` se usan en todas las hojas, pero hay colores sueltos (por ejemplo el rojo `#cf6f6f`). | #138 |
 | 27 | ¿Mi color tiene función: jerarquía, estado y acción? | Parcial | Acción: el botón principal es el único blanco. Estado: insignias de los reportes y avisos rojos de error. Falta documentarlo. | #157 |
 | 28 | ¿Mi app no depende solo del color para informar? | SÍ | Cada estado tiene texto: las insignias de reportes dicen «enviado», «en revisión», «resuelto» o «descartado», y los avisos dicen qué pasó. | #152 (PR #198, tilde de «en revisión») |
-| 29 | ¿Mi app está en FastAPI y puedo explicar su estructura? | Pendiente de la respuesta del profe (#159) | La app está en Flask. Podemos explicar su estructura (Blueprints, servicios, núcleo, Socket.IO); la explicación queda en `docs/diagramas/arquitectura.md` al fusionar #197. Es SÍ si el profe acepta Flask por escrito y NO si espera FastAPI. | #159 (PR #197, espera la respuesta del profe) |
+| 29 | ¿Mi app está en FastAPI y puedo explicar su estructura? | Decisión del equipo: Flask (#159) | La app está en Flask. Explicamos su estructura (Blueprints, servicios, núcleo, Socket.IO) y por qué no se migró: `docs/diagramas/arquitectura.md`, al fusionar #197. No se le consultó al profe: si evalúa contra FastAPI, es NO. | #159 (cerrada), PR #197 |
 | 30 | ¿Puedo cerrar con qué aprendí y qué mejoraría? | SÍ (oral) | Guion del punto 30, abajo. | — |
 
 ## Conteo
 
 | Escenario | SÍ | Parcial | Por confirmar | NO |
 |---|---:|---:|---:|---|
-| Hoy en `main` (2026-12-10) | 13 | 12 | 2 (14, 29) | 3 (3, 6, 25) |
+| Hoy en `main` (2026-12-10) | 13 | 12 | 2 (14; 29 depende de que el profe acepte Flask) | 3 (3, 6, 25) |
 | Con los PR #198 y #205 fusionados | 15 | 12 | 2 (14, 29) | 1 (25) |
 
 Interpretación de la checklist: 27 a 30 excelente, 22 a 26 bueno con ajustes menores, 17 a 21 aceptable pero con fallas de contenido, menos de 17 necesita corrección.
 
-- **Si los «Parcial» se defienden bien** (se señala el ejemplo bueno y se explica la falla), se confirma el 14 y el profe acepta Flask (29): 29 SÍ y 1 NO, excelente. Si el profe espera FastAPI: 28 SÍ y 2 NO, también excelente.
+- **Si los «Parcial» se defienden bien** (se señala el ejemplo bueno y se explica la falla), se confirma el 14 y el profe acepta la decisión de usar Flask (29): 29 SÍ y 1 NO, excelente. Si el profe evalúa contra FastAPI: 28 SÍ y 2 NO, también excelente.
 - **Si los «Parcial» se cuentan como NO:** 15 SÍ (16 si se confirma el 14 y 17 si además el profe acepta Flask), en el límite de «aceptable».
 
-Por eso lo que más puntos mueve es, primero, fusionar #198 y #205, tener la respuesta del profe (#159) y, después, cerrar las Issues de los «Parcial» (#153, #155, #140, #142, #157).
+Por eso lo que más puntos mueve es, primero, fusionar #198, #205 y #197 (la explicación del punto 29) y, después, cerrar las Issues de los «Parcial» (#153, #155, #140, #142, #157).
 
 ## Mi cierre (borrador para la hoja)
 
@@ -111,7 +111,7 @@ Por eso lo que más puntos mueve es, primero, fusionar #198 y #205, tener la res
 >
 > **Tres cosas que haríamos distinto**
 > 1. Escribir la guía de voz y la paleta (#151, #157) al principio, no al final: muchos textos y colores se hicieron antes y hubo que corregirlos.
-> 2. Decidir el framework en el primer sprint, contra la checklist del curso (#159): hoy el punto 29 depende de que el profe acepte Flask.
+> 2. Decidir el framework en el primer sprint, contra la checklist del curso (#159): lo decidimos al final, sin consultar al profe, y el punto 29 depende de que acepte Flask.
 > 3. Hacer textos de carga, errores junto al campo y diálogos propios desde el inicio (#85, #153, #155), en lugar de avisos que desaparecen y el `confirm()` del navegador.
 
 ## Ensayo y pendientes
@@ -125,5 +125,5 @@ Se completa después del ensayo de la exposición: fecha, quiénes estuvieron y 
 | Punto | Qué no se pudo mostrar | Issue pendiente o decisión |
 |---|---|---|
 | 25 | Justificación de la paleta | #157, después de #138 |
-| 29 | App en FastAPI | Pendiente: preguntarle al profe por escrito si Flask es aceptable y anotar su respuesta (quién, cuándo y por qué) en #159 y en `arquitectura.md` |
+| 29 | App en FastAPI | Decisión del equipo: se mantiene Flask (#159, cerrada). Riesgo aceptado: puede contar como NO |
 | (llenar en el ensayo) | | |
