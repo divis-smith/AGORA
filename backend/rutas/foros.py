@@ -73,7 +73,7 @@ def crear_blueprint(get_db, socketio):
         conn = get_db()
         try:
             if servicio.obtener_foro(conn, foro_id) is None:
-                flash('Foro no encontrado.', 'error')
+                flash(servicio.FORO_NO_ENCONTRADO, 'error')
                 return redirect(url_for('foros.foros'))
             servicio.crear_pregunta(conn, foro_id, session['user_id'], titulo, contenido, tipo, es_anonimo)
             flash('Pregunta publicada.', 'success')

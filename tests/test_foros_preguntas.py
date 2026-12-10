@@ -118,7 +118,7 @@ class CrearPregunta(ForosPreguntasBase):
     def test_no_se_puede_publicar_en_un_foro_que_no_existe(self):
         html = self.publicar(foro_id=999, titulo='Huérfana').get_data(as_text=True)
         self.assertEqual(len(self.preguntas()), 2)
-        self.assertIn('Foro no encontrado.', html)
+        self.assertIn('No encontramos ese foro.', html)
 
     def test_sin_sesion_no_se_publica(self):
         respuesta = agora.app.test_client().post(f'/foros/{FORO}/nueva', data={'titulo': 'Hola'})
