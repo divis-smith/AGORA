@@ -56,7 +56,7 @@
           <div class="post-titulo">{{ post.titulo }}</div>
 
           {% if post.imagen_url %}
-            <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="" loading="lazy">
+            <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="{{ post.titulo }}" loading="lazy">
           {% endif %}
 
           <!-- Autor · tiempo -->
