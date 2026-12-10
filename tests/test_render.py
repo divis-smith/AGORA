@@ -8,8 +8,11 @@ sin que nadie lo note. Leen el YAML con expresiones regulares porque el proyecto
 no depende de una librería de YAML.
 """
 
+import os
 import re
+import sqlite3
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -56,7 +59,17 @@ class ServicioRender(unittest.TestCase):
     def test_health_check_es_una_ruta_que_responde(self):
         ruta = campo('healthCheckPath')
         self.assertEqual(ruta, '/salud')
-        respuesta = agora.app.test_client().get(ruta)
+        # Con una base recién creada desde el esquema, como la que crea el contenedor al arrancar.
+        with tempfile.TemporaryDirectory() as carpeta:
+            db_original = agora.DB
+            agora.DB = os.path.join(carpeta, 'test.db')
+            try:
+                conn = sqlite3.connect(agora.DB)
+                conn.executescript((RAIZ / 'scripts' / 'esquema.sql').read_text(encoding='utf-8'))
+                conn.close()
+                respuesta = agora.app.test_client().get(ruta)
+            finally:
+                agora.DB = db_original
         self.assertEqual(respuesta.status_code, 200)
 
     def test_port_es_el_puerto_de_gunicorn(self):
