@@ -38,9 +38,16 @@
     <!-- Barra: título + botón nueva pregunta -->
     <div class="nueva-preg-bar">
       <span class="seccion-label">Preguntas</span>
-      <button class="btn-primary" data-abrir-modal="modal-nueva-preg">
-        + Nueva pregunta
-      </button>
+      <div class="nueva-preg-acciones">
+        <span class="suscripcion-mensaje" id="suscripcion-mensaje" role="status"></span>
+        <!-- Suscribirse al foro (Issue #97) -->
+        <button type="button" class="btn-secondary btn-suscribir {% if suscrito %}activo{% endif %}"
+                id="btn-suscribir" data-suscribir-foro="{{ foro.id }}"
+                aria-pressed="{{ 'true' if suscrito else 'false' }}">{{ 'Suscrito ✓' if suscrito else 'Suscribirme' }}</button>
+        <button class="btn-primary" data-abrir-modal="modal-nueva-preg">
+          + Nueva pregunta
+        </button>
+      </div>
     </div>
 
     <!-- Lista de preguntas -->

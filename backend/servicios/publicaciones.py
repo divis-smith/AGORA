@@ -120,6 +120,25 @@ def alternar_guardado(conn, post_id, usuario_id):
     return True
 
 
+def listar_guardadas(conn, usuario_id):
+    """Publicaciones que el usuario guardó, la última guardada primero (Issue #93).
+
+    Solo devuelve las que siguen publicadas: si el autor eliminó una, ya no
+    aparece. En las anónimas el autor se muestra como "Anónimo" (RNF-08).
+    """
+    filas = conn.execute("""
+        SELECT p.id, p.titulo, p.contenido, p.categoria, p.es_anonimo, p.creado_en,
+               CASE WHEN p.es_anonimo THEN 'Anónimo' ELSE u.nombre END AS autor_nombre,
+               g.creado_en AS guardado_en
+        FROM guardados g
+        JOIN publicaciones p ON p.id = g.publicacion_id
+        JOIN usuarios u ON u.id = p.autor_id
+        WHERE g.usuario_id = ? AND p.estado = 'publicado'
+        ORDER BY g.creado_en DESC, g.rowid DESC
+    """, (usuario_id,)).fetchall()
+    return con_tiempo_relativo(filas)
+
+
 def esta_publicada(conn, post_id):
     return conn.execute(
         "SELECT id FROM publicaciones WHERE id = ? AND estado = 'publicado'", (post_id,)

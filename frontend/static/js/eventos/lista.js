@@ -15,7 +15,7 @@ async function inscribirse(eventoId, btn) {
       headers: { 'Content-Type': 'application/json' }
     });
     const data = await res.json();
-    if (!data.ok) return;
+    if (!data.ok) { alert(data.error || 'Error'); return; }
 
     btn.classList.toggle('inscrito', data.inscrito);
     btn.querySelector('.lbl-normal').textContent =

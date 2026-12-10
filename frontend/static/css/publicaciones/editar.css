@@ -64,6 +64,5 @@
 }
 
 @media (max-width: 640px) {
-  .sidebar { display: none; }
   .editar-main { padding: 18px 16px 40px; }
 }

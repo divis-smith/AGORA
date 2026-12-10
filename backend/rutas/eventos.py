@@ -40,7 +40,11 @@ def crear_blueprint(get_db):
         if categoria not in servicio.CATEGORIAS:
             categoria = 'academico'
 
-        cupos = int(cupos_raw) if cupos_raw.isdigit() else None
+        try:
+            fecha, hora_inicio, hora_fin, cupos = servicio.validar(fecha, hora_inicio, hora_fin, cupos_raw)
+        except ValueError as error:
+            flash(str(error), 'error')
+            return redirect(url_for('eventos.eventos'))
 
         conn = get_db()
         try:
@@ -123,11 +127,26 @@ def crear_blueprint(get_db):
             lugar = request.form.get('lugar', '').strip() or None
             organizador = request.form.get('organizador', '').strip() or None
             cupos_raw = request.form.get('cupos', '').strip()
-            cupos = int(cupos_raw) if cupos_raw.isdigit() else None
+            # Si algo falla, el formulario vuelve con lo que la persona escribió.
+            enviado = dict(evento, titulo=titulo, descripcion=descripcion, categoria=categoria,
+                           fecha=fecha, hora_inicio=hora_inicio, hora_fin=hora_fin,
+                           lugar=lugar, organizador=organizador, cupos=cupos_raw)
 
             if not titulo or not fecha:
+                conn.close()
                 flash('El título y la fecha son obligatorios.', 'error')
-                return render_template('eventos/editar_evento.html', evento=dict(evento),
+                return render_template('eventos/editar_evento.html', evento=enviado,
+                                       pagina_activa='eventos')
+
+            try:
+                fecha, hora_inicio, hora_fin, cupos = servicio.validar(
+                    fecha, hora_inicio, hora_fin, cupos_raw,
+                    inscritos=servicio.contar_inscritos(conn, evento_id),
+                    fecha_actual=evento['fecha'])
+            except ValueError as error:
+                conn.close()
+                flash(str(error), 'error')
+                return render_template('eventos/editar_evento.html', evento=enviado,
                                        pagina_activa='eventos')
 
             servicio.actualizar(conn, evento_id, titulo, descripcion or None, categoria, fecha,

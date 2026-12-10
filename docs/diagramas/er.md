@@ -40,6 +40,8 @@ erDiagram
     PUBLICACIONES ||--o{ GUARDADOS : "publicacion_id"
     USUARIOS ||--o{ PREFERENCIAS_NOTIFICACION : "usuario_id"
     USUARIOS ||--o{ SOLICITUDES_SOPORTE : "usuario_id"
+    USUARIOS ||--o{ SUSCRIPCIONES_FORO : "usuario_id"
+    FOROS ||--o{ SUSCRIPCIONES_FORO : "foro_id"
 
     USUARIOS {
         int id PK
@@ -233,11 +235,18 @@ erDiagram
         string estado "pendiente"
         datetime creado_en
     }
+    SUSCRIPCIONES_FORO {
+        int usuario_id PK, FK
+        int foro_id PK, FK
+        datetime creado_en
+    }
 ```
 
 ## Cosas que tener en cuenta
+- Al eliminar un foro, `eliminar_foro` borra también sus filas de `suscripciones_foro` (#97), porque el ON DELETE CASCADE no se aplica.
 - `preferencias_notificacion` solo tiene filas de quien guardó sus preferencias en Ajustes; si no hay fila para un tipo, el usuario recibe esa notificación (#94).
 - Las columnas `publicaciones.hashtags` y `publicaciones.visibilidad` existen en la base de datos, pero el código todavía no las usa (RF-10).
 - `usuarios.verificado` tampoco tiene un flujo que lo cambie (RF-03).
 - Los reportes (`reportes.referencia_id`) apuntan a una publicación, un comentario o un usuario según `reportes.tipo`, así que esa relación no la puede forzar la base de datos y no aparece como línea en el diagrama.
 - `ON DELETE CASCADE` está en casi todas las claves foráneas: borrar un usuario borra también sus publicaciones, comentarios, mensajes y reacciones.
+- La tabla `migraciones_aplicadas (nombre, aplicada_en)` no aparece en el diagrama porque no es del dominio: la crea `scripts/migrar_db.py` para saber qué archivos de `scripts/migraciones/` ya se aplicaron (#126). `crear_db.py` registra todas al crear una base nueva, porque `esquema.sql` ya tiene el estado completo.

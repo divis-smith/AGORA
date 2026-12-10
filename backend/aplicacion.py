@@ -9,6 +9,7 @@ from backend.nucleo import imagenes
 from backend.nucleo.base_datos import abrir_conexion
 from backend.nucleo.configuracion import obtener_configuracion
 from backend.nucleo.csrf import registrar_csrf
+from backend.nucleo.registro import configurar_registro
 from backend.rutas.ajustes import crear_blueprint as crear_blueprint_ajustes
 from backend.rutas.autenticacion import crear_blueprint as crear_blueprint_autenticacion
 from backend.rutas.eventos import crear_blueprint as crear_blueprint_eventos
@@ -17,6 +18,7 @@ from backend.rutas.mensajes import crear_blueprint as crear_blueprint_mensajes
 from backend.rutas.moderacion import crear_blueprint as crear_blueprint_moderacion
 from backend.rutas.portafolio import crear_blueprint as crear_blueprint_portafolio
 from backend.rutas.publicaciones import crear_blueprint as crear_blueprint_publicaciones
+from backend.rutas.salud import crear_blueprint as crear_blueprint_salud
 from backend.rutas.social import crear_blueprint as crear_blueprint_social
 from backend.servicios import cuentas
 from backend.tiempo_real import registrar_eventos
@@ -38,6 +40,9 @@ app.config['SECRET_KEY'] = CONFIGURACION['SECRET_KEY']
 app.config['MAX_CONTENT_LENGTH'] = imagenes.MAX_BYTES + 1024 * 1024
 
 DB = CONFIGURACION['DATABASE_PATH']
+
+# Errores a logs/agora.log, que rota cada 1 MB (Issue #118).
+configurar_registro(app, CONFIGURACION['LOG_LEVEL'])
 
 # Token CSRF en formularios y peticiones que cambian datos (Issue #38).
 registrar_csrf(app)
@@ -120,4 +125,5 @@ app.register_blueprint(crear_blueprint_eventos(get_db))
 app.register_blueprint(crear_blueprint_ajustes(get_db))
 app.register_blueprint(crear_blueprint_moderacion(get_db))
 app.register_blueprint(crear_blueprint_mensajes(get_db, socketio))
+app.register_blueprint(crear_blueprint_salud(lambda: DB))
 registrar_eventos(socketio, get_db, obtener_cuenta)
