@@ -24,6 +24,8 @@ def crear_base(ruta, nombres):
     conn = sqlite3.connect(ruta)
     conn.execute('CREATE TABLE usuarios (id INTEGER PRIMARY KEY, nombre TEXT)')
     conn.execute('CREATE TABLE publicaciones (id INTEGER PRIMARY KEY, titulo TEXT)')
+    for tabla in restaurar_db.TABLAS_ESENCIALES:
+        conn.execute(f'CREATE TABLE IF NOT EXISTS {tabla} (id INTEGER PRIMARY KEY)')
     conn.executemany('INSERT INTO usuarios (nombre) VALUES (?)', [(n,) for n in nombres])
     conn.commit()
     conn.close()
@@ -182,6 +184,21 @@ class TestCopiaInvalida(Temporal):
         conn.execute('CREATE TABLE cosas (id INTEGER)')
         conn.close()
         self.comprobar_que_no_cambia(otra)
+
+    def test_base_incompleta_solo_con_usuarios(self):
+        incompleta = self.carpeta / 'incompleta.db'
+        conn = sqlite3.connect(incompleta)
+        conn.execute('CREATE TABLE usuarios (id INTEGER PRIMARY KEY, nombre TEXT)')
+        conn.execute("INSERT INTO usuarios (nombre) VALUES ('Beto')")
+        conn.commit()
+        conn.close()
+        self.comprobar_que_no_cambia(incompleta)
+
+    def test_las_tablas_esenciales_existen_en_el_esquema(self):
+        raiz = Path(__file__).resolve().parent.parent
+        esquema = (raiz / 'scripts' / 'esquema.sql').read_text(encoding='utf-8')
+        for tabla in restaurar_db.TABLAS_ESENCIALES:
+            self.assertRegex(esquema, rf'CREATE TABLE (IF NOT EXISTS )?{tabla}\b')
 
     def test_sin_argumentos_muestra_uso(self):
         codigo, salida = self.correr(restaurar_db, [])

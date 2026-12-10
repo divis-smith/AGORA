@@ -20,13 +20,25 @@ except ImportError:
 
 COPIA_INVALIDA = 'No se pudo restaurar: el archivo no es una copia válida.'
 
+# Tablas de scripts/esquema.sql que debe tener una copia para poder restaurarse.
+# preferencias_notificacion y solicitudes_soporte no están: la aplicación las
+# crea sola si faltan (ver backend/servicios).
+TABLAS_ESENCIALES = (
+    'usuarios', 'seguidores', 'publicaciones', 'reacciones_publicacion',
+    'comentarios', 'reacciones_comentario', 'foros', 'preguntas_foro',
+    'respuestas_foro', 'votos_respuesta', 'proyectos', 'aplausos_proyecto',
+    'comentarios_proyecto', 'eventos', 'inscripciones_evento', 'conversaciones',
+    'participantes_conversacion', 'mensajes', 'notificaciones', 'reportes',
+    'guardados',
+)
+
 
 class RestauracionImposible(RuntimeError):
     """La copia indicada no sirve para restaurar."""
 
 
 def _abrir_copia_valida(ruta):
-    """Abre la copia en solo lectura si es una base SQLite íntegra con la tabla usuarios."""
+    """Abre la copia en solo lectura si es una base SQLite íntegra con todas las tablas esenciales."""
     ruta = Path(ruta)
     if not ruta.is_file():
         raise RestauracionImposible(COPIA_INVALIDA)
@@ -34,7 +46,9 @@ def _abrir_copia_valida(ruta):
     try:
         if conexion.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
             raise RestauracionImposible(COPIA_INVALIDA)
-        conexion.execute('SELECT 1 FROM usuarios LIMIT 1').fetchall()
+        tablas = {fila[0] for fila in conexion.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if not set(TABLAS_ESENCIALES) <= tablas:
+            raise RestauracionImposible(COPIA_INVALIDA)
     except (sqlite3.Error, RestauracionImposible) as error:
         conexion.close()
         raise RestauracionImposible(COPIA_INVALIDA) from error
