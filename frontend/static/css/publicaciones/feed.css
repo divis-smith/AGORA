@@ -166,6 +166,22 @@
 }
 .btn-ver:hover { background: #3A3A3A; color: var(--texto); }
 
+/* Botón "Ver más" del feed (Issue #104) */
+.feed-mas { display: flex; justify-content: center; margin-top: 16px; }
+.btn-ver-mas {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--texto);
+  background: var(--borde);
+  border: none;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+.btn-ver-mas:hover { background: #3A3A3A; }
+.btn-ver-mas:disabled { opacity: .5; cursor: wait; }
+
 /* Estado vacío */
 .feed-empty {
   grid-column: 1 / -1;

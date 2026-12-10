@@ -24,9 +24,25 @@ def crear_blueprint(get_db, socketio):
     def feed():
         filtro = request.args.get('f', 'todo')
         conn = get_db()
-        posts = servicio.listar_feed(conn, filtro)
+        posts, hay_mas = servicio.listar_feed(conn, filtro)
         conn.close()
-        return render_template('publicaciones/feed.html', posts=posts, filtro=filtro)
+        return render_template('publicaciones/feed.html', posts=posts, filtro=filtro,
+                               hay_mas=hay_mas)
+
+    # "Ver más" del feed (Issue #104): devuelve las tarjetas de la página pedida ya
+    # armadas, para que el JS las agregue al final sin recargar ni perder las anteriores.
+    @blueprint.route('/feed/mas')
+    @login_required
+    def feed_mas():
+        filtro = request.args.get('f', 'todo')
+        pagina = servicio.normalizar_pagina(request.args.get('pagina'))
+        conn = get_db()
+        try:
+            posts, hay_mas = servicio.listar_feed(conn, filtro, pagina)
+        finally:
+            conn.close()
+        html = render_template('publicaciones/_tarjetas_feed.html', posts=posts)
+        return jsonify({'ok': True, 'html': html, 'hay_mas': hay_mas, 'pagina': pagina})
 
     @blueprint.route('/nueva-publicacion', methods=['POST'])
     @login_required
