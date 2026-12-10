@@ -128,11 +128,14 @@ backend/
 frontend/
   templates/        plantillas, una carpeta por módulo
   static/           CSS y JavaScript por módulo, estilos comunes en css/compartidos/ y uploads/ (Git los ignora)
-scripts/            esquema.sql, crear_db.py y datos de demostración
+scripts/            esquema.sql, crear_db.py, migraciones, respaldos, prueba de humo y datos de demostración
 tests/              pruebas con unittest
 docs/               Scrum, requerimientos, diagramas y actas
 features/           criterios de aceptación en Gherkin
+Dockerfile          imagen de producción; docker-compose.yml la levanta con volúmenes
 ```
+
+Para publicar Ágora en un servidor, sigue la [guía de despliegue](docs/despliegue.md).
 
 ## Equipo
 
@@ -145,7 +148,8 @@ Trabajamos con Scrum y un tablero Kanban en GitHub Projects. Cómo lo hacemos, c
 - [Cómo trabajamos con Scrum](docs/scrum.md): roles, ceremonias, tablero, Git y cambios de diseño.
 - [Definition of Done](docs/DoD.md) y [Definition of Ready](docs/DoR.md).
 - [Requerimientos funcionales](docs/requerimientos/funcionales.md) y [no funcionales](docs/requerimientos/no-funcionales.md).
-- Diagramas en código (Mermaid): [entidad-relación](docs/diagramas/er.md), [clases](docs/diagramas/clases.md), [casos de uso](docs/diagramas/casos-de-uso.md), [secuencia](docs/diagramas/secuencia.md) y [arquitectura](docs/diagramas/arquitectura.md).
+- Diagramas en código (Mermaid): [entidad-relación](docs/diagramas/er.md), [clases](docs/diagramas/clases.md), [casos de uso](docs/diagramas/casos-de-uso.md), [secuencia](docs/diagramas/secuencia.md), [arquitectura](docs/diagramas/arquitectura.md) y [despliegue](docs/diagramas/despliegue.md).
+- [Guía de despliegue](docs/despliegue.md): variables de producción, Docker, servidor de producción, respaldos y errores frecuentes.
 - [Colaboración entre grupos](docs/colaboracion-entre-grupos.md), [backlog inicial](docs/backlog-inicial.md) y [configuración de GitHub](docs/configuracion-github.md).
 - Los diagramas originales de Desarrollo de Software I, en [draw.io](docs/legacy/Diagramas_ICONIX.drawio): descripción del problema, casos de uso, robustez, dominio, entidad-relación, paquetes y secuencia.
 - Los criterios de aceptación en Gherkin están en [`features/`](features/) y las actas en [`docs/sprints/`](docs/sprints/).
