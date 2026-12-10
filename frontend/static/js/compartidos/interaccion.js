@@ -26,6 +26,37 @@ delegar('submit', 'form[data-confirmar]', function (el, e) {
   if (!confirm(el.dataset.confirmar)) e.preventDefault();
 });
 
+delegar('submit', 'form:not([data-sin-bloqueo])', function (el, e) {
+  if (e.defaultPrevented || !el.checkValidity()) return;
+
+  const submitter = e.submitter;
+  if (submitter && submitter.name) {
+    const accion = document.createElement('input');
+    accion.type = 'hidden';
+    accion.name = submitter.name;
+    accion.value = submitter.value;
+    accion.dataset.accionEnvio = '';
+    el.appendChild(accion);
+  }
+
+  el.querySelectorAll(
+    'button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]'
+  ).forEach(function (boton) {
+    boton.disabled = true;
+    boton.dataset.bloqueadoEnvio = '';
+  });
+});
+
+window.addEventListener('pageshow', function () {
+  document.querySelectorAll('[data-bloqueado-envio]').forEach(function (boton) {
+    boton.disabled = false;
+    delete boton.dataset.bloqueadoEnvio;
+  });
+  document.querySelectorAll('[data-accion-envio]').forEach(function (accion) {
+    accion.remove();
+  });
+});
+
 /* ── Avatares rotos: el evento error no burbujea, se captura ── */
 document.addEventListener('error', function (e) {
   const img = e.target;

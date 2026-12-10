@@ -101,7 +101,7 @@
     <p class="perfil-reporte-texto">
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
-    <form id="form-reportar-usuario" data-reportar-usuario="{{ usuario.id }}">
+    <form id="form-reportar-usuario" data-reportar-usuario="{{ usuario.id }}" data-sin-bloqueo>
       <div class="perfil-reporte-motivos">
         {% for valor, etiqueta in [
           ('spam', 'Spam'),
