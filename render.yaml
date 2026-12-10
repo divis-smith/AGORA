@@ -34,3 +34,7 @@ services:
         sync: false
       - key: ADMIN_NOMBRE
         value: Administrador
+      # Cookie Secure, cabeceras del proxy de Render y HSTS (#128). Ya es el valor
+      # por defecto en producción; se deja escrito para que se vea.
+      - key: SITIO_HTTPS
+        value: "1"

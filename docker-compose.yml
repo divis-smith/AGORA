@@ -16,6 +16,9 @@ services:
       AGORA_ENTORNO: produccion
       DATABASE_PATH: /app/data/agora.db
       FLASK_DEBUG: "0"
+      # En local se entra por http://localhost:5000, sin proxy ni HTTPS (#128).
+      # En Render queda activo: es el valor por defecto en producción.
+      SITIO_HTTPS: "0"
     ports:
       - "5000:5000"
     volumes:
