@@ -15,7 +15,7 @@ La sección 8 explica cómo se configura Render. Para probar en local o en otro 
 
 Los dos usan las mismas variables de entorno y los mismos scripts.
 
-> **Estado (2026-12-10):** se decidió Render como hosting y GHCR como registro de la imagen. La guía de Docker se probó en local. Cuando se haga el primer despliegue (#129), se anotan abajo la dirección del sitio y los problemas encontrados.
+> **Estado (2026-12-10):** Render es el hosting que pide el curso, y GHCR el registro de la imagen. Mientras no exista la imagen en GHCR (#133), Render la construye desde el repositorio con `render.yaml` (sección 8.1). La guía de Docker se probó en local. La dirección del sitio y los problemas del primer despliegue (#129) van en la sección 9.
 
 ## 1. Variables de entorno
 
@@ -182,21 +182,51 @@ docker compose start agora
 - Las imágenes van a `frontend/static/uploads/`. Git ignora esa carpeta y tiene que persistir entre versiones: en Docker es el volumen `agora-imagenes`; sin Docker, no la borres al actualizar. Las copias de la base no incluyen las imágenes: respáldalas aparte (por ejemplo, con `docker compose cp agora:/app/frontend/static/uploads ./uploads`).
 - Los errores quedan en `logs/agora.log`, con fecha, hora y traza. El archivo rota al pasar 1 MB y se guardan 5 anteriores (#118). En Docker: `docker compose exec agora tail -n 50 logs/agora.log`. Gunicorn además escribe cada petición en la salida del contenedor (`docker compose logs agora`).
 
-## 8. Producción en Render con la imagen de GHCR
+## 8. Producción en Render
 
-Render entrega el HTTPS, el certificado y el WebSocket. No hace falta Caddy ni Nginx (#128).
+Render entrega el HTTPS, el certificado y el WebSocket. No hace falta Caddy ni Nginx (#128). El servicio está descrito en [`render.yaml`](../render.yaml): Docker, plan gratis, `/salud` como Health Check y las variables de abajo.
 
-**Una sola vez, el PO:**
+Hay dos momentos:
 
-1. En GitHub, abre el paquete `agora` (pestaña Packages del repositorio) y ponlo en público. Así Render lo descarga sin credenciales.
-2. En Render: **New → Web Service → Deploy an existing image from a registry**. Imagen: `ghcr.io/divis-smith/agora:latest`.
-3. Variables de entorno del servicio:
-   - `SECRET_KEY`: 64 caracteres de `secrets.token_hex(32)`.
-   - `ADMIN_CORREO` y `ADMIN_PASSWORD`: se dejan definidas (ver "La base en Render").
+- **Hoy (#129):** Render construye la imagen con el `Dockerfile` del repositorio.
+- **Cuando estén #133 y #131:** Render usa la imagen publicada en GHCR y Actions la despliega al fusionar en `main`.
+
+### 8.1 Crear el servicio desde el repositorio
+
+Elige una de las dos formas. Las dos dan el mismo servicio.
+
+**Forma 1: Blueprint (la hace el dueño del repositorio, Divis).** Lee `render.yaml`, así que no hay que escribir nada a mano.
+
+1. En Render: **New → Blueprint**, conecta GitHub y elige `divis-smith/AGORA`. Render pide permiso para instalar su app de GitHub en el repositorio, y eso solo lo puede aprobar el dueño.
+2. Render muestra el servicio `agora` y pide `ADMIN_CORREO` y `ADMIN_PASSWORD` (al menos 6 caracteres). `SECRET_KEY` la genera Render.
+3. **Apply.** La primera construcción tarda unos minutos.
+
+**Forma 2: a mano (la puede hacer cualquiera del equipo).** El repositorio es público, así que no hace falta instalar nada en GitHub.
+
+1. En Render: **New → Web Service → Public Git Repository**: `https://github.com/divis-smith/AGORA`.
+2. **Language:** Docker. **Branch:** `main`. **Instance type:** Free.
+3. **Environment Variables:**
+   - `SECRET_KEY`: 64 caracteres de `python -c "import secrets; print(secrets.token_hex(32))"`.
+   - `ADMIN_CORREO` y `ADMIN_PASSWORD`: la cuenta de administrador.
    - `PORT=5000`: el puerto donde escucha gunicorn, para que Render le mande el tráfico.
    - La imagen ya trae `AGORA_ENTORNO=produccion`, `DATABASE_PATH` y `FLASK_DEBUG=0`.
-4. **Health Check Path:** `/salud`.
-5. En **Settings → Deploy Hook**, copia la URL y guárdala en GitHub (**Settings → Secrets and variables → Actions**) como `RENDER_DEPLOY_HOOK`. La usa el workflow de CD (#131).
+4. **Advanced → Health Check Path:** `/salud`. **Auto-Deploy:** No (el despliegue automático es de #131).
+5. **Create Web Service.**
+
+**Después, en las dos formas:**
+
+1. Copia la dirección que da Render (`https://<nombre>.onrender.com`) y anótala en la sección 9.
+2. Comprueba el sitio con la prueba de humo (#119):
+   ```
+   python scripts/prueba_humo.py https://<nombre>.onrender.com
+   ```
+3. En **Settings → Deploy Hook**, copia la URL y guárdala en GitHub (**Settings → Secrets and variables → Actions**) como `RENDER_DEPLOY_HOOK`. La usa el workflow de CD (#131). Es una clave: no la pegues en Issues ni en el chat.
+
+### 8.2 Cuando exista la imagen en GHCR (#133)
+
+1. En GitHub, abre el paquete `agora` (pestaña Packages del repositorio) y ponlo en público. Así Render lo descarga sin credenciales.
+2. En el servicio de Render: **Settings → Image** y cambia a la imagen `ghcr.io/divis-smith/agora:latest`. Las variables y el Health Check se conservan.
+3. Actualiza `render.yaml` con `image: url: ghcr.io/divis-smith/agora:latest` en lugar de `dockerfilePath`, para que el archivo siga diciendo cómo está el servicio.
 
 **La base en Render.** SQLite es un archivo dentro del contenedor:
 
@@ -217,4 +247,24 @@ Las imágenes subidas (`/app/frontend/static/uploads`) siguen la misma regla.
 
 ## 9. Primer despliegue: dirección y problemas encontrados
 
-Pendiente de #129. Al hacerlo se anota aquí la dirección del sitio en Render, la fecha y cada problema con su solución. Al terminar se ejecuta la prueba de humo contra el sitio.
+Se llena al hacer el primer despliegue (#129).
+
+| Dato | Valor |
+|---|---|
+| Dirección del sitio | (pendiente) |
+| Fecha | (pendiente) |
+| Quién lo hizo | (pendiente) |
+| Forma usada (8.1) | (pendiente) |
+| Prueba de humo | (pendiente: pega aquí la salida de `prueba_humo.py`) |
+
+**Comprobaciones de #129:**
+
+- [ ] `https://<dirección>/salud` responde 200 y `/login` carga.
+- [ ] El administrador de `ADMIN_CORREO` entra como administrador, y en Administración → Usuarios no hay cuentas de demostración.
+- [ ] Publicar con imagen, comentar y enviar un mensaje a otra cuenta funciona. La imagen se sigue viendo al recargar (hasta el siguiente reinicio, por el plan gratis).
+
+**Problemas encontrados y su solución:**
+
+| Problema | Solución |
+|---|---|
+| (se agregan al desplegar) | |
