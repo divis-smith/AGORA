@@ -18,6 +18,7 @@ const dotEstado   = document.getElementById('dot-conectado');
 const labelEstado = document.getElementById('label-estado');
 
 let escribiendoTimer = null;
+let enviandoMensaje = false;
 
 /* ── Scroll al fondo ── */
 function scrollFondo(smooth = false) {
@@ -66,9 +67,11 @@ function crearBurbuja(data, esMio) {
 /* ── Enviar mensaje por fetch (sin recargar) ── */
 async function enviarMensaje() {
   const texto = inputMsg.value.trim();
-  if (!texto) return;
+  if (!texto || enviandoMensaje) return;
 
+  enviandoMensaje = true;
   btnEnviar.classList.add('enviando');
+  btnEnviar.disabled = true;
   inputMsg.disabled = true;
 
   try {
@@ -88,8 +91,10 @@ async function enviarMensaje() {
     alert('Sin conexión.');
   } finally {
     btnEnviar.classList.remove('enviando');
+    btnEnviar.disabled = false;
     inputMsg.disabled = false;
     inputMsg.focus();
+    enviandoMensaje = false;
   }
 }
 
