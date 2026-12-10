@@ -198,7 +198,7 @@ erDiagram
     NOTIFICACIONES {
         int id PK
         int usuario_id FK
-        string tipo "like, comentario, seguidor, mencion, foro, proyecto, evento, reporte"
+        string tipo "reaccion, comentario, seguidor, mencion, foro, proyecto, evento, reporte"
         string mensaje
         int leida
         string url
@@ -224,7 +224,7 @@ erDiagram
     }
     PREFERENCIAS_NOTIFICACION {
         int usuario_id PK, FK
-        string tipo PK "seguidor, comentario, respuesta_foro"
+        string tipo PK "seguidor, comentario, reaccion, respuesta_foro"
         int activa
     }
     SOLICITUDES_SOPORTE {

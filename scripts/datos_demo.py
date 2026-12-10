@@ -253,7 +253,7 @@ def insertar_datos_demo(conn):
     # ── Notificaciones ────────────────────────────────────────────
     nots = [
         (U_VALE, 'seguidor',   'Carlos A. comenzó a seguirte',                             '/perfil'),
-        (U_VALE, 'like',       'María G. le dio ⭐ a tu post "API REST para matrículas"',  f'/post/{pub_ids[3]}'),
+        (U_VALE, 'reaccion',   'María G. reaccionó a tu publicación.',                     f'/post/{pub_ids[3]}'),
         (U_VALE, 'comentario', 'Divis S. comentó en tu publicación: ¡Excelente implementación!', f'/post/{pub_ids[0]}'),
         (U_VALE, 'foro',       'Felipe A. respondió tu pregunta en el foro Cálculo III',   f'/foro/{foro_ids[1]}'),
     ]

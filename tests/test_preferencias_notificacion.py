@@ -93,7 +93,7 @@ class SeccionEnAjustes(PreferenciasBase):
         html = self.cliente(ANA).get('/ajustes').get_data(as_text=True)
         self.assertIn('Notificaciones', html)
         self.assertIn('Guardar preferencias', html)
-        for tipo in ('seguidor', 'comentario', 'respuesta_foro'):
+        for tipo in ('seguidor', 'comentario', 'reaccion', 'respuesta_foro'):
             self.assertRegex(html, rf'value="{tipo}"\s+checked')
 
     def test_guardar_muestra_el_mensaje_y_deja_la_casilla_desmarcada(self):
@@ -108,7 +108,7 @@ class SeccionEnAjustes(PreferenciasBase):
         conn = agora.get_db()
         tipos = {fila['tipo'] for fila in conn.execute("SELECT tipo FROM preferencias_notificacion")}
         conn.close()
-        self.assertEqual(tipos, {'seguidor', 'comentario', 'respuesta_foro'})
+        self.assertEqual(tipos, {'seguidor', 'comentario', 'reaccion', 'respuesta_foro'})
 
 
 class DesactivarComentarios(PreferenciasBase):

@@ -5,10 +5,10 @@ antes. Solo se guarda una fila por tipo cuando el usuario guarda el formulario.
 """
 
 # (tipo de la notificación, texto que se muestra en Ajustes).
-# El tipo 'reaccion' se agrega cuando exista la notificación de reacciones (#98).
 TIPOS = (
     ('seguidor', 'Nuevos seguidores'),
     ('comentario', 'Comentarios en mis publicaciones'),
+    ('reaccion', 'Reacciones a mis publicaciones'),  # Issue #98
     ('respuesta_foro', 'Respuestas a mis preguntas en los foros'),
 )
 TIPOS_VALIDOS = {tipo for tipo, _ in TIPOS}
