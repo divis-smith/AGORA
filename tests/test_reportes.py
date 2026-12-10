@@ -29,7 +29,7 @@ CREATE TABLE usuarios (
 CREATE TABLE publicaciones (
     id INTEGER PRIMARY KEY, autor_id INTEGER NOT NULL, titulo TEXT NOT NULL,
     contenido TEXT NOT NULL, categoria TEXT DEFAULT 'general', imagen_url TEXT,
-    es_anonimo INTEGER NOT NULL DEFAULT 0,
+    es_anonimo INTEGER NOT NULL DEFAULT 0, hashtags TEXT,
     estado TEXT NOT NULL DEFAULT 'publicado',
     creado_en DATETIME DEFAULT CURRENT_TIMESTAMP
 );

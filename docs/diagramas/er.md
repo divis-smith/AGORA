@@ -69,7 +69,7 @@ erDiagram
         string titulo
         string contenido
         string categoria "academico, meme, foro, portafolio, general"
-        string hashtags
+        string hashtags "JSON, hasta 5"
         string imagen_url
         string visibilidad "todos, seguidores, carrera"
         string estado "publicado, borrador, eliminado, pendiente"
@@ -245,7 +245,7 @@ erDiagram
 ## Cosas que tener en cuenta
 - Al eliminar un foro, `eliminar_foro` borra también sus filas de `suscripciones_foro` (#97), porque el ON DELETE CASCADE no se aplica.
 - `preferencias_notificacion` solo tiene filas de quien guardó sus preferencias en Ajustes; si no hay fila para un tipo, el usuario recibe esa notificación (#94).
-- Las columnas `publicaciones.hashtags` y `publicaciones.visibilidad` existen en la base de datos, pero el código todavía no las usa (RF-10).
+- `publicaciones.hashtags` guarda en JSON los hashtags que se escriben como #tema en el contenido, por ejemplo `["#cálculo","#python"]`, o NULL si no hay (#90). `publicaciones.visibilidad` existe pero el código todavía no la usa (RF-10).
 - `usuarios.verificado` tampoco tiene un flujo que lo cambie (RF-03).
 - Los reportes (`reportes.referencia_id`) apuntan a una publicación, un comentario o un usuario según `reportes.tipo`, así que esa relación no la puede forzar la base de datos y no aparece como línea en el diagrama.
 - `ON DELETE CASCADE` está en casi todas las claves foráneas: borrar un usuario borra también sus publicaciones, comentarios, mensajes y reacciones.

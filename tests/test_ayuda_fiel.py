@@ -87,15 +87,16 @@ class TestRespuestasReales(AyudaBase):
         self.assertNotIn('soporte@agora.edu.co', self.html)
 
 
-class TestFuncionesQueNoExisten(AyudaBase):
-    """Escenario: Funciones que todavía no existen (hashtags, #90)."""
+class TestHashtags(AyudaBase):
+    """Los hashtags ya existen (#90): la ayuda explica cómo usarlos."""
 
-    def test_hashtags_marcados_como_proximamente(self):
-        inicio = self.html.index('hashtags')
-        self.assertIn('Próximamente', self.html[inicio:inicio + 400])
+    def test_hashtags_ya_no_salen_como_proximamente(self):
+        inicio = self.html.index('¿Puedo agregar hashtags?')
+        self.assertNotIn('Próximamente', self.html[inicio:inicio + 400])
 
-    def test_no_explica_como_usar_hashtags(self):
-        self.assertNotIn('#cálculo', self.html)
+    def test_explica_como_usar_hashtags(self):
+        inicio = self.html.index('¿Puedo agregar hashtags?')
+        self.assertIn('#cálculo', self.html[inicio:inicio + 400])
 
 
 class TestNombresCoinciden(AyudaBase):

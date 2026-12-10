@@ -15,7 +15,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-07 | Feed | El sistema debe permitir al autor editar y eliminar sus publicaciones. | Sí |
 | RF-08 | Feed | El sistema debe permitir reaccionar a una publicación y quitar la reacción. | Sí |
 | RF-09 | Feed | El sistema debe permitir comentar una publicación y consultar sus comentarios. | Sí: comentar y listar; las respuestas anidadas (`padre_id`) y las reacciones a comentarios existen en la base de datos pero no en el código |
-| RF-10 | Feed | El sistema debe permitir agregar hashtags a las publicaciones y elegir su visibilidad (todos, seguidores o carrera). | No: las columnas `hashtags` y `visibilidad` existen, pero el formulario y los servicios no las usan |
+| RF-10 | Feed | El sistema debe permitir agregar hashtags a las publicaciones y elegir su visibilidad (todos, seguidores o carrera). | Parcial: los hashtags se escriben como #tema en el contenido; al publicar y al editar se guardan en `publicaciones.hashtags` (máximo 5, de hasta 30 caracteres, sin repetir) y se muestran en el feed y en el detalle (#90). Falta ver las publicaciones de un hashtag (#91) y elegir la visibilidad (la columna `visibilidad` existe pero no se usa) |
 | RF-11 | Perfil | El sistema debe permitir consultar el perfil propio y el de otros usuarios con sus publicaciones y estadísticas. | Sí |
 | RF-12 | Perfil | El sistema debe permitir seguir y dejar de seguir a otros usuarios y consultar la lista de seguidores y de seguidos. | Sí |
 | RF-13 | Perfil | El sistema debe permitir crear proyectos en el portafolio (con imagen opcional), consultar el portafolio y aplaudir proyectos. | Sí |
