@@ -15,7 +15,8 @@ Característica: Página de tendencias
   Escenario: No hay publicaciones esta semana
     Dado que no hay publicaciones en los últimos 7 días
     Cuando abro /tendencias
-    Entonces veo el mensaje "No hay tendencias esta semana. ¡Publica algo!"
+    Entonces veo el mensaje "No hay tendencias esta semana: aquí aparecen las publicaciones de los últimos 7 días con más reacciones y comentarios."
+    Y veo un enlace "Ir al feed"
     Y la página no responde error
 
   Escenario: Llegar a tendencias desde el menú

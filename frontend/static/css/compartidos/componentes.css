@@ -33,6 +33,9 @@
 
 .vacio-sub { font-size: 11px; color: var(--texto-dim); line-height: 1.7; }
 
+/* Botón o enlace con la acción que saca de una lista vacía (#154). */
+.vacio-accion { display: flex; width: fit-content; margin: 16px auto 0; }
+
 .vp-layout { display:flex; min-height:100vh; }
 
 .btn-back:hover { color: var(--texto); }

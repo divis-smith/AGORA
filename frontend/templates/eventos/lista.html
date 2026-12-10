@@ -92,8 +92,9 @@
         <div class="vacio-icono">◷</div>
         <div class="vacio-titulo">Sin eventos próximos</div>
         <div class="vacio-sub">
-          No hay eventos en esta categoría.<br/>¡Crea el primero!
+          {% if cat_activa == 'todos' %}Todavía no hay eventos programados.{% else %}No hay eventos en esta categoría.{% endif %}<br/>¡Crea el primero!
         </div>
+        <button type="button" class="btn-primary vacio-accion" data-abrir-modal="modal-nuevo-evento">Crear evento</button>
       </div>
     {% endif %}
 

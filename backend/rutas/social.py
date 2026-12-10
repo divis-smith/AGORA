@@ -6,6 +6,12 @@ from backend.rutas.decoradores import login_required
 from backend.servicios import social as servicio
 
 
+def _seccion_de_perfil(es_propio):
+    """Sección del menú que se resalta al ver un perfil: el propio es «Perfil»;
+    el de otra persona se llega buscando gente, así que es «Explorar»."""
+    return 'perfil' if es_propio else 'explorar'
+
+
 def crear_blueprint(get_db, socketio):
     """Crea el Blueprint de la parte social."""
     blueprint = Blueprint('social', __name__)
@@ -113,7 +119,7 @@ def crear_blueprint(get_db, socketio):
                                stats=stats,
                                posts=posts, ya_sigue=ya_sigue,
                                es_propio=es_propio,
-                               pagina_activa='perfil')
+                               pagina_activa=_seccion_de_perfil(es_propio))
 
     def _lista_de_contactos(usuario_id, listar, modo):
         """Muestra los seguidores o seguidos de un usuario."""
@@ -125,8 +131,10 @@ def crear_blueprint(get_db, socketio):
         lista = listar(conn, usuario_id)
         viewer_siguiendo = servicio.ids_seguidos(conn, session['user_id'])
         conn.close()
+        es_propio = session['user_id'] == usuario_id
         return render_template('social/seguidores.html', usuario=usuario, lista=lista,
-                               viewer_siguiendo=viewer_siguiendo, modo=modo, pagina_activa='perfil')
+                               viewer_siguiendo=viewer_siguiendo, modo=modo, es_propio=es_propio,
+                               pagina_activa=_seccion_de_perfil(es_propio))
 
     @blueprint.route('/seguidores/<int:usuario_id>')
     @login_required

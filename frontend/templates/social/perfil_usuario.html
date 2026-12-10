@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}{{ usuario.nombre }}{% endblock %}
+{% block title %}Perfil de {{ usuario.nombre }} · {{ 'Perfil' if es_propio else 'Explorar' }}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/social/perfil_usuario.css') }}"/>

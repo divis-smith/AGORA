@@ -29,7 +29,10 @@
         </a>
       {% endfor %}
     {% else %}
-      <div class="vacío">No hay tendencias esta semana. ¡Publica algo!</div>
+      <div class="vacío">
+        No hay tendencias esta semana: aquí aparecen las publicaciones de los últimos 7 días con más reacciones y comentarios.<br/>
+        <a class="btn-secondary vacio-accion" href="{{ url_for('publicaciones.feed') }}">Ir al feed</a>
+      </div>
     {% endif %}
   </main>
 </div>
