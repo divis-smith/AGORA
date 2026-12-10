@@ -36,8 +36,24 @@ def crear_blueprint(get_db, socketio):
             return redirect(url_for('foros.foros'))
 
         preguntas = servicio.listar_preguntas(conn, foro_id)
+        suscrito = servicio.esta_suscrito(conn, foro_id, session['user_id'])
         conn.close()
-        return render_template('foros/detalle.html', foro=dict(foro), preguntas=preguntas)
+        return render_template('foros/detalle.html', foro=dict(foro), preguntas=preguntas,
+                               suscrito=suscrito)
+
+    # Suscribirse o cancelar la suscripción a un foro (Issue #97).
+    # Mismo patrón que reaccionar: POST que devuelve JSON.
+    @blueprint.route('/foros/<int:foro_id>/suscribir', methods=['POST'])
+    @login_required
+    def suscribir_foro(foro_id):
+        conn = get_db()
+        try:
+            suscrito = servicio.alternar_suscripcion(conn, foro_id, session['user_id'])
+            return jsonify({'ok': True, 'suscrito': suscrito})
+        except LookupError as e:
+            return jsonify({'ok': False, 'error': str(e)}), 404
+        finally:
+            conn.close()
 
     @blueprint.route('/foros/<int:foro_id>/nueva', methods=['POST'])
     @login_required

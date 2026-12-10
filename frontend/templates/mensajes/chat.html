@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}Chat — {{ otro.nombre }}{% endblock %}
+{% block title %}Chat con {{ otro.nombre }} · Mensajes{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/mensajes/chat.css') }}"/>
@@ -14,7 +14,7 @@
 
     <!-- ── Header ── -->
     <div class="chat-header">
-      <a class="chat-back" href="{{ url_for('mensajes.mensajes') }}">←</a>
+      <a class="chat-back" href="{{ url_for('mensajes.mensajes') }}" aria-label="Volver a mensajes" title="Volver a mensajes">←</a>
 
       <div class="chat-av">{{ otro.nombre[0].upper() }}</div>
 

@@ -1,0 +1,36 @@
+# Ágora con sus datos en volúmenes (Issue #127).
+#   1. Copia .env.example como .env y define SECRET_KEY (32 caracteres o más),
+#      ADMIN_CORREO y ADMIN_PASSWORD. El .env no se sube a Git.
+#   2. docker compose up -d --build
+#   3. http://localhost:5000/salud responde {"estado": "ok"}
+# La base, las imágenes subidas y los logs sobreviven a "docker compose down".
+# Solo "docker compose down -v" borra los volúmenes.
+
+services:
+  agora:
+    build: .
+    image: agora
+    env_file: .env
+    environment:
+      # Fijos aquí para que el .env no los cambie por error.
+      AGORA_ENTORNO: produccion
+      DATABASE_PATH: /app/data/agora.db
+      FLASK_DEBUG: "0"
+    ports:
+      - "5000:5000"
+    volumes:
+      - agora-datos:/app/data
+      - agora-imagenes:/app/frontend/static/uploads
+      - agora-logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/salud', timeout=4).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  agora-datos:
+  agora-imagenes:
+  agora-logs:

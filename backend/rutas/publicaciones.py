@@ -116,6 +116,7 @@ def crear_blueprint(get_db, socketio):
 
             url = url_for('publicaciones.post_detalle', post_id=post_id)
             notificacion = servicio.comentar(conn, post_id, session['user_id'], contenido, url)
+            flash('Comentario publicado.', 'success')
         except Exception as e:
             flash(f'Error al comentar: {e}', 'error')
         finally:
@@ -133,7 +134,7 @@ def crear_blueprint(get_db, socketio):
             except Exception:
                 current_app.logger.exception('No se pudo enviar el aviso en vivo del comentario')
 
-        return redirect(url_for('publicaciones.post_detalle', post_id=post_id))
+        return redirect(url_for('publicaciones.post_detalle', post_id=post_id, _anchor='comentarios'))
 
     @blueprint.route('/reaccionar/<int:post_id>', methods=['POST'])
     @login_required
@@ -146,6 +147,16 @@ def crear_blueprint(get_db, socketio):
             return jsonify({'ok': False, 'error': str(e)}), 500
         finally:
             conn.close()
+
+    # Lista de mis publicaciones guardadas (Issue #93).
+    @blueprint.route('/guardados')
+    @login_required
+    def guardados():
+        conn = get_db()
+        publicaciones = servicio.listar_guardadas(conn, session['user_id'])
+        conn.close()
+        return render_template('publicaciones/guardados.html',
+                               publicaciones=publicaciones, pagina_activa='guardados')
 
     # Guardar o quitar de guardados (Issue #92). Mismo patrón que reaccionar.
     @blueprint.route('/guardar/<int:post_id>', methods=['POST'])
