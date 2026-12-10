@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}{{ 'Seguidores' if modo == 'seguidores' else 'Siguiendo' }} · {{ usuario.nombre }}{% endblock %}
+{% block title %}{{ 'Seguidores de' if modo == 'seguidores' else 'Personas que sigue' }} {{ usuario.nombre }} · {{ 'Perfil' if es_propio else 'Explorar' }}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/social/seguidores.css') }}"/>
@@ -74,7 +74,14 @@
       {% endfor %}
     {% else %}
       <div class="seg-vacio">
-        {% if modo == 'seguidores' %}
+        {% if es_propio %}
+          {% if modo == 'seguidores' %}
+            Aún no tienes seguidores. Publica y participa en los foros para que la gente te conozca.
+          {% else %}
+            Aún no sigues a nadie. Sigue a otras personas para ver lo que publican.
+          {% endif %}
+          <a class="btn-secondary vacio-accion" href="{{ url_for('social.explorar', tipo='personas') }}">Buscar personas</a>
+        {% elif modo == 'seguidores' %}
           Este usuario aún no tiene seguidores.
         {% else %}
           Este usuario aún no sigue a nadie.

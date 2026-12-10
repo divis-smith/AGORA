@@ -45,6 +45,8 @@
     <div class="notif-vacio" id="notif-vacio" {% if notificaciones %}hidden{% endif %}>
       <span>🔔</span>
       Aún no tienes notificaciones.
+      <p class="vacio-sub">Te avisamos aquí cuando alguien te sigue, reacciona o comenta lo que publicas.</p>
+      <a class="btn-secondary vacio-accion" href="{{ url_for('social.explorar', tipo='personas') }}">Buscar personas para seguir</a>
     </div>
 
   </main>
