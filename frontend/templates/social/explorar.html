@@ -37,7 +37,7 @@
 
       <!-- ── TABS DE FILTRO ── -->
       <div class="filtros-row">
-        {% for tab_id, tab_label in [('todo','Todo'), ('posts','Posts'), ('personas','Personas'), ('foros','Foros'), ('proyectos','Proyectos')] %}
+        {% for tab_id, tab_label in [('todo','Todos'), ('posts','Publicaciones'), ('personas','Personas'), ('foros','Foros'), ('proyectos','Proyectos')] %}
           <a class="filtro-tab {% if tipo == tab_id %}active{% endif %}"
              href="{{ url_for('social.explorar', q=q, tipo=tab_id) }}">
             {{ tab_label }}

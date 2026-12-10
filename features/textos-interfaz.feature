@@ -17,6 +17,12 @@ Característica: Textos que siguen la guía
     Cuando recorro feed, perfil, Explorar y ayuda
     Entonces no aparece "Post", "Posts", "upvote" ni "downvote"
 
+  # Los dos escenarios anteriores también se revisan en las pantallas ya renderizadas,
+  # porque Jinja arma textos con {{ }} y con listas de {% for %} (revisión del PR #198).
+  Escenario: Las pestañas de Explorar usan el glosario
+    Dado que abro Explorar
+    Entonces las pestañas dicen "Todos", "Publicaciones", "Personas", "Foros" y "Proyectos"
+
   Escenario: Los mensajes del servidor siguen el tono
     Dado que reviso los mensajes flash de las rutas
     Cuando los comparo con la guía
