@@ -5,6 +5,7 @@ from backend.servicios import preferencias_notificacion as preferencias
 
 CATEGORIAS = ('general', 'academico', 'foro', 'meme', 'portafolio')
 FILTROS_FEED = ('academico', 'meme', 'foro', 'portafolio', 'general')
+POR_PAGINA = 20
 
 PUBLICACION_NO_ENCONTRADA = 'No encontramos esa publicación. Puede que la hayan eliminado.'
 
@@ -30,16 +31,34 @@ _CONSULTA_FEED = """
 """
 
 
-def listar_feed(conn, filtro):
-    """Devuelve las publicaciones del feed, opcionalmente de una categoría."""
+def normalizar_pagina(valor):
+    """Convierte el parámetro ?pagina= en un entero mayor o igual que 1 (por defecto, 1)."""
+    try:
+        return max(int(valor), 1)
+    except (TypeError, ValueError):
+        return 1
+
+
+def listar_feed(conn, filtro, pagina=1):
+    """Devuelve (publicaciones, hay_mas) de una página del feed (Issue #104, RNF-04).
+
+    Paginación con LIMIT/OFFSET, POR_PAGINA publicaciones por página, de la más
+    reciente a la más antigua y opcionalmente de una categoría. Se ordena también
+    por id para que el orden sea estable cuando varias publicaciones tienen el mismo
+    instante de creación (si no, una podría repetirse o saltarse entre páginas).
+    Se piden POR_PAGINA + 1 filas para saber si hay otra página sin contar toda la tabla.
+    """
+    pagina = normalizar_pagina(pagina)
+    consulta = _CONSULTA_FEED
+    parametros = []
     if filtro in FILTROS_FEED:
-        filas = conn.execute(
-            _CONSULTA_FEED + " AND p.categoria = ? ORDER BY p.creado_en DESC",
-            (filtro,),
-        ).fetchall()
-    else:
-        filas = conn.execute(_CONSULTA_FEED + " ORDER BY p.creado_en DESC").fetchall()
-    return con_tiempo_relativo(filas)
+        consulta += " AND p.categoria = ?"
+        parametros.append(filtro)
+    consulta += " ORDER BY p.creado_en DESC, p.id DESC LIMIT ? OFFSET ?"
+    parametros += [POR_PAGINA + 1, (pagina - 1) * POR_PAGINA]
+    filas = conn.execute(consulta, parametros).fetchall()
+    hay_mas = len(filas) > POR_PAGINA
+    return con_tiempo_relativo(filas[:POR_PAGINA]), hay_mas
 
 
 def crear(conn, autor_id, titulo, contenido, categoria, es_anonimo, imagen_url=None):
