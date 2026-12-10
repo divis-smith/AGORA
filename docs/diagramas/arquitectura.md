@@ -2,6 +2,17 @@
 
 Es una aplicación web en Python con Flask, sin base de datos externa (SQLite en `data/agora.db`), con mensajería en tiempo real por Socket.IO. El navegador recibe páginas HTML generadas con Jinja2 y archivos estáticos (CSS y JS) organizados por módulo.
 
+## Por qué Flask y no FastAPI
+
+Propuesta del equipo de desarrollo, el 2026-12-09 (#159): **Ágora sigue en Flask 3.1 con Flask-SocketIO**. No se migra a FastAPI.
+
+> **Pendiente:** la confirmación del profe por escrito. El punto 29 de la checklist del curso se evalúa contra FastAPI. Cuando el profe responda, se anota aquí y en #159 quién lo confirmó, cuándo y por qué.
+
+- **Encaja con lo que es Ágora.** Las páginas se generan en el servidor con Jinja2 (casi 40 plantillas). Flask trae las piezas que usa la app: sesión firmada, `flash`, `url_for` y Blueprints. Flask-SocketIO da el chat y las notificaciones en tiempo real sobre la misma sesión. FastAPI rinde mejor en APIs JSON asíncronas, y Ágora casi no tiene: sus pocas respuestas JSON son para `fetch` desde sus propias páginas.
+- **Cumple los requerimientos.** RNF-05 pide agregar módulos sin tocar el núcleo, y eso lo dan los Blueprints (un módulo por carpeta en `rutas/`, `servicios/` y `nucleo/`). Ningún requerimiento pide un framework en particular.
+- **Migrar costaría todo lo hecho.** Habría que reescribir unas 70 rutas y eventos de Socket.IO, la sesión, la protección CSRF (#38), la validación de la configuración (#39), el servidor de producción (#115) y más de 500 pruebas que usan el `test_client` de Flask. También chocaría con todos los PR abiertos. En el último sprint, ese riesgo no deja ninguna mejora visible para el usuario.
+- **La arquitectura no depende del framework.** Las consultas y reglas están en `servicios/` y no importan Flask. Si algún día hiciera falta una API pública, se podría exponer esa capa sin reescribirla.
+
 ```mermaid
 flowchart TB
     B[Navegador: móvil o escritorio]
