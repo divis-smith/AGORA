@@ -15,7 +15,7 @@ La sección 8 explica cómo se configura Render. Para probar en local o en otro 
 
 Los dos usan las mismas variables de entorno y los mismos scripts.
 
-> **Estado (2026-12-10):** Render es el hosting que pide el curso, y GHCR el registro de la imagen. Mientras no exista la imagen en GHCR (#133), Render la construye desde el repositorio con `render.yaml` (sección 8.1). La guía de Docker se probó en local. La dirección del sitio y los problemas del primer despliegue (#129) van en la sección 9.
+> **Estado (2026-12-10):** Ágora está publicada en **https://agora-rgtd.onrender.com** (#129). Mientras no exista la imagen en GHCR (#133), Render la construye desde el repositorio (sección 8.1). Los datos del primer despliegue están en la sección 9.
 
 ## 1. Variables de entorno
 
@@ -258,16 +258,17 @@ Se llena al hacer el primer despliegue (#129).
 
 | Dato | Valor |
 |---|---|
-| Dirección del sitio | (pendiente) |
-| Fecha | (pendiente) |
-| Quién lo hizo | (pendiente) |
-| Forma usada (8.1) | (pendiente) |
-| Prueba de humo | (pendiente: pega aquí la salida de `prueba_humo.py`) |
+| Dirección del sitio | https://agora-rgtd.onrender.com |
+| Fecha | 2026-12-10 |
+| Quién lo hizo | mihzuk |
+| Forma usada (8.1) | Forma 2 (desde el repositorio público), creada con la API de Render con los mismos valores de `render.yaml`: Docker, plan Free, región Oregon, Health Check `/salud`, Auto-Deploy apagado. La primera construcción tardó menos de un minuto. |
+| Administrador | `admin@agora.edu`. La contraseña está solo en las variables del servicio en Render. |
+| Prueba de humo | `python scripts/prueba_humo.py https://agora-rgtd.onrender.com` → `Prueba de humo: 3/3 correctas` |
 
 **Comprobaciones de #129:**
 
-- [ ] `https://<dirección>/salud` responde 200 y `/login` carga.
-- [ ] El administrador de `ADMIN_CORREO` entra como administrador, y en Administración → Usuarios no hay cuentas de demostración.
+- [x] `https://<dirección>/salud` responde 200 (`{"estado":"ok"}`) y `/login` carga.
+- [x] El administrador de `ADMIN_CORREO` entra como administrador, y en Administración → Usuarios solo aparece `admin@agora.edu`: no hay cuentas de demostración.
 - [ ] Publicar con imagen, comentar y enviar un mensaje a otra cuenta funciona. La imagen se sigue viendo al recargar (hasta el siguiente reinicio, por el plan gratis).
 
 **Comprobaciones de #128 (HTTPS):**
@@ -281,4 +282,6 @@ Se llena al hacer el primer despliegue (#129).
 
 | Problema | Solución |
 |---|---|
-| (se agregan al desplegar) | |
+| La API de Render no muestra el Deploy Hook. | Se copia a mano en el panel: servicio `agora` → **Settings → Deploy Hook**, y se guarda como secreto `RENDER_DEPLOY_HOOK` en GitHub (#131). |
+| La cookie de sesión sale sin `Secure` (`Set-Cookie: session=…; HttpOnly; Path=/`). | La resuelve #128 (PR #209): con `SITIO_HTTPS=1`, que ya está definido en el servicio, sale `Secure; HttpOnly; SameSite=Lax` y con HSTS. Hay que volver a desplegar cuando se fusione. |
+| Plan gratis: la base y las imágenes se borran en cada despliegue o reinicio, y el servicio se duerme sin visitas. | Es lo esperado (sección 8). Antes de la exposición, abrir el sitio un minuto antes y no desplegar durante la presentación. |

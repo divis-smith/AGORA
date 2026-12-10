@@ -2,6 +2,8 @@
 
 Ágora es una red social universitaria para la comunidad de la Universidad del Valle, Seccional Zarzal. Centraliza lo que hoy se reparte entre grupos de chat, redes genéricas y correos sueltos: publicar contenido, resolver dudas académicas en foros, mostrar proyectos, enterarse de los eventos de la universidad y escribirse entre estudiantes, con moderadores que supervisan las normas de la comunidad.
 
+**En línea:** https://agora-rgtd.onrender.com (Render, plan gratis: tarda cerca de un minuto en despertar si nadie lo visitó). Cómo se publica: [guía de despliegue](docs/despliegue.md).
+
 ## Qué se puede hacer
 
 Hay tres roles: estudiante, moderador y administrador.
