@@ -1,5 +1,8 @@
 # language: es
 Característica: Evidencia de la exposición
+  Como equipo de Ágora
+  Quiero tener la evidencia de cada punto de la checklist en un solo documento
+  Para mostrar en la exposición solo lo que de verdad está en la aplicación
 
   Escenario: Cada punto tiene evidencia
     Dado que abro docs/checklist-evidencias.md
