@@ -2,6 +2,7 @@
 
 import json
 from datetime import datetime
+from urllib.parse import urlsplit
 
 
 _MESES_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
@@ -37,6 +38,17 @@ def parsear_tecnologias(texto):
             pass
     return [tecnologia.strip() for tecnologia in texto.split(',')
             if tecnologia.strip()]
+
+
+def url_http_valida(valor):
+    """Indica si una URL tiene esquema HTTP(S) y un host."""
+    if not isinstance(valor, str) or not valor.strip():
+        return False
+    try:
+        partes = urlsplit(valor.strip())
+        return partes.scheme.lower() in ('http', 'https') and bool(partes.hostname)
+    except ValueError:
+        return False
 
 
 def parsear_agenda(texto):

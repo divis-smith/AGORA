@@ -57,7 +57,7 @@
 
     <!-- Info adicional -->
     <div class="vp-info-grid">
-      {% if proyecto.repo_url %}
+      {% if proyecto.repo_url|url_http_valida %}
         <div class="vp-info-card">
           <div class="vp-info-label">Repositorio</div>
           <div class="vp-info-valor">
@@ -67,7 +67,7 @@
           </div>
         </div>
       {% endif %}
-      {% if proyecto.demo_url %}
+      {% if proyecto.demo_url|url_http_valida %}
         <div class="vp-info-card">
           <div class="vp-info-label">Demo / URL</div>
           <div class="vp-info-valor">

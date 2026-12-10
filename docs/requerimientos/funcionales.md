@@ -18,7 +18,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-10 | Feed | El sistema debe permitir agregar hashtags a las publicaciones y elegir su visibilidad (todos, seguidores o carrera). | No: las columnas `hashtags` y `visibilidad` existen, pero el formulario y los servicios no las usan |
 | RF-11 | Perfil | El sistema debe permitir consultar el perfil propio y el de otros usuarios con sus publicaciones y estadísticas. | Sí |
 | RF-12 | Perfil | El sistema debe permitir seguir y dejar de seguir a otros usuarios y consultar la lista de seguidores y de seguidos. | Sí |
-| RF-13 | Perfil | El sistema debe permitir crear proyectos en el portafolio (con imagen opcional), consultar el portafolio y aplaudir proyectos. | Sí |
+| RF-13 | Perfil | El sistema debe permitir crear proyectos en el portafolio (con imagen opcional), consultar el portafolio y aplaudir proyectos. | Sí: las URL del repositorio y de la demo solo aceptan HTTP(S); las URL con esquemas no permitidos de proyectos anteriores no se muestran (#80) |
 | RF-14 | Perfil | El sistema debe permitir ver el detalle de un proyecto, editarlo, eliminarlo y comentarlo. | Parcial: se puede abrir el detalle de un proyecto desde el portafolio (autor, descripción, tecnologías, estado, enlaces, aplausos y comentarios), aplaudirlo y comentarlo; faltan editar y eliminar |
 | RF-15 | Foros | El sistema debe permitir consultar los foros y las preguntas de cada uno. | Sí |
 | RF-16 | Foros | El sistema debe permitir crear preguntas en un foro (tipos: pregunta, apuntes, duda, recurso y debate), con opción anónima. | Sí |

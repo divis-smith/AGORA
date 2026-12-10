@@ -66,6 +66,13 @@ class ImagenProyectoTest(unittest.TestCase):
         conn.close()
         return fila['imagen_url'] if fila else None
 
+    def _enlaces(self, proyecto_id=1):
+        conn = agora.get_db()
+        fila = conn.execute(
+            "SELECT repo_url, demo_url FROM proyectos WHERE id = ?", (proyecto_id,)).fetchone()
+        conn.close()
+        return fila
+
     def _total_proyectos(self):
         conn = agora.get_db()
         total = conn.execute("SELECT COUNT(*) AS n FROM proyectos").fetchone()['n']
@@ -98,6 +105,36 @@ class ImagenProyectoTest(unittest.TestCase):
         self._crear()
         self.assertEqual(self._total_proyectos(), 1)
         self.assertIsNone(self._imagen())
+
+    def test_crea_el_proyecto_sin_enlaces(self):
+        self._crear(repo_url='', demo_url='')
+        enlaces = self._enlaces()
+        self.assertIsNone(enlaces['repo_url'])
+        self.assertIsNone(enlaces['demo_url'])
+
+    def test_crea_el_proyecto_con_enlaces_http_y_https(self):
+        repo_url = 'https://github.com/usuario/proyecto'
+        demo_url = 'http://demo.example/proyecto'
+        self._crear(repo_url=repo_url, demo_url=demo_url)
+
+        enlaces = self._enlaces()
+        self.assertEqual(enlaces['repo_url'], repo_url)
+        self.assertEqual(enlaces['demo_url'], demo_url)
+        html = self.client.get('/portafolio').get_data(as_text=True)
+        self.assertIn(f'href="{repo_url}"', html)
+        self.assertIn(f'href="{demo_url}"', html)
+
+    def test_rechaza_enlaces_que_no_usen_http_o_https(self):
+        for campo in ('repo_url', 'demo_url'):
+            with self.subTest(campo=campo):
+                archivo = png() if campo == 'repo_url' else None
+                respuesta = self._crear(archivo, **{campo: 'javascript:alert(1)'})
+                self.assertEqual(respuesta.status_code, 302)
+                html = self.client.get('/portafolio').get_data(as_text=True)
+                self.assertIn(
+                    'El enlace debe empezar por http:// o https://.', html)
+                self.assertEqual(self._total_proyectos(), 0)
+                self.assertEqual(self._archivos_subidos(), [])
 
     def test_el_portafolio_muestra_la_miniatura(self):
         self._crear(png())
