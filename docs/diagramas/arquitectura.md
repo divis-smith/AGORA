@@ -21,13 +21,13 @@ flowchart TB
             R2[publicaciones · portafolio]
             R3[foros · eventos]
             R4[social · mensajes]
-            R5[moderacion · decoradores]
+            R5[moderacion · salud · decoradores]
         end
         subgraph SER[servicios/ · consultas y reglas]
             direction LR
             S1[cuentas · publicaciones]
             S2[portafolio · foros · eventos]
-            S3[social · mensajes · moderacion]
+            S3[social · mensajes · moderacion · salud]
         end
         subgraph NUC[nucleo/ · utilidades compartidas]
             direction LR
