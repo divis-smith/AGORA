@@ -26,7 +26,7 @@
           type="text"
           name="q"
           value="{{ q }}"
-          placeholder="Busca posts, personas, foros, proyectos…"
+          placeholder="Busca publicaciones, personas, foros y proyectos…"
           autocomplete="off"
           autofocus
         />
@@ -37,7 +37,7 @@
 
       <!-- ── TABS DE FILTRO ── -->
       <div class="filtros-row">
-        {% for tab_id, tab_label in [('todo','Todo'), ('posts','Posts'), ('personas','Personas'), ('foros','Foros'), ('proyectos','Proyectos')] %}
+        {% for tab_id, tab_label in [('todo','Todos'), ('posts','Publicaciones'), ('personas','Personas'), ('foros','Foros'), ('proyectos','Proyectos')] %}
           <a class="filtro-tab {% if tipo == tab_id %}active{% endif %}"
              href="{{ url_for('social.explorar', q=q, tipo=tab_id) }}">
             {{ tab_label }}
@@ -70,7 +70,7 @@
 
         <!-- ── SECCIÓN POSTS ── -->
         {% if posts %}
-          <div class="seccion-titulo">Posts ({{ posts|length }})</div>
+          <div class="seccion-titulo">Publicaciones ({{ posts|length }})</div>
           {% for p in posts %}
             <a class="post-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
               <div class="post-cat-badge">
@@ -166,7 +166,7 @@
 
       <!-- Posts recientes -->
       {% if posts %}
-        <div class="seccion-titulo">Posts recientes</div>
+        <div class="seccion-titulo">Publicaciones recientes</div>
         {% for p in posts %}
           <a class="post-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
             <div class="post-cat-badge">

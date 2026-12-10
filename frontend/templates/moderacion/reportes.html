@@ -49,7 +49,7 @@
             {% endif %}
           </div>
           <span class="estado-badge estado-{{ r.estado }}">
-            {{ r.estado.replace('_', ' ') if r.estado else 'enviado' }}
+            {{ r.estado.replace('en_revision', 'en revisión').replace('_', ' ') if r.estado else 'enviado' }}
           </span>
         </div>
       {% endfor %}

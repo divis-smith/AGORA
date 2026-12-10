@@ -10,7 +10,7 @@ Característica: Estadísticas de la plataforma
   Escenario: Ver las estadísticas
     Dado que soy administrador y estoy en el panel de administración
     Cuando pulso "Estadísticas"
-    Entonces veo "Posts por categoría", "Top publicadores" y "Nuevos usuarios — últimos 7 días"
+    Entonces veo "Publicaciones por categoría", "Top publicadores" y "Nuevos usuarios — últimos 7 días"
     Y la página no responde error
 
   Escenario: Las publicaciones anónimas no cuentan para el top
