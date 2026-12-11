@@ -20,7 +20,7 @@ flowchart TB
     subgraph FRONT[frontend/]
         direction LR
         TPL[templates/<br/>una carpeta por módulo<br/>+ compartidos/base.html]
-        STA[static/<br/>css y js por módulo<br/>+ css/compartidos/base.css<br/>menú lateral y cajón móvil<br/>+ uploads/ de imágenes]
+        STA[static/<br/>css y js por módulo<br/>+ css/compartidos/base.css<br/>tokens de color y tipografía<br/>+ css/compartidos/componentes.css<br/>+ uploads/ de imágenes]
     end
 
     subgraph BACK[backend/ · Flask]
@@ -65,6 +65,7 @@ flowchart TB
 - Cada módulo funcional tiene un Blueprint en `backend/rutas/`, un servicio en `backend/servicios/` (con las consultas SQL) y su carpeta en `frontend/templates/` y `frontend/static/`. Así se agrega un módulo sin tocar el núcleo (RNF-05).
 - El menú lateral se define una sola vez en `frontend/static/css/compartidos/base.css`; las hojas de cada página solo contienen sus propios estilos y reglas de distribución.
 - Los colores viven solo como variables en `:root` de `compartidos/base.css`. `:root[data-tema="claro"]` y `:root[data-tema="automatico"]` (con `prefers-color-scheme: light`) cambian esos valores. `static/js/compartidos/tema.js` se carga en el `<head>` antes de los estilos, lee la elección guardada en `localStorage` y pone `data-tema` en `<html>`; si no hay elección, queda el tema oscuro (#113).
+- Las familias tipográficas se definen como `--fuente-body` y `--fuente-display` en el mismo archivo. La paleta, las clases de componentes y sus tamaños actuales están descritos en [`docs/guia-de-estilos.md`](../guia-de-estilos.md) (#138); la unificación de los estilos repetidos de modales y campos se sigue en #139.
 - En pantallas de hasta 640 px, el menú compartido se abre como cajón superpuesto; en escritorio conserva su posición lateral fija.
 - Protección CSRF (`nucleo/csrf.py`): cada sesión tiene un token. Los formularios POST lo mandan en un campo oculto y los `fetch` en la cabecera `X-CSRFToken` (`static/js/compartidos/csrf.js`); antes de cada petición que cambia datos se compara con el de la sesión. Socket.IO solo acepta conexiones del mismo sitio. Cerrar sesión (`/logout`) también es POST con token.
 - Los enlaces de repositorio y demo de proyectos se validan en `rutas/portafolio.py` y el filtro `url_http_valida` del núcleo oculta los esquemas no permitidos, incluso en proyectos guardados antes de la validación (#80).
