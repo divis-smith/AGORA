@@ -4,7 +4,7 @@ import sqlite3
 
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
-from backend.servicios import cuentas
+from backend.servicios import cuentas, intentos_login
 
 
 def mostrar_registro(valores=None, errores=None):
@@ -30,11 +30,20 @@ def crear_blueprint(get_db):
                 flash('Completa todos los campos.', 'error')
                 return render_template('autenticacion/login.html')
 
+            # Después de 5 fallos seguidos el correo espera 10 minutos (Issue #78).
             conn = get_db()
-            usuario = cuentas.obtener_por_correo(conn, correo)
-            conn.close()
+            try:
+                if not intentos_login.registrar_intento(conn, correo):
+                    flash(intentos_login.DEMASIADOS_INTENTOS, 'error')
+                    return render_template('autenticacion/login.html')
+                usuario = cuentas.obtener_por_correo(conn, correo)
+                correcta = bool(usuario) and cuentas.verificar_password(usuario, password)
+                if correcta:
+                    intentos_login.reiniciar(conn, correo)
+            finally:
+                conn.close()
 
-            if usuario and cuentas.verificar_password(usuario, password):
+            if correcta:
                 if not usuario['activo']:
                     flash(
                         'Tu cuenta está suspendida. Contacta a un administrador.',
