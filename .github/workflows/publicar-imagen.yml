@@ -1,0 +1,77 @@
+name: Publicar imagen
+
+# Publica la imagen de Docker en GitHub Container Registry (GHCR) cuando se sube un tag
+# sprint-N (Issue #133). Para el Sprint 3:
+#   git tag sprint-3 && git push origin sprint-3
+# Antes de publicar corre las pruebas sobre el commit del tag: si fallan, no se publica nada.
+# Un cambio fusionado en main sin tag no publica imagen.
+# El nombre es ghcr.io/divis-smith/agora (en minúsculas) con la etiqueta del tag y latest.
+
+on:
+  push:
+    tags: ["sprint-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r backend/requirements-dev.txt
+      - name: Run tests
+        run: python -m unittest discover -s tests
+
+  publicar:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Permiso para escribir el paquete en GHCR con el GITHUB_TOKEN del workflow.
+      packages: write
+    steps:
+      - name: Check the tag name
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Solo sprint-N, con N un número, igual que el workflow de release.
+          if ! [[ "$TAG" =~ ^sprint-[0-9]+$ ]]; then
+            echo "::error::El tag $TAG no tiene la forma sprint-N: no se publica la imagen."
+            exit 1
+          fi
+      - name: Set the image name in lowercase
+        run: |
+          # GHCR exige minúsculas y el repositorio se llama divis-smith/AGORA.
+          echo "IMAGEN=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGEN }}:${{ github.ref_name }}
+            ${{ env.IMAGEN }}:latest
+          # Enlaza el paquete con el repositorio.
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Show the published image
+        run: echo "Imagen publicada ${IMAGEN}:${GITHUB_REF_NAME} y ${IMAGEN}:latest" >> "$GITHUB_STEP_SUMMARY"
