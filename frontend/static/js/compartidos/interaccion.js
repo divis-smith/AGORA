@@ -114,3 +114,25 @@ delegar('change', 'input[type="file"][data-validar-imagen]', function (el) {
     el.value = '';
   }
 });
+
+/* ── Contraseñas: mostrar u ocultar lo escrito (#111) ── */
+delegar('click', '[data-ver-contrasena]', function (boton) {
+  const campo = document.getElementById(boton.dataset.verContrasena);
+  if (!campo) return;
+  const mostrar = campo.type === 'password';
+  campo.type = mostrar ? 'text' : 'password';
+  boton.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+  boton.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+});
+
+/* Al enviar, se vuelven a ocultar: así el navegador no guarda la contraseña
+   como texto en su historial de autocompletado. */
+delegar('submit', 'form', function (form) {
+  form.querySelectorAll('[data-ver-contrasena]').forEach(function (boton) {
+    const campo = document.getElementById(boton.dataset.verContrasena);
+    if (!campo || campo.type === 'password') return;
+    campo.type = 'password';
+    boton.textContent = 'Mostrar';
+    boton.setAttribute('aria-label', 'Mostrar contraseña');
+  });
+});
