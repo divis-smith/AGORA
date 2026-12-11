@@ -281,7 +281,8 @@ delegar('submit', 'form', function (form) {
 /* ── Aviso cuando falla una acción sin recargar (#114) ──
    mostrarAviso crea un toast como los de base.html (mismas clases .toast).
    enviarAccion hace el POST y devuelve los datos si salió bien; si no, muestra
-   el aviso y devuelve null, para que la página no cambie botones ni contadores. */
+   el aviso y devuelve null, para que la página no cambie botones ni contadores.
+   Con estadosAceptados (por ejemplo [404]) esos códigos no avisan: devuelve { ok: false }. */
 const AVISO_ACCION_FALLIDA = 'No se pudo completar la acción. Revisa tu conexión.';
 
 function mostrarAviso(texto, categoria) {
@@ -305,7 +306,7 @@ function mostrarAviso(texto, categoria) {
   }, 5000);
 }
 
-async function enviarAccion(url, opciones) {
+async function enviarAccion(url, opciones, estadosAceptados = []) {
   let respuesta;
   try {
     respuesta = await fetch(url, Object.assign({ method: 'POST' }, opciones));
@@ -316,6 +317,7 @@ async function enviarAccion(url, opciones) {
   let datos = null;
   try { datos = await respuesta.json(); } catch (e) { datos = null; }
   if (respuesta.ok && datos && datos.ok) return datos;
+  if (estadosAceptados.includes(respuesta.status)) return { ok: false };
   // Un 4xx puede traer un motivo claro ("Ya no quedan cupos"); un 5xx nunca muestra detalles técnicos.
   const motivo = respuesta.status < 500 && datos && datos.error;
   mostrarAviso(motivo || AVISO_ACCION_FALLIDA, 'error');

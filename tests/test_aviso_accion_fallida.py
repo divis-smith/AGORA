@@ -4,12 +4,15 @@ seguir, votar, inscribirse…) falla por falta de conexión o por un error del
 servidor, se muestra un aviso y los contadores no cambian (RNF-01).
 Ejecutar desde la raíz del proyecto: python -m unittest discover -s tests -v
 
-El aviso aparece en el navegador, así que estas pruebas revisan que
-interaccion.js declare el aviso compartido y que cada script de acción lo use.
-El comportamiento se prueba a mano (ver el PR).
+Unas pruebas revisan que interaccion.js declare el aviso compartido y que cada
+script de acción lo use. Las de notificaciones ejecutan el JavaScript con Node
+y un servidor simulado; si Node no está instalado, se omiten.
 """
 
+import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -85,9 +88,95 @@ class AccionesUsanElAvisoTest(unittest.TestCase):
                 self.assertNotRegex(js, r"console\.error\('Error al (reaccionar|aplaudir|votar|inscribirse)")
                 self.assertNotIn('.catch(() => { btn.disabled = false; })', js)
 
-    def test_notificaciones_avisan_si_falla_marcar_o_eliminar(self):
-        js = (JS / 'social' / 'notificaciones.js').read_text(encoding='utf-8')
-        self.assertEqual(js.count('mostrarAviso(AVISO_ACCION_FALLIDA'), 4)
+
+# Ejecuta interaccion.js y notificaciones.js con una página mínima simulada:
+# una tarjeta con un botón, y un servidor que responde lo que pida cada prueba.
+SIMULADOR = r"""
+const fs = require('fs'), vm = require('vm');
+const [interaccion, notificaciones, atributo, caso] = process.argv.slice(1);
+const respuesta = JSON.parse(caso);
+const clics = [], avisos = [];
+let tarjetaQuitada = false, marcaQuitada = false;
+const tarjeta = {
+  classList: { remove() { marcaQuitada = true; }, contains: () => true },
+  querySelector: () => null,
+  remove() { tarjetaQuitada = true; },
+};
+const boton = {
+  disabled: false, dataset: {},
+  closest: (s) => s === `[${atributo}]` ? boton : s === '[data-notificacion]' ? tarjeta : null,
+  remove() {},
+};
+const contenedor = { hidden: true, appendChild(n) { avisos.push(n.textContent); } };
+const document = {
+  addEventListener: (tipo, f) => { if (tipo === 'click') clics.push(f); },
+  getElementById: () => contenedor,
+  querySelector: () => null,
+  querySelectorAll: (s) => s === '.notif-card.no-leida' ? [tarjeta] : [],
+  createElement: () => ({ setAttribute() {}, classList: { add() {} }, remove() {} }),
+};
+const contexto = vm.createContext({
+  document,
+  window: { addEventListener() {}, dispatchEvent() {} },
+  CustomEvent: class {},
+  setTimeout() {},
+  fetch: async () => {
+    if (respuesta.sinConexion) throw new TypeError('Failed to fetch');
+    return {
+      ok: respuesta.estado < 400, status: respuesta.estado,
+      json: async () => JSON.parse(respuesta.cuerpo),
+    };
+  },
+});
+for (const ruta of [interaccion, notificaciones]) vm.runInContext(fs.readFileSync(ruta, 'utf8'), contexto);
+clics.forEach(f => f({ target: boton, preventDefault() {}, stopPropagation() {} }));
+setImmediate(() => console.log(JSON.stringify({ avisos, tarjetaQuitada, marcaQuitada, botonActivo: !boton.disabled })));
+"""
+
+
+@unittest.skipUnless(shutil.which('node'), 'Node no está instalado')
+class NotificacionesConServidorSimuladoTest(unittest.TestCase):
+    TECNICO = 'sqlite3.OperationalError: database is locked'
+
+    def pulsar(self, atributo, estado=200, cuerpo=None, sin_conexion=False):
+        caso = {'estado': estado, 'sinConexion': sin_conexion,
+                'cuerpo': cuerpo if isinstance(cuerpo, str) else json.dumps(cuerpo)}
+        salida = subprocess.run(
+            ['node', '-e', SIMULADOR, str(JS / 'compartidos' / 'interaccion.js'),
+             str(JS / 'social' / 'notificaciones.js'), atributo, json.dumps(caso)],
+            capture_output=True, text=True, encoding='utf-8', timeout=30)
+        self.assertEqual(salida.returncode, 0, salida.stderr)
+        return json.loads(salida.stdout)
+
+    def test_eliminar_con_error_500_conserva_la_tarjeta_y_avisa(self):
+        for cuerpo in ({'ok': False, 'error': self.TECNICO}, '<h1>Error</h1>'):
+            with self.subTest(cuerpo=cuerpo):
+                pagina = self.pulsar('data-eliminar-notificacion', 500, cuerpo)
+                self.assertFalse(pagina['tarjetaQuitada'])
+                self.assertTrue(pagina['botonActivo'])
+                self.assertEqual(pagina['avisos'], [AVISO])
+
+    def test_eliminar_quita_la_tarjeta_si_salio_bien_o_ya_no_existe(self):
+        for estado, cuerpo in ((200, {'ok': True, 'no_leidas': 0}),
+                               (404, {'ok': False, 'error': 'Esa notificación ya no existe.'})):
+            with self.subTest(estado=estado):
+                pagina = self.pulsar('data-eliminar-notificacion', estado, cuerpo)
+                self.assertTrue(pagina['tarjetaQuitada'])
+                self.assertEqual(pagina['avisos'], [])
+
+    def test_marcar_con_error_500_muestra_el_aviso_general(self):
+        pagina = self.pulsar('data-marcar-leida', 500, {'ok': False, 'error': self.TECNICO})
+        self.assertEqual(pagina['avisos'], [AVISO])
+        self.assertFalse(pagina['marcaQuitada'])
+        self.assertTrue(pagina['botonActivo'])
+
+    def test_sin_conexion_avisa_en_las_tres_acciones(self):
+        for atributo in ('data-marcar-leida', 'data-eliminar-notificacion', 'data-leer-todas'):
+            with self.subTest(atributo=atributo):
+                pagina = self.pulsar(atributo, sin_conexion=True)
+                self.assertEqual(pagina['avisos'], [AVISO])
+                self.assertFalse(pagina['tarjetaQuitada'] or pagina['marcaQuitada'])
+                self.assertTrue(pagina['botonActivo'])
 
 
 if __name__ == '__main__':
