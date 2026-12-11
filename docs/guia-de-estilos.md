@@ -65,6 +65,7 @@ Los tamaños aún se declaran en los componentes y las hojas de cada página; no
 | `.campo` input, textarea y select | 13 px | `compartidos/componentes.css` |
 | Etiquetas `.campo > label` | 10 px | `compartidos/componentes.css` |
 | `.campo-hint`, `.campo-error` | 10 px | `compartidos/componentes.css` |
+| `.btn-ver-contrasena` | 11 px | `compartidos/componentes.css` |
 | `.modal-titulo`, `.vacio-titulo` | 13 px | `compartidos/componentes.css` |
 
 Los tamaños pequeños de otros textos existentes no se corrigen en esta historia; su ajuste corresponde al Issue #140.
@@ -81,6 +82,7 @@ Los tamaños pequeños de otros textos existentes no se corrigen en esta histori
 | Estado vacío | `.vacio-wrap`, `.vacio-icono`, `.vacio-titulo`, `.vacio-sub`, `.vacio-accion` | `compartidos/componentes.css` |
 | Foco de teclado | `:focus-visible` | `compartidos/base.css` |
 | Apertura y cierre de modales | `data-abrir-modal`, `data-cerrar-modal` | `js/compartidos/interaccion.js` |
+| Campo de contraseña con "Mostrar"/"Ocultar" | `.campo-contrasena`, `.btn-ver-contrasena` y `data-ver-contrasena` | `compartidos/componentes.css` y `js/compartidos/interaccion.js` (#111) |
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
 
