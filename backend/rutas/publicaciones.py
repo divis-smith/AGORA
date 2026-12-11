@@ -182,6 +182,21 @@ def crear_blueprint(get_db, socketio):
 
         return jsonify({'ok': True, 'activa': activa, 'total': total})
 
+    # Publicaciones de un hashtag (Issue #91). La etiqueta va sin "#" en la
+    # dirección: /hashtag/python.
+    @blueprint.route('/hashtag/<etiqueta>')
+    @login_required
+    def hashtag(etiqueta):
+        normalizada = servicio.normalizar_hashtag(etiqueta)
+        publicaciones = []
+        if normalizada:
+            conn = get_db()
+            publicaciones = servicio.listar_por_hashtag(conn, normalizada)
+            conn.close()
+        return render_template('publicaciones/hashtag.html',
+                               etiqueta=normalizada or '#' + etiqueta.lstrip('#'),
+                               publicaciones=publicaciones, pagina_activa='feed')
+
     # Lista de mis publicaciones guardadas (Issue #93).
     @blueprint.route('/guardados')
     @login_required

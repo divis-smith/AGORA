@@ -71,6 +71,27 @@
   margin-top: 6px;
 }
 
+/* Página de un hashtag (Issue #91): reutiliza estas tarjetas */
+.guard-volver {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--texto-dim);
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+.guard-volver:hover { color: var(--texto); }
+.guard-titulo-hashtag {
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.guard-etiquetas {
+  display: block;
+  font-size: 12px;
+  color: var(--texto-dim);
+  margin-top: 8px;
+}
+
 .guard-vacio {
   text-align: center;
   padding: 60px 20px;

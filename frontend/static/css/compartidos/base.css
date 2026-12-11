@@ -564,10 +564,16 @@ button.sidebar-logout {
 }
 .post-etiquetas li {
   font-size: 12px;
-  color: var(--texto-dim);
   border: 1px solid var(--borde);
-  padding: 3px 8px;
 }
+/* Cada hashtag lleva a sus publicaciones (Issue #91) */
+.post-etiquetas a {
+  display: block;
+  padding: 3px 8px;
+  color: var(--texto-dim);
+  text-decoration: none;
+}
+.post-etiquetas a:hover { color: var(--texto); }
 .campo-ayuda-hashtags {
   font-size: 12px;
   color: var(--texto-dim);

@@ -129,7 +129,7 @@ classDiagram
 ## Cosas que tener en cuenta
 - `Hashtag` y `Perfil` aparecen en el diagrama de dominio original, pero no existen como entidades en el código: los hashtags son una columna JSON de `publicaciones` (ver la nota de abajo, #90) y el perfil son los campos de `usuarios`.
 - Un `Reporte` apunta a una publicación, un comentario o un usuario según su `tipo` (`referencia_id`), por eso no se dibuja como una asociación fija.
-- Los hashtags de una `Publicacion` se extraen del contenido con `extraer_hashtags` en `servicios/publicaciones.py` al crear y al editar, y se guardan en `hashtags` (#90).
+- Los hashtags de una `Publicacion` se extraen del contenido con `extraer_hashtags` en `servicios/publicaciones.py` al crear y al editar, y se guardan en `hashtags` (#90); `listar_por_hashtag` trae las publicaciones de un hashtag para `/hashtag/<tema>` (#91).
 - Las publicaciones guardadas (`guardados`) se manejan con `alternar_guardado` en `servicios/publicaciones.py` (#92) y se listan con `listar_guardadas` en la página "Guardados" (#93).
 - Las preferencias de notificaciones de cada `Usuario` (`preferencias_notificacion`) se manejan en `servicios/preferencias_notificacion.py`; antes de crear una notificación de seguidor, comentario, reacción (#98) o respuesta en foro se revisa si el usuario la quiere recibir (#94).
 - Las solicitudes de soporte de cada `Usuario` (`solicitudes_soporte`) se crean desde Ayuda con `servicios/soporte.py` y quedan con estado "pendiente" (#95).

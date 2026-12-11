@@ -23,7 +23,7 @@
   {% if post.etiquetas %}
     <!-- Hashtags (Issue #90) -->
     <ul class="post-etiquetas" aria-label="Hashtags">
-      {% for etiqueta in post.etiquetas %}<li>{{ etiqueta }}</li>{% endfor %}
+      {% for etiqueta in post.etiquetas %}<li><a href="{{ url_for('publicaciones.hashtag', etiqueta=etiqueta[1:]) }}">{{ etiqueta }}</a></li>{% endfor %}
     </ul>
   {% endif %}
 
