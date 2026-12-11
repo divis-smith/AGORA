@@ -17,5 +17,5 @@ Característica: Panel de administración
   Escenario: Un estudiante intenta entrar
     Dado que inicié sesión como estudiante
     Cuando intento abrir /admin
-    Entonces veo el mensaje "Acceso denegado."
+    Entonces veo el mensaje "Esta sección es solo para administradores."
     Y soy llevado al feed

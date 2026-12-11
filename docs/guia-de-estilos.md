@@ -31,6 +31,8 @@ Usa el token por función, no el código de color directamente. Los tonos de fon
 | `--peligro-fondo` | Fondo de un estado peligroso | `#2E1A1A` | `#FDECEA` |
 | `--peligro-borde` | Borde de un estado peligroso | `#3A1A1A` | `#F0B4AD` |
 | `--peligro-fuerte` | Acción destructiva destacada | `#8B2020` | `#8B2020` |
+| `--info-fuerte` | Fondo del contador de mensajes | `#1F5F8B` | `#1F5F8B` |
+| `--texto-sobre-color` | Texto sobre `--peligro-fuerte` e `--info-fuerte` | `#FFFFFF` | `#FFFFFF` |
 | `--exito` | Éxito o estado completado | `#6FCF6F` | `#1E7B34` |
 | `--exito-fondo` | Fondo de un estado exitoso | `#1A2E1A` | `#E6F4E9` |
 | `--exito-borde` | Borde de un estado exitoso | `#1A3A1A` | `#9CCFA8` |
@@ -42,6 +44,8 @@ Usa el token por función, no el código de color directamente. Los tonos de fon
 | `--info-borde` | Borde informativo | `#4A7A9B` | `#9BC0DC` |
 | `--morado` | Acento secundario | `#A07AD0` | `#6B3FA0` |
 | `--morado-borde` | Borde del acento secundario | `#7A4A9B` | `#C2A6E0` |
+
+El porqué de cada color, el contraste de cada combinación y la revisión con daltonismo están en [paleta-de-color.md](paleta-de-color.md) (#157).
 
 Para añadir un color reutilizable, define su token y sus valores de tema en `base.css`. Las demás hojas deben consumirlo con `var(--nombre-del-token)`. `tests/test_tema.py` comprueba que no queden colores fijos fuera de las variables de tema y que todo token utilizado esté definido.
 
@@ -86,19 +90,40 @@ Los tamaños pequeños de otros textos existentes no se corrigen en esta histori
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
 
+## Formularios
+
+Lo maneja `frontend/static/js/compartidos/formularios.js`, que se carga en todas las páginas (Issue #155):
+
+| Atributo | Dónde va | Qué hace |
+|---|---|---|
+| `data-contar` | campo con `maxlength` | Muestra debajo «Quedan N caracteres». |
+| `data-conservar="nombre"` | `<form>` | Guarda lo escrito al enviar. Si el servidor lo rechaza, al volver se rellena, se abre su modal y el error queda debajo del campo que nombra el mensaje. |
+| `data-nombre-error="…"` | campo | Cómo lo llama el servidor cuando no coincide con la etiqueta (por ejemplo, «hora de fin»). |
+| `data-error-requerido="…"` | campo obligatorio | Mensaje propio cuando queda vacío. Si no está, se usa «Completa «Etiqueta».». |
+
+- La regla de un campo se escribe antes de que la persona se equivoque, con `.campo-hint` debajo del campo y enlazada con `aria-describedby` (por ejemplo, «Mínimo 6 caracteres.»).
+- El error va en `.campo-error` debajo del campo, con `aria-invalid="true"`, y se queda hasta que el campo queda bien.
+- Los avisos de error del servidor no desaparecen solos: tienen el botón «Cerrar».
+
 ## Identidad visual
 
-El logo son dos globos de diálogo, la conversación de «La plaza de tu universidad», con un birrete universitario recortado en el primero. Va en blanco `#FFFFFF` sobre `--fondo` oscuro `#0A0A0A`, y la borla del birrete usa `--aviso` `#CFB06F`. Es geométrico para que se lea igual a 16 px que a 512 px (#144).
+El logo es la «A» de Ágora con un birrete universitario. El rojo va solo en la borla. Usa la paleta Piedra y rojo Univalle (#239, #240) y hay una versión para cada tema (#144):
+
+| Tema | Trazo | Borla |
+|---|---|---|
+| Claro | `#1F1B17` | `#B3122C` |
+| Oscuro | `#F3EFEA` | `#FF8592` |
 
 | Archivo en `frontend/static/` | Uso |
 |---|---|
-| `img/logo.svg` | Logo y favicon de la pestaña; también va junto al nombre en el inicio de sesión y en el menú lateral (clase `.marca-logo`) |
+| `img/logo.svg`, `img/logo-oscuro.svg` | Logo junto al nombre en el inicio de sesión y en el menú lateral. Se incluye con `compartidos/logo.html` y `base.css` muestra el del tema activo (`.marca-logo`) |
+| `img/favicon.svg` | Favicon de la pestaña; cambia de color con el tema del sistema |
 | `img/icono-32.png` | Favicon para navegadores sin SVG |
 | `img/icono-180.png` | Ícono de la pantalla de inicio en iPhone (`apple-touch-icon`) |
 | `img/icono-192.png`, `img/icono-512.png` | Íconos de `manifest.json` para Android |
 | `img/compartir.png` | Imagen de 1200 × 630 de la vista previa al compartir un enlace (Open Graph) |
 
-Los PNG salen de `logo.svg`; los de la pantalla de inicio van sin esquinas redondeadas porque el sistema las recorta, y en los de Android la marca va reducida para quedar dentro del círculo que recorta el sistema. Si cambia el logo, hay que volver a exportarlos. El título de cada pestaña tiene el formato `<página> — Ágora`, y las etiquetas `description`, `theme-color` y Open Graph están en `compartidos/base.html`.
+Los PNG usan la versión oscura sobre `#23201E`, el fondo oscuro de la paleta nueva. Los de la pantalla de inicio van sin esquinas redondeadas porque el sistema las recorta, y en los de Android la marca va reducida para quedar dentro de ese recorte. Si cambia el logo, hay que volver a exportarlos. El título de cada pestaña tiene el formato `<página> — Ágora`, y las etiquetas `description`, `theme-color` y Open Graph están en `compartidos/base.html`.
 
 ## Reglas para cambios
 

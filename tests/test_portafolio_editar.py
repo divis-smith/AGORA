@@ -26,7 +26,7 @@ from backend.nucleo import imagenes  # noqa: E402
 PASSWORD = 'clave-de-prueba'
 ANA, BETO = 1, 2
 PROYECTO = 1
-SIN_PERMISO = 'No tienes permiso para editar este proyecto.'
+SIN_PERMISO = 'Solo quien publicó el proyecto puede editarlo. Puedes dejarle un comentario con tu sugerencia.'
 ENLACE_INVALIDO = 'El enlace debe empezar por http:// o https://.'
 
 

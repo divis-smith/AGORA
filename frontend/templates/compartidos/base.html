@@ -41,6 +41,8 @@
   <meta name="csrf-token" content="{{ csrf_token() }}"/>
   <script src="{{ url_for('static', filename='js/compartidos/csrf.js') }}"></script>
   <script src="{{ url_for('static', filename='js/compartidos/interaccion.js') }}"></script>
+  <!-- Contadores, errores junto al campo y borradores de los formularios (Issue #155) -->
+  <script src="{{ url_for('static', filename='js/compartidos/formularios.js') }}"></script>
 
   <!-- Estilos adicionales por página (cada template los define) -->
   {% block extra_head %}{% endblock %}
@@ -55,8 +57,11 @@
     {% if messages %}
       <div class="toast-container" id="toast-container">
         {% for category, message in messages %}
-          <div class="toast toast--{{ category }}">
-            {{ message }}
+          <div class="toast toast--{{ category }}"{% if category == 'error' %} role="alert"{% endif %}>
+            <span class="toast-texto">{{ message }}</span>
+            {% if category == 'error' %}
+              <button type="button" class="toast-cerrar" data-cerrar-aviso>Cerrar</button>
+            {% endif %}
           </div>
         {% endfor %}
       </div>

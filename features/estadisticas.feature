@@ -26,5 +26,5 @@ Característica: Estadísticas de la plataforma
   Escenario: Un estudiante intenta entrar
     Dado que inicié sesión como estudiante
     Cuando intento abrir /admin/estadisticas
-    Entonces veo el mensaje "Acceso denegado."
+    Entonces veo el mensaje "Esta sección es solo para administradores."
     Y soy llevado al feed

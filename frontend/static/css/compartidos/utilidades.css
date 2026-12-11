@@ -23,4 +23,4 @@
 /* Estados */
 .u-aviso-peligro { color: var(--peligro); border-left-color: var(--peligro); }
 .u-borde-alerta { border-color: var(--peligro-borde); }
-.u-boton-peligro { background: var(--peligro-fuerte); color: var(--texto); border: none; }
+.u-boton-peligro { background: var(--peligro-fuerte); color: var(--texto-sobre-color); border: none; }

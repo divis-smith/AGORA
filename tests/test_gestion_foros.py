@@ -165,7 +165,7 @@ class ValidacionesAlCrear(ForosBase):
     def test_una_accion_inventada_se_rechaza(self):
         client = self.cliente(ADMIN)
         client.post('/admin/foros', data={'accion': 'renombrar', 'foro_id': FORO_CALCULO})
-        self.assertIn('Acción no válida.', self.mensajes_flash(client))
+        self.assertIn('Elige si quieres crear un foro o eliminar uno de la lista.', self.mensajes_flash(client))
 
 
 class EliminarForo(ForosBase):

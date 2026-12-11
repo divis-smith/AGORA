@@ -9,7 +9,7 @@ Característica: Menú en el celular
   Escenario: Abrir el menú en el celular
     Dado que inicié sesión desde una pantalla de 375 px de ancho
     Cuando abro el feed y pulso el botón de menú
-    Entonces veo los enlaces de Feed, Explorar, Foros, Portafolio, Eventos, Perfil, Notificaciones y Mensajería
+    Entonces veo los enlaces de Inicio, Explorar, Foros, Portafolio, Eventos, Perfil, Notificaciones y Mensajes
 
   Escenario: Cerrar el menú
     Dado que el menú está abierto en el celular

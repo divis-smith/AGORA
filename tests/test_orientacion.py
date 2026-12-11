@@ -24,20 +24,19 @@ from backend import aplicacion as agora  # noqa: E402
 
 PASSWORD = 'clave-de-prueba'
 
-# Cómo se nombra en la pestaña cada sección del menú. Dos diferencias son a
-# propósito: el menú aún dice «Mensajería» y «Mis Reportes», y la guía de voz
-# (#151) propone «Mensajes» y «Mis reportes», pendientes de aprobación del PO.
+# Cómo se nombra en la pestaña cada sección del menú. Con los términos de la
+# guía de voz (#151, #152) el menú y la pestaña dicen lo mismo.
 SECCION_EN_PESTANA = {
-    'Feed': 'Feed',
+    'Inicio': 'Inicio',
     'Explorar': 'Explorar',
     'Tendencias': 'Tendencias',
     'Foros': 'Foros',
     'Portafolio': 'Portafolio',
     'Eventos': 'Eventos',
     'Perfil': 'Perfil',
-    'Mis Reportes': 'Mis reportes',
+    'Mis reportes': 'Mis reportes',
     'Notificaciones': 'Notificaciones',
-    'Mensajería': 'Mensajes',
+    'Mensajes': 'Mensajes',
     'Ajustes': 'Ajustes',
     'Ayuda': 'Ayuda',
     'Moderación': 'Moderación',
@@ -128,7 +127,7 @@ class SeccionEnPestanaYMenuTest(BaseOrientacion):
             '/foros/1': 'Cálculo · Foros',
             '/foros/1/pregunta/1': '¿Derivadas? · Foros',
             '/portafolio/1': 'Robot · Portafolio',
-            '/post/1': 'Mi apunte · Feed',
+            '/post/1': 'Mi apunte · Inicio',
             '/mensajes/2': 'Chat con Luis · Mensajes',
         }
         for ruta, esperado in casos.items():

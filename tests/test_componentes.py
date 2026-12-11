@@ -75,7 +75,7 @@ class ComponentesUnificados(unittest.TestCase):
         self.assertIn("delegar('click', '[data-cerrar-modal]'", interaccion)
         self.assertIn("delegar('click', '.modal-overlay'", interaccion)
         self.assertIn("document.querySelectorAll('.modal-overlay.visible')", interaccion)
-        self.assertIn("e.key !== 'Escape'", interaccion)
+        self.assertIn("e.key === 'Escape'", interaccion)
 
         duplicados = [
             os.path.relpath(ruta, JS)

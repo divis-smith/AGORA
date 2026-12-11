@@ -53,7 +53,7 @@
           <div class="vacio-wrap">
             <div class="vacio-icono">▤</div>
             <div class="vacio-titulo">Sin publicaciones aún</div>
-            <div class="vacio-sub">Ve al feed y comparte algo con tu comunidad.</div>
+            <div class="vacio-sub">Ve a Inicio y comparte algo con tu comunidad.</div>
             <a class="btn-secondary vacio-accion" href="{{ url_for('publicaciones.feed') }}">Ir al feed</a>
           </div>
         {% endif %}
@@ -108,13 +108,13 @@
       <button type="button" class="modal-cerrar" data-cerrar-modal="modal-logout" aria-label="Cerrar">✕</button>
     </div>
     <p class="modal-sub">
-      Se cerrará tu sesión actual. Podrás volver a entrar con tu correo y contraseña.
+      Para volver a entrar necesitarás tu correo y tu contraseña.
     </p>
     <div class="modal-footer">
-      <button type="button" class="btn-secondary" data-cerrar-modal="modal-logout">Cancelar</button>
+      <button type="button" class="btn-secondary" data-cerrar-modal="modal-logout" data-foco-inicial>Cancelar</button>
       <form method="post" action="{{ url_for('autenticacion.logout') }}">
         {{ csrf_campo() }}
-        <button type="submit" class="btn-primary">Sí, cerrar →</button>
+        <button type="submit" class="btn-primary">Cerrar sesión</button>
       </form>
     </div>
   </div>
@@ -129,14 +129,14 @@
     </div>
     <div class="modal-eliminar-post" id="eliminar-titulo-preview"></div>
     <p class="modal-sub modal-sub--danger">
-      Esta acción no se puede deshacer. La publicación dejará de ser visible para todos.
+      La publicación, sus comentarios y sus reacciones dejarán de verse para todos. No se puede deshacer.
     </p>
     <div class="modal-footer">
-      <button type="button" class="btn-secondary" data-cerrar-modal="modal-eliminar">Cancelar</button>
+      <button type="button" class="btn-secondary" data-cerrar-modal="modal-eliminar" data-foco-inicial>Cancelar</button>
       <form id="form-eliminar" method="POST" action="">
         {{ csrf_campo() }}
         <button type="submit" class="btn-primary u-boton-peligro">
-          Eliminar →
+          Eliminar publicación
         </button>
       </form>
     </div>

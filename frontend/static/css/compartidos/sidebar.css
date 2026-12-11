@@ -6,7 +6,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--texto);
+  color: var(--texto-sobre-color);
   font-size: 9px;
   font-weight: 700;
   min-width: 16px;
@@ -18,8 +18,8 @@
   line-height: 1;
 }
 
-.sidebar-contador--notificaciones { background: var(--peligro); }
-.sidebar-contador--mensajes { background: var(--info); }
+.sidebar-contador--notificaciones { background: var(--peligro-fuerte); }
+.sidebar-contador--mensajes { background: var(--info-fuerte); }
 
 .sidebar-enlace-separado {
   margin-top: 4px;
