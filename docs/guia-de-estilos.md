@@ -88,7 +88,7 @@ Los componentes compartidos se estructuran igual en todas las páginas. Las hoja
 
 ## Identidad visual
 
-El logo es el pórtico de la plaza griega (frontón, tres columnas y base) en blanco `#FFFFFF` sobre `--fondo` oscuro `#0A0A0A`: la misma metáfora de «La plaza de tu universidad». Es geométrico para que se lea igual a 16 px que a 512 px (#144).
+El logo son dos globos de diálogo, la conversación de «La plaza de tu universidad», con un birrete universitario recortado en el primero. Va en blanco `#FFFFFF` sobre `--fondo` oscuro `#0A0A0A`, y la borla del birrete usa `--aviso` `#CFB06F`. Es geométrico para que se lea igual a 16 px que a 512 px (#144).
 
 | Archivo en `frontend/static/` | Uso |
 |---|---|
@@ -98,7 +98,7 @@ El logo es el pórtico de la plaza griega (frontón, tres columnas y base) en bl
 | `img/icono-192.png`, `img/icono-512.png` | Íconos de `manifest.json` para Android |
 | `img/compartir.png` | Imagen de 1200 × 630 de la vista previa al compartir un enlace (Open Graph) |
 
-Los PNG salen de `logo.svg`; los de la pantalla de inicio van sin esquinas redondeadas porque el sistema las recorta. Si cambia el logo, hay que volver a exportarlos. El título de cada pestaña tiene el formato `<página> — Ágora`, y las etiquetas `description`, `theme-color` y Open Graph están en `compartidos/base.html`.
+Los PNG salen de `logo.svg`; los de la pantalla de inicio van sin esquinas redondeadas porque el sistema las recorta, y en los de Android la marca va reducida para quedar dentro del círculo que recorta el sistema. Si cambia el logo, hay que volver a exportarlos. El título de cada pestaña tiene el formato `<página> — Ágora`, y las etiquetas `description`, `theme-color` y Open Graph están en `compartidos/base.html`.
 
 ## Reglas para cambios
 

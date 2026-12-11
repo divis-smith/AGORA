@@ -128,7 +128,7 @@ class IdentidadVisualTest(unittest.TestCase):
     def test_logo_usa_los_colores_de_la_guia(self):
         logo = (IMG / 'logo.svg').read_text(encoding='utf-8')
         base = (STATIC / 'css' / 'compartidos' / 'base.css').read_text(encoding='utf-8')
-        for color in re.findall(r'fill="(#[0-9A-Fa-f]{6})"', logo):
+        for color in re.findall(r'(?:fill|stroke)="(#[0-9A-Fa-f]{6})"', logo):
             with self.subTest(color=color):
                 self.assertIn(color.upper(), base.upper())
 
