@@ -73,29 +73,35 @@ class IdentidadVisualTest(unittest.TestCase):
         self.assertEqual(self.titulo(self.abrir('/registro')), 'Crear cuenta — Ágora')
 
         self.client.post('/login', data={'correo': 'ana@test.edu', 'password': 'clave-de-prueba'})
-        for ruta, esperado in (('/feed', 'Feed — Ágora'), ('/ajustes', 'Ajustes — Ágora')):
+        for ruta, esperado in (('/feed', 'Inicio — Ágora'), ('/ajustes', 'Ajustes — Ágora')):
             with self.subTest(ruta=ruta):
                 self.assertEqual(self.titulo(self.abrir(ruta)), esperado)
 
     def test_favicon_de_agora_en_cada_pagina(self):
         pagina = self.abrir('/login')
-        self.assertIn('rel="icon" type="image/svg+xml" href="/static/img/logo.svg', pagina)
+        self.assertIn('rel="icon" type="image/svg+xml" href="/static/img/favicon.svg', pagina)
         self.assertIn('rel="icon" type="image/png" sizes="32x32" href="/static/img/icono-32.png', pagina)
         self.assertNotIn('⬥', pagina)
-        respuesta = self.client.get('/static/img/logo.svg')
+        respuesta = self.client.get('/static/img/favicon.svg')
         self.assertEqual(respuesta.status_code, 200)
         respuesta.close()
 
     def test_el_logo_es_un_svg_valido(self):
         # Un SVG con XML inválido (por ejemplo "--" dentro de un comentario) no se dibuja en <img>.
-        documento = xml.dom.minidom.parse(str(IMG / 'logo.svg'))
-        self.assertEqual(documento.documentElement.tagName, 'svg')
+        for nombre in ('logo.svg', 'logo-oscuro.svg', 'favicon.svg'):
+            with self.subTest(archivo=nombre):
+                documento = xml.dom.minidom.parse(str(IMG / nombre))
+                self.assertEqual(documento.documentElement.tagName, 'svg')
 
     def test_el_logo_acompana_el_nombre_en_login_y_menu(self):
-        logo = '<img class="marca-logo" src="/static/img/logo.svg" alt=""'
-        self.assertIn(logo, self.abrir('/login'))
+        # Van las dos versiones; base.css muestra la del tema activo.
+        logos = [f'<img class="marca-logo marca-logo--{tema}" src="/static/img/{archivo}" alt=""'
+                 for tema, archivo in (('claro', 'logo.svg'), ('oscuro', 'logo-oscuro.svg'))]
+        login = self.abrir('/login')
         self.client.post('/login', data={'correo': 'ana@test.edu', 'password': 'clave-de-prueba'})
-        self.assertIn(logo, self.abrir('/feed'))
+        for pagina in (login, self.abrir('/feed')):
+            for logo in logos:
+                self.assertIn(logo, pagina)
 
     # Escenario: compartir un enlace
     def test_vista_previa_al_compartir_el_inicio_de_sesion(self):
@@ -110,7 +116,7 @@ class IdentidadVisualTest(unittest.TestCase):
         self.assertTrue(imagen.endswith('/static/img/compartir.png'), imagen)
         self.assertEqual(meta(pagina, 'property', 'og:url'), 'http://localhost/login')
         self.assertEqual(meta(pagina, 'name', 'twitter:card'), 'summary_large_image')
-        self.assertEqual(meta(pagina, 'name', 'theme-color'), '#0A0A0A')
+        self.assertEqual(meta(pagina, 'name', 'theme-color'), '#23201E')
 
     def test_imagen_para_compartir_mide_1200_por_630(self):
         self.assertEqual(tamano_png(IMG / 'compartir.png'), (1200, 630))
@@ -137,12 +143,14 @@ class IdentidadVisualTest(unittest.TestCase):
                 tamanos.add(icono['sizes'])
         self.assertEqual(tamanos, {'192x192', '512x512'})
 
-    def test_logo_usa_los_colores_de_la_guia(self):
-        logo = (IMG / 'logo.svg').read_text(encoding='utf-8')
-        base = (STATIC / 'css' / 'compartidos' / 'base.css').read_text(encoding='utf-8')
-        for color in re.findall(r'(?:fill|stroke)="(#[0-9A-Fa-f]{6})"', logo):
-            with self.subTest(color=color):
-                self.assertIn(color.upper(), base.upper())
+    def test_cada_version_del_logo_usa_sus_colores(self):
+        # Trazo y borla de la paleta Piedra y rojo Univalle (#240).
+        versiones = {'logo.svg': {'#1F1B17', '#B3122C'}, 'logo-oscuro.svg': {'#F3EFEA', '#FF8592'}}
+        versiones['favicon.svg'] = versiones['logo.svg'] | versiones['logo-oscuro.svg']
+        for nombre, colores in versiones.items():
+            with self.subTest(archivo=nombre):
+                logo = (IMG / nombre).read_text(encoding='utf-8')
+                self.assertEqual(set(re.findall(r'#[0-9A-Fa-f]{6}\b', logo)), colores)
 
 
 if __name__ == '__main__':

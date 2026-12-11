@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ágora">
+  <!-- Favicon (#144): las formas de logo.svg; cambia de color con el tema del sistema para verse en pestañas claras y oscuras. -->
+  <style>
+    .f { fill: #1F1B17; } .t { stroke: #1F1B17; } .bf { fill: #B3122C; } .bt { stroke: #B3122C; }
+    @media (prefers-color-scheme: dark) {
+      .f { fill: #F3EFEA; } .t { stroke: #F3EFEA; } .bf { fill: #FF8592; } .bt { stroke: #FF8592; }
+    }
+  </style>
+  <path d="M11,58 L32,24 L53,58" fill="none" class="t" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21,47 H43" class="t" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="32,4.4 54.0,15 32,25.6 10.0,15" class="f"/>
+  <path d="M20.1,19.8 V26.9 Q32,32.6 43.9,26.9 V19.8 Z" class="f"/>
+  <path d="M32,15 L49.6,16.8 V28.2" fill="none" class="bt" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="47.4" y="26.9" width="4.4" height="5.7" rx="1.3" class="bf"/>
+</svg>

@@ -307,11 +307,14 @@ a {
   align-items: center;
   gap: 10px;
 }
-/* Logo de Ágora junto al nombre (#144); el texto sigue siendo el nombre accesible. */
-.marca-logo {
-  display: block;
-  flex: none;
-  border-radius: 22%;
+/* Logo junto al nombre (#144): se muestra la versión del tema activo. */
+.marca-logo { display: block; flex: none; }
+.marca-logo--claro { display: none; }
+:root[data-tema="claro"] .marca-logo--claro { display: block; }
+:root[data-tema="claro"] .marca-logo--oscuro { display: none; }
+@media (prefers-color-scheme: light) {
+  :root[data-tema="automatico"] .marca-logo--claro { display: block; }
+  :root[data-tema="automatico"] .marca-logo--oscuro { display: none; }
 }
 
 /* Contenedor de nav (sin estilos propios — solo agrupa) */

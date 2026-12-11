@@ -10,8 +10,8 @@
   <!-- Identidad visual: favicon, ícono de inicio y vista previa al compartir (Issue #144) -->
   {% set descripcion = 'La plaza de tu universidad: publica, pregunta en los foros, muestra tus proyectos y encuentra los eventos de tu campus.' %}
   <meta name="description" content="{{ descripcion }}"/>
-  <meta name="theme-color" content="#0A0A0A"/>
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}"/>
+  <meta name="theme-color" content="#23201E"/>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}"/>
   <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/icono-32.png') }}"/>
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/icono-180.png') }}"/>
   <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}"/>
@@ -24,7 +24,7 @@
   <meta property="og:image" content="{{ url_for('static', filename='img/compartir.png', _external=True) }}"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta property="og:image:alt" content="Logo de Ágora, dos globos de diálogo con un birrete universitario, junto al texto «La plaza de tu universidad»"/>
+  <meta property="og:image:alt" content="Logo de Ágora, una «A» con birrete universitario, junto al texto «La plaza de tu universidad»"/>
   <meta name="twitter:card" content="summary_large_image"/>
 
   <!-- Fuente principal desde Google Fonts -->

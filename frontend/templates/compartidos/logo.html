@@ -1,0 +1,4 @@
+{# Logo junto al nombre (#144). Van las dos versiones y base.css muestra la del tema activo.
+   alt vacío: el nombre «Ágora» ya está escrito al lado. Uso: {% with tamano = 64 %}{% include ... %}{% endwith %} #}
+<img class="marca-logo marca-logo--claro" src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="{{ tamano }}" height="{{ tamano }}">
+<img class="marca-logo marca-logo--oscuro" src="{{ url_for('static', filename='img/logo-oscuro.svg') }}" alt="" width="{{ tamano }}" height="{{ tamano }}">
