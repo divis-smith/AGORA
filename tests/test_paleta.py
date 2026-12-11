@@ -45,6 +45,9 @@ PARES = [
     ('morado', 'panel', 'Categoría bienestar, tipo «recurso»'),
     ('texto-sobre-color', 'peligro-fuerte', 'Botón de eliminar y contador de notificaciones'),
     ('texto-sobre-color', 'info-fuerte', 'Contador de mensajes'),
+    ('acento-texto', 'acento-suave', 'Menú activo'),
+    ('acento-texto', 'superficie', 'Etiqueta de categoría en las tarjetas del feed'),
+    ('acento-texto', 'panel', 'Logo del menú'),
 ]
 
 # Excepciones documentadas: decoración que no es texto (WCAG 1.4.3 no la exige).
@@ -86,7 +89,7 @@ class PaletaDocumentada(unittest.TestCase):
 
     def test_explica_el_esquema_y_el_significado(self):
         doc = DOC.read_text(encoding='utf-8')
-        for tema in ('monocromático', 'teoría del color', 'psicología', 'daltonismo'):
+        for tema in ('neutros cálidos', 'un solo acento', 'teoría del color', 'psicología', 'daltonismo'):
             with self.subTest(tema=tema):
                 self.assertIn(tema, doc.lower())
 

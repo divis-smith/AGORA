@@ -57,9 +57,9 @@
 }
 .filtro-btn.active,
 .filtro-btn:hover {
-  background: var(--acento);
-  color: var(--acento-txt);
-  border-color: var(--acento);
+  background: var(--texto);
+  color: var(--fondo);
+  border-color: var(--texto);
 }
 
 /* Caja "¿Qué está pasando?" */
@@ -102,7 +102,7 @@
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--texto-dim);
+  color: var(--acento-texto);
   margin-bottom: 8px;
 }
 
