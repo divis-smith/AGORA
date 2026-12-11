@@ -102,9 +102,12 @@
 </div>
 
 <!-- ══ MODAL NUEVO EVENTO ══ -->
-<div class="modal-overlay" id="modal-nuevo-evento">
+<div class="modal-overlay" id="modal-nuevo-evento" role="dialog" aria-modal="true" aria-labelledby="modal-evento-titulo">
   <div class="modal-box">
-    <div class="modal-titulo">Crear nuevo evento</div>
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-evento-titulo">Crear nuevo evento</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-nuevo-evento" aria-label="Cerrar">✕</button>
+    </div>
 
     <form method="POST" action="{{ url_for('eventos.nuevo_evento') }}">
       {{ csrf_campo() }}

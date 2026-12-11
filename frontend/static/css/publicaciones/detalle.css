@@ -192,14 +192,6 @@
   word-break: break-word;
 }
 
-/* Estado vacío de comentarios */
-.sin-comentarios {
-  text-align: center;
-  padding: 32px 0;
-  font-size: 12px;
-  color: var(--texto-dim);
-}
-
 /* ── RESPONSIVE ────────────────────────────────────── */
 @media (max-width: 640px) {
   .detalle-main { padding: 18px 16px 40px; }
@@ -213,11 +205,6 @@
 /* Mensaje de error al guardar (Issue #92) */
 .guardar-mensaje:empty { display: none; }
 .post-boton-eliminar { font-size: 10px; padding: 8px 14px; color: var(--peligro); border-color: var(--peligro-borde); }
-.modal-eliminar-capa { z-index: 900; }
-.modal-eliminar-caja { max-width: 380px; }
-
-.modal-eliminar-texto { font-size: 11px; color: var(--texto-dim); line-height: 1.6; margin-bottom: 24px; }
-
 .post-img-grande {
   display: block;
   max-width: 100%;
@@ -227,23 +214,6 @@
   margin: 16px 0;
 }
 
-
-/* ── Modales (esta página no los tenía definidos) ── */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 800;
-  display: none;
-  align-items: center; justify-content: center;
-}
-.modal-overlay.visible { display: flex; }
-.modal-box {
-  background: var(--panel);
-  border: 1px solid var(--borde);
-  padding: 28px;
-  width: 100%; max-width: 520px;
-  max-height: 90vh; overflow-y: auto;
-}
 
 /* ── Reportar publicación ── */
 .post-boton-reportar { margin-left: auto; }

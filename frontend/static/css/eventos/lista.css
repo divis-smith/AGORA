@@ -155,68 +155,6 @@
 .btn-inscribir.inscrito .lbl-hover  { display: block; }
 .btn-inscribir:not(.inscrito) .lbl-hover { display: none; }
 
-/* ── MODAL NUEVO EVENTO ── */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.75);
-  z-index: 800; display: none;
-  align-items: center; justify-content: center;
-}
-.modal-overlay.visible { display: flex; }
-.modal-box {
-  background: var(--panel); border: 1px solid var(--borde);
-  padding: 28px; width: 100%; max-width: 540px;
-  max-height: 92vh; overflow-y: auto;
-}
-.modal-titulo {
-  font-size: 12px; font-weight: 700;
-  letter-spacing: 1px; color: var(--texto);
-  margin-bottom: 20px; padding-bottom: 14px;
-  border-bottom: 1px solid var(--borde);
-}
-.campo { margin-bottom: 16px; }
-.campo label {
-  display: block; font-size: 8px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--texto-dim); margin-bottom: 6px;
-}
-.campo input[type="text"],
-.campo input[type="number"],
-.campo input[type="date"],
-.campo input[type="time"],
-.campo textarea,
-.campo select {
-  width: 100%;
-  background: var(--superficie); border: 1px solid var(--borde);
-  color: var(--texto); font-family: var(--fuente-body);
-  font-size: 12px; padding: 10px 12px;
-  outline: none; border-radius: 0;
-  -webkit-appearance: none;
-  transition: border-color 0.15s;
-}
-.campo input:focus, .campo textarea:focus,
-.campo select:focus { border-color: var(--texto); }
-.campo textarea { resize: vertical; min-height: 72px; }
-
-.campo select option { background: var(--panel); color: var(--texto); }
-.campo-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.modal-footer {
-  display: flex; justify-content: flex-end; gap: 10px;
-  margin-top: 20px; padding-top: 16px;
-  border-top: 1px solid var(--borde);
-}
-
-/* Estado vacío */
-.vacio-wrap {
-  text-align: center; padding: 60px 20px;
-  border: 1px dashed var(--borde);
-}
-.vacio-icono { font-size: 32px; margin-bottom: 14px; opacity: 0.4; }
-.vacio-titulo {
-  font-size: 13px; font-weight: 700;
-  color: var(--texto); margin-bottom: 8px;
-}
-
 @media (max-width: 640px) {
   .eventos-main  { padding: 18px 16px 40px; }
   .evento-card   { flex-direction: column; gap: 12px; }

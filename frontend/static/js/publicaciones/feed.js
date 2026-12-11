@@ -30,25 +30,6 @@ async function verMas(boton) {
   }
 }
 
-// ── Modal nueva publicación ──────────────────────────
-function abrirModal() {
-  document.getElementById('modal-post').classList.add('visible');
-  document.getElementById('titulo').focus();
-}
-function cerrarModal() {
-  document.getElementById('modal-post').classList.remove('visible');
-}
-
-// Cerrar al hacer clic fuera del box
-document.getElementById('modal-post').addEventListener('click', function(e) {
-  if (e.target === this) cerrarModal();
-});
-
-// Cerrar con Escape
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') cerrarModal();
-});
-
 // Contadores de caracteres
 function contarTitulo(el) {
   const cnt = document.getElementById('cnt-titulo');
@@ -70,7 +51,8 @@ delegar('click', '[data-filtrar]', function (el) {
   filtrar(el.dataset.filtrar);
 });
 
-delegar('click', '[data-abrir-publicacion]', abrirModal);
-delegar('click', '[data-cerrar-publicacion]', cerrarModal);
+delegar('click', '[data-abrir-modal="modal-post"]', function () {
+  document.getElementById('titulo').focus();
+});
 
 delegar('click', '[data-ver-mas]', verMas);

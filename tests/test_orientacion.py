@@ -156,7 +156,7 @@ class ListaVaciaConSalidaTest(BaseOrientacion):
     def test_cada_lista_vacia_explica_y_ofrece_una_accion(self):
         self.entrar('luis@test.edu')
         casos = {
-            '/feed': 'data-abrir-publicacion>Crear publicación</button>',
+            '/feed': 'data-abrir-modal="modal-post">Crear publicación</button>',
             '/eventos': 'data-abrir-modal="modal-nuevo-evento">Crear evento</button>',
             '/portafolio': 'data-abrir-modal="modal-nuevo-proy">Nuevo proyecto</button>',
             '/notificaciones': '>Buscar personas para seguir</a>',

@@ -26,7 +26,7 @@
     </div>
 
     <!-- Caja de composición -->
-    <div class="compose-box" data-abrir-publicacion>
+    <div class="compose-box" data-abrir-modal="modal-post">
       <span class="compose-placeholder">¿Qué está pasando en el campus?</span>
     </div>
 
@@ -37,10 +37,11 @@
         {% include 'publicaciones/_tarjetas_feed.html' %}
 
       {% else %}
-        <div class="feed-empty">
-          <strong>El feed está vacío</strong>
-          Sé el primero en publicar algo en el campus.
-          <button type="button" class="btn-primary vacio-accion" data-abrir-publicacion>Crear publicación</button>
+        <div class="vacio-wrap feed-empty">
+          <div class="vacio-icono">◉</div>
+          <div class="vacio-titulo">El feed está vacío</div>
+          <div class="vacio-sub">Sé el primero en publicar algo en el campus.</div>
+          <button type="button" class="btn-primary vacio-accion" data-abrir-modal="modal-post">Crear publicación</button>
         </div>
       {% endif %}
 
@@ -60,12 +61,12 @@
 </div><!-- /feed-layout -->
 
 <!-- ══ MODAL NUEVA PUBLICACIÓN ══ -->
-<div class="modal-overlay" id="modal-post">
+<div class="modal-overlay" id="modal-post" role="dialog" aria-modal="true" aria-labelledby="modal-post-title">
   <div class="modal-box">
 
     <div class="modal-header">
-      <span class="modal-titulo">Nueva publicación</span>
-      <button class="modal-cerrar" data-cerrar-publicacion aria-label="Cerrar">✕</button>
+      <h2 class="modal-titulo" id="modal-post-title">Nueva publicación</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-post" aria-label="Cerrar">✕</button>
     </div>
 
     <form method="POST" action="{{ url_for('publicaciones.nueva_publicacion') }}" enctype="multipart/form-data">
@@ -113,12 +114,15 @@
       </div>
 
       <!-- Footer: anónimo + enviar -->
-      <div class="modal-footer">
+      <div class="modal-footer modal-footer--split">
         <label class="check-anonimo">
           <input type="checkbox" name="es_anonimo" value="1">
           Publicar como anónimo
         </label>
-        <button type="submit" class="btn-primary">Publicar →</button>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-secondary" data-cerrar-modal="modal-post">Cancelar</button>
+          <button type="submit" class="btn-primary">Publicar →</button>
+        </div>
       </div>
 
     </form>

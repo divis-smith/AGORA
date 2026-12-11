@@ -1,12 +1,3 @@
-/* ── Cerrar modal ── */
-const modalProy = document.getElementById('modal-nuevo-proy');
-modalProy.addEventListener('click', e => {
-  if (e.target === modalProy) modalProy.classList.remove('visible');
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') modalProy.classList.remove('visible');
-});
-
 /* ── Aplaudir proyecto (AJAX) ── */
 async function aplaudir(proyId, btn) {
   try {

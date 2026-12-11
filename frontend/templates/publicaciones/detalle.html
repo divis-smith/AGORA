@@ -161,8 +161,10 @@
       </div>
       {% endfor %}
     {% else %}
-      <div class="sin-comentarios">
-        Sin comentarios aún. ¡Sé el primero!
+      <div class="vacio-wrap">
+        <div class="vacio-icono">▤</div>
+        <div class="vacio-titulo">Sin comentarios aún</div>
+        <div class="vacio-sub">¡Sé el primero en comentar!</div>
       </div>
     {% endif %}
 
@@ -171,16 +173,17 @@
 
 <!-- ══ MODAL CONFIRMAR ELIMINACIÓN (solo si es_propio) ══ -->
 {% if es_propio %}
-<div class="modal-overlay modal-eliminar-capa" id="modal-eliminar-post">
-  <div class="modal-box modal-eliminar-caja">
-    <div class="modal-eliminar-titulo">
-      ¿Eliminar publicación?
+<div class="modal-overlay" id="modal-eliminar-post" role="dialog" aria-modal="true" aria-labelledby="modal-eliminar-post-titulo">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-eliminar-post-titulo">¿Eliminar publicación?</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-eliminar-post" aria-label="Cerrar">✕</button>
     </div>
-    <p class="modal-eliminar-texto">
+    <p class="modal-sub modal-sub--danger">
       Esta acción no se puede deshacer. La publicación dejará de ser visible.
     </p>
-    <div class="modal-eliminar-acciones">
-      <button class="btn-secondary" data-cerrar-modal="modal-eliminar-post">
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" data-cerrar-modal="modal-eliminar-post">
         Cancelar
       </button>
       <form class="u-en-linea" method="POST" action="{{ url_for('publicaciones.eliminar_publicacion', post_id=post.id) }}">
@@ -196,10 +199,13 @@
 
 <!-- ══ MODAL REPORTAR (solo si NO es propio) ══ -->
 {% if not es_propio %}
-<div class="modal-overlay modal-eliminar-capa" id="modal-reportar-post">
-  <div class="modal-box modal-eliminar-caja">
-    <div class="modal-eliminar-titulo">⚑ Reportar publicación</div>
-    <p class="modal-eliminar-texto">
+<div class="modal-overlay" id="modal-reportar-post" role="dialog" aria-modal="true" aria-labelledby="modal-reportar-post-titulo">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-reportar-post-titulo">⚑ Reportar publicación</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-reportar-post" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="modal-sub">
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
     <form id="form-reportar" data-reportar-publicacion="{{ post.id }}" data-sin-bloqueo>
@@ -218,7 +224,7 @@
         {% endfor %}
       </div>
       <div class="reporte-mensaje" id="reporte-mensaje" role="status"></div>
-      <div class="modal-eliminar-acciones">
+      <div class="modal-footer">
         <button type="button" class="btn-secondary" data-cerrar-modal="modal-reportar-post">Cancelar</button>
         <button type="submit" class="btn-primary">Enviar reporte</button>
       </div>
@@ -228,10 +234,13 @@
 {% endif %}
 
 <!-- ══ MODAL REPORTAR COMENTARIO ══ -->
-<div class="modal-overlay modal-eliminar-capa" id="modal-reportar-comentario">
-  <div class="modal-box modal-eliminar-caja">
-    <div class="modal-eliminar-titulo">⚑ Reportar comentario</div>
-    <p class="modal-eliminar-texto">
+<div class="modal-overlay" id="modal-reportar-comentario" role="dialog" aria-modal="true" aria-labelledby="modal-reportar-comentario-titulo">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-reportar-comentario-titulo">⚑ Reportar comentario</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-reportar-comentario" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="modal-sub">
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
     <form id="form-reportar-comentario" data-reportar-comentario="" data-sin-bloqueo>
@@ -250,7 +259,7 @@
         {% endfor %}
       </div>
       <div class="reporte-mensaje" role="status"></div>
-      <div class="modal-eliminar-acciones">
+      <div class="modal-footer">
         <button type="button" class="btn-secondary"
                 data-cerrar-modal="modal-reportar-comentario">Cancelar</button>
         <button type="submit" class="btn-primary">Enviar reporte</button>

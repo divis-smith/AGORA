@@ -162,9 +162,12 @@
 </div>
 
 <!-- ══ MODAL NUEVO PROYECTO ══ -->
-<div class="modal-overlay" id="modal-nuevo-proy">
+<div class="modal-overlay" id="modal-nuevo-proy" role="dialog" aria-modal="true" aria-labelledby="modal-proyecto-titulo">
   <div class="modal-box">
-    <div class="modal-titulo">Nuevo proyecto</div>
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-proyecto-titulo">Nuevo proyecto</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-nuevo-proy" aria-label="Cerrar">✕</button>
+    </div>
 
     <form method="POST" action="{{ url_for('portafolio.nuevo_proyecto') }}" enctype="multipart/form-data">
       {{ csrf_campo() }}

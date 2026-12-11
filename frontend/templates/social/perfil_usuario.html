@@ -88,17 +88,24 @@
         </a>
       {% endfor %}
     {% else %}
-      <p class="sin-posts">Este usuario aún no ha publicado nada.</p>
+      <div class="vacio-wrap">
+        <div class="vacio-icono">▤</div>
+        <div class="vacio-titulo">Sin publicaciones aún</div>
+        <div class="vacio-sub">Este usuario aún no ha publicado nada.</div>
+      </div>
     {% endif %}
 
   </main>
 </div>
 
 {% if not es_propio %}
-<div class="perfil-reporte-overlay" id="modal-reportar-usuario">
-  <div class="perfil-reporte-caja">
-    <div class="perfil-reporte-titulo">⚑ Reportar usuario</div>
-    <p class="perfil-reporte-texto">
+<div class="modal-overlay" id="modal-reportar-usuario" role="dialog" aria-modal="true" aria-labelledby="modal-reportar-usuario-titulo">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-reportar-usuario-titulo">⚑ Reportar usuario</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-reportar-usuario" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="modal-sub">
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
     <form id="form-reportar-usuario" data-reportar-usuario="{{ usuario.id }}" data-sin-bloqueo>
@@ -117,7 +124,7 @@
         {% endfor %}
       </div>
       <div class="perfil-reporte-mensaje" role="status"></div>
-      <div class="perfil-reporte-acciones">
+      <div class="modal-footer">
         <button type="button" class="btn-secondary"
                 data-cerrar-modal="modal-reportar-usuario">Cancelar</button>
         <button type="submit" class="btn-primary">Enviar reporte</button>
