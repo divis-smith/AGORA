@@ -15,6 +15,16 @@
     <div class="reg-titulo">Crear cuenta</div>
     <div class="reg-divider"></div>
 
+    {# Error de un campo que rechazó el servidor; se queda hasta que se corrige (Issue #155). #}
+    {% macro error_de(campo) -%}
+      {% if errores and errores.get(campo) %}
+        <div class="campo-error campo-error--visible" id="{{ campo }}-error" role="alert">{{ errores[campo] }}</div>
+      {% endif %}
+    {%- endmacro %}
+    {% macro marcar(campo) -%}
+      {% if errores and errores.get(campo) %}aria-invalid="true" aria-describedby="{{ campo }}-error" data-error-servidor="1"{% endif %}
+    {%- endmacro %}
+
     <form class="reg-form" method="POST" action="{{ url_for('autenticacion.registro') }}">
       {{ csrf_campo() }}
 
@@ -25,10 +35,13 @@
           type="text"
           id="nombre"
           name="nombre"
+          value="{{ valores.get('nombre', '') if valores else '' }}"
+          {{ marcar('nombre') }}
           placeholder="Valentina"
           required
           autocomplete="given-name"
         />
+        {{ error_de('nombre') }}
       </div>
 
       <!-- 2. Correo -->
@@ -38,10 +51,13 @@
           type="email"
           id="correo"
           name="correo"
+          value="{{ valores.get('correo', '') if valores else '' }}"
+          {{ marcar('correo') }}
           placeholder="valentina@correounivalle.edu.co"
           required
           autocomplete="email"
         />
+        {{ error_de('correo') }}
       </div>
 
       <!-- 3. Carrera -->
@@ -51,9 +67,12 @@
           type="text"
           id="carrera"
           name="carrera"
+          value="{{ valores.get('carrera', '') if valores else '' }}"
+          {{ marcar('carrera') }}
           placeholder="Ingeniería de Sistemas"
           required
         />
+        {{ error_de('carrera') }}
       </div>
 
       <!-- 4. Universidad -->
@@ -63,9 +82,12 @@
           type="text"
           id="universidad"
           name="universidad"
+          value="{{ valores.get('universidad', '') if valores else '' }}"
+          {{ marcar('universidad') }}
           placeholder="Universidad del Valle"
           required
         />
+        {{ error_de('universidad') }}
       </div>
 
       <!-- 5. Contraseña -->
@@ -78,11 +100,16 @@
             name="password"
             placeholder="••••••••"
             required
+            minlength="{{ min_password or 6 }}"
             autocomplete="new-password"
+            aria-describedby="password-regla{% if errores and errores.get('password') %} password-error{% endif %}"
+            {% if errores and errores.get('password') %}aria-invalid="true" data-error-servidor="1"{% endif %}
           />
           <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password"
                   aria-controls="password" aria-label="Mostrar contraseña">Mostrar</button>
         </div>
+        <div class="campo-hint" id="password-regla">Mínimo {{ min_password or 6 }} caracteres.</div>
+        {{ error_de('password') }}
       </div>
 
       <!-- 6. Confirmar contraseña -->
@@ -96,12 +123,12 @@
             placeholder="••••••••"
             required
             autocomplete="new-password"
+            {{ marcar('confirmar') }}
           />
           <button type="button" class="btn-ver-contrasena" data-ver-contrasena="confirmar"
                   aria-controls="confirmar" aria-label="Mostrar contraseña">Mostrar</button>
         </div>
-        <!-- Mensaje de error solo visible cuando no coinciden -->
-        <span class="campo-error" id="msg-pass">Las contraseñas no coinciden</span>
+        {{ error_de('confirmar') }}
       </div>
 
       <div class="campo-sep"></div>

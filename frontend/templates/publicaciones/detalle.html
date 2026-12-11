@@ -117,14 +117,17 @@
     </div>
 
     <!-- Formulario: escribir comentario -->
-    <form class="comentario-form" method="POST"
+    <form class="comentario-form" method="POST" data-conservar="comentario-publicacion"
           action="{{ url_for('publicaciones.comentar', post_id=post.id) }}">
       {{ csrf_campo() }}
       <textarea
+        id="contenido-comentario"
         name="contenido"
+        aria-label="Comentario"
         placeholder="Escribe un comentario…"
         required
         maxlength="1000"
+        data-contar
       ></textarea>
       <div class="comentario-form-footer">
         <button type="submit" class="btn btn-primary">

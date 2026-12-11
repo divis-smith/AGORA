@@ -109,11 +109,11 @@
     {% endif %}
 
     <!-- ══ FORMULARIO NUEVA RESPUESTA ══ -->
-    <form class="resp-form" method="POST"
+    <form class="resp-form" method="POST" data-conservar="respuesta-foro"
           action="{{ url_for('foros.nueva_respuesta', foro_id=foro.id, pregunta_id=pregunta.id) }}">
       {{ csrf_campo() }}
-      <textarea name="contenido" maxlength="2000" required
-                placeholder="Escribe tu respuesta…"></textarea>
+      <textarea id="contenido-respuesta" name="contenido" maxlength="2000" required data-contar
+                aria-label="Respuesta" placeholder="Escribe tu respuesta…"></textarea>
       <div class="resp-form-footer">
         <label class="resp-anonimo">
           <input type="checkbox" name="es_anonimo" value="1">
