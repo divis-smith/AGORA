@@ -23,7 +23,12 @@
 
     <!-- Cabecera -->
     <div class="vp-header">
-      <div class="vp-titulo">{{ proyecto.titulo }}</div>
+      <div class="vp-titulo-fila">
+        <div class="vp-titulo">{{ proyecto.titulo }}</div>
+        {% if proyecto.autor_id == session['user_id'] %}
+          <a class="btn-secondary vp-editar" href="{{ url_for('portafolio.editar_proyecto', proy_id=proyecto.id) }}">✎ Editar proyecto</a>
+        {% endif %}
+      </div>
 
       <div class="vp-meta">
         <div class="vp-autor-chip">
