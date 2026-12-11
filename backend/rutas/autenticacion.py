@@ -74,6 +74,11 @@ def crear_blueprint(get_db):
                 flash('Completa todos los campos.', 'error')
                 return mostrar_registro(valores, vacios)
 
+            # El HTML ya lo revisa, pero se puede saltar (Issue #110).
+            errores = cuentas.errores_de_registro(nombre, correo, carrera, universidad)
+            if errores:
+                return mostrar_registro(valores, errores)
+
             if len(password) < cuentas.MIN_PASSWORD:
                 return mostrar_registro(valores, {
                     'password': f'La contraseña debe tener al menos {cuentas.MIN_PASSWORD} caracteres.'})

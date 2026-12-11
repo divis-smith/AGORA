@@ -16,6 +16,10 @@ CATEGORIAS_FORO = (
 MAX_NOMBRE_FORO = 80
 MAX_DESCRIPCION_FORO = 200
 
+# Largo máximo de una pregunta (Issue #110). Igual que el maxlength del formulario.
+MAX_TITULO_PREGUNTA = 200
+MAX_CONTENIDO_PREGUNTA = 2000
+
 # Mensajes que ve el usuario cuando el foro o la pregunta ya no existen (#152).
 FORO_NO_ENCONTRADO = 'No encontramos ese foro. Puede que lo hayan eliminado.'
 PREGUNTA_NO_ENCONTRADA = 'No encontramos esa pregunta. Puede que la hayan eliminado.'

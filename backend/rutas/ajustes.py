@@ -3,6 +3,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
 from backend.nucleo import imagenes
+from backend.nucleo.validacion import CORREO_INVALIDO, correo_valido
 from backend.rutas.decoradores import login_required
 from backend.servicios import cuentas as servicio
 from backend.servicios import preferencias_notificacion
@@ -49,6 +50,11 @@ def crear_blueprint(get_db):
         if not nombre:
             flash('El nombre no puede estar vacío.', 'error')
             return redirect(url_for('ajustes.ajustes'))
+        errores = servicio.errores_de_largo(nombre, carrera, universidad, bio)
+        if errores:
+            for mensaje in errores.values():
+                flash(mensaje, 'error')
+            return redirect(url_for('ajustes.ajustes'))
 
         try:
             avatar_nuevo = imagenes.guardar_imagen(
@@ -84,6 +90,9 @@ def crear_blueprint(get_db):
         password_conf = request.form.get('password_conf', '')
         if not nuevo_correo or not password_conf:
             flash('Completa todos los campos.', 'error')
+            return redirect(url_for('ajustes.ajustes'))
+        if not correo_valido(nuevo_correo):
+            flash(CORREO_INVALIDO, 'error')
             return redirect(url_for('ajustes.ajustes'))
         conn = get_db()
         usuario = servicio.obtener_por_id(conn, session['user_id'])
