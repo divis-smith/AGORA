@@ -254,6 +254,28 @@ Las imágenes subidas (`/app/frontend/static/uploads`) siguen la misma regla.
 }
 ```
 
+### 8.3 Despliegue continuo (#131)
+
+El workflow `desplegar.yml` despliega solo: cuando el workflow **Tests** termina en verde sobre `main` (es decir, después de fusionar un PR), llama al Deploy Hook de Render, espera a que `/salud` responda 200 y le pasa la prueba de humo (#119). Las otras ramas no lo activan. También se puede lanzar a mano desde **Actions → Desplegar → Run workflow**.
+
+**Configuración (la hace quien administra el repositorio, una sola vez).** En GitHub, **Settings → Secrets and variables → Actions**:
+
+| Qué | Tipo | Valor |
+|---|---|---|
+| `RENDER_DEPLOY_HOOK` | Secreto | La URL de **Settings → Deploy Hook** del servicio en Render (8.1). Es una clave: no la pegues en Issues ni en el chat. |
+| `URL_SITIO` | Variable | La dirección del sitio, por ejemplo `https://agora-rgtd.onrender.com`. |
+
+El workflow usa el entorno de GitHub `produccion` (se crea solo la primera vez). Si falta el secreto o la variable, el workflow lo avisa con una advertencia y no despliega, para no poner en rojo cada fusión.
+
+**Si el despliegue falla.** El workflow queda en rojo y GitHub avisa según las notificaciones de Actions de cada persona (Settings → Notifications). Entra al servicio en Render y mira el registro del despliegue (**Events** y **Logs**). Mientras tanto el sitio sigue con la versión anterior, porque Render solo cambia cuando la nueva arranca bien.
+
+**Volver a la versión anterior.** Hay dos caminos:
+
+1. En Render: servicio `agora` → **Events**, busca el despliegue anterior que salió bien y pulsa **Rollback**. Es lo más rápido.
+2. En Git: revierte el PR con el botón **Revert** de GitHub y fusiona ese PR nuevo. El despliegue continuo publica la versión revertida.
+
+**Lo que esta comprobación no hace.** Confirma que el sitio responde después de la orden de desplegar, pero `/salud` no dice qué versión está en línea. Si Render falla al construir y deja la versión anterior funcionando, el workflow puede salir en verde. Por eso, después de una fusión importante, mira en Render que el último despliegue diga **Live**.
+
 ## 9. Primer despliegue: dirección y problemas encontrados
 
 Se llena al hacer el primer despliegue (#129).
