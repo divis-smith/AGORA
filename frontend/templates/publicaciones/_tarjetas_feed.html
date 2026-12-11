@@ -20,6 +20,13 @@
   <!-- Título -->
   <div class="post-titulo">{{ post.titulo }}</div>
 
+  {% if post.etiquetas %}
+    <!-- Hashtags (Issue #90) -->
+    <ul class="post-etiquetas" aria-label="Hashtags">
+      {% for etiqueta in post.etiquetas %}<li>{{ etiqueta }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
   {% if post.imagen_url %}
     <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="{{ post.titulo }}" loading="lazy">
   {% endif %}

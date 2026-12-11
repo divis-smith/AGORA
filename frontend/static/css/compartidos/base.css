@@ -552,3 +552,24 @@ button.sidebar-logout {
   color: var(--texto-dim);
   margin-top: 5px;
 }
+
+/* Hashtags de una publicación (Issue #90) */
+.post-etiquetas {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+.post-etiquetas li {
+  font-size: 12px;
+  color: var(--texto-dim);
+  border: 1px solid var(--borde);
+  padding: 3px 8px;
+}
+.campo-ayuda-hashtags {
+  font-size: 12px;
+  color: var(--texto-dim);
+  margin: 4px 0 0;
+}

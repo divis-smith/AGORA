@@ -1,5 +1,8 @@
 """Consultas y reglas de las publicaciones, comentarios y reacciones."""
 
+import json
+import re
+
 from backend.nucleo.utilidades import con_tiempo_relativo, tiempo_relativo
 from backend.servicios import preferencias_notificacion as preferencias
 
@@ -8,6 +11,43 @@ FILTROS_FEED = ('academico', 'meme', 'foro', 'portafolio', 'general')
 POR_PAGINA = 20
 
 PUBLICACION_NO_ENCONTRADA = 'No encontramos esa publicación. Puede que la hayan eliminado.'
+
+# Hashtags (Issue #90, RF-10): "#tema" en el contenido. No cuenta un # pegado a
+# una palabra o a una dirección (C#, &#39;, /pagina#seccion).
+_PATRON_HASHTAG = re.compile(r'(?<![\w&/])#(\w+)')
+MAXIMO_HASHTAGS = 5
+LARGO_MAXIMO_HASHTAG = 30
+
+
+def extraer_hashtags(texto):
+    """Devuelve los hashtags del texto en minúscula, sin repetir y en orden.
+
+    Guarda como máximo MAXIMO_HASHTAGS; ignora los de más de
+    LARGO_MAXIMO_HASHTAG caracteres (sin contar el #).
+    """
+    etiquetas = []
+    for palabra in _PATRON_HASHTAG.findall(texto or ''):
+        etiqueta = '#' + palabra.lower()
+        if len(palabra) <= LARGO_MAXIMO_HASHTAG and etiqueta not in etiquetas:
+            etiquetas.append(etiqueta)
+        if len(etiquetas) == MAXIMO_HASHTAGS:
+            break
+    return etiquetas
+
+
+def _hashtags_json(contenido):
+    """Valor para la columna publicaciones.hashtags: JSON o NULL si no hay."""
+    etiquetas = extraer_hashtags(contenido)
+    return json.dumps(etiquetas, ensure_ascii=False) if etiquetas else None
+
+
+def etiquetas_de(valor):
+    """Lista de hashtags guardados en la columna (JSON), o [] si no hay o está mal."""
+    try:
+        etiquetas = json.loads(valor) if valor else []
+    except (TypeError, ValueError):
+        return []
+    return [e for e in etiquetas if isinstance(e, str)]
 
 _CONSULTA_FEED = """
     SELECT
@@ -19,6 +59,7 @@ _CONSULTA_FEED = """
         p.categoria,
         p.es_anonimo,
         p.creado_en,
+        p.hashtags,
         u.nombre            AS autor_nombre,
         u.avatar_url        AS autor_avatar,
         (SELECT COUNT(*) FROM reacciones_publicacion r WHERE r.publicacion_id = p.id)
@@ -58,15 +99,19 @@ def listar_feed(conn, filtro, pagina=1):
     parametros += [POR_PAGINA + 1, (pagina - 1) * POR_PAGINA]
     filas = conn.execute(consulta, parametros).fetchall()
     hay_mas = len(filas) > POR_PAGINA
-    return con_tiempo_relativo(filas[:POR_PAGINA]), hay_mas
+    publicaciones = con_tiempo_relativo(filas[:POR_PAGINA])
+    for post in publicaciones:
+        post['etiquetas'] = etiquetas_de(post['hashtags'])
+    return publicaciones, hay_mas
 
 
 def crear(conn, autor_id, titulo, contenido, categoria, es_anonimo, imagen_url=None):
     conn.execute(
         """INSERT INTO publicaciones
-               (autor_id, titulo, contenido, categoria, es_anonimo, imagen_url, estado)
-           VALUES (?, ?, ?, ?, ?, ?, 'publicado')""",
-        (autor_id, titulo, contenido, categoria, es_anonimo, imagen_url),
+               (autor_id, titulo, contenido, categoria, es_anonimo, imagen_url, hashtags, estado)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'publicado')""",
+        (autor_id, titulo, contenido, categoria, es_anonimo, imagen_url,
+         _hashtags_json(contenido)),
     )
     conn.commit()
 
@@ -76,7 +121,7 @@ def obtener_detalle(conn, post_id):
     fila = conn.execute("""
         SELECT
             p.id, p.autor_id, p.titulo, p.contenido, p.categoria, p.imagen_url,
-            p.es_anonimo, p.creado_en,
+            p.es_anonimo, p.creado_en, p.hashtags,
             u.nombre AS autor_nombre,
             (SELECT COUNT(*) FROM reacciones_publicacion r WHERE r.publicacion_id = p.id) AS total_reacciones,
             (SELECT COUNT(*) FROM comentarios c WHERE c.publicacion_id = p.id) AS total_comentarios
@@ -88,6 +133,7 @@ def obtener_detalle(conn, post_id):
         return None
     post = dict(fila)
     post['tiempo_relativo'] = tiempo_relativo(post['creado_en'])
+    post['etiquetas'] = etiquetas_de(post['hashtags'])
     return post
 
 
@@ -269,8 +315,8 @@ def obtener_propia(conn, post_id, autor_id):
 
 def actualizar(conn, post_id, titulo, contenido, categoria):
     conn.execute(
-        "UPDATE publicaciones SET titulo = ?, contenido = ?, categoria = ? WHERE id = ?",
-        (titulo, contenido, categoria, post_id),
+        "UPDATE publicaciones SET titulo = ?, contenido = ?, categoria = ?, hashtags = ? WHERE id = ?",
+        (titulo, contenido, categoria, _hashtags_json(contenido), post_id),
     )
     conn.commit()
 
