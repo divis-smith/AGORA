@@ -35,7 +35,9 @@
         </button>
         {% if es_creador %}
           <a href="{{ url_for('eventos.editar_evento', evento_id=evento.id) }}" class="btn-ev-editar">✎ Editar</a>
-          <form method="POST" action="{{ url_for('eventos.eliminar_evento', evento_id=evento.id) }}" data-confirmar="¿Eliminar este evento? Esta acción no se puede deshacer.">
+          <form method="POST" action="{{ url_for('eventos.eliminar_evento', evento_id=evento.id) }}" data-confirmar="¿Eliminar este evento?"
+                data-confirmar-detalle="Se borran también todas las inscripciones. No se puede deshacer."
+                data-confirmar-boton="Eliminar evento" data-confirmar-peligro>
             {{ csrf_campo() }}
             <button type="submit" class="btn-ev-del">✕ Eliminar</button>
           </form>

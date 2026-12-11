@@ -102,7 +102,7 @@ class PrimeraPagina(FeedPaginacionBase):
 
     def test_sin_publicaciones_muestra_el_feed_vacio_sin_boton(self):
         html = self.feed()
-        self.assertIn('El feed está vacío', html)
+        self.assertIn('Aún no hay publicaciones', html)
         self.assertNotIn('data-ver-mas', html)
 
     def test_el_boton_dice_ver_mas_publicaciones_y_tiene_un_aviso_de_error_oculto(self):

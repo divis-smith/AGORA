@@ -183,7 +183,7 @@ class SoloElAdministrador(GestionBase):
                           self.cambiar_rol(client, PEDRO, 'admin')):
             self.assertEqual(respuesta.status_code, 302)
             self.assertTrue(respuesta.headers['Location'].endswith('/feed'))
-        self.assertIn('Acceso denegado.', self.mensajes_flash(client))
+        self.assertIn('Esta sección es solo para administradores.', self.mensajes_flash(client))
         self.assertEqual(self.rol_de(PEDRO), 'estudiante')
 
     def test_estudiante_no_entra(self):

@@ -109,20 +109,20 @@
       <button type="button" class="modal-cerrar" data-cerrar-modal="modal-nuevo-evento" aria-label="Cerrar">✕</button>
     </div>
 
-    <form method="POST" action="{{ url_for('eventos.nuevo_evento') }}">
+    <form method="POST" action="{{ url_for('eventos.nuevo_evento') }}" data-conservar="nuevo-evento">
       {{ csrf_campo() }}
 
       <div class="campo">
         <label for="titulo">Título del evento *</label>
         <input type="text" id="titulo" name="titulo"
-               maxlength="120" required
+               maxlength="120" required data-contar
                placeholder="Ej: Hackathon Univalle 2026">
       </div>
 
       <div class="campo">
         <label for="descripcion">Descripción</label>
         <textarea id="descripcion" name="descripcion"
-                  maxlength="800"
+                  maxlength="800" data-contar
                   placeholder="¿De qué trata el evento?"></textarea>
       </div>
 
@@ -151,7 +151,7 @@
         </div>
         <div class="campo">
           <label for="hora_fin">Hora fin</label>
-          <input type="time" id="hora_fin" name="hora_fin">
+          <input type="time" id="hora_fin" name="hora_fin" data-nombre-error="hora de fin">
         </div>
       </div>
 

@@ -13,7 +13,7 @@ Característica: Menú lateral consistente
     Y conserva el mismo ancho que en el feed
 
   Escenario: Menú consistente entre pantallas
-    Dado que recorro Feed, Foros, Perfil, Eventos y el detalle de una publicación
+    Dado que recorro Inicio, Foros, Perfil, Eventos y el detalle de una publicación
     Cuando comparo el menú lateral
     Entonces tiene el mismo ancho y espaciado
     Y sus estados activo y hover son iguales

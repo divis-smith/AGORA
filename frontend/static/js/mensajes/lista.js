@@ -50,7 +50,16 @@
   actualizarBadgeTotal();
 })();
 
+/* El formulario está dentro del enlace a la conversación: se detiene el clic
+   para que no abra el chat y se pide confirmación con el cuadro de Ágora (#153). */
 delegar('click', '[data-archivar-conversacion]', function (form, e) {
   e.preventDefault();
-  if (confirm('¿Archivar esta conversación?')) form.submit();
+  confirmarAccion({
+    pregunta: '¿Archivar esta conversación?',
+    detalle: 'Sale de tu lista de mensajes. Los mensajes no se borran y la otra persona la sigue viendo.',
+    boton: 'Archivar conversación',
+    origen: e.target.closest('button') || form,
+  }).then(function (ok) {
+    if (ok) form.submit();
+  });
 });

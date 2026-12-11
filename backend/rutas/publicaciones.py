@@ -228,7 +228,7 @@ def crear_blueprint(get_db, socketio):
 
         if not post:
             conn.close()
-            flash('Publicación no encontrada o sin permiso.', 'error')
+            flash('No encontramos esa publicación entre las tuyas. Solo puedes cambiar tus propias publicaciones.', 'error')
             return redirect(url_for('social.perfil'))
 
         if request.method == 'POST':
@@ -294,7 +294,7 @@ def crear_blueprint(get_db, socketio):
         conn = get_db()
         try:
             if not servicio.obtener_propia(conn, post_id, session['user_id']):
-                flash('Publicación no encontrada o sin permiso.', 'error')
+                flash('No encontramos esa publicación entre las tuyas. Solo puedes cambiar tus propias publicaciones.', 'error')
                 return redirect(url_for('social.perfil'))
 
             servicio.marcar_eliminada(conn, post_id)

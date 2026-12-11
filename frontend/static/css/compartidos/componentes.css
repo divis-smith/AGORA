@@ -143,10 +143,16 @@
 
 .campo-error {
   display: none;
-  margin-top: -4px;
+  margin-top: 4px;
   color: var(--peligro);
-  font-size: 10px;
+  font-size: 12px;
 }
+
+/* Visible mientras el campo siga mal (Issue #155). */
+.campo-error--visible { display: block; }
+.campo-error--visible::before { content: '⚠ '; }
+
+[aria-invalid="true"] { border-color: var(--peligro); }
 
 /* Modales */
 .modal-overlay {

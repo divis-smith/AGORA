@@ -8,33 +8,174 @@ function delegar(evento, selector, manejador) {
   });
 }
 
-/* ── Modales ── */
+/* ── Modales ──
+   Al abrir, el foco entra al cuadro; Tab no sale de él; al cerrar vuelve al
+   botón que lo abrió. Escape o pulsar fuera lo cierran (Issue #153). */
+const ENFOCABLES = 'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), ' +
+  'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function abrirModal(modal, origen) {
+  modal._origen = origen || document.activeElement;
+  modal.classList.add('visible');
+  const inicial = modal.querySelector('[data-foco-inicial]') || modal.querySelector(ENFOCABLES);
+  if (inicial) setTimeout(function () { inicial.focus(); }, 0);
+}
+
+function cerrarModal(modal) {
+  if (!modal.classList.contains('visible')) return;
+  modal.classList.remove('visible');
+  if (modal._alCerrar) {
+    const alCerrar = modal._alCerrar;
+    modal._alCerrar = null;
+    alCerrar();
+  }
+  if (modal._origen && document.contains(modal._origen)) modal._origen.focus();
+  modal._origen = null;
+}
+
 delegar('click', '[data-abrir-modal]', function (el) {
-  document.getElementById(el.dataset.abrirModal).classList.add('visible');
+  abrirModal(document.getElementById(el.dataset.abrirModal), el);
 });
 
 delegar('click', '[data-cerrar-modal]', function (el) {
-  document.getElementById(el.dataset.cerrarModal).classList.remove('visible');
+  cerrarModal(document.getElementById(el.dataset.cerrarModal));
 });
 
 delegar('click', '.modal-overlay', function (el, e) {
-  if (e.target === el) el.classList.remove('visible');
+  if (e.target === el) cerrarModal(el);
 });
 
 document.addEventListener('keydown', function (e) {
-  if (e.key !== 'Escape') return;
-  document.querySelectorAll('.modal-overlay.visible').forEach(function (modal) {
-    modal.classList.remove('visible');
+  const abiertos = document.querySelectorAll('.modal-overlay.visible');
+  if (!abiertos.length) return;
+  const modal = abiertos[abiertos.length - 1];
+
+  if (e.key === 'Escape') {
+    cerrarModal(modal);
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const enfocables = Array.from(modal.querySelectorAll(ENFOCABLES))
+    .filter(function (el) { return el.offsetParent !== null; });
+  if (!enfocables.length) return;
+  const primero = enfocables[0];
+  const ultimo = enfocables[enfocables.length - 1];
+  if (e.shiftKey && document.activeElement === primero) {
+    e.preventDefault();
+    ultimo.focus();
+  } else if (!e.shiftKey && document.activeElement === ultimo) {
+    e.preventDefault();
+    primero.focus();
+  } else if (!modal.contains(document.activeElement)) {
+    e.preventDefault();
+    primero.focus();
+  }
+});
+
+/* ── Confirmaciones ──
+   Reemplazan el aviso nativo del navegador por un cuadro de Ágora que dice qué
+   pasa y si se puede deshacer. Se declaran en la plantilla:
+     data-confirmar          pregunta (título del cuadro)
+     data-confirmar-detalle  consecuencias
+     data-confirmar-boton    texto del botón que confirma
+     data-confirmar-peligro  el botón se ve rojo (acciones que no se deshacen) */
+function crearCuadroConfirmacion() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.id = 'modal-confirmar';
+  modal.setAttribute('role', 'alertdialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'modal-confirmar-titulo');
+  modal.setAttribute('aria-describedby', 'modal-confirmar-detalle');
+  modal.innerHTML =
+    '<div class="modal-box">' +
+      '<div class="modal-header">' +
+        '<h2 class="modal-titulo" id="modal-confirmar-titulo"></h2>' +
+      '</div>' +
+      '<p class="modal-sub" id="modal-confirmar-detalle"></p>' +
+      '<div class="modal-footer">' +
+        '<button type="button" class="btn-secondary" data-confirmar-cancelar data-foco-inicial>Cancelar</button>' +
+        '<button type="button" class="btn-primary" data-confirmar-aceptar></button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+  return modal;
+}
+
+/* Muestra el cuadro y resuelve true si la persona confirma. */
+function confirmarAccion(opciones) {
+  const modal = document.getElementById('modal-confirmar') || crearCuadroConfirmacion();
+  const detalle = modal.querySelector('#modal-confirmar-detalle');
+  const aceptar = modal.querySelector('[data-confirmar-aceptar]');
+
+  modal.querySelector('#modal-confirmar-titulo').textContent = opciones.pregunta;
+  detalle.textContent = opciones.detalle || '';
+  detalle.hidden = !opciones.detalle;
+  detalle.classList.toggle('modal-sub--danger', Boolean(opciones.peligro));
+  aceptar.textContent = opciones.boton || 'Confirmar';
+  aceptar.classList.toggle('u-boton-peligro', Boolean(opciones.peligro));
+
+  return new Promise(function (resolver) {
+    let confirmado = false;
+    aceptar.onclick = function () {
+      confirmado = true;
+      cerrarModal(modal);
+    };
+    modal.querySelector('[data-confirmar-cancelar]').onclick = function () {
+      cerrarModal(modal);
+    };
+    modal._alCerrar = function () { resolver(confirmado); };
+    abrirModal(modal, opciones.origen);
+  });
+}
+window.confirmarAccion = confirmarAccion;
+
+function opcionesDe(el) {
+  return {
+    pregunta: el.dataset.confirmar,
+    detalle: el.dataset.confirmarDetalle,
+    boton: el.dataset.confirmarBoton,
+    peligro: el.hasAttribute('data-confirmar-peligro'),
+  };
+}
+
+/* Botón o enlace con confirmación: se detiene el clic y, si confirma, se repite la acción. */
+delegar('click', 'a[data-confirmar], button[data-confirmar]', function (el, e) {
+  if (el.dataset.confirmado) {
+    delete el.dataset.confirmado;
+    return;
+  }
+  e.preventDefault();
+  const opciones = opcionesDe(el);
+  opciones.origen = el;
+  confirmarAccion(opciones).then(function (ok) {
+    if (!ok) return;
+    if (el.form && el.type !== 'button') {
+      el.dataset.confirmado = '1';
+      el.form.requestSubmit(el);
+      delete el.dataset.confirmado;
+    } else if (el.href) {
+      window.location.href = el.href;
+    }
   });
 });
 
-/* ── Confirmaciones ── */
-delegar('click', 'a[data-confirmar], button[data-confirmar]', function (el, e) {
-  if (!confirm(el.dataset.confirmar)) e.preventDefault();
-});
-
+/* Formulario con confirmación: se detiene el envío y, si confirma, se envía con el mismo botón. */
 delegar('submit', 'form[data-confirmar]', function (el, e) {
-  if (!confirm(el.dataset.confirmar)) e.preventDefault();
+  if (el.dataset.confirmado) {
+    delete el.dataset.confirmado;
+    return;
+  }
+  e.preventDefault();
+  const boton = e.submitter;
+  const opciones = opcionesDe(el);
+  opciones.origen = boton;
+  confirmarAccion(opciones).then(function (ok) {
+    if (!ok) return;
+    el.dataset.confirmado = '1';
+    if (boton) el.requestSubmit(boton);
+    else el.requestSubmit();
+  });
 });
 
 delegar('submit', 'form:not([data-sin-bloqueo])', function (el, e) {

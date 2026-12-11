@@ -42,10 +42,10 @@ def _crear_rol_required(get_db, roles_permitidos, mensaje):
 def crear_moderador_required(get_db):
     """Crea el decorador que limita una vista a moderadores y administradores."""
     return _crear_rol_required(
-        get_db, ('moderador', 'admin'), 'No tienes permisos para acceder a esta sección.'
+        get_db, ('moderador', 'admin'), 'Esta sección es solo para moderadores y administradores.'
     )
 
 
 def crear_admin_required(get_db):
     """Crea el decorador que limita una vista a administradores."""
-    return _crear_rol_required(get_db, ('admin',), 'Acceso denegado.')
+    return _crear_rol_required(get_db, ('admin',), 'Esta sección es solo para administradores.')
