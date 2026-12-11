@@ -2,12 +2,42 @@
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from backend.nucleo.validacion import CORREO_INVALIDO, correo_valido, supera_largo
+
 # Largo mínimo de la contraseña al registrarse (RF-01).
 MIN_PASSWORD = 6
+
+# Largo máximo de los textos del perfil (Issue #110). Igual que el maxlength de Ajustes.
+MAX_NOMBRE = 80
+MAX_BIO = 300
+MAX_CARRERA = 100
+MAX_UNIVERSIDAD = 100
 
 ROLES = ('estudiante', 'moderador', 'admin')
 
 USUARIO_NO_ENCONTRADO = 'No encontramos a esa persona.'
+
+
+def errores_de_largo(nombre, carrera, universidad, bio=''):
+    """Devuelve {campo: mensaje} con los textos del perfil que pasan de su largo máximo."""
+    errores = {}
+    if supera_largo(nombre, MAX_NOMBRE):
+        errores['nombre'] = f'El nombre no puede tener más de {MAX_NOMBRE} caracteres.'
+    if supera_largo(bio, MAX_BIO):
+        errores['bio'] = f'La biografía no puede superar {MAX_BIO} caracteres.'
+    if supera_largo(carrera, MAX_CARRERA):
+        errores['carrera'] = f'La carrera no puede superar {MAX_CARRERA} caracteres.'
+    if supera_largo(universidad, MAX_UNIVERSIDAD):
+        errores['universidad'] = f'La universidad no puede superar {MAX_UNIVERSIDAD} caracteres.'
+    return errores
+
+
+def errores_de_registro(nombre, correo, carrera, universidad):
+    """Devuelve {campo: mensaje} con lo que hay que corregir para crear la cuenta."""
+    errores = errores_de_largo(nombre, carrera, universidad)
+    if not correo_valido(correo):
+        errores['correo'] = CORREO_INVALIDO
+    return errores
 
 
 def obtener_por_id(conn, usuario_id):

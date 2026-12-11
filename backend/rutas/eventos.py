@@ -41,6 +41,7 @@ def crear_blueprint(get_db):
             categoria = 'academico'
 
         try:
+            servicio.validar_textos(titulo, descripcion, lugar, organizador)
             fecha, hora_inicio, hora_fin, cupos = servicio.validar(fecha, hora_inicio, hora_fin, cupos_raw)
         except ValueError as error:
             flash(str(error), 'error')
@@ -139,6 +140,7 @@ def crear_blueprint(get_db):
                                        pagina_activa='eventos')
 
             try:
+                servicio.validar_textos(titulo, descripcion, lugar, organizador)
                 fecha, hora_inicio, hora_fin, cupos = servicio.validar(
                     fecha, hora_inicio, hora_fin, cupos_raw,
                     inscritos=servicio.contar_inscritos(conn, evento_id),

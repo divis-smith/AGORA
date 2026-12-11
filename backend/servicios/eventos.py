@@ -3,8 +3,15 @@
 from datetime import datetime, time, timedelta, timezone
 
 from backend.nucleo.utilidades import procesar_evento
+from backend.nucleo.validacion import supera_largo
 
 CATEGORIAS = ('academico', 'cultural', 'deportivo', 'bienestar')
+
+# Largo máximo de los textos de un evento (Issue #110). Igual que el maxlength al editarlo.
+MAX_TITULO = 120
+MAX_DESCRIPCION = 1000
+MAX_ORGANIZADOR = 100
+MAX_LUGAR = 120
 
 EVENTO_NO_ENCONTRADO = 'No encontramos ese evento. Puede que lo hayan eliminado.'
 
@@ -20,6 +27,16 @@ def _ahora_utc():
 def hoy_colombia():
     """Fecha de hoy en Colombia, sin importar la zona horaria del servidor."""
     return _ahora_utc().astimezone(ZONA_COLOMBIA).date()
+
+
+def validar_textos(titulo, descripcion, lugar, organizador):
+    """Lanza ValueError con el mensaje para el usuario si un texto pasa de su largo máximo."""
+    for nombre, texto, maximo in (('El título', titulo, MAX_TITULO),
+                                  ('La descripción', descripcion, MAX_DESCRIPCION),
+                                  ('El lugar', lugar, MAX_LUGAR),
+                                  ('El organizador', organizador, MAX_ORGANIZADOR)):
+        if supera_largo(texto, maximo):
+            raise ValueError(f'{nombre} no puede superar {maximo} caracteres.')
 
 
 def validar(fecha, hora_inicio, hora_fin, cupos, inscritos=0, hoy=None, fecha_actual=None):

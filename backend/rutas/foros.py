@@ -4,6 +4,7 @@ from flask import (
     Blueprint, current_app, flash, jsonify, redirect, render_template, request, session, url_for,
 )
 
+from backend.nucleo.validacion import supera_largo
 from backend.rutas.decoradores import login_required
 from backend.servicios import foros as servicio
 
@@ -65,6 +66,12 @@ def crear_blueprint(get_db, socketio):
 
         if not titulo:
             flash('El título es obligatorio.', 'error')
+            return redirect(url_for('foros.foro_detalle', foro_id=foro_id))
+        if supera_largo(titulo, servicio.MAX_TITULO_PREGUNTA):
+            flash(f'El título no puede superar {servicio.MAX_TITULO_PREGUNTA} caracteres.', 'error')
+            return redirect(url_for('foros.foro_detalle', foro_id=foro_id))
+        if supera_largo(contenido, servicio.MAX_CONTENIDO_PREGUNTA):
+            flash(f'La descripción no puede superar {servicio.MAX_CONTENIDO_PREGUNTA} caracteres.', 'error')
             return redirect(url_for('foros.foro_detalle', foro_id=foro_id))
 
         if tipo not in servicio.TIPOS_PREGUNTA:
