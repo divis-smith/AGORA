@@ -113,13 +113,13 @@ Cada concepto tiene un solo nombre en toda la interfaz. Si el texto se refiere a
 | Cuenta bloqueada por moderación | **suspender** / **reactivar** | banear, bloquear |
 | Personas según su rol | **estudiante**, **moderador**, **administrador** | user, admin (en textos), mod |
 
-### Pendiente de aprobación del PO
+### Decisiones del PO sobre el menú
 
-Estas decisiones son del Product Owner (Divis). Hasta que las apruebe, la interfaz sigue usando el término actual:
+El Product Owner (Divis) decide estos nombres. Se aplican en #152 y quedan aprobados al aprobar ese PR:
 
-| Concepto | Hoy en pantalla | Propuesta | Motivo |
+| Concepto | Antes | Ahora | Motivo |
 |---|---|---|---|
-| Página principal con las publicaciones | «Feed» | **Inicio** | Es la única palabra en inglés del menú lateral. «Inicio» describe lo mismo y se entiende sin traducción. |
+| Página principal con las publicaciones | «Feed» | **Inicio** | Era la única palabra en inglés del menú lateral. «Inicio» describe lo mismo y se entiende sin traducción. |
 | Buscar personas, foros y proyectos | «Explorar» | **Explorar** (se mantiene) | Ya es español y verbo, como la regla de botones. |
 | Votos en foros | ▲ / ▼, «upvote» y «downvote» en la Ayuda | **votar a favor / votar en contra** | Lo dice el glosario. |
 | Mensajes privados | «Mensajería» en el menú | **Mensajes** | Es más corto y es el mismo término del glosario. |
