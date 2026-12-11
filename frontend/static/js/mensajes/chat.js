@@ -7,7 +7,7 @@ const ME       = Number(datosChat.usuarioId);
 const OTRO_ID  = Number(datosChat.otroId);
 const CONV_ID  = Number(datosChat.convId);
 const URL_ENVIAR = datosChat.urlEnviar;
-const URL_MENSAJES = datosChat.urlMensajes;
+const URL_LEER = datosChat.urlLeer;
 const NOMBRE_OTRO = datosChat.otroNombre;
 
 const contenedor  = document.getElementById('chat-mensajes');
@@ -141,9 +141,13 @@ socket.on('mensaje_nuevo', function (data) {
     crearBurbuja(data, esMio);
   }
 
-  // Si el mensaje es del otro → marcar como leído en BD silenciosamente
+  // Si el mensaje es del otro y el chat está abierto, queda leído en la base (#103) y el menú
+  // ajusta su contador con el total que devuelve el servidor.
   if (!esMio) {
-    fetch(URL_MENSAJES, { method: 'HEAD' }).catch(() => {});
+    fetch(URL_LEER, { method: 'POST' })
+      .then(r => r.json())
+      .then(d => window.dispatchEvent(new CustomEvent('mensajes:no-leidos', { detail: d.no_leidos })))
+      .catch(() => {});
     // El scroll ya ocurre en crearBurbuja
   }
 });

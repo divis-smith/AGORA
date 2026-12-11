@@ -60,6 +60,24 @@ def crear_blueprint(get_db, socketio):
                                mensajes=mensajes_list,
                                user_id=me)
 
+    @blueprint.route('/mensajes/<int:conv_id>/leer', methods=['POST'])
+    @login_required
+    def leer_conversacion(conv_id):
+        """Marca como leídos los mensajes recibidos en la conversación que está abierta (#103).
+
+        El chat la llama cuando llega un mensaje con la conversación a la vista. Devuelve el total
+        de mensajes sin leer para que el menú ajuste su contador.
+        """
+        me = session['user_id']
+        conn = get_db()
+        try:
+            if not servicio.participa(conn, conv_id, me):
+                return ('', 403)
+            servicio.marcar_leidos(conn, conv_id, me)
+            return {'ok': True, 'no_leidos': servicio.contar_no_leidos(conn, me)}
+        finally:
+            conn.close()
+
     @blueprint.route('/mensajes/<int:conv_id>/enviar', methods=['POST'])
     @login_required
     def enviar_mensaje(conv_id):
@@ -86,11 +104,12 @@ def crear_blueprint(get_db, socketio):
             'contenido': contenido,
             'hora':      hora,
         }
-        # Emitir al remitente y al receptor
-        socketio.emit('mensaje_nuevo', payload, room=f"user_{me}")
+        # Cada quien recibe el mensaje con el id de la otra persona de la conversación (otro_id):
+        # el menú lo usa para saber si ya tiene ese chat abierto y no sumar un no leído.
+        receptor_id = otro['usuario_id'] if otro else None
+        socketio.emit('mensaje_nuevo', {**payload, 'otro_id': receptor_id}, room=f"user_{me}")
         if otro:
-            receptor_id = otro['usuario_id']
-            socketio.emit('mensaje_nuevo', payload, room=f"user_{receptor_id}")
+            socketio.emit('mensaje_nuevo', {**payload, 'otro_id': me}, room=f"user_{receptor_id}")
             socketio.emit('notificacion', {
                 'mensaje': f"{session['nombre']} te envió un mensaje.",
                 'url': url_for('mensajes.ver_chat', otro_id=me)

@@ -31,9 +31,9 @@
 
   /* ── Mensaje privado nuevo ── */
   socket.on('mensaje_nuevo', function (data) {
-    // Solo incrementar si no estoy ya en esa conversación
-    const enChat = window.location.pathname.startsWith('/mensajes/');
-    const mismoConv = enChat && window.location.pathname.includes('/' + data.otro_id);
+    // Solo incrementar si no estoy ya en esa conversación. Se compara la ruta completa:
+    // con includes(), el chat /mensajes/21 contaría como el chat /mensajes/2.
+    const mismoConv = window.location.pathname === '/mensajes/' + data.otro_id;
     if (!mismoConv && data.autor_id !== usuarioId) {
       conteoMsgs++;
       setBadgeMsgs(conteoMsgs);
@@ -64,6 +64,11 @@
   /* La página de notificaciones avisa el nuevo total al marcar o eliminar una */
   window.addEventListener('notificaciones:no-leidas', function (e) {
     setBadgeNotif(e.detail);
+  });
+
+  /* El chat abierto avisa cuántos mensajes quedan sin leer después de marcar los recibidos */
+  window.addEventListener('mensajes:no-leidos', function (e) {
+    setBadgeMsgs(e.detail);
   });
 
   /* Limpiar badge de mensajes al entrar a /mensajes o /mensajes/* */
