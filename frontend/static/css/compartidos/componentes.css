@@ -345,3 +345,25 @@
 .btn-ver-contrasena:hover { color: var(--texto); }
 
 .btn-ver-contrasena:focus-visible { outline-offset: -3px; }
+
+/* ── Administración en el celular (#141) ──
+   En 640 px o menos las páginas de administración reducen sus márgenes y las tablas
+   con .tabla-tarjetas muestran cada fila como una tarjeta: cada celda lleva su
+   encabezado en data-etiqueta. En pantallas más anchas la tabla no cambia. */
+@media (max-width: 640px) {
+  .ad-layout > .ad-main { min-width: 0; padding: 20px 16px 64px; }
+  .ad-header .search-form { width: 100%; }
+  .ad-header .search-form input { flex: 1 1 auto; width: auto; min-width: 0; }
+
+  .tabla-tarjetas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tabla-tarjetas, .tabla-tarjetas tbody, .tabla-tarjetas tr, .tabla-tarjetas td { display: block; width: 100%; }
+  .tabla-tarjetas tr { border: 1px solid var(--borde); background: var(--panel); padding: 6px 14px; margin-bottom: 12px; }
+  .tabla-tarjetas tr:hover td { background: transparent; }
+  .tabla-tarjetas td { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--borde); overflow-wrap: anywhere; text-align: right; }
+  .tabla-tarjetas td:last-child { border-bottom: 0; }
+  .tabla-tarjetas td[data-etiqueta]::before { content: attr(data-etiqueta); flex: none; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-dim); text-align: left; }
+  .tabla-tarjetas td.tabla-acciones { display: block; text-align: left; }
+  .tabla-tarjetas td.tabla-acciones::before { display: block; margin-bottom: 8px; }
+  .tabla-tarjetas td.tabla-acciones form + form { margin-top: 8px; }
+  .tabla-tarjetas td[colspan] { display: block; text-align: left; }
+}

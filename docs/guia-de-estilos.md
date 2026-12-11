@@ -87,6 +87,7 @@ Los tamaños pequeños de otros textos existentes no se corrigen en esta histori
 | Foco de teclado | `:focus-visible` | `compartidos/base.css` |
 | Apertura y cierre de modales | `data-abrir-modal`, `data-cerrar-modal` | `js/compartidos/interaccion.js` |
 | Campo de contraseña con "Mostrar"/"Ocultar" | `.campo-contrasena`, `.btn-ver-contrasena` y `data-ver-contrasena` | `compartidos/componentes.css` y `js/compartidos/interaccion.js` (#111) |
+| Tabla que en el celular (640 px o menos) muestra cada fila como tarjeta | `.tabla-tarjetas` en la `<table>`, `data-etiqueta` con el encabezado en cada `<td>` y `.tabla-acciones` en la celda de botones | `compartidos/componentes.css` (#141) |
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
 
