@@ -7,6 +7,7 @@ from flask_socketio import SocketIO
 
 from backend.nucleo import imagenes
 from backend.nucleo.base_datos import abrir_conexion
+from backend.nucleo.cabeceras import registrar_cabeceras
 from backend.nucleo.configuracion import obtener_configuracion
 from backend.nucleo.csrf import registrar_csrf
 from backend.nucleo.https import configurar_https
@@ -51,6 +52,9 @@ registrar_csrf(app)
 
 # Cookie Secure, cabeceras del proxy de Render y HSTS (Issue #128).
 configurar_https(app, CONFIGURACION['SITIO_HTTPS'])
+
+# nosniff, sin <iframe> ajenos y Referer solo dentro del sitio (Issue #109).
+registrar_cabeceras(app)
 
 
 def get_db():
