@@ -25,15 +25,16 @@
 /* Marca / logo */
 .login-logo {
   font-family: var(--fuente-display);
-  font-size: 72px;
+  font-size: clamp(48px, 16vw, 72px);  /* en el celular se ajusta para caber junto al logo */
   font-weight: bold;
   color: var(--texto);
   line-height: 1;
   margin-bottom: 6px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 0.25em;
 }
+.login-logo .marca-logo { width: 1em; height: 1em; }
 .login-tagline {
   font-size: 9px;
   font-weight: 700;
