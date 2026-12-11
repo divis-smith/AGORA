@@ -1,0 +1,49 @@
+name: Monitoreo
+
+# Revisa cada 15 minutos que el sitio en línea responda (Issue #135, RNF-02). Le pregunta a /salud
+# y, si no responde 200 con {"estado": "ok"}, el workflow termina en rojo y GitHub avisa.
+#
+# Necesita la variable URL_SITIO (Settings → Secrets and variables → Actions → Variables), por
+# ejemplo https://agora-rgtd.onrender.com. Es la misma que usa desplegar.yml (docs/despliegue.md, 8.4).
+# Si no está definida, el workflow avisa "Define URL_SITIO" y termina en verde: no es una caída.
+#
+# GitHub no garantiza la hora exacta de los workflows programados (a veces se retrasan) y los
+# desactiva si el repositorio pasa 60 días sin actividad. Los minutos se eligen sueltos (7, 22,
+# 37 y 52) y no :00 ni :15, porque a esas horas GitHub tiene más carga y se retrasa más.
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitoreo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL_SITIO: ${{ vars.URL_SITIO }}
+    steps:
+      - name: Check the site
+        run: |
+          if [ -z "$URL_SITIO" ]; then
+            echo "::warning::Define URL_SITIO: la variable del repositorio con la dirección del sitio. Ver docs/despliegue.md, sección 8.4."
+            exit 0
+          fi
+          # En el plan gratis de Render el sitio se duerme sin visitas y la primera respuesta puede
+          # tardar cerca de un minuto. Por eso se reintenta 3 veces (también con 502, 503 y 504)
+          # antes de dar el sitio por caído.
+          if ! RESPUESTA="$(curl --silent --show-error --fail \
+                --max-time 60 --retry 3 --retry-delay 20 --retry-all-errors \
+                "${URL_SITIO%/}/salud")"; then
+            echo "::error::El sitio no responde: ${URL_SITIO%/}/salud no devolvió 200 después de 3 reintentos."
+            exit 1
+          fi
+          echo "Respuesta de /salud: $RESPUESTA"
+          if ! echo "$RESPUESTA" | grep -Eq '"estado"[[:space:]]*:[[:space:]]*"ok"'; then
+            echo "::error::/salud respondió 200 pero no dice \"estado\": \"ok\"."
+            exit 1
+          fi
+          echo "El sitio está sano." >> "$GITHUB_STEP_SUMMARY"
