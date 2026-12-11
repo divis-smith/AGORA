@@ -2,31 +2,34 @@
 
 Qué colores usa Ágora, dónde y por qué, cuánto contraste tiene cada texto y cómo se distinguen los estados sin depender del color (Issue #157, RNF-11). Los valores viven en `frontend/static/css/compartidos/base.css` (#138) y se eligen en **Ajustes → Apariencia** (#113). `tests/test_paleta.py` comprueba esta página contra el CSS.
 
-## El esquema: monocromático con acentos de estado
+## El esquema: neutros cálidos con un solo acento
 
-Ágora es una plaza académica: lo importante es lo que escriben los estudiantes, no la decoración. Por eso la base es una escala de grises (esquema **monocromático**) y el color se reserva para decir algo: un error, un éxito, un aviso, una categoría.
+Desde el rediseño del 11/12/2026 (#239, #240) Ágora usa la paleta **Piedra y rojo Univalle**: una escala de grises cálidos de tono medio y el rojo institucional de la universidad como **único color de marca**. El equipo la eligió entre tres propuestas después de compararlas con capturas reales y un prototipo navegable.
 
-- **Teoría del color.** Una sola familia de grises da unidad y deja que la jerarquía salga del valor (claro u oscuro) y no del tono. Los acentos están repartidos en la rueda (rojo, verde, ámbar, azul, morado) para que dos estados nunca se confundan entre sí, y todos tienen la misma saturación moderada: ninguno grita más que el contenido.
-- **Psicología del color.** Cada acento se usa con el significado que la gente ya conoce: rojo para peligro y error, verde para éxito, ámbar para «espera, revisa», azul para información y lo académico, morado para lo personal (bienestar, recursos).
-- **Dos temas, los mismos nombres.** El tema oscuro es el predeterminado: cansa menos la vista en las sesiones largas de estudio. El claro invierte la escala de grises y oscurece cada acento para que siga cumpliendo el contraste sobre fondo blanco.
+- **Teoría del color.** La base es una sola familia de neutros cálidos (piedra), así que la jerarquía sale del valor: el fondo, el panel y la tarjeta se separan por un escalón de luz y no por un cambio de tono. El rojo es el complemento cálido de esos neutros y aparece solo donde hay que actuar o ubicarse. Los colores de estado (rojo, verde, ámbar, azul, morado) siguen repartidos en la rueda para que dos estados nunca se confundan.
+- **Por qué tono medio.** El tema oscuro anterior era casi negro (`#0A0A0A`) y el claro casi blanco: cansaba la vista y no separaba fondo, tarjeta y texto. Ahora el oscuro parte de `#23201E` y el claro de `#E9E5DF`, y el texto principal queda en 14.15 : 1 y 13.64 : 1.
+- **Psicología del color.** El rojo Univalle dice «esto es Ágora, de tu universidad» y marca lo importante: el botón principal, el logo, la sección donde estás y las etiquetas de categoría. Fuera de eso no se usa, para que no pierda fuerza. Los estados mantienen el significado que la gente ya conoce: rojo peligro, verde éxito, ámbar «revisa», azul información, morado lo personal.
+- **Dos temas, los mismos nombres.** El oscuro es el predeterminado; el claro invierte la escala y oscurece el rojo para que siga cumpliendo el contraste.
 - **Nunca solo color.** Todo estado lleva también un texto o un ícono (ver «El estado no depende solo del color»).
 
-## Grises: la base
+## Neutros y acento: la base
 
 | Variable | Oscuro | Claro | Dónde se usa | Por qué |
 |---|---|---|---|---|
-| `--fondo` | `#0A0A0A` | `#F4F4F1` | Fondo de todas las páginas | Casi negro y no negro puro, para que el blanco no vibre. En claro, un blanco cálido que no deslumbra. |
-| `--panel` | `#141414` | `#FFFFFF` | Tarjetas, modales, avisos | Un escalón por encima del fondo: separa sin necesidad de bordes gruesos. |
-| `--panel-alto` | `#1A1A1A` | `#ECECE8` | Superficies elevadas, filas al pasar el cursor | Segundo escalón de profundidad. |
-| `--superficie` | `#1E1E1E` | `#FFFFFF` | Campos de formulario, elemento activo del menú | Hace evidente dónde se puede escribir. |
-| `--borde` | `#2A2A2A` | `#DADAD5` | Separadores, avatares con inicial | Divide sin competir con el texto. |
-| `--borde-fuerte` | `#444444` | `#ADADA8` | Bordes con más énfasis, botones secundarios al pasar el cursor | Marca lo interactivo. |
-| `--texto` | `#FFFFFF` | `#141414` | Títulos y texto principal | Máximo contraste para lo que más se lee. |
-| `--texto-suave` | `#CCCCCC` | `#333333` | Cuerpo de publicaciones y comentarios, etiqueta del rol | Un poco más suave para bloques largos, sin perder legibilidad. |
-| `--texto-dim` | `#888888` | `#595959` | Fechas, etiquetas, ayuda de los campos | Información de apoyo: se ve, pero no distrae. Es el gris más claro que aún cumple 4.5 : 1. |
-| `--texto-tenue` | `#555555` | `#707070` | Hoy ninguna hoja lo usa; queda para detalles decorativos | No sirve para texto que haya que leer: no cumple 4.5 : 1 en el tema oscuro. La clase `.u-texto-tenue` usa `--texto-dim` por eso. |
-| `--acento` | `#FFFFFF` | `#141414` | Botón principal | En un esquema monocromático, el acento es el extremo de la escala: el botón principal es lo más claro (u oscuro) de la pantalla. |
-| `--acento-txt` | `#0A0A0A` | `#FFFFFF` | Texto sobre el botón principal | El opuesto del acento. |
+| `--fondo` | `#23201E` | `#E9E5DF` | Fondo de todas las páginas | Piedra oscura en vez de negro: descansa la vista y deja ver el borde de las tarjetas. En claro, un gris cálido que no deslumbra. |
+| `--panel` | `#1D1B19` | `#F0EDE8` | Menú y paneles | Un escalón más oscuro que el fondo en el tema oscuro: el menú se lee como una columna aparte. |
+| `--panel-alto` | `#2F2B28` | `#E0DAD2` | Superficies elevadas, botón «Ver publicación», filas al pasar el cursor | Segundo escalón de profundidad. |
+| `--superficie` | `#2B2724` | `#F8F6F2` | Tarjetas, campos y modales | Lo que se puede leer o tocar queda un poco más claro que el fondo. |
+| `--borde` | `#3E3934` | `#D9D2C8` | Bordes, separadores, avatares con inicial | Divide sin competir con el texto. |
+| `--borde-fuerte` | `#58504A` | `#ADA497` | Bordes al pasar el cursor | Marca lo interactivo. |
+| `--texto` | `#F3EFEA` | `#1F1B17` | Títulos y texto principal | Blanco cálido y casi negro cálido: el máximo contraste sin el brillo del blanco puro. |
+| `--texto-suave` | `#DDD5CC` | `#3D3731` | Cuerpo de publicaciones y comentarios, etiqueta del rol | Un poco más suave para bloques largos, sin perder legibilidad. |
+| `--texto-dim` | `#B5ABA0` | `#5D564E` | Fechas, autores, ayuda de los campos | Información de apoyo: se ve, pero no distrae. |
+| `--texto-tenue` | `#A99F94` | `#655D55` | Placeholders y detalles | Ahora también cumple 4.5 : 1 en los dos temas. |
+| `--acento` | `#C42A3F` | `#B3122C` | Botón principal y línea del menú activo | El rojo Univalle, el único color de marca. |
+| `--acento-txt` | `#FFFFFF` | `#FFFFFF` | Texto sobre el botón principal | Blanco en los dos temas: el rojo es oscuro en ambos. |
+| `--acento-texto` | `#FF8592` | `#A8102A` | El rojo usado como texto: logo, menú activo, etiquetas de categoría | Un rojo más claro en el oscuro y más oscuro en el claro, para que se lea como letra (nueva en #240). |
+| `--acento-suave` | `#4A2A2E` | `#F3DCDF` | Fondo del menú activo y de las etiquetas | El rojo apenas insinuado: dice «estás aquí» sin gritar (nueva en #240). |
 
 ## Acentos de estado
 
@@ -34,7 +37,7 @@ Cada estado tiene su color de texto, un fondo muy oscuro (o muy claro) del mismo
 
 | Variable | Oscuro | Claro | Dónde se usa | Por qué |
 |---|---|---|---|---|
-| `--peligro` | `#CF6F6F` | `#B42318` | Errores, «Eliminar», «Salir» al pasar el cursor | Rojo: alerta y pérdida. Desaturado en oscuro para que no canse. |
+| `--peligro` | `#EB8D8D` | `#B42318` | Errores, «Eliminar», «Salir» al pasar el cursor | Rojo: alerta y pérdida. En el oscuro se aclaró a `#EB8D8D` en #240: con el fondo nuevo el anterior daba 4.2 : 1 en «Salir». |
 | `--peligro-fondo` | `#2E1A1A` | `#FDECEA` | Fondo de acciones de peligro | El mismo rojo, apenas insinuado. |
 | `--peligro-borde` | `#3A1A1A` | `#F0B4AD` | Borde de acciones de peligro | |
 | `--peligro-fuerte` | `#8B2020` | `#8B2020` | Botón que confirma una eliminación, contador de notificaciones | Rojo intenso para lo que no se deshace; igual en los dos temas. |
@@ -58,42 +61,47 @@ Razón de contraste según WCAG 2.1 (mínimo 4.5 : 1 para texto normal). Se calc
 
 | Combinación | Dónde | Oscuro | Claro |
 |---|---|---|---|
-| `--texto` sobre `--fondo` | Texto de las páginas | 19.80 | 16.72 |
-| `--texto` sobre `--panel` | Tarjetas, modales y avisos | 18.42 | 18.42 |
-| `--texto` sobre `--panel-alto` | Superficies elevadas | 17.40 | 15.55 |
-| `--texto` sobre `--superficie` | Campos y menú activo | 16.67 | 18.42 |
-| `--texto` sobre `--borde` | Avatares con inicial | 14.35 | 13.13 |
-| `--texto-suave` sobre `--panel` | Cuerpo de publicaciones y comentarios | 11.47 | 12.63 |
-| `--texto-suave` sobre `--borde` | Etiqueta del rol en el perfil | 8.94 | 9.01 |
-| `--texto-dim` sobre `--fondo` | Fechas, etiquetas y textos de apoyo | 5.58 | 6.36 |
-| `--texto-dim` sobre `--panel` | Fechas, etiquetas y textos de apoyo | 5.20 | 7.00 |
-| `--texto-dim` sobre `--panel-alto` | Textos de apoyo en superficies elevadas | 4.91 | 5.91 |
-| `--texto-dim` sobre `--superficie` | Ayuda de los campos | 4.70 | 7.00 |
-| `--acento-txt` sobre `--acento` | Botón principal | 19.80 | 18.42 |
-| `--peligro` sobre `--panel` | Errores y acciones de eliminar | 5.40 | 6.57 |
-| `--peligro` sobre `--superficie` | «Salir» al pasar el cursor | 4.89 | 6.57 |
-| `--peligro` sobre `--peligro-fondo` | Cancelar inscripción, salir del menú | 4.81 | 5.75 |
-| `--exito` sobre `--panel` | Mensajes de éxito y estado «resuelto» | 9.50 | 5.33 |
-| `--exito` sobre `--exito-fondo` | «Inscrito», rol moderador | 7.47 | 4.69 |
-| `--aviso` sobre `--panel` | Estado «en revisión», tipo «duda» | 8.85 | 6.31 |
+| `--texto` sobre `--fondo` | Texto de las páginas | 14.15 | 13.64 |
+| `--texto` sobre `--panel` | Tarjetas, modales y avisos | 15.00 | 14.65 |
+| `--texto` sobre `--panel-alto` | Superficies elevadas | 12.25 | 12.33 |
+| `--texto` sobre `--superficie` | Campos y menú activo | 12.93 | 15.85 |
+| `--texto` sobre `--borde` | Avatares con inicial | 9.97 | 11.41 |
+| `--texto-suave` sobre `--panel` | Cuerpo de publicaciones y comentarios | 11.83 | 10.05 |
+| `--texto-suave` sobre `--borde` | Etiqueta del rol en el perfil | 7.86 | 7.83 |
+| `--texto-dim` sobre `--fondo` | Fechas, etiquetas y textos de apoyo | 7.17 | 5.76 |
+| `--texto-dim` sobre `--panel` | Fechas, etiquetas y textos de apoyo | 7.60 | 6.19 |
+| `--texto-dim` sobre `--panel-alto` | Textos de apoyo en superficies elevadas | 6.21 | 5.21 |
+| `--texto-dim` sobre `--superficie` | Ayuda de los campos | 6.55 | 6.69 |
+| `--acento-txt` sobre `--acento` | Botón principal | 5.60 | 6.91 |
+| `--peligro` sobre `--panel` | Errores y acciones de eliminar | 7.14 | 5.63 |
+| `--peligro` sobre `--superficie` | Salir al pasar el cursor | 6.15 | 6.09 |
+| `--peligro` sobre `--peligro-fondo` | Cancelar inscripción, salir del menú | 6.82 | 5.75 |
+| `--exito` sobre `--panel` | Mensajes de éxito y estado «resuelto» | 8.86 | 4.57 |
+| `--exito` sobre `--exito-fondo` | Inscrito, rol moderador | 7.47 | 4.69 |
+| `--aviso` sobre `--panel` | Estado «en revisión», tipo «duda» | 8.25 | 5.40 |
 | `--aviso` sobre `--aviso-fondo` | Fondo de aviso | 6.37 | 5.72 |
-| `--info` sobre `--panel` | Categoría académica, tipo «pregunta» | 7.85 | 6.84 |
+| `--info` sobre `--panel` | Categoría académica, tipo «pregunta» | 7.32 | 5.86 |
 | `--info` sobre `--info-fondo` | Botón editar al pasar el cursor | 5.95 | 5.87 |
-| `--morado` sobre `--panel` | Categoría bienestar, tipo «recurso» | 5.43 | 7.38 |
-| `--texto-sobre-color` sobre `--peligro-fuerte` | Botón de eliminar, contador de notificaciones | 9.03 | 9.03 |
+| `--morado` sobre `--panel` | Categoría bienestar, tipo «recurso» | 5.06 | 6.32 |
+| `--texto-sobre-color` sobre `--peligro-fuerte` | Botón de eliminar y contador de notificaciones | 9.03 | 9.03 |
 | `--texto-sobre-color` sobre `--info-fuerte` | Contador de mensajes | 6.84 | 6.84 |
+| `--acento-texto` sobre `--acento-suave` | Menú activo | 5.43 | 5.81 |
+| `--acento-texto` sobre `--superficie` | Etiqueta de categoría en las tarjetas del feed | 6.36 | 7.02 |
+| `--acento-texto` sobre `--panel` | Logo del menú | 7.38 | 6.49 |
 
-**Excepción:** `--borde` sobre `--superficie` (1.16 en oscuro, 1.40 en claro) solo se usa en las comillas decorativas de la pantalla de inicio de sesión (`.deco-cita::before`). No es texto que haya que leer, y WCAG 1.4.3 no exige contraste a la decoración.
+**Excepción:** `--borde` sobre `--superficie` (1.30 en oscuro, 1.39 en claro) solo se usa en las comillas decorativas de la pantalla de inicio de sesión (`.deco-cita::before`). No es texto que haya que leer, y WCAG 1.4.3 no exige contraste a la decoración.
 
 ### Lo que se corrigió
 
-Al medir aparecieron tres combinaciones por debajo de 4.5 : 1, y quedaron corregidas en este mismo issue:
+Con la paleta anterior (#157) aparecieron tres combinaciones por debajo de 4.5 : 1, ya corregidas: los contadores del menú y de mensajes pasaron a `--texto-sobre-color` sobre `--peligro-fuerte` o `--info-fuerte`, el botón que confirma una eliminación en el tema claro usa texto blanco y la etiqueta del rol en el perfil usa `--texto-suave`.
+
+Al cambiar a Piedra y rojo Univalle (#240) se ajustó esto:
 
 | Dónde | Antes | Ahora |
 |---|---|---|
-| Contadores del menú y de la lista de mensajes | `--texto` sobre `--peligro` o `--info`: 3.41 en oscuro, 2.80 en claro (y 2.3 el azul) | `--texto-sobre-color` sobre `--peligro-fuerte` (9.03) o `--info-fuerte` (6.84) |
-| Botón que confirma una eliminación en el tema claro | `--texto` (casi negro) sobre `--peligro-fuerte`: 2.04 | `--texto-sobre-color` (blanco): 9.03 |
-| Etiqueta del rol en el perfil, tema oscuro | `--texto-dim` sobre `--borde`: 4.05 | `--texto-suave`: 8.94 |
+| «Salir» al pasar el cursor, tema oscuro | `--peligro` `#CF6F6F` sobre `--superficie` nueva: 4.2 | `--peligro` `#EB8D8D`: 6.15 |
+| Botón «Inscribirse» al pasar el cursor y etiqueta destacada del portafolio, tema oscuro | `--acento-txt` sobre `--texto`: con el acento blanco era casi negro; con el rojo pasa a blanco y daría 1.1 | `--fondo` sobre `--texto`: 14.15 en oscuro y 13.64 en claro |
+| Filtros del feed («Todas», «Académico», «Foros») | Activos con `--acento` | Activos con `--texto` y `--fondo`: el rojo queda solo para el botón principal, el logo, el menú activo y las etiquetas de categoría |
 
 ## El estado no depende solo del color
 

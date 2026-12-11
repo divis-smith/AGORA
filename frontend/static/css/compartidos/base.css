@@ -10,21 +10,23 @@
   color-scheme: dark;
 
   /* Paleta */
-  --fondo:       #0A0A0A;
-  --panel:       #141414;
-  --panel-alto:  #1A1A1A;
-  --superficie:  #1E1E1E;
-  --borde:       #2A2A2A;
-  --borde-fuerte:#444444;
-  --texto:       #FFFFFF;
-  --texto-suave: #CCCCCC;
-  --texto-dim:   #888888;
-  --texto-tenue: #555555;
-  --acento:      #FFFFFF;
-  --acento-txt:  #0A0A0A;
+  --fondo:       #23201E;
+  --panel:       #1D1B19;
+  --panel-alto:  #2F2B28;
+  --superficie:  #2B2724;
+  --borde:       #3E3934;
+  --borde-fuerte:#58504A;
+  --texto:       #F3EFEA;
+  --texto-suave: #DDD5CC;
+  --texto-dim:   #B5ABA0;
+  --texto-tenue: #A99F94;
+  --acento:      #C42A3F;
+  --acento-txt:  #FFFFFF;
+  --acento-texto: #FF8592;
+  --acento-suave: #4A2A2E;
 
   /* Estados: cada uno con su texto, su fondo y su borde */
-  --peligro:        #CF6F6F;
+  --peligro:        #EB8D8D;
   --peligro-fondo:  #2E1A1A;
   --peligro-borde:  #3A1A1A;
   --peligro-fuerte: #8B2020;
@@ -52,18 +54,20 @@
 :root[data-tema="claro"] {
   color-scheme: light;
 
-  --fondo:       #F4F4F1;
-  --panel:       #FFFFFF;
-  --panel-alto:  #ECECE8;
-  --superficie:  #FFFFFF;
-  --borde:       #DADAD5;
-  --borde-fuerte:#ADADA8;
-  --texto:       #141414;
-  --texto-suave: #333333;
-  --texto-dim:   #595959;
-  --texto-tenue: #707070;
-  --acento:      #141414;
+  --fondo:       #E9E5DF;
+  --panel:       #F0EDE8;
+  --panel-alto:  #E0DAD2;
+  --superficie:  #F8F6F2;
+  --borde:       #D9D2C8;
+  --borde-fuerte:#ADA497;
+  --texto:       #1F1B17;
+  --texto-suave: #3D3731;
+  --texto-dim:   #5D564E;
+  --texto-tenue: #655D55;
+  --acento:      #B3122C;
   --acento-txt:  #FFFFFF;
+  --acento-texto: #A8102A;
+  --acento-suave: #F3DCDF;
 
   --peligro:        #B42318;
   --peligro-fondo:  #FDECEA;
@@ -88,18 +92,20 @@
   :root[data-tema="automatico"] {
     color-scheme: light;
 
-    --fondo:       #F4F4F1;
-    --panel:       #FFFFFF;
-    --panel-alto:  #ECECE8;
-    --superficie:  #FFFFFF;
-    --borde:       #DADAD5;
-    --borde-fuerte:#ADADA8;
-    --texto:       #141414;
-    --texto-suave: #333333;
-    --texto-dim:   #595959;
-    --texto-tenue: #707070;
-    --acento:      #141414;
+    --fondo:       #E9E5DF;
+    --panel:       #F0EDE8;
+    --panel-alto:  #E0DAD2;
+    --superficie:  #F8F6F2;
+    --borde:       #D9D2C8;
+    --borde-fuerte:#ADA497;
+    --texto:       #1F1B17;
+    --texto-suave: #3D3731;
+    --texto-dim:   #5D564E;
+    --texto-tenue: #655D55;
+    --acento:      #B3122C;
     --acento-txt:  #FFFFFF;
+    --acento-texto: #A8102A;
+    --acento-suave: #F3DCDF;
 
     --peligro:        #B42318;
     --peligro-fondo:  #FDECEA;
@@ -298,7 +304,7 @@ a {
   font-family: var(--fuente-display);
   font-size: 16px;
   font-weight: bold;
-  color: var(--texto);
+  color: var(--acento-texto);
   letter-spacing: 1px;
   padding: 0 16px 14px;
   border-bottom: 1px solid var(--borde);
@@ -333,11 +339,11 @@ a {
   color: var(--texto);
 }
 
-/* Estado activo: fondo + línea blanca izquierda */
+/* Estado activo: fondo rojo suave + línea izquierda con el acento (#240) */
 .nav-item.active {
-  background: var(--superficie);
-  color: var(--texto);
-  border-left-color: var(--texto);
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  border-left-color: var(--acento);
 }
 
 /* Ícono dentro del nav-item */
