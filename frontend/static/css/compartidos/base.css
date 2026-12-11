@@ -28,6 +28,8 @@
   --peligro-fondo:  #2E1A1A;
   --peligro-borde:  #3A1A1A;
   --peligro-fuerte: #8B2020;
+  --info-fuerte:    #1F5F8B;
+  --texto-sobre-color: #FFFFFF;
   --exito:          #6FCF6F;
   --exito-fondo:    #1A2E1A;
   --exito-borde:    #1A3A1A;
@@ -67,6 +69,8 @@
   --peligro-fondo:  #FDECEA;
   --peligro-borde:  #F0B4AD;
   --peligro-fuerte: #8B2020;
+  --info-fuerte:    #1F5F8B;
+  --texto-sobre-color: #FFFFFF;
   --exito:          #1E7B34;
   --exito-fondo:    #E6F4E9;
   --exito-borde:    #9CCFA8;
@@ -101,6 +105,8 @@
     --peligro-fondo:  #FDECEA;
     --peligro-borde:  #F0B4AD;
     --peligro-fuerte: #8B2020;
+    --info-fuerte:    #1F5F8B;
+    --texto-sobre-color: #FFFFFF;
     --exito:          #1E7B34;
     --exito-fondo:    #E6F4E9;
     --exito-borde:    #9CCFA8;
@@ -226,6 +232,11 @@ a {
 .toast--success { border-left-color: var(--exito); }
 .toast--error   { border-left-color: var(--peligro); }
 .toast--warning { border-left-color: var(--aviso); }
+
+/* El estado también se nota sin color: cada aviso lleva su ícono (Issue #157). */
+.toast--success::before { content: '✓ '; color: var(--exito); }
+.toast--error::before   { content: '⚠ '; color: var(--peligro); }
+.toast--warning::before { content: '! '; color: var(--aviso); }
 
 /* Salida: desliza a la derecha y desaparece */
 .toast--hide {

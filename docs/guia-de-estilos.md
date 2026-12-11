@@ -31,6 +31,8 @@ Usa el token por función, no el código de color directamente. Los tonos de fon
 | `--peligro-fondo` | Fondo de un estado peligroso | `#2E1A1A` | `#FDECEA` |
 | `--peligro-borde` | Borde de un estado peligroso | `#3A1A1A` | `#F0B4AD` |
 | `--peligro-fuerte` | Acción destructiva destacada | `#8B2020` | `#8B2020` |
+| `--info-fuerte` | Fondo del contador de mensajes | `#1F5F8B` | `#1F5F8B` |
+| `--texto-sobre-color` | Texto sobre `--peligro-fuerte` e `--info-fuerte` | `#FFFFFF` | `#FFFFFF` |
 | `--exito` | Éxito o estado completado | `#6FCF6F` | `#1E7B34` |
 | `--exito-fondo` | Fondo de un estado exitoso | `#1A2E1A` | `#E6F4E9` |
 | `--exito-borde` | Borde de un estado exitoso | `#1A3A1A` | `#9CCFA8` |
@@ -42,6 +44,8 @@ Usa el token por función, no el código de color directamente. Los tonos de fon
 | `--info-borde` | Borde informativo | `#4A7A9B` | `#9BC0DC` |
 | `--morado` | Acento secundario | `#A07AD0` | `#6B3FA0` |
 | `--morado-borde` | Borde del acento secundario | `#7A4A9B` | `#C2A6E0` |
+
+El porqué de cada color, el contraste de cada combinación y la revisión con daltonismo están en [paleta-de-color.md](paleta-de-color.md) (#157).
 
 Para añadir un color reutilizable, define su token y sus valores de tema en `base.css`. Las demás hojas deben consumirlo con `var(--nombre-del-token)`. `tests/test_tema.py` comprueba que no queden colores fijos fuera de las variables de tema y que todo token utilizado esté definido.
 
