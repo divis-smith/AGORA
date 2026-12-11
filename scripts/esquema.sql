@@ -272,7 +272,16 @@ CREATE TABLE IF NOT EXISTS suscripciones_foro (
     PRIMARY KEY (usuario_id, foro_id)
 );
 
--- 24. ÍNDICES (Issue #105, RNF-04)
+-- 24. INTENTOS DE INICIO DE SESIÓN (Issue #78)
+-- Fallos seguidos por correo: al quinto, ese correo espera 10 minutos. El correo puede no
+-- tener cuenta, por eso no apunta a usuarios. Un inicio de sesión correcto borra la fila.
+CREATE TABLE IF NOT EXISTS intentos_login (
+    correo        TEXT     PRIMARY KEY,
+    fallos        INTEGER  NOT NULL DEFAULT 0,
+    ultimo_fallo  DATETIME NOT NULL
+);
+
+-- 25. ÍNDICES (Issue #105, RNF-04)
 -- Aceleran las consultas más repetidas. IF NOT EXISTS para poder volver a cargar el script.
 -- Una base ya creada los recibe con la migración 002_indices.sql (python scripts/migrar_db.py).
 -- Si agregas o cambias uno aquí, haz lo mismo en una migración nueva.

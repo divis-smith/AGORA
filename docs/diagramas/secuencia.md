@@ -6,24 +6,35 @@
 sequenceDiagram
     actor U as Estudiante
     participant R as rutas/autenticacion.py
+    participant I as servicios/intentos_login.py
     participant S as servicios/cuentas.py
-    participant DB as SQLite (usuarios)
+    participant DB as SQLite (usuarios, intentos_login)
 
     U->>R: POST correo + contraseña
     alt falta el correo o la contraseña
         R-->>U: "Completa todos los campos."
     else datos completos
-        R->>S: obtener_por_correo(correo)
-        S->>DB: SELECT * FROM usuarios WHERE correo = ?
-        DB-->>S: fila (o vacío)
-        R->>S: verificar_password(usuario, password)
-        alt credenciales correctas y cuenta activa
-            R->>R: session guarda user_id, nombre, carrera, universidad y rol
-            R-->>U: redirige a /feed
-        else cuenta suspendida
-            R-->>U: "Tu cuenta está suspendida. Contacta a un administrador."
-        else credenciales incorrectas
-            R-->>U: "El correo o la contraseña no son correctos. Revísalos e intenta de nuevo."
+        R->>I: registrar_intento(correo)
+        I->>DB: suma un intento, salvo que el correo esté bloqueado
+        alt 5 fallos seguidos y menos de 10 minutos desde el último (#78)
+            R-->>U: "Demasiados intentos. Espera 10 minutos e inténtalo de nuevo."
+        else se puede intentar
+            R->>S: obtener_por_correo(correo)
+            S->>DB: SELECT * FROM usuarios WHERE correo = ?
+            DB-->>S: fila (o vacío)
+            R->>S: verificar_password(usuario, password)
+            opt contraseña correcta
+                R->>I: reiniciar(correo)
+                I->>DB: DELETE FROM intentos_login WHERE correo = ?
+            end
+            alt credenciales correctas y cuenta activa
+                R->>R: session guarda user_id, nombre, carrera, universidad y rol
+                R-->>U: redirige a /feed
+            else cuenta suspendida
+                R-->>U: "Tu cuenta está suspendida. Contacta a un administrador."
+            else credenciales incorrectas
+                R-->>U: "El correo o la contraseña no son correctos. Revísalos e intenta de nuevo."
+            end
         end
     end
 ```
