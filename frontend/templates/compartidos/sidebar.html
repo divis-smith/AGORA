@@ -25,7 +25,7 @@
 
       <a class="nav-item {% if pagina_activa == 'feed' %}active{% endif %}"
          href="{{ url_for('publicaciones.feed') }}">
-        <span class="nav-icon">◈</span> Feed
+        <span class="nav-icon">◈</span> Inicio
       </a>
 
       <a class="nav-item {% if pagina_activa == 'explorar' %}active{% endif %}"
@@ -64,7 +64,7 @@
       </a>
       <a class="nav-item {% if pagina_activa == 'reportes' %}active{% endif %}"
          href="{{ url_for('moderacion.reportes') }}">
-        <span class="nav-icon">⚑</span> Mis Reportes
+        <span class="nav-icon">⚑</span> Mis reportes
       </a>
 
       <!-- ── Notificaciones con badge ── -->
@@ -75,11 +75,11 @@
         <span class="sidebar-contador sidebar-contador--notificaciones" id="notif-badge">0</span>
       </a>
 
-      <!-- ── Mensajería con badge ── -->
+      <!-- ── Mensajes con badge ── -->
       <a class="nav-item {% if pagina_activa == 'mensajes' %}active{% endif %} u-relativo"
          href="{{ url_for('mensajes.mensajes') }}"
          id="nav-mensajes">
-        <span class="nav-icon">💬</span> Mensajería
+        <span class="nav-icon">💬</span> Mensajes
         <span class="sidebar-contador sidebar-contador--mensajes" id="msgs-badge">0</span>
       </a>
 

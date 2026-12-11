@@ -31,7 +31,7 @@ NOMBRES_EN_PANTALLA = [
     ('✓ Marcar como correcta', 'foros/pregunta.html'),
     ('⚑ Reportar', 'publicaciones/detalle.html'),
     ('⚑ Reportar', 'social/perfil_usuario.html'),
-    ('Mis Reportes', 'compartidos/sidebar.html'),
+    ('Mis reportes', 'compartidos/sidebar.html'),
     ('Tendencias', 'compartidos/sidebar.html'),
 ]
 

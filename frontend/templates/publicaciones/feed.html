@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}Feed{% endblock %}
+{% block title %}Inicio{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/feed.css') }}"/>
@@ -17,7 +17,7 @@
 
     <!-- Cabecera: título + filtros -->
     <div class="feed-header">
-      <span class="feed-titulo">Feed</span>
+      <span class="feed-titulo">Inicio</span>
       <div class="filtros">
         <button class="filtro-btn {% if not filtro or filtro == 'todo' %}active{% endif %}" data-filtrar="todo">Todas</button>
         <button class="filtro-btn {% if filtro == 'academico' %}active{% endif %}" data-filtrar="academico">Académico</button>
@@ -39,7 +39,7 @@
       {% else %}
         <div class="vacio-wrap feed-empty">
           <div class="vacio-icono">◉</div>
-          <div class="vacio-titulo">El feed está vacío</div>
+          <div class="vacio-titulo">Aún no hay publicaciones</div>
           <div class="vacio-sub">Sé el primero en publicar algo en el campus.</div>
           <button type="button" class="btn-primary vacio-accion" data-abrir-modal="modal-post">Crear publicación</button>
         </div>
