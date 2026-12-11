@@ -13,6 +13,7 @@ import struct
 import sys
 import tempfile
 import unittest
+import xml.dom.minidom
 from pathlib import Path
 
 from werkzeug.security import generate_password_hash
@@ -84,6 +85,17 @@ class IdentidadVisualTest(unittest.TestCase):
         respuesta = self.client.get('/static/img/logo.svg')
         self.assertEqual(respuesta.status_code, 200)
         respuesta.close()
+
+    def test_el_logo_es_un_svg_valido(self):
+        # Un SVG con XML inválido (por ejemplo "--" dentro de un comentario) no se dibuja en <img>.
+        documento = xml.dom.minidom.parse(str(IMG / 'logo.svg'))
+        self.assertEqual(documento.documentElement.tagName, 'svg')
+
+    def test_el_logo_acompana_el_nombre_en_login_y_menu(self):
+        logo = '<img class="marca-logo" src="/static/img/logo.svg" alt=""'
+        self.assertIn(logo, self.abrir('/login'))
+        self.client.post('/login', data={'correo': 'ana@test.edu', 'password': 'clave-de-prueba'})
+        self.assertIn(logo, self.abrir('/feed'))
 
     # Escenario: compartir un enlace
     def test_vista_previa_al_compartir_el_inicio_de_sesion(self):

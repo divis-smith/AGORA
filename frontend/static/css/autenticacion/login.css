@@ -30,6 +30,9 @@
   color: var(--texto);
   line-height: 1;
   margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 .login-tagline {
   font-size: 9px;

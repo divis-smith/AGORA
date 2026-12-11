@@ -280,6 +280,15 @@ a {
   padding: 0 16px 14px;
   border-bottom: 1px solid var(--borde);
   margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Logo de Ágora junto al nombre (#144); el texto sigue siendo el nombre accesible. */
+.marca-logo {
+  display: block;
+  flex: none;
+  border-radius: 22%;
 }
 
 /* Contenedor de nav (sin estilos propios — solo agrupa) */

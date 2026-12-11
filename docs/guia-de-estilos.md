@@ -92,7 +92,7 @@ El logo son dos globos de diálogo, la conversación de «La plaza de tu univers
 
 | Archivo en `frontend/static/` | Uso |
 |---|---|
-| `img/logo.svg` | Logo y favicon de la pestaña |
+| `img/logo.svg` | Logo y favicon de la pestaña; también va junto al nombre en el inicio de sesión y en el menú lateral (clase `.marca-logo`) |
 | `img/icono-32.png` | Favicon para navegadores sin SVG |
 | `img/icono-180.png` | Ícono de la pantalla de inicio en iPhone (`apple-touch-icon`) |
 | `img/icono-192.png`, `img/icono-512.png` | Íconos de `manifest.json` para Android |
