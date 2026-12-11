@@ -198,7 +198,7 @@ erDiagram
     NOTIFICACIONES {
         int id PK
         int usuario_id FK
-        string tipo "like, comentario, seguidor, mencion, foro, proyecto, evento, reporte"
+        string tipo "reaccion, comentario, seguidor, mencion, foro, proyecto, evento, reporte"
         string mensaje
         int leida
         string url
@@ -224,7 +224,7 @@ erDiagram
     }
     PREFERENCIAS_NOTIFICACION {
         int usuario_id PK, FK
-        string tipo PK "seguidor, comentario, respuesta_foro"
+        string tipo PK "seguidor, comentario, reaccion, respuesta_foro"
         int activa
     }
     SOLICITUDES_SOPORTE {
@@ -243,6 +243,7 @@ erDiagram
 ```
 
 ## Cosas que tener en cuenta
+- Hay 10 índices (`esquema.sql`, sección ÍNDICES, Issue #105): publicaciones por `(estado, creado_en)` y por `autor_id`, comentarios y reacciones por `publicacion_id`, notificaciones por `(usuario_id, leida)`, mensajes por `(conversacion_id, creado_en)`, preguntas de foro por `foro_id`, respuestas por `pregunta_id`, reportes por `estado` y eventos por `fecha`. No cambian las tablas ni el diagrama. Una base ya creada los recibe con `python scripts/migrar_db.py` (migración `002_indices.sql`); si agregas uno, hazlo en `esquema.sql` y en una migración nueva.
 - Al eliminar un foro, `eliminar_foro` borra también sus filas de `suscripciones_foro` (#97), porque el ON DELETE CASCADE no se aplica.
 - `preferencias_notificacion` solo tiene filas de quien guardó sus preferencias en Ajustes; si no hay fila para un tipo, el usuario recibe esa notificación (#94).
 - Las columnas `publicaciones.hashtags` y `publicaciones.visibilidad` existen en la base de datos, pero el código todavía no las usa (RF-10).

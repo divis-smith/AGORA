@@ -91,7 +91,7 @@ class DetalleProyectoTest(unittest.TestCase):
         self.assertEqual(respuesta.status_code, 302)
         self.assertTrue(respuesta.headers['Location'].endswith('/portafolio'))
         seguida = self.client.get('/portafolio')
-        self.assertIn('Proyecto no encontrado.', seguida.get_data(as_text=True))
+        self.assertIn('No encontramos ese proyecto. Puede que lo hayan eliminado.', seguida.get_data(as_text=True))
 
     def test_el_detalle_exige_iniciar_sesion(self):
         anonimo = agora.app.test_client()

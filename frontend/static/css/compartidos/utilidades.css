@@ -7,8 +7,8 @@
 .u-peso-700 { font-weight: 700; }
 .u-texto-tenue { color: var(--texto-dim); }
 .u-texto-vacio { font-size: 12px; color: var(--texto-dim); }
-.u-texto-peligro { color: #cf6f6f; }
-.u-nota { margin-top: 6px; color: #888; }
+.u-texto-peligro { color: var(--peligro); }
+.u-nota { margin-top: 6px; color: var(--texto-dim); }
 .u-ayuda-campo { font-size: 10px; margin-top: 4px; display: block; }
 .u-ayuda-tenue { font-size: 10px; color: var(--texto-dim); }
 
@@ -21,6 +21,6 @@
 .u-cursor-mano { cursor: pointer; }
 
 /* Estados */
-.u-aviso-peligro { color: #cf6f6f; border-left-color: #cf6f6f; }
-.u-borde-alerta { border-color: #3a1a1a; }
-.u-boton-peligro { background: #8b2020; color: #fff; border: none; }
+.u-aviso-peligro { color: var(--peligro); border-left-color: var(--peligro); }
+.u-borde-alerta { border-color: var(--peligro-borde); }
+.u-boton-peligro { background: var(--peligro-fuerte); color: var(--texto); border: none; }

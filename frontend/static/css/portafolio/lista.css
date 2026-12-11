@@ -61,7 +61,7 @@
   transition: border-color 0.15s;
   position: relative;
 }
-.proy-card:hover { border-color: #444; }
+.proy-card:hover { border-color: var(--borde-fuerte); }
 
 /* Badge "Destacado" */
 .proy-destacado-badge {
@@ -83,9 +83,9 @@
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--texto-dim);
 }
-.proy-estado-dot.completado  { background: #6fcf6f; }
-.proy-estado-dot.en_desarrollo { background: #cfb96f; }
-.proy-estado-dot.pausado     { background: #cf6f6f; }
+.proy-estado-dot.completado  { background: var(--exito); }
+.proy-estado-dot.en_desarrollo { background: var(--aviso); }
+.proy-estado-dot.pausado     { background: var(--peligro); }
 
 /* Info del proyecto */
 .proy-titulo {
@@ -136,7 +136,7 @@
   text-decoration: none;
   transition: color 0.12s, border-color 0.12s;
 }
-.proy-link:hover { color: var(--texto); border-color: #444; }
+.proy-link:hover { color: var(--texto); border-color: var(--borde-fuerte); }
 .proy-aplausos {
   display: flex; align-items: center; gap: 6px;
   font-size: 11px; color: var(--texto-dim);
@@ -147,7 +147,7 @@
   color: var(--texto-dim);
   padding: 4px; transition: color 0.12s;
 }
-.aplauso-btn:hover, .aplauso-btn.activo { color: #cfb96f; }
+.aplauso-btn:hover, .aplauso-btn.activo { color: var(--aviso); }
 
 /* Autor (en vista pública) */
 .proy-autor {

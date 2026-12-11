@@ -113,6 +113,7 @@ class ImagenPublicacionTest(unittest.TestCase):
         feed = self.client.get('/feed')
         self.assertEqual(feed.status_code, 200)
         self.assertIn(imagenes.ruta_miniatura(ruta).encode(), feed.data)
+        self.assertIn(b'alt="Hola"', feed.data)
         detalle = self.client.get('/post/1')
         self.assertEqual(detalle.status_code, 200)
         self.assertIn(ruta.encode(), detalle.data)

@@ -71,7 +71,7 @@
   cursor: pointer;
   transition: border-color 0.15s;
 }
-.compose-box:hover { border-color: #444; }
+.compose-box:hover { border-color: var(--borde-fuerte); }
 .compose-placeholder {
   font-size: 11px;
   color: var(--texto-dim);
@@ -86,7 +86,7 @@
 
 /* ── TARJETA DE POST ───────────────────────────────── */
 .post-card {
-  background: var(--superficie);     /* #1E1E1E */
+  background: var(--superficie);
   border: 1px solid var(--borde);
   padding: 16px 18px 14px;
   display: flex;
@@ -94,7 +94,7 @@
   gap: 0;
   transition: border-color 0.15s;
 }
-.post-card:hover { border-color: #444; }
+.post-card:hover { border-color: var(--borde-fuerte); }
 
 /* Etiqueta de categoría */
 .post-cat {
@@ -143,7 +143,7 @@
 }
 .post-reacciones {
   font-size: 10px;
-  color: #BBBBBB;
+  color: var(--texto-suave);
   display: flex;
   gap: 12px;
 }
@@ -164,7 +164,25 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.btn-ver:hover { background: #3A3A3A; color: var(--texto); }
+.btn-ver:hover { background: var(--borde-fuerte); color: var(--texto); }
+
+/* Botón "Ver más" del feed (Issue #104) */
+.feed-mas { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
+.feed-mas-error { margin: 0; font-size: 13px; color: var(--texto); }
+.feed-mas-error::before { content: '⚠ '; }
+.btn-ver-mas {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--texto);
+  background: var(--borde);
+  border: none;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+.btn-ver-mas:hover { background: var(--borde-fuerte); }
+.btn-ver-mas:disabled { opacity: .5; cursor: wait; }
 
 /* Estado vacío */
 .feed-empty {

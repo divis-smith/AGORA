@@ -5,6 +5,9 @@ from backend.servicios import preferencias_notificacion as preferencias
 
 CATEGORIAS = ('general', 'academico', 'foro', 'meme', 'portafolio')
 FILTROS_FEED = ('academico', 'meme', 'foro', 'portafolio', 'general')
+POR_PAGINA = 20
+
+PUBLICACION_NO_ENCONTRADA = 'No encontramos esa publicación. Puede que la hayan eliminado.'
 
 _CONSULTA_FEED = """
     SELECT
@@ -28,16 +31,34 @@ _CONSULTA_FEED = """
 """
 
 
-def listar_feed(conn, filtro):
-    """Devuelve las publicaciones del feed, opcionalmente de una categoría."""
+def normalizar_pagina(valor):
+    """Convierte el parámetro ?pagina= en un entero mayor o igual que 1 (por defecto, 1)."""
+    try:
+        return max(int(valor), 1)
+    except (TypeError, ValueError):
+        return 1
+
+
+def listar_feed(conn, filtro, pagina=1):
+    """Devuelve (publicaciones, hay_mas) de una página del feed (Issue #104, RNF-04).
+
+    Paginación con LIMIT/OFFSET, POR_PAGINA publicaciones por página, de la más
+    reciente a la más antigua y opcionalmente de una categoría. Se ordena también
+    por id para que el orden sea estable cuando varias publicaciones tienen el mismo
+    instante de creación (si no, una podría repetirse o saltarse entre páginas).
+    Se piden POR_PAGINA + 1 filas para saber si hay otra página sin contar toda la tabla.
+    """
+    pagina = normalizar_pagina(pagina)
+    consulta = _CONSULTA_FEED
+    parametros = []
     if filtro in FILTROS_FEED:
-        filas = conn.execute(
-            _CONSULTA_FEED + " AND p.categoria = ? ORDER BY p.creado_en DESC",
-            (filtro,),
-        ).fetchall()
-    else:
-        filas = conn.execute(_CONSULTA_FEED + " ORDER BY p.creado_en DESC").fetchall()
-    return con_tiempo_relativo(filas)
+        consulta += " AND p.categoria = ?"
+        parametros.append(filtro)
+    consulta += " ORDER BY p.creado_en DESC, p.id DESC LIMIT ? OFFSET ?"
+    parametros += [POR_PAGINA + 1, (pagina - 1) * POR_PAGINA]
+    filas = conn.execute(consulta, parametros).fetchall()
+    hay_mas = len(filas) > POR_PAGINA
+    return con_tiempo_relativo(filas[:POR_PAGINA]), hay_mas
 
 
 def crear(conn, autor_id, titulo, contenido, categoria, es_anonimo, imagen_url=None):
@@ -111,7 +132,7 @@ def alternar_guardado(conn, post_id, usuario_id):
         conn.commit()
         return False
     if not esta_publicada(conn, post_id):
-        raise LookupError('La publicación no existe.')
+        raise LookupError(PUBLICACION_NO_ENCONTRADA)
     conn.execute(
         "INSERT INTO guardados (usuario_id, publicacion_id) VALUES (?, ?)",
         (usuario_id, post_id),
@@ -157,7 +178,7 @@ def comentar(conn, post_id, autor_id, contenido, url):
         "SELECT autor_id FROM publicaciones WHERE id = ?", (post_id,)
     ).fetchone()
     if publicacion is None:
-        raise ValueError('La publicación no existe.')
+        raise ValueError(PUBLICACION_NO_ENCONTRADA)
 
     conn.execute(
         "INSERT INTO comentarios (publicacion_id, autor_id, contenido) VALUES (?, ?, ?)",
@@ -186,8 +207,22 @@ def comentar(conn, post_id, autor_id, contenido, url):
     return notificacion
 
 
-def alternar_reaccion(conn, post_id, usuario_id):
-    """Pone o quita la reacción del usuario. Devuelve (activa, total)."""
+def alternar_reaccion(conn, post_id, usuario_id, url=None):
+    """Pone o quita la reacción del usuario. Devuelve (activa, total, notificacion).
+
+    Al poner la reacción se notifica al dueño de la publicación (Issue #98),
+    salvo que reaccione a su propia publicación o haya desactivado "Reacciones"
+    en Ajustes (#94). Quitar la reacción no notifica. `notificacion` son los
+    datos de la notificación creada (usuario_id, tipo, mensaje, url) o None.
+    Lanza LookupError si la publicación no existe.
+    """
+    publicacion = conn.execute(
+        "SELECT autor_id FROM publicaciones WHERE id = ?", (post_id,)
+    ).fetchone()
+    if publicacion is None:
+        raise LookupError('La publicación no existe.')
+
+    notificacion = None
     if ya_reacciono(conn, post_id, usuario_id):
         conn.execute(
             "DELETE FROM reacciones_publicacion WHERE publicacion_id = ? AND usuario_id = ?",
@@ -200,12 +235,28 @@ def alternar_reaccion(conn, post_id, usuario_id):
             (post_id, usuario_id),
         )
         activa = True
+        dueno_id = publicacion['autor_id']
+        if dueno_id != usuario_id and preferencias.quiere_recibir(conn, dueno_id, 'reaccion'):
+            nombre = conn.execute(
+                "SELECT nombre FROM usuarios WHERE id = ?", (usuario_id,)
+            ).fetchone()['nombre']
+            notificacion = {
+                'usuario_id': dueno_id,
+                'tipo': 'reaccion',
+                'mensaje': f"{nombre} reaccionó a tu publicación.",
+                'url': url,
+            }
+            conn.execute(
+                "INSERT INTO notificaciones (usuario_id, tipo, mensaje, url) VALUES (?, ?, ?, ?)",
+                (notificacion['usuario_id'], notificacion['tipo'],
+                 notificacion['mensaje'], notificacion['url']),
+            )
     conn.commit()
     total = conn.execute(
         "SELECT COUNT(*) AS total FROM reacciones_publicacion WHERE publicacion_id = ?",
         (post_id,),
     ).fetchone()['total']
-    return activa, total
+    return activa, total, notificacion
 
 
 def obtener_propia(conn, post_id, autor_id):

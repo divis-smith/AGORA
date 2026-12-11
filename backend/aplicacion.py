@@ -9,6 +9,7 @@ from backend.nucleo import imagenes
 from backend.nucleo.base_datos import abrir_conexion
 from backend.nucleo.configuracion import obtener_configuracion
 from backend.nucleo.csrf import registrar_csrf
+from backend.nucleo.https import configurar_https
 from backend.nucleo.registro import configurar_registro
 from backend.nucleo.utilidades import url_http_valida
 from backend.rutas.ajustes import crear_blueprint as crear_blueprint_ajustes
@@ -47,6 +48,9 @@ configurar_registro(app, CONFIGURACION['LOG_LEVEL'])
 
 # Token CSRF en formularios y peticiones que cambian datos (Issue #38).
 registrar_csrf(app)
+
+# Cookie Secure, cabeceras del proxy de Render y HSTS (Issue #128).
+configurar_https(app, CONFIGURACION['SITIO_HTTPS'])
 
 
 def get_db():

@@ -108,7 +108,7 @@ class ValidacionesDeSiempreTest(RegistroBase):
         existente = conn.execute("SELECT correo FROM usuarios LIMIT 1").fetchone()['correo']
         antes = self.total_usuarios()
         resp = self.registrar('abcdef', correo=existente)
-        self.assertIn('Ese correo ya está registrado.', resp.get_data(as_text=True))
+        self.assertIn('Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.', resp.get_data(as_text=True))
         self.assertEqual(self.total_usuarios(), antes)
 
     def test_campos_vacios_siguen_rechazados(self):

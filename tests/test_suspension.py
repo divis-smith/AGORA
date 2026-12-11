@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from backend import aplicacion as agora  # noqa: E402
 
 MENSAJE_SUSPENDIDA = 'Tu cuenta está suspendida'
-MENSAJE_CREDENCIALES = 'Correo o contraseña incorrectos'
+MENSAJE_CREDENCIALES = 'El correo o la contraseña no son correctos'
 CORREO = 'ana@test.edu'
 PASSWORD = 'clave-de-prueba'
 

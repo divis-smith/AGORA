@@ -8,6 +8,7 @@ Usan bases y carpetas de migraciones temporales; no tocan agora.db.
 import contextlib
 import io
 import os
+import re
 import sqlite3
 import sys
 import tempfile
@@ -148,14 +149,21 @@ class TestSinBase(unittest.TestCase):
 class TestMigracionesReales(unittest.TestCase):
     """Las migraciones del repositorio llevan una base del Sprint 2 al esquema actual."""
 
-    def test_base_sin_tablas_nuevas_queda_completa(self):
+    def test_base_del_sprint_2_queda_completa(self):
+        """Una base creada antes de #94, #95 y #105 recibe sus tablas e índices."""
+        esquema = (Path(__file__).resolve().parent.parent / 'scripts' / 'esquema.sql').read_text(encoding='utf-8')
+        esquema = re.sub(r'^CREATE INDEX[^;]*;\n?', '', esquema, flags=re.MULTILINE)
         with tempfile.TemporaryDirectory() as tmp:
             conn = migrar_db.abrir(os.path.join(tmp, 'vieja.db'))
-            conn.execute('CREATE TABLE usuarios (id INTEGER PRIMARY KEY)')
+            conn.executescript(esquema)
+            conn.executescript('DROP TABLE preferencias_notificacion; DROP TABLE solicitudes_soporte;')
             migrar_db.aplicar_pendientes(conn)
             tablas = {f[0] for f in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            indices = {f[0] for f in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='index' AND name LIKE 'idx_%'")}
             conn.close()
         self.assertTrue({'preferencias_notificacion', 'solicitudes_soporte'} <= tablas)
+        self.assertIn('idx_publicaciones_estado_creado', indices)
 
     def test_los_nombres_siguen_el_formato(self):
         for ruta in migrar_db.migraciones_disponibles():

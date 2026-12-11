@@ -32,7 +32,7 @@ def crear_blueprint(get_db, socketio):
         foro = servicio.obtener_foro(conn, foro_id)
         if not foro:
             conn.close()
-            flash('Foro no encontrado.', 'error')
+            flash(servicio.FORO_NO_ENCONTRADO, 'error')
             return redirect(url_for('foros.foros'))
 
         preguntas = servicio.listar_preguntas(conn, foro_id)
@@ -72,6 +72,9 @@ def crear_blueprint(get_db, socketio):
 
         conn = get_db()
         try:
+            if servicio.obtener_foro(conn, foro_id) is None:
+                flash(servicio.FORO_NO_ENCONTRADO, 'error')
+                return redirect(url_for('foros.foros'))
             servicio.crear_pregunta(conn, foro_id, session['user_id'], titulo, contenido, tipo, es_anonimo)
             flash('Pregunta publicada.', 'success')
         except Exception as e:
@@ -88,13 +91,13 @@ def crear_blueprint(get_db, socketio):
         foro = servicio.obtener_foro(conn, foro_id)
         if not foro:
             conn.close()
-            flash('Foro no encontrado.', 'error')
+            flash(servicio.FORO_NO_ENCONTRADO, 'error')
             return redirect(url_for('foros.foros'))
 
         pregunta = servicio.obtener_pregunta(conn, pregunta_id, foro_id)
         if not pregunta:
             conn.close()
-            flash('Pregunta no encontrada.', 'error')
+            flash(servicio.PREGUNTA_NO_ENCONTRADA, 'error')
             return redirect(url_for('foros.foro_detalle', foro_id=foro_id))
 
         respuestas = servicio.listar_respuestas(conn, pregunta_id, session['user_id'])
@@ -155,9 +158,11 @@ def crear_blueprint(get_db, socketio):
                 flash('Sin permiso.', 'error')
                 return redirect(url_for('foros.foros'))
 
+            foro_id = pregunta['foro_id']
             servicio.aceptar_respuesta(conn, pregunta_id, respuesta_id)
             flash('Respuesta marcada como correcta.', 'success')
-            foro_id = pregunta['foro_id']
+        except LookupError as e:
+            flash(str(e), 'error')
         except Exception as e:
             flash(f'Error: {e}', 'error')
             foro_id = 0
@@ -178,6 +183,8 @@ def crear_blueprint(get_db, socketio):
         try:
             total, mi_voto = servicio.votar_respuesta(conn, respuesta_id, session['user_id'], valor)
             return jsonify({'ok': True, 'total': total, 'mi_voto': mi_voto})
+        except LookupError as e:
+            return jsonify({'ok': False, 'error': str(e)}), 404
         except Exception as e:
             return jsonify({'ok': False, 'error': str(e)}), 500
         finally:

@@ -55,7 +55,7 @@
   transition: border-color 0.15s;
   background: var(--superficie);
 }
-.evento-card:hover { border-color: #444; }
+.evento-card:hover { border-color: var(--borde-fuerte); }
 
 /* Fecha (columna izquierda) */
 .evento-fecha-bloque {
@@ -85,10 +85,10 @@
   color: var(--texto-dim); margin-bottom: 6px;
 }
 /* Colores por categoría */
-.evento-cat-badge.academico  { color: #7ab0d0; }
-.evento-cat-badge.cultural   { color: #d0a07a; }
-.evento-cat-badge.deportivo  { color: #7ad0a0; }
-.evento-cat-badge.bienestar  { color: #a07ad0; }
+.evento-cat-badge.academico  { color: var(--info); }
+.evento-cat-badge.cultural   { color: var(--aviso); }
+.evento-cat-badge.deportivo  { color: var(--exito); }
+.evento-cat-badge.bienestar  { color: var(--morado); }
 
 .evento-titulo {
   font-size: 15px; font-weight: 700;
@@ -143,12 +143,12 @@
   border-color: var(--texto);
 }
 .btn-inscribir.inscrito {
-  background: #1a2e1a; border-color: #6fcf6f;
-  color: #6fcf6f;
+  background: var(--exito-fondo); border-color: var(--exito);
+  color: var(--exito);
 }
 .btn-inscribir.inscrito:hover {
-  background: #2e1a1a; border-color: #cf6f6f;
-  color: #cf6f6f;
+  background: var(--peligro-fondo); border-color: var(--peligro);
+  color: var(--peligro);
 }
 /* Label del botón cambia al hacer hover cuando está inscrito */
 .btn-inscribir.inscrito .lbl-normal { display: none; }

@@ -6,6 +6,8 @@ from backend.nucleo.utilidades import procesar_evento
 
 CATEGORIAS = ('academico', 'cultural', 'deportivo', 'bienestar')
 
+EVENTO_NO_ENCONTRADO = 'No encontramos ese evento. Puede que lo hayan eliminado.'
+
 # Colombia no usa horario de verano: siempre es UTC-5. Se usa un desfase fijo para
 # no depender de la base de datos de zonas horarias del sistema (Docker, Windows).
 ZONA_COLOMBIA = timezone(timedelta(hours=-5), 'America/Bogota')

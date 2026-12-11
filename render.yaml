@@ -1,0 +1,40 @@
+# Servicio de Ágora en Render (Issue #129). Guía: docs/despliegue.md, sección 8.
+#
+# Render lo lee como "Blueprint": New → Blueprint → elegir este repositorio.
+# Construye la imagen con el Dockerfile de la raíz, el mismo que usa docker-compose.yml.
+#
+# No despliega solo en cada push (autoDeployTrigger: off): el despliegue continuo
+# es de #131, que llama al Deploy Hook cuando pasan lint y pruebas, y #133 cambia
+# esta construcción por la imagen publicada en GHCR.
+
+services:
+  - type: web
+    name: agora
+    runtime: docker
+    repo: https://github.com/divis-smith/AGORA
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Gratis: sin disco, la base y las imágenes se recrean en cada despliegue o reinicio.
+    plan: free
+    healthCheckPath: /salud
+    autoDeployTrigger: "off"
+    envVars:
+      # Gunicorn escucha en el 5000 (Dockerfile). Render manda el tráfico a PORT.
+      - key: PORT
+        value: "5000"
+      # Render genera un valor aleatorio de 256 bits (44 caracteres): cumple el mínimo de 32 (#39).
+      - key: SECRET_KEY
+        generateValue: true
+      # La cuenta de administrador de la base sin datos de demostración (#73).
+      # sync: false → Render las pide al crear el servicio y no quedan en Git.
+      - key: ADMIN_CORREO
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NOMBRE
+        value: Administrador
+      # Cookie Secure, cabeceras del proxy de Render y HSTS (#128). Ya es el valor
+      # por defecto en producción; se deja escrito para que se vea.
+      - key: SITIO_HTTPS
+        value: "1"

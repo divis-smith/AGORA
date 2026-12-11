@@ -81,7 +81,7 @@
 }
 .suscripcion-mensaje {
   font-size: 11px;
-  color: #cf6f6f;
+  color: var(--peligro);
 }
 .suscripcion-mensaje:empty { display: none; }
 .seccion-label {
@@ -179,11 +179,11 @@
   flex-shrink: 0;
   margin-top: 2px;
 }
-.tipo-badge.pregunta  { border-color: #4a7a9b; color: #7ab0d0; }
-.tipo-badge.duda      { border-color: #9b6a4a; color: #d0a07a; }
-.tipo-badge.apuntes   { border-color: #4a9b6a; color: #7ad0a0; }
-.tipo-badge.recurso   { border-color: #7a4a9b; color: #a07ad0; }
-.tipo-badge.debate    { border-color: #9b4a4a; color: #d07a7a; }
+.tipo-badge.pregunta  { border-color: var(--info-borde); color: var(--info); }
+.tipo-badge.duda      { border-color: var(--aviso-borde); color: var(--aviso); }
+.tipo-badge.apuntes   { border-color: var(--exito-borde); color: var(--exito); }
+.tipo-badge.recurso   { border-color: var(--morado-borde); color: var(--morado); }
+.tipo-badge.debate    { border-color: var(--peligro-borde); color: var(--peligro); }
 
 .pregunta-info { flex: 1; min-width: 0; }
 .pregunta-titulo {

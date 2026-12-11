@@ -11,7 +11,7 @@ Para cada punto de la *Checklist de Autoevaluación — Exposición de App Web* 
 | Integrantes | Johan Andrés Vallecilla, Divis Smith Ramírez, Carlos Enrique Lizarazo, Michael Stivens Calderón Ulloa y José David Vergara Zapata |
 | App web | Ágora — La plaza de tu universidad |
 | Fecha de exposición | (por definir) |
-| Enlace a la app | Pendiente del primer despliegue (#129). Mientras tanto, en local con `python backend/app.py` y las cuentas de demostración del README. |
+| Enlace a la app | https://agora-rgtd.onrender.com (Render, plan gratis, #129). Abrirlo un minuto antes de exponer, porque se duerme sin visitas. No tiene datos de demostración: para mostrar contenido, se crea en vivo o se usa la versión local con `python backend/app.py`. |
 
 ## Cómo leer la tabla
 
@@ -20,19 +20,19 @@ Para cada punto de la *Checklist de Autoevaluación — Exposición de App Web* 
 - **Parcial:** hay un ejemplo bueno que mostrar, pero también una falla conocida, con su Issue.
 - **NO:** no se puede mostrar. Se dice así y se nombra la Issue pendiente.
 
-Estado revisado el 2026-12-10, después de fusionar #195, #196 y #200. **Se vuelve a revisar en el ensayo**, porque varios puntos cambian cuando se fusionen los PR abiertos.
+Estado revisado el 2026-12-10, después de fusionar #195, #196, #197, #198, #200 y #205. **Se vuelve a revisar en el ensayo.**
 
 ## 1. Contenido y voz
 
 | # | Pregunta | Estado | Dónde lo mostramos | Issue / PR |
 |---|---|---|---|---|
 | 1 | ¿Puedo explicar por qué mi contenido es diseño y no solo texto? | SÍ (oral) | Guion del punto 1, abajo. Ejemplo en pantalla: la Ayuda antes y después de #156. | #151, #156 (PR #195, fusionado) |
-| 2 | ¿Mi app aplica UX Writing: claro, conciso, útil y humano? | Parcial | Buenos: «Solicitud enviada. El equipo la revisará.» (Ayuda), «La comunidad está tranquila.» (Moderación sin reportes), «Aún no hay inscritos. ¡Sé el primero!» (evento). Al fusionar #205, también «No encontramos ese evento. Puede que lo hayan eliminado.» (abrir un evento borrado). Falla: «Sin permiso.» al marcar como correcta la respuesta de una pregunta ajena (foros). | #152 (PR #198 y #205), #153 |
-| 3 | ¿Definí la voz de mi app y la mantuve en todas las pantallas? | SÍ al fusionar #198 | `docs/guia-voz-y-tono.md` (la plaza: cercana, clara, respetuosa, en español), ya en `main`. En pantalla, con #198: feed, perfil, Tendencias y Explorar (también sus pestañas, «Publicaciones») dicen «publicación», ya no «post». | #151 (PR #195, fusionado), #152 (PR #198) |
+| 2 | ¿Mi app aplica UX Writing: claro, conciso, útil y humano? | Parcial | Buenos: «Solicitud enviada. El equipo la revisará.» (Ayuda), «La comunidad está tranquila.» (Moderación sin reportes), «Aún no hay inscritos. ¡Sé el primero!» (evento), «No encontramos ese evento. Puede que lo hayan eliminado.» (abrir un evento borrado). Falla: «Sin permiso.» al marcar como correcta la respuesta de una pregunta ajena (foros). | #152 (PR #198 y #205, fusionados), #153 |
+| 3 | ¿Definí la voz de mi app y la mantuve en todas las pantallas? | SÍ | `docs/guia-voz-y-tono.md` (la plaza: cercana, clara, respetuosa, en español). En pantalla: feed, perfil, Tendencias y Explorar (también sus pestañas, «Publicaciones») dicen «publicación», ya no «post». | #151 (PR #195), #152 (PR #198), fusionados |
 | 4 | ¿Adapté mi tono según el momento: éxito, error, duda, urgencia? | SÍ | Éxito: «¡Publicación creada!». Error: «La contraseña debe tener al menos 6 caracteres.». Duda: «Sin respuestas aún. ¡Sé el primero en ayudar!». Urgencia: el modal «¿Eliminar publicación? Esta acción no se puede deshacer.». | Guía, sección «El tono según el momento» (PR #195) |
 | 5 | ¿Tengo mi guía de estilo / criterios de voz y tono escritos? | SÍ | `docs/guia-voz-y-tono.md`: voz, reglas, tono por momento, botones, glosario y lista de textos por corregir. | #151 (PR #195, fusionado) |
-| 6 | ¿Mis títulos y botones dejan claro qué va a pasar? | SÍ al fusionar #198 | «Enviar mensaje» (chat), «Cambiar rol» (Administración → Usuarios), «Ver publicación →» (feed), «Enviar solicitud» (Ayuda, ya en `main`). Una prueba automática revisa las plantillas y las pantallas ya renderizadas, y falla si vuelve un botón genérico. | #152 (PR #198), #156 (PR #195, fusionado) |
-| 7 | ¿Evité jerga, ambigüedad y textos genéricos? | Parcial | Bueno: la Ayuda ya no dice «upvote» ni «downvote» (#156, en `main`); con #198, tampoco queda «post» en la interfaz. Al fusionar #205, los avisos del servidor dicen qué pasó y cómo seguir («Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.») y una prueba los revisa todos. Falla: «Acción no válida.» y los errores con detalle técnico. | #152 (PR #198 y #205), #153, #81 |
+| 6 | ¿Mis títulos y botones dejan claro qué va a pasar? | SÍ | «Enviar mensaje» (chat), «Cambiar rol» (Administración → Usuarios), «Ver publicación →» (feed), «Enviar solicitud» (Ayuda). Una prueba automática revisa las plantillas y las pantallas ya renderizadas, y falla si vuelve un botón genérico. | #152 (PR #198), #156 (PR #195), fusionados |
+| 7 | ¿Evité jerga, ambigüedad y textos genéricos? | Parcial | Bueno: la interfaz ya no dice «post», «upvote» ni «downvote» (#156 y #198), y los avisos del servidor dicen qué pasó y cómo seguir («Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.», #205). Dos pruebas automáticas revisan las pantallas y los mensajes del servidor. Falla: «Acción no válida.» y los errores con detalle técnico. | #152 (PR #198 y #205, fusionados), #153, #81 |
 | 8 | ¿Mis palabras ayudan a decidir sin dudar? | Parcial | Bueno: el modal de eliminar publicación dice que no se puede deshacer, y la confirmación de eliminar un foro dice que borra sus preguntas y respuestas. Falla: «¿Eliminar este contenido?» en Moderación no dice qué contenido. | #153 |
 | 9 | ¿En cada pantalla se entiende dónde estoy y qué sigue? | SÍ | La pestaña dice la sección («Feria · Eventos») y el menú la resalta. Las listas vacías tienen su botón: Eventos sin eventos → «Crear evento», Notificaciones vacías → «Buscar personas para seguir». Al comentar: «Comentario publicado.». Una prueba recorre 30 pantallas. | #154 (PR #200, fusionado) |
 | 10 | ¿Puedo explicar el propósito de mi app en 30 segundos? | SÍ (oral) | Guion del punto 10, abajo. Pantalla: inicio de sesión («La plaza de tu universidad»). | — |
@@ -64,22 +64,21 @@ Estado revisado el 2026-12-10, después de fusionar #195, #196 y #200. **Se vuel
 | 26 | ¿Usé una paleta definida y la mantuve en toda mi app? | Parcial | Las variables de `base.css` se usan en todas las hojas, pero hay colores sueltos (por ejemplo el rojo `#cf6f6f`). | #138 |
 | 27 | ¿Mi color tiene función: jerarquía, estado y acción? | Parcial | Acción: el botón principal es el único blanco. Estado: insignias de los reportes y avisos rojos de error. Falta documentarlo. | #157 |
 | 28 | ¿Mi app no depende solo del color para informar? | SÍ | Cada estado tiene texto: las insignias de reportes dicen «enviado», «en revisión», «resuelto» o «descartado», y los avisos dicen qué pasó. | #152 (PR #198, tilde de «en revisión») |
-| 29 | ¿Mi app está en FastAPI y puedo explicar su estructura? | Pendiente de la respuesta del profe (#159) | La app está en Flask. Podemos explicar su estructura (Blueprints, servicios, núcleo, Socket.IO); la explicación queda en `docs/diagramas/arquitectura.md` al fusionar #197. Es SÍ si el profe acepta Flask por escrito y NO si espera FastAPI. | #159 (PR #197, espera la respuesta del profe) |
+| 29 | ¿Mi app está en FastAPI y puedo explicar su estructura? | Decisión del equipo: Flask (#159) | La app está en Flask. Explicamos su estructura (Blueprints, servicios, núcleo, Socket.IO) y por qué no se migró: `docs/diagramas/arquitectura.md`, sección «Por qué Flask y no FastAPI» (#197). No se le consultó al profe: si evalúa contra FastAPI, es NO. | #159 (cerrada), PR #197 |
 | 30 | ¿Puedo cerrar con qué aprendí y qué mejoraría? | SÍ (oral) | Guion del punto 30, abajo. | — |
 
 ## Conteo
 
 | Escenario | SÍ | Parcial | Por confirmar | NO |
 |---|---:|---:|---:|---|
-| Hoy en `main` (2026-12-10) | 13 | 12 | 2 (14, 29) | 3 (3, 6, 25) |
-| Con los PR #198 y #205 fusionados | 15 | 12 | 2 (14, 29) | 1 (25) |
+| Hoy en `main` (2026-12-10) | 15 | 12 | 2 (14; 29 depende de que el profe acepte Flask) | 1 (25) |
 
 Interpretación de la checklist: 27 a 30 excelente, 22 a 26 bueno con ajustes menores, 17 a 21 aceptable pero con fallas de contenido, menos de 17 necesita corrección.
 
-- **Si los «Parcial» se defienden bien** (se señala el ejemplo bueno y se explica la falla), se confirma el 14 y el profe acepta Flask (29): 29 SÍ y 1 NO, excelente. Si el profe espera FastAPI: 28 SÍ y 2 NO, también excelente.
+- **Si los «Parcial» se defienden bien** (se señala el ejemplo bueno y se explica la falla), se confirma el 14 y el profe acepta la decisión de usar Flask (29): 29 SÍ y 1 NO, excelente. Si el profe evalúa contra FastAPI: 28 SÍ y 2 NO, también excelente.
 - **Si los «Parcial» se cuentan como NO:** 15 SÍ (16 si se confirma el 14 y 17 si además el profe acepta Flask), en el límite de «aceptable».
 
-Por eso lo que más puntos mueve es, primero, fusionar #198 y #205, tener la respuesta del profe (#159) y, después, cerrar las Issues de los «Parcial» (#153, #155, #140, #142, #157).
+Por eso lo que más puntos mueve ahora es confirmar el 14 en el ensayo y cerrar las Issues de los «Parcial» (#153, #155, #140, #142, #157).
 
 ## Mi cierre (borrador para la hoja)
 
@@ -111,7 +110,7 @@ Por eso lo que más puntos mueve es, primero, fusionar #198 y #205, tener la res
 >
 > **Tres cosas que haríamos distinto**
 > 1. Escribir la guía de voz y la paleta (#151, #157) al principio, no al final: muchos textos y colores se hicieron antes y hubo que corregirlos.
-> 2. Decidir el framework en el primer sprint, contra la checklist del curso (#159): hoy el punto 29 depende de que el profe acepte Flask.
+> 2. Decidir el framework en el primer sprint, contra la checklist del curso (#159): lo decidimos al final, sin consultar al profe, y el punto 29 depende de que acepte Flask.
 > 3. Hacer textos de carga, errores junto al campo y diálogos propios desde el inicio (#85, #153, #155), en lugar de avisos que desaparecen y el `confirm()` del navegador.
 
 ## Ensayo y pendientes
@@ -125,5 +124,5 @@ Se completa después del ensayo de la exposición: fecha, quiénes estuvieron y 
 | Punto | Qué no se pudo mostrar | Issue pendiente o decisión |
 |---|---|---|
 | 25 | Justificación de la paleta | #157, después de #138 |
-| 29 | App en FastAPI | Pendiente: preguntarle al profe por escrito si Flask es aceptable y anotar su respuesta (quién, cuándo y por qué) en #159 y en `arquitectura.md` |
+| 29 | App en FastAPI | Decisión del equipo: se mantiene Flask (#159, cerrada). Riesgo aceptado: puede contar como NO |
 | (llenar en el ensayo) | | |

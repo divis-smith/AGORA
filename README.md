@@ -2,6 +2,8 @@
 
 Ágora es una red social universitaria para la comunidad de la Universidad del Valle, Seccional Zarzal. Centraliza lo que hoy se reparte entre grupos de chat, redes genéricas y correos sueltos: publicar contenido, resolver dudas académicas en foros, mostrar proyectos, enterarse de los eventos de la universidad y escribirse entre estudiantes, con moderadores que supervisan las normas de la comunidad.
 
+**En línea:** https://agora-rgtd.onrender.com (Render, plan gratis: tarda cerca de un minuto en despertar si nadie lo visitó). Cómo se publica: [guía de despliegue](docs/despliegue.md).
+
 ## Qué se puede hacer
 
 Hay tres roles: estudiante, moderador y administrador.
@@ -103,7 +105,7 @@ La aplicación lee estas variables del entorno y, si existe, del archivo `.env` 
 python -m unittest discover -s tests -v
 ```
 
-Son 519 pruebas. Cubren reportes, suspensión de cuentas, el panel de administración, la gestión de usuarios y roles, suspender y reactivar cuentas desde el panel, la gestión de foros, el detalle de proyectos del portafolio, los comentarios en proyectos, la agenda de los eventos, las validaciones de fecha, hora y cupos de los eventos, ajustes de cuenta, subida de imágenes, notificaciones por comentarios, marcar y eliminar notificaciones, que el perfil público no muestre publicaciones anónimas, abrir el chat con la propia cuenta, el registro y el inicio de sesión, que la SECRET_KEY sea obligatoria en producción y que las publicaciones anónimas no revelen a su autor en ninguna pantalla; todavía no hay pruebas de preguntas y respuestas de los foros, el resto de los eventos, el resto de los mensajes ni búsqueda.
+Son 663 pruebas. Cubren reportes, suspensión de cuentas, el panel de administración, la gestión de usuarios y roles, suspender y reactivar cuentas desde el panel, la gestión de foros, las preguntas, respuestas y votos de los foros, el detalle de proyectos del portafolio, los comentarios en proyectos, la agenda de los eventos, la paginación del feed, los índices de la base de datos, las validaciones de fecha, hora y cupos de los eventos, ajustes de cuenta, subida de imágenes, notificaciones por comentarios, marcar y eliminar notificaciones, que el perfil público no muestre publicaciones anónimas, abrir el chat con la propia cuenta, el registro y el inicio de sesión, que la SECRET_KEY sea obligatoria en producción y que las publicaciones anónimas no revelen a su autor en ninguna pantalla; todavía no hay pruebas del resto de los eventos, el resto de los mensajes ni búsqueda.
 
 ### Cobertura
 

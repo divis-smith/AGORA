@@ -100,7 +100,7 @@ def crear_blueprint(get_db, socketio):
         usuario = servicio.obtener_usuario_activo(conn, usuario_id)
         if not usuario:
             conn.close()
-            flash('Usuario no encontrado.', 'error')
+            flash('No encontramos a esa persona.', 'error')
             return redirect(url_for('social.explorar'))
 
         # Las publicaciones anónimas solo las ve su autor en su propio perfil.
@@ -165,7 +165,7 @@ def crear_blueprint(get_db, socketio):
     def _responder_cambio(conn, cambiado):
         """Respuesta común de marcar y eliminar: 404 si la notificación no es del usuario."""
         if not cambiado:
-            return jsonify({'ok': False, 'error': 'La notificación no existe.'}), 404
+            return jsonify({'ok': False, 'error': 'Esa notificación ya no existe. Recarga la página.'}), 404
         total = servicio.contar_notificaciones_no_leidas(conn, session['user_id'])
         return jsonify({'ok': True, 'no_leidas': total})
 
