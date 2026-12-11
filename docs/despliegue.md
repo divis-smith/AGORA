@@ -319,6 +319,10 @@ Se llena al hacer el primer despliegue (#129).
 - [ ] Con dos cuentas en dos navegadores, un mensaje llega sin recargar la página (el WebSocket pasa por el proxy).
 - [ ] En las herramientas del navegador (Application → Cookies), la cookie `session` tiene marcada la columna Secure.
 
+**Comprobación de #109 (cabeceras de seguridad):**
+
+- [ ] `curl -sI https://<dirección>/login` muestra `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` y `Referrer-Policy: same-origin`.
+
 **Problemas encontrados y su solución:**
 
 | Problema | Solución |
