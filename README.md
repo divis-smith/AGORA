@@ -154,6 +154,7 @@ Trabajamos con Scrum y un tablero Kanban en GitHub Projects. Cómo lo hacemos, c
 - [Requerimientos funcionales](docs/requerimientos/funcionales.md) y [no funcionales](docs/requerimientos/no-funcionales.md).
 - Diagramas en código (Mermaid): [entidad-relación](docs/diagramas/er.md), [clases](docs/diagramas/clases.md), [casos de uso](docs/diagramas/casos-de-uso.md), [secuencia](docs/diagramas/secuencia.md), [arquitectura](docs/diagramas/arquitectura.md) y [despliegue](docs/diagramas/despliegue.md).
 - [Guía de despliegue](docs/despliegue.md): variables de producción, Docker, servidor de producción, respaldos y errores frecuentes.
+- [Pipeline de CI/CD](docs/devops.md): cómo viaja un cambio desde el PR hasta producción, qué hace cada workflow y qué hacer cuando un check falla.
 - [Colaboración entre grupos](docs/colaboracion-entre-grupos.md), [backlog inicial](docs/backlog-inicial.md) y [configuración de GitHub](docs/configuracion-github.md).
 - Los diagramas originales de Desarrollo de Software I, en [draw.io](docs/legacy/Diagramas_ICONIX.drawio): descripción del problema, casos de uso, robustez, dominio, entidad-relación, paquetes y secuencia.
 - Los criterios de aceptación en Gherkin están en [`features/`](features/) y las actas en [`docs/sprints/`](docs/sprints/).
