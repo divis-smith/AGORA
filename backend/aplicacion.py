@@ -11,6 +11,7 @@ from backend.nucleo.configuracion import obtener_configuracion
 from backend.nucleo.csrf import registrar_csrf
 from backend.nucleo.https import configurar_https
 from backend.nucleo.registro import configurar_registro
+from backend.nucleo.utilidades import url_http_valida
 from backend.rutas.ajustes import crear_blueprint as crear_blueprint_ajustes
 from backend.rutas.autenticacion import crear_blueprint as crear_blueprint_autenticacion
 from backend.rutas.eventos import crear_blueprint as crear_blueprint_eventos
@@ -96,6 +97,9 @@ def filtro_media(ruta, miniatura=False):
             ruta = imagenes.ruta_miniatura(ruta)
         return url_for('static', filename=ruta)
     return ruta
+
+
+app.add_template_filter(url_http_valida)
 
 
 @app.errorhandler(413)

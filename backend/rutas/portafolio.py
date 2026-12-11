@@ -3,6 +3,7 @@
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
 
 from backend.nucleo import imagenes
+from backend.nucleo.utilidades import url_http_valida
 from backend.rutas.decoradores import login_required
 from backend.servicios import portafolio as servicio
 
@@ -72,6 +73,10 @@ def crear_blueprint(get_db):
 
         if not titulo:
             flash('El título es obligatorio.', 'error')
+            return redirect(url_for('portafolio.portafolio'))
+
+        if any(url and not url_http_valida(url) for url in (repo_url, demo_url)):
+            flash('El enlace debe empezar por http:// o https://.', 'error')
             return redirect(url_for('portafolio.portafolio'))
 
         if estado not in servicio.ESTADOS:

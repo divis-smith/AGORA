@@ -66,12 +66,12 @@
 
           <div class="proy-footer">
             <div class="proy-links">
-              {% if p.repo_url %}
+              {% if p.repo_url|url_http_valida %}
                 <a class="proy-link" href="{{ p.repo_url }}" target="_blank" rel="noopener">
                   &lt;/&gt; Repo
                 </a>
               {% endif %}
-              {% if p.demo_url %}
+              {% if p.demo_url|url_http_valida %}
                 <a class="proy-link" href="{{ p.demo_url }}" target="_blank" rel="noopener">
                   ↗ Demo
                 </a>
@@ -141,10 +141,10 @@
 
           <div class="proy-footer">
             <div class="proy-links">
-              {% if p.repo_url %}
+              {% if p.repo_url|url_http_valida %}
                 <a class="proy-link" href="{{ p.repo_url }}" target="_blank" rel="noopener">&lt;/&gt; Repo</a>
               {% endif %}
-              {% if p.demo_url %}
+              {% if p.demo_url|url_http_valida %}
                 <a class="proy-link" href="{{ p.demo_url }}" target="_blank" rel="noopener">↗ Demo</a>
               {% endif %}
             </div>

@@ -124,6 +124,20 @@ class DetalleProyectoTest(unittest.TestCase):
         self.assertNotIn('None', html)
         self.assertIn('Aún no hay comentarios.', html)
 
+    def test_el_portafolio_y_el_detalle_ocultan_enlaces_legacy_peligrosos(self):
+        conn = agora.get_db()
+        conn.execute(
+            "UPDATE proyectos SET repo_url = ?, demo_url = ? WHERE id = ?",
+            ('javascript:alert(1)', 'javascript:alert(1)', 1),
+        )
+        conn.commit()
+        conn.close()
+
+        portafolio = self.client.get('/portafolio').get_data(as_text=True)
+        detalle = self.client.get('/portafolio/1').get_data(as_text=True)
+        self.assertNotIn('javascript:alert(1)', portafolio)
+        self.assertNotIn('javascript:alert(1)', detalle)
+
     def test_aplaudir_desde_el_detalle_sube_el_contador_y_marca_el_boton(self):
         antes = self.client.get('/portafolio/1').get_data(as_text=True)
         self.assertNotIn('btn-aplaudir activo', antes)
