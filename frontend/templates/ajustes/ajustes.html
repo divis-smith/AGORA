@@ -175,8 +175,12 @@
 
           <div class="campo">
             <label for="password_conf">Confirma tu contraseña actual</label>
-            <input type="password" id="password_conf" name="password_conf"
-                   placeholder="Tu contraseña actual" required autocomplete="current-password">
+            <div class="campo-contrasena">
+              <input type="password" id="password_conf" name="password_conf"
+                     placeholder="Tu contraseña actual" required autocomplete="current-password">
+              <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password_conf"
+                      aria-controls="password_conf" aria-label="Mostrar contraseña">Mostrar</button>
+            </div>
             <div class="campo-hint">Requerida por seguridad para cambiar el correo.</div>
           </div>
 
@@ -201,22 +205,34 @@
 
           <div class="campo">
             <label for="password_actual">Contraseña actual</label>
-            <input type="password" id="password_actual" name="password_actual"
-                   placeholder="••••••••" required autocomplete="current-password">
+            <div class="campo-contrasena">
+              <input type="password" id="password_actual" name="password_actual"
+                     placeholder="••••••••" required autocomplete="current-password">
+              <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password_actual"
+                      aria-controls="password_actual" aria-label="Mostrar contraseña">Mostrar</button>
+            </div>
           </div>
 
           <div class="campo-fila">
             <div class="campo">
               <label for="password_nueva">Nueva contraseña</label>
-              <input type="password" id="password_nueva" name="password_nueva"
-                     placeholder="••••••••" required minlength="6"
-                     autocomplete="new-password" data-validar-password>
+              <div class="campo-contrasena">
+                <input type="password" id="password_nueva" name="password_nueva"
+                       placeholder="••••••••" required minlength="6"
+                       autocomplete="new-password" data-validar-password>
+                <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password_nueva"
+                        aria-controls="password_nueva" aria-label="Mostrar contraseña">Mostrar</button>
+              </div>
             </div>
             <div class="campo">
               <label for="password_conf2">Confirmar nueva contraseña</label>
-              <input type="password" id="password_conf2" name="password_conf"
-                     placeholder="••••••••" required minlength="6"
-                     autocomplete="new-password" data-validar-password>
+              <div class="campo-contrasena">
+                <input type="password" id="password_conf2" name="password_conf"
+                       placeholder="••••••••" required minlength="6"
+                       autocomplete="new-password" data-validar-password>
+                <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password_conf2"
+                        aria-controls="password_conf2" aria-label="Mostrar contraseña">Mostrar</button>
+              </div>
             </div>
           </div>
 

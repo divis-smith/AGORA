@@ -310,3 +310,33 @@
   display: flex;
   min-height: 100vh;
 }
+
+/* Campo de contraseña con botón "Mostrar"/"Ocultar" (#111). */
+.campo-contrasena { position: relative; }
+
+.campo .campo-contrasena input { padding-right: 84px; }
+
+/* Edge agrega su propio ojo; con el botón quedarían dos controles. */
+.campo-contrasena input::-ms-reveal { display: none; }
+
+.btn-ver-contrasena {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  min-width: 72px;
+  padding: 0 12px;
+  background: none;
+  border: 0;
+  color: var(--texto-dim);
+  font-family: var(--fuente-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-ver-contrasena:hover { color: var(--texto); }
+
+.btn-ver-contrasena:focus-visible { outline-offset: -3px; }
