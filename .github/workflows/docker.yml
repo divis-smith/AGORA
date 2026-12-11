@@ -1,0 +1,66 @@
+name: Docker
+
+# Construye la imagen de Docker en cada Pull Request y en cada push a las ramas de trabajo
+# (Issue #132). Si el Dockerfile se rompe, el job falla y el PR queda en rojo antes de fusionar.
+# Después arranca la imagen como en producción y le pasa la prueba de humo (scripts/prueba_humo.py).
+# Esto no publica nada: publicar en GHCR es el Issue #133.
+
+on:
+  push:
+    branches: [main, "chore/**", "feat/**", "fix/**", "refactor/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          push: false
+          tags: agora:ci
+          # Caché de capas de GitHub Actions: si solo cambia el código, las
+          # dependencias de pip no se vuelven a instalar y el job no tarda más.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run the image with test variables
+        run: |
+          # La imagen arranca con AGORA_ENTORNO=produccion, que exige una SECRET_KEY
+          # de 32 caracteres o más. Esta es solo de prueba: se genera en cada corrida
+          # y no se guarda en ningún lado. SITIO_HTTPS=0 porque aquí no hay proxy HTTPS.
+          SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+          docker run -d --name agora-ci -p 5000:5000 \
+            -e SECRET_KEY="$SECRET_KEY" \
+            -e ADMIN_CORREO=admin@ci.invalid \
+            -e ADMIN_PASSWORD=contrasena-solo-para-ci \
+            -e SITIO_HTTPS=0 \
+            agora:ci
+      - name: Wait for /salud
+        run: |
+          for intento in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:5000/salud > /dev/null; then
+              echo "/salud respondió 200 en el intento $intento."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::/salud no respondió 200 en 60 segundos."
+          exit 1
+      - name: Smoke test
+        run: python3 scripts/prueba_humo.py http://127.0.0.1:5000
+      - name: Show container logs if something failed
+        if: failure()
+        run: docker logs agora-ci
+      - name: Stop container
+        if: always()
+        run: docker rm --force agora-ci
