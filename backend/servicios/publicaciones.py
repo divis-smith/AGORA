@@ -105,6 +105,37 @@ def listar_feed(conn, filtro, pagina=1):
     return publicaciones, hay_mas
 
 
+def normalizar_hashtag(texto):
+    """Convierte "Python", "#python" o "#PYTHON" en "#python".
+
+    Devuelve None si no es un hashtag válido (letras, números o _ y hasta
+    LARGO_MAXIMO_HASHTAG caracteres).
+    """
+    palabra = (texto or '').strip().lstrip('#')
+    if not palabra or len(palabra) > LARGO_MAXIMO_HASHTAG or not re.fullmatch(r'\w+', palabra):
+        return None
+    return '#' + palabra.lower()
+
+
+def listar_por_hashtag(conn, etiqueta):
+    """Publicaciones que tienen el hashtag, de la más reciente a la más antigua (Issue #91).
+
+    Busca la etiqueta exacta dentro del JSON de publicaciones.hashtags, así
+    "#python" no trae las de "#python3". Las anónimas siguen saliendo como
+    "Anónimo" en la plantilla, igual que en el feed.
+    """
+    filas = conn.execute(
+        _CONSULTA_FEED
+        + """ AND EXISTS (SELECT 1 FROM json_each(p.hashtags) WHERE json_each.value = ?)
+              ORDER BY p.creado_en DESC, p.id DESC""",
+        (etiqueta,),
+    ).fetchall()
+    publicaciones = con_tiempo_relativo(filas)
+    for post in publicaciones:
+        post['etiquetas'] = etiquetas_de(post['hashtags'])
+    return publicaciones
+
+
 def crear(conn, autor_id, titulo, contenido, categoria, es_anonimo, imagen_url=None):
     conn.execute(
         """INSERT INTO publicaciones
