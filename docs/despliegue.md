@@ -231,6 +231,8 @@ Elige una de las dos formas. Las dos dan el mismo servicio.
 
 ### 8.2 Cuando exista la imagen en GHCR (#133)
 
+**Publicar la imagen (#133).** La imagen se publica al subir un tag `sprint-N`, por ejemplo `git tag sprint-3 && git push origin sprint-3`. El workflow `publicar-imagen.yml` corre primero las pruebas sobre ese commit y, solo si pasan, publica `ghcr.io/divis-smith/agora` con la etiqueta del tag (`sprint-3`) y con `latest`. Un cambio fusionado en `main` sin tag no publica nada. Usa el `GITHUB_TOKEN` del workflow: no hay que guardar ninguna clave.
+
 1. En GitHub, abre el paquete `agora` (pestaña Packages del repositorio) y ponlo en público. Así Render lo descarga sin credenciales.
 2. En el servicio de Render: **Settings → Image** y cambia a la imagen `ghcr.io/divis-smith/agora:latest`. Las variables y el Health Check se conservan.
 3. Actualiza `render.yaml` con `image: url: ghcr.io/divis-smith/agora:latest` en lugar de `dockerfilePath`, para que el archivo siga diciendo cómo está el servicio.
