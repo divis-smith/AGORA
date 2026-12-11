@@ -276,6 +276,23 @@ El workflow usa el entorno de GitHub `produccion` (se crea solo la primera vez).
 
 **Lo que esta comprobación no hace.** Confirma que el sitio responde después de la orden de desplegar, pero `/salud` no dice qué versión está en línea. Si Render falla al construir y deja la versión anterior funcionando, el workflow puede salir en verde. Por eso, después de una fusión importante, mira en Render que el último despliegue diga **Live**.
 
+### 8.4 Monitoreo de disponibilidad (#135)
+
+El workflow `monitoreo.yml` le pregunta a `/salud` del sitio en línea cada 15 minutos. Si responde 200 con `{"estado": "ok"}`, termina en verde. Si no responde, o devuelve 503 o cualquier error, termina en **rojo** y GitHub avisa. Antes de dar el sitio por caído reintenta 3 veces, porque en el plan gratis de Render el sitio se duerme sin visitas y la primera respuesta puede tardar cerca de un minuto.
+
+**Configuración.** Usa la misma variable que el despliegue continuo (8.3): `URL_SITIO`, en **Settings → Secrets and variables → Actions → Variables**. No necesita ningún secreto. Si la variable no está, el workflow muestra el aviso «Define URL_SITIO» y termina en verde: no lo cuenta como una caída. También se puede lanzar a mano desde **Actions → Monitoreo → Run workflow**.
+
+**Quién recibe el aviso.** GitHub manda el correo de un workflow programado que falla a la persona que modificó por última vez la línea `cron` del archivo, y a quien tenga activadas las notificaciones de Actions en su cuenta (**Settings → Notifications → Actions**). Para que lo reciba todo el equipo, cada persona activa esas notificaciones.
+
+**Cuando sale en rojo.** Abre el registro de la corrida y mira si es una caída real (`curl` no conectó o el sitio devolvió 5xx) o si solo está despertando. Luego entra al servicio en Render y mira **Events** y **Logs**. Si el sitio está caído después de un despliegue, vuelve a la versión anterior como dice la sección 8.3.
+
+**Límites.**
+
+- GitHub no garantiza la hora exacta de los workflows programados: a veces se retrasan varios minutos.
+- Un workflow programado se desactiva si el repositorio pasa 60 días sin actividad. Si pasa, se vuelve a activar en la pestaña **Actions**, con el botón **Enable workflow**.
+- Las corridas cuentan en los minutos gratis de Actions. El repositorio es público, así que no tienen costo.
+- Revisar cada 15 minutos puede mantener despierto el servicio de Render del plan gratis, que se duerme tras unos 15 minutos sin visitas. No está garantizado, pero ayuda en la demostración.
+
 ## 9. Primer despliegue: dirección y problemas encontrados
 
 Se llena al hacer el primer despliegue (#129).

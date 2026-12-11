@@ -1,0 +1,48 @@
+{% extends "compartidos/base.html" %}
+{% block title %}{{ etiqueta }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/guardados.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="guard-layout">
+
+  {% include 'compartidos/sidebar.html' %}
+
+  <!-- Publicaciones de un hashtag (Issue #91) -->
+  <main class="guard-main">
+
+    <div class="guard-header">
+      <a class="guard-volver" href="{{ url_for('publicaciones.feed') }}">← Volver al feed</a>
+      <h1 class="guard-titulo guard-titulo-hashtag">{{ etiqueta }}</h1>
+      <p class="guard-sub">Publicaciones con este hashtag, la más reciente primero.</p>
+    </div>
+
+    {% if publicaciones %}
+      <ul class="guard-lista">
+        {% for p in publicaciones %}
+          <li>
+            <a class="guard-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
+              <span class="guard-meta">
+                {{ 'Anónimo' if p.es_anonimo else p.autor_nombre }}{% if p.categoria %} · {{ p.categoria }}{% endif %} · {{ p.tiempo_relativo }}
+              </span>
+              <span class="guard-card-titulo">{{ p.titulo or 'Sin título' }}</span>
+              {% if p.contenido %}
+                <span class="guard-extracto">{{ p.contenido[:160] }}{% if p.contenido|length > 160 %}…{% endif %}</span>
+              {% endif %}
+              <span class="guard-etiquetas">{{ p.etiquetas|join(' ') }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="guard-vacio">
+        <strong>No hay publicaciones con {{ etiqueta }}.</strong>
+        Escribe {{ etiqueta }} en una publicación para que aparezca aquí.
+      </div>
+    {% endif %}
+
+  </main>
+</div>
+{% endblock %}

@@ -6,6 +6,7 @@ Usan una base de datos temporal con el esquema real; no tocan agora.db.
 """
 
 import os
+import re
 import sqlite3
 import sys
 import tempfile
@@ -86,7 +87,8 @@ class HashtagsBase(unittest.TestCase):
             return []
         inicio = html.index('class="post-etiquetas"')
         bloque = html[inicio:html.index('</ul>', inicio)]
-        return [parte.split('</li>')[0] for parte in bloque.split('<li>')[1:]]
+        # Desde #91 cada etiqueta es un enlace: se toma solo el texto.
+        return [re.sub(r'<[^>]+>', '', parte.split('</li>')[0]) for parte in bloque.split('<li>')[1:]]
 
 
 class PublicarConHashtags(HashtagsBase):
