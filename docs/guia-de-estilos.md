@@ -81,6 +81,7 @@ Los tamaños pequeños de otros textos existentes no se corrigen en esta histori
 | Botón principal y secundario | `.btn-primary`, `.btn-secondary` | `compartidos/base.css` |
 | Navegación lateral | `.sidebar`, `.sidebar-nav`, `.nav-item`, `.nav-icon` | `compartidos/base.css` y `compartidos/sidebar.css` |
 | Mensaje temporal | `.toast-container`, `.toast`, `.toast--success`, `.toast--error`, `.toast--warning` | `compartidos/base.css` |
+| Aviso cuando falla una acción sin recargar | `enviarAccion(url, opciones)` hace el POST y, si falla, llama a `mostrarAviso(texto, categoria)`, que crea un `.toast` con `role="alert"`. Texto: «No se pudo completar la acción. Revisa tu conexión.» | `js/compartidos/interaccion.js` (#114) |
 | Campo de formulario | `.campo`, `.campo-fila`, `.campo-hint`, `.campo-error` | `compartidos/componentes.css` |
 | Modal | `.modal-overlay`, `.modal-box`, `.modal-header`, `.modal-titulo`, `.modal-cerrar`, `.modal-sub`, `.modal-footer` | `compartidos/componentes.css` |
 | Estado vacío | `.vacio-wrap`, `.vacio-icono`, `.vacio-titulo`, `.vacio-sub`, `.vacio-accion` | `compartidos/componentes.css` |

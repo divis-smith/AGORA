@@ -1,4 +1,4 @@
-function toggleSeguir(usuarioId, yaSigniendo) {
+async function toggleSeguir(usuarioId, yaSigniendo) {
   const btn    = document.getElementById('btn-seguir');
   const texto  = document.getElementById('btn-seguir-texto');
   const cont   = document.getElementById('contador-seguidores');
@@ -7,21 +7,15 @@ function toggleSeguir(usuarioId, yaSigniendo) {
     : `/seguir/${usuarioId}`;
 
   btn.disabled = true;
+  const data = await enviarAccion(ruta, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+  btn.disabled = false;
+  if (!data) return;  // falló: el contador no cambia y ya se mostró el aviso
 
-  fetch(ruta, { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-    .then(r => r.json())
-    .then(data => {
-      if (!data.ok) { btn.disabled = false; return; }
-
-      yaSigniendo = data.siguiendo;
-      texto.textContent      = data.siguiendo ? 'Siguiendo' : '+ Seguir';
-      cont.textContent       = data.total_seguidores;
-      btn.className          = 'btn-seguir' + (data.siguiendo ? ' siguiendo' : '');
-      btn.disabled           = false;
-
-      btn.dataset.siguiendo = yaSigniendo;
-    })
-    .catch(() => { btn.disabled = false; });
+  yaSigniendo = data.siguiendo;
+  texto.textContent      = data.siguiendo ? 'Siguiendo' : '+ Seguir';
+  cont.textContent       = data.total_seguidores;
+  btn.className          = 'btn-seguir' + (data.siguiendo ? ' siguiendo' : '');
+  btn.dataset.siguiendo = yaSigniendo;
 }
 
 delegar('click', '[data-alternar-seguir]', function (el) {

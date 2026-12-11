@@ -1,19 +1,14 @@
-function toggleSeguir(usuarioId, yaSiguiendo, btn) {
+async function toggleSeguir(usuarioId, yaSiguiendo, btn) {
   const ruta = yaSiguiendo ? `/dejar-seguir/${usuarioId}` : `/seguir/${usuarioId}`;
   btn.disabled = true;
+  const data = await enviarAccion(ruta, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+  btn.disabled = false;
+  if (!data) return;  // falló: el botón no cambia y ya se mostró el aviso
 
-  fetch(ruta, { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-    .then(r => r.json())
-    .then(data => {
-      if (!data.ok) { btn.disabled = false; return; }
-
-      yaSiguiendo       = data.siguiendo;
-      btn.textContent   = data.siguiendo ? 'Siguiendo' : '+ Seguir';
-      btn.className     = 'btn-seg' + (data.siguiendo ? ' siguiendo' : '');
-      btn.disabled      = false;
-      btn.dataset.siguiendo = yaSiguiendo;
-    })
-    .catch(() => { btn.disabled = false; });
+  yaSiguiendo       = data.siguiendo;
+  btn.textContent   = data.siguiendo ? 'Siguiendo' : '+ Seguir';
+  btn.className     = 'btn-seg' + (data.siguiendo ? ' siguiendo' : '');
+  btn.dataset.siguiendo = yaSiguiendo;
 }
 
 delegar('click', '[data-alternar-seguir]', function (el) {

@@ -3,21 +3,16 @@ async function aplaudir(proyId) {
   const num = document.getElementById('num-aplausos');
   const palabra = document.getElementById('palabra-aplausos');
 
-  try {
-    const res  = await fetch(`/portafolio/${proyId}/aplaudir`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
-    });
-    const data = await res.json();
-    if (!data.ok) return;
+  btn.disabled = true;
+  const data = await enviarAccion(`/portafolio/${proyId}/aplaudir`, {
+    headers: { 'Content-Type': 'application/json' }
+  });
+  btn.disabled = false;
+  if (!data) return;  // falló: el contador no cambia y ya se mostró el aviso
 
-    // Actualizar UI
-    num.textContent  = data.total;
-    palabra.textContent = data.total === 1 ? 'aplauso' : 'aplausos';
-    btn.classList.toggle('activo', data.activo);
-  } catch (e) {
-    console.error('Error al aplaudir:', e);
-  }
+  num.textContent  = data.total;
+  palabra.textContent = data.total === 1 ? 'aplauso' : 'aplausos';
+  btn.classList.toggle('activo', data.activo);
 }
 
 delegar('click', '[data-aplaudir]', function (el) {
