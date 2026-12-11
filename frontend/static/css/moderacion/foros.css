@@ -9,3 +9,8 @@ th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borde);fon
 th{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--texto-dim);background:var(--superficie)}
 tr:hover td{background:var(--panel)}
 .del-btn{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;background:transparent;color:var(--peligro);border:1px solid var(--peligro-borde);cursor:pointer;font-family:var(--fuente-body)}
+
+/* Celular (#141) */
+@media (max-width: 640px) {
+  .crear-card { padding: 18px 16px; }
+}

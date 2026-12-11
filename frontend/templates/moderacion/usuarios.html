@@ -16,7 +16,7 @@
       </form>
     </div>
 
-    <table>
+    <table class="tabla-tarjetas">
       <thead>
         <tr>
           <th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Registro</th><th>Acciones</th>
@@ -25,13 +25,13 @@
       <tbody>
         {% for u in usuarios %}
           <tr>
-            <td class="u-texto-tenue">#{{ u.id }}</td>
-            <td><strong>{{ u.nombre }}</strong></td>
-            <td class="u-texto-tenue">{{ u.correo }}</td>
-            <td><span class="rol-badge rol-{{ u.rol }}">{{ u.rol }}</span></td>
-            <td><span class="{% if u.activo %}activo-si{% else %}activo-no{% endif %}">{{ '✓ Activo' if u.activo else '✕ Suspendido' }}</span></td>
-            <td class="u-texto-tenue">{{ u.creado_en[:10] if u.creado_en else '—' }}</td>
-            <td>
+            <td class="u-texto-tenue" data-etiqueta="ID">#{{ u.id }}</td>
+            <td data-etiqueta="Nombre"><strong>{{ u.nombre }}</strong></td>
+            <td class="u-texto-tenue" data-etiqueta="Correo">{{ u.correo }}</td>
+            <td data-etiqueta="Rol"><span class="rol-badge rol-{{ u.rol }}">{{ u.rol }}</span></td>
+            <td data-etiqueta="Estado"><span class="{% if u.activo %}activo-si{% else %}activo-no{% endif %}">{{ '✓ Activo' if u.activo else '✕ Suspendido' }}</span></td>
+            <td class="u-texto-tenue" data-etiqueta="Registro">{{ u.creado_en[:10] if u.creado_en else '—' }}</td>
+            <td class="tabla-acciones" data-etiqueta="Acciones">
               {% if u.id == session.user_id %}
                 <span class="u-texto-tenue">Tú</span>
               {% else %}

@@ -12,3 +12,10 @@
 
 /* Ajustes puntuales de la página */
 .estadistica-fila-completa { grid-column: 1 / -1; }
+
+/* Celular (#141): una tarjeta por fila y etiquetas que se ajustan al ancho */
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  .stat-card { padding: 18px 16px; }
+  .bar-label { min-width: 0; flex: 0 0 38%; overflow-wrap: anywhere; }
+}
