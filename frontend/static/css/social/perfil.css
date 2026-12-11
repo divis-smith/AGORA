@@ -29,7 +29,7 @@
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--texto-dim);
+  color: var(--texto-suave);
   margin-bottom: 18px;
 }
 
@@ -68,7 +68,7 @@
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--texto-dim);
+  color: var(--texto-suave);
   margin-bottom: 2px;
 }
 .perfil-uni {
@@ -105,7 +105,7 @@
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--texto-dim);
+  color: var(--texto-suave);
   margin-bottom: 16px;
 }
 .perfil-rol.moderador {
@@ -167,7 +167,7 @@
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--texto-dim);
+  color: var(--texto-suave);
   margin-bottom: 4px;
 }
 .mini-titulo {

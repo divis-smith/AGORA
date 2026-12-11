@@ -7,6 +7,12 @@ from flask import Blueprint, flash, redirect, render_template, request, session,
 from backend.servicios import cuentas
 
 
+def mostrar_registro(valores=None, errores=None):
+    """Muestra el registro con lo que ya se escribió y el error de cada campo (Issue #155)."""
+    return render_template('autenticacion/registro.html', valores=valores or {},
+                           errores=errores or {}, min_password=cuentas.MIN_PASSWORD)
+
+
 def crear_blueprint(get_db):
     """Crea el Blueprint de autenticación con acceso a la base de datos."""
     blueprint = Blueprint('autenticacion', __name__)
@@ -60,17 +66,20 @@ def crear_blueprint(get_db):
             password = request.form.get('password', '')
             confirmar = request.form.get('confirmar', '')
 
-            if not all([nombre, correo, carrera, universidad, password, confirmar]):
+            # Lo escrito vuelve al formulario y cada error va debajo de su campo (Issue #155).
+            valores = {'nombre': nombre, 'correo': correo, 'carrera': carrera, 'universidad': universidad}
+            campos = dict(valores, password=password, confirmar=confirmar)
+            vacios = {campo: 'Completa este campo.' for campo, valor in campos.items() if not valor}
+            if vacios:
                 flash('Completa todos los campos.', 'error')
-                return render_template('autenticacion/registro.html')
+                return mostrar_registro(valores, vacios)
 
             if len(password) < cuentas.MIN_PASSWORD:
-                flash(f'La contraseña debe tener al menos {cuentas.MIN_PASSWORD} caracteres.', 'error')
-                return render_template('autenticacion/registro.html')
+                return mostrar_registro(valores, {
+                    'password': f'La contraseña debe tener al menos {cuentas.MIN_PASSWORD} caracteres.'})
 
             if password != confirmar:
-                flash('Las contraseñas no coinciden.', 'error')
-                return render_template('autenticacion/registro.html')
+                return mostrar_registro(valores, {'confirmar': 'Las contraseñas no coinciden.'})
 
             conn = None
             try:
@@ -79,16 +88,16 @@ def crear_blueprint(get_db):
                 flash('¡Cuenta creada! Ya puedes entrar.', 'success')
                 return redirect(url_for('autenticacion.login'))
             except sqlite3.IntegrityError:
-                flash('Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.', 'error')
-                return render_template('autenticacion/registro.html')
+                return mostrar_registro(valores, {
+                    'correo': 'Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.'})
             except Exception as error:
                 flash(f'Error inesperado: {error}', 'error')
-                return render_template('autenticacion/registro.html')
+                return mostrar_registro(valores)
             finally:
                 if conn:
                     conn.close()
 
-        return render_template('autenticacion/registro.html')
+        return mostrar_registro()
 
     # Solo POST y con token CSRF (Issue #38): un enlace o una imagen de otra
     # página no puede cerrar la sesión.

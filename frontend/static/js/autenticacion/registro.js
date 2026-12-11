@@ -1,16 +1,14 @@
-// ── Validación en tiempo real: contraseñas ──────────
-const pass     = document.getElementById('password');
+// ── Las contraseñas deben coincidir ──────────────────
+// El aviso sale debajo de «Confirmar contraseña» con el mecanismo común de
+// formularios.js, apenas se escribe algo distinto (Issue #155).
+const pass      = document.getElementById('password');
 const confirmar = document.getElementById('confirmar');
-const msg      = document.getElementById('msg-pass');
-const btnCrear = document.getElementById('btn-crear');
 
 function validarPasswords() {
-  // Solo muestra error si el campo confirmar tiene algo escrito
-  const hayContenido = confirmar.value.length > 0;
-  const coinciden    = pass.value === confirmar.value;
-
-  msg.style.display      = (hayContenido && !coinciden) ? 'block' : 'none';
-  btnCrear.disabled      = hayContenido && !coinciden;
+  const distintas = confirmar.value.length > 0 && pass.value !== confirmar.value;
+  confirmar.setCustomValidity(distintas ? 'Las contraseñas no coinciden.' : '');
+  if (distintas) confirmar.reportValidity();
+  else if (confirmar.getAttribute('aria-invalid') === 'true' && confirmar.checkValidity()) limpiarError(confirmar);
 }
 
 pass.addEventListener('input', validarPasswords);

@@ -155,7 +155,7 @@ def crear_blueprint(get_db, socketio):
         try:
             pregunta = servicio.obtener_autoria_pregunta(conn, pregunta_id)
             if not pregunta or pregunta['autor_id'] != session['user_id']:
-                flash('Sin permiso.', 'error')
+                flash('Solo quien hizo la pregunta puede marcar la respuesta correcta.', 'error')
                 return redirect(url_for('foros.foros'))
 
             foro_id = pregunta['foro_id']

@@ -55,9 +55,9 @@
               {{ csrf_campo() }}
               <button class="btn-accion ignorar"   name="accion" value="ignorar">Ignorar</button>
               {% if r.tipo != 'usuario' %}
-              <button class="btn-accion eliminar"  name="accion" value="eliminar" data-confirmar="¿Eliminar este contenido?">Eliminar contenido</button>
+              <button class="btn-accion eliminar"  name="accion" value="eliminar" data-confirmar="¿Eliminar este contenido?" data-confirmar-detalle="Deja de verse para todos y el reporte queda resuelto. No se puede deshacer." data-confirmar-boton="Eliminar contenido" data-confirmar-peligro>Eliminar contenido</button>
               {% endif %}
-              <button class="btn-accion suspender" name="accion" value="suspender" data-confirmar="¿Suspender a {{ 'este usuario' if r.tipo == 'usuario' else 'quien publicó este contenido' }}?">{{ 'Suspender usuario' if r.tipo == 'usuario' else 'Suspender autor' }}</button>
+              <button class="btn-accion suspender" name="accion" value="suspender" data-confirmar="¿Suspender a {{ 'este usuario' if r.tipo == 'usuario' else 'quien publicó este contenido' }}?" data-confirmar-detalle="No podrá iniciar sesión hasta que un administrador reactive su cuenta." data-confirmar-boton="Suspender cuenta" data-confirmar-peligro>{{ 'Suspender usuario' if r.tipo == 'usuario' else 'Suspender autor' }}</button>
             </form>
           </div>
 

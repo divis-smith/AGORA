@@ -31,6 +31,8 @@ Usa el token por función, no el código de color directamente. Los tonos de fon
 | `--peligro-fondo` | Fondo de un estado peligroso | `#2E1A1A` | `#FDECEA` |
 | `--peligro-borde` | Borde de un estado peligroso | `#3A1A1A` | `#F0B4AD` |
 | `--peligro-fuerte` | Acción destructiva destacada | `#8B2020` | `#8B2020` |
+| `--info-fuerte` | Fondo del contador de mensajes | `#1F5F8B` | `#1F5F8B` |
+| `--texto-sobre-color` | Texto sobre `--peligro-fuerte` e `--info-fuerte` | `#FFFFFF` | `#FFFFFF` |
 | `--exito` | Éxito o estado completado | `#6FCF6F` | `#1E7B34` |
 | `--exito-fondo` | Fondo de un estado exitoso | `#1A2E1A` | `#E6F4E9` |
 | `--exito-borde` | Borde de un estado exitoso | `#1A3A1A` | `#9CCFA8` |
@@ -42,6 +44,8 @@ Usa el token por función, no el código de color directamente. Los tonos de fon
 | `--info-borde` | Borde informativo | `#4A7A9B` | `#9BC0DC` |
 | `--morado` | Acento secundario | `#A07AD0` | `#6B3FA0` |
 | `--morado-borde` | Borde del acento secundario | `#7A4A9B` | `#C2A6E0` |
+
+El porqué de cada color, el contraste de cada combinación y la revisión con daltonismo están en [paleta-de-color.md](paleta-de-color.md) (#157).
 
 Para añadir un color reutilizable, define su token y sus valores de tema en `base.css`. Las demás hojas deben consumirlo con `var(--nombre-del-token)`. `tests/test_tema.py` comprueba que no queden colores fijos fuera de las variables de tema y que todo token utilizado esté definido.
 
@@ -86,6 +90,21 @@ Los tamaños pequeños de otros textos existentes no se corrigen en esta histori
 | Tabla que en el celular (640 px o menos) muestra cada fila como tarjeta | `.tabla-tarjetas` en la `<table>`, `data-etiqueta` con el encabezado en cada `<td>` y `.tabla-acciones` en la celda de botones | `compartidos/componentes.css` (#141) |
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
+
+## Formularios
+
+Lo maneja `frontend/static/js/compartidos/formularios.js`, que se carga en todas las páginas (Issue #155):
+
+| Atributo | Dónde va | Qué hace |
+|---|---|---|
+| `data-contar` | campo con `maxlength` | Muestra debajo «Quedan N caracteres». |
+| `data-conservar="nombre"` | `<form>` | Guarda lo escrito al enviar. Si el servidor lo rechaza, al volver se rellena, se abre su modal y el error queda debajo del campo que nombra el mensaje. |
+| `data-nombre-error="…"` | campo | Cómo lo llama el servidor cuando no coincide con la etiqueta (por ejemplo, «hora de fin»). |
+| `data-error-requerido="…"` | campo obligatorio | Mensaje propio cuando queda vacío. Si no está, se usa «Completa «Etiqueta».». |
+
+- La regla de un campo se escribe antes de que la persona se equivoque, con `.campo-hint` debajo del campo y enlazada con `aria-describedby` (por ejemplo, «Mínimo 6 caracteres.»).
+- El error va en `.campo-error` debajo del campo, con `aria-invalid="true"`, y se queda hasta que el campo queda bien.
+- Los avisos de error del servidor no desaparecen solos: tienen el botón «Cerrar».
 
 ## Reglas para cambios
 

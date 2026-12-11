@@ -15,7 +15,7 @@ Característica: Suspender y reactivar cuentas
 
   Escenario: Reactivar una cuenta
     Dado que una cuenta está suspendida
-    Cuando pulso "Activar" y confirmo
+    Cuando pulso "Reactivar" y confirmo
     Entonces la cuenta aparece como "Activo"
     Y esa persona puede volver a iniciar sesión
 

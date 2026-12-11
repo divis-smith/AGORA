@@ -143,7 +143,7 @@ class OtrosRolesNoEntran(PanelBase):
         respuesta = client.get('/admin')
         self.assertEqual(respuesta.status_code, 302)
         self.assertTrue(respuesta.headers['Location'].endswith('/feed'))
-        self.assertIn('Acceso denegado.', self.mensajes_flash(client))
+        self.assertIn('Esta sección es solo para administradores.', self.mensajes_flash(client))
 
     def test_estudiante_ve_acceso_denegado_y_va_al_feed(self):
         self.assert_acceso_denegado(ESTUDIANTE)
@@ -157,7 +157,7 @@ class OtrosRolesNoEntran(PanelBase):
         self.ejecutar("UPDATE usuarios SET rol = 'estudiante' WHERE id = ?", ADMIN)
         respuesta = client.get('/admin')
         self.assertEqual(respuesta.status_code, 302)
-        self.assertIn('Acceso denegado.', self.mensajes_flash(client))
+        self.assertIn('Esta sección es solo para administradores.', self.mensajes_flash(client))
 
     def test_sin_sesion_va_al_login(self):
         respuesta = self.cliente().get('/admin')

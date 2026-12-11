@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}Feed{% endblock %}
+{% block title %}Inicio{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/feed.css') }}"/>
@@ -17,7 +17,7 @@
 
     <!-- Cabecera: título + filtros -->
     <div class="feed-header">
-      <span class="feed-titulo">Feed</span>
+      <span class="feed-titulo">Inicio</span>
       <div class="filtros">
         <button class="filtro-btn {% if not filtro or filtro == 'todo' %}active{% endif %}" data-filtrar="todo">Todas</button>
         <button class="filtro-btn {% if filtro == 'academico' %}active{% endif %}" data-filtrar="academico">Académico</button>
@@ -39,7 +39,7 @@
       {% else %}
         <div class="vacio-wrap feed-empty">
           <div class="vacio-icono">◉</div>
-          <div class="vacio-titulo">El feed está vacío</div>
+          <div class="vacio-titulo">Aún no hay publicaciones</div>
           <div class="vacio-sub">Sé el primero en publicar algo en el campus.</div>
           <button type="button" class="btn-primary vacio-accion" data-abrir-modal="modal-post">Crear publicación</button>
         </div>
@@ -69,15 +69,15 @@
       <button type="button" class="modal-cerrar" data-cerrar-modal="modal-post" aria-label="Cerrar">✕</button>
     </div>
 
-    <form method="POST" action="{{ url_for('publicaciones.nueva_publicacion') }}" enctype="multipart/form-data">
+    <form method="POST" action="{{ url_for('publicaciones.nueva_publicacion') }}" enctype="multipart/form-data"
+          data-conservar="nueva-publicacion">
       {{ csrf_campo() }}
 
       <!-- Título -->
       <div class="campo">
         <label for="titulo">Título</label>
         <input type="text" id="titulo" name="titulo"
-               placeholder="¿Qué está pasando?" maxlength="120" required data-contar-titulo>
-        <div class="char-count" id="cnt-titulo">0 / 120</div>
+               placeholder="¿Qué está pasando?" maxlength="120" required data-contar>
       </div>
 
       <!-- Categoría -->
@@ -100,8 +100,7 @@
         <label for="contenido">Contenido</label>
         <textarea id="contenido" name="contenido"
                   placeholder="Escribe aquí tu publicación…"
-                  maxlength="2000" required data-contar-contenido></textarea>
-        <div class="char-count" id="cnt-contenido">0 / 2000</div>
+                  maxlength="2000" required data-contar></textarea>
         <p class="campo-ayuda-hashtags">Escribe #tema para agregar hashtags (hasta 5).</p>
       </div>
 

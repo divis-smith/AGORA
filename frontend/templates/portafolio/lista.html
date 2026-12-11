@@ -169,19 +169,20 @@
       <button type="button" class="modal-cerrar" data-cerrar-modal="modal-nuevo-proy" aria-label="Cerrar">✕</button>
     </div>
 
-    <form method="POST" action="{{ url_for('portafolio.nuevo_proyecto') }}" enctype="multipart/form-data">
+    <form method="POST" action="{{ url_for('portafolio.nuevo_proyecto') }}" enctype="multipart/form-data"
+          data-conservar="nuevo-proyecto">
       {{ csrf_campo() }}
 
       <div class="campo">
         <label for="titulo">Título del proyecto *</label>
         <input type="text" id="titulo" name="titulo"
-               maxlength="120" required placeholder="Ej: Sistema de gestión hospitalaria">
+               maxlength="120" required data-contar placeholder="Ej: Sistema de gestión hospitalaria">
       </div>
 
       <div class="campo">
         <label for="descripcion">Descripción</label>
         <textarea id="descripcion" name="descripcion"
-                  maxlength="600" placeholder="¿De qué trata el proyecto?"></textarea>
+                  maxlength="600" data-contar placeholder="¿De qué trata el proyecto?"></textarea>
       </div>
 
       <div class="campo">

@@ -45,14 +45,16 @@
                   <button type="submit" class="acc-btn">Cambiar rol</button>
                 </form>
                 <form class="acc-form" method="POST" action="{{ url_for('moderacion.admin_cambiar_estado', usuario_id=u.id) }}"
-                      data-confirmar="{{ '¿Suspender la cuenta de ' ~ u.nombre ~ '? No podrá iniciar sesión.' if u.activo else '¿Reactivar la cuenta de ' ~ u.nombre ~ '?' }}">
+                      data-confirmar="{{ '¿Suspender a ' ~ u.nombre ~ '?' if u.activo else '¿Reactivar a ' ~ u.nombre ~ '?' }}"
+                      data-confirmar-detalle="{{ 'No podrá iniciar sesión hasta que reactives su cuenta. Sus publicaciones no se borran.' if u.activo else 'Podrá volver a iniciar sesión y usar Ágora como antes.' }}"
+                      data-confirmar-boton="{{ 'Suspender cuenta' if u.activo else 'Reactivar cuenta' }}"{% if u.activo %} data-confirmar-peligro{% endif %}>
                   {{ csrf_campo() }}
                   {% if u.activo %}
                     <input type="hidden" name="accion" value="suspender">
                     <button type="submit" class="acc-btn danger">Suspender</button>
                   {% else %}
                     <input type="hidden" name="accion" value="activar">
-                    <button type="submit" class="acc-btn">Activar</button>
+                    <button type="submit" class="acc-btn">Reactivar</button>
                   {% endif %}
                 </form>
               {% endif %}
