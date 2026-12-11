@@ -151,4 +151,20 @@ Registrar cada cambio sin borrar el compromiso original: fecha, issue, aprobaci�
 
 | Fecha | Cambio (agregar, quitar o modificar) | Issue | Aprobado por | Motivo |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-11 | Agregar: Rediseño visual con la paleta Piedra y rojo Univalle (3 SP, José David) | 239 | El equipo (#239) | Registro general del rediseño: el texto era muy pequeño, los temas cansaban la vista y los botones e íconos no eran consistentes. |
+| 2026-12-11 | Agregar: Paleta Piedra y rojo Univalle en las variables de color (2 SP, Carlos) | 240 | El equipo (#239) | Mejorar el contraste y usar un solo color de marca. Reemplaza la paleta documentada en #157. |
+| 2026-12-11 | Agregar: Tipografía global: Plus Jakarta Sans y escala legible (3 SP, Michael) | 224 | El equipo (#239) | Una sola fuente y ningún texto menor de 12 px (RNF-10). |
+| 2026-12-11 | Agregar: Componentes base redondeados (2 SP, Carlos) | 241 | El equipo (#239) | Que botones, filtros, campos y modales se vean igual en todas las pantallas. |
+| 2026-12-11 | Agregar: Login y registro renovados (4 SP, Carlos) | 242 | El equipo (#239) | Aplicar el estilo nuevo al login y al registro. |
+| 2026-12-11 | Agregar: Feed con tarjetas e imágenes 16:9 (4 SP, Carlos) | 243 | El equipo (#239) | Aplicar el estilo nuevo al feed. |
+| 2026-12-11 | Agregar: Detalle y edición de publicación más legibles (5 SP, Johan) | 244 | El equipo (#239) | Aplicar el estilo nuevo al detalle y a la edición de publicaciones. |
+| 2026-12-11 | Agregar: Explorar, Tendencias y Foros con el estilo nuevo (5 SP, Johan) | 245 | El equipo (#239) | Aplicar el estilo nuevo a esas pantallas. |
+| 2026-12-11 | Agregar: Eventos, Portafolio y Perfil con el estilo nuevo (4 SP, Johan) | 246 | El equipo (#239) | Aplicar el estilo nuevo a esas pantallas. |
+| 2026-12-11 | Agregar: Mensajes, Notificaciones, Ajustes y Guardados con el estilo nuevo (3 SP, Johan) | 247 | El equipo (#239) | Aplicar el estilo nuevo a esas pantallas. |
+| 2026-12-11 | Agregar: Moderación, administración, reportes y Ayuda con el estilo nuevo (3 SP, Michael) | 248 | El equipo (#239) | Aplicar el estilo nuevo a esas pantallas. |
+| 2026-12-11 | Agregar: Rediseñar el menú deslizante (5 SP, José David) | 226 | El equipo (#239) | Animación suave e íconos nuevos. En espera hasta definir la navegación. |
+| 2026-12-11 | Agregar: Mejorar barras deslizantes (sliders y scroll) (3 SP, José David) | 225 | El equipo (#239) | Que todas las barras se vean igual. Se hace al final del rediseño. |
+| 2026-12-11 | Modificar el orden: la revisión responsive pasa al cierre del rediseño | 142 | El equipo (#239) | Revisar las pantallas cuando ya tengan el estilo nuevo, para no hacerlo dos veces. |
+
+**Agregados después de la reunión:** 13 issues y 46 story points.  
+**Sprint Backlog actual:** 100 issues y 512 story points (Johan: 153; José David: 145; Carlos: 68; Michael: 146).
