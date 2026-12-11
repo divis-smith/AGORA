@@ -3,21 +3,16 @@ async function reaccionar(postId) {
   const btn = document.getElementById('btn-reaccion');
   const total = document.getElementById('total-reacciones');
 
-  try {
-    const res = await fetch(`/reaccionar/${postId}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({})
-    });
-    const data = await res.json();
+  btn.disabled = true;
+  const data = await enviarAccion(`/reaccionar/${postId}`, {
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({})
+  });
+  btn.disabled = false;
+  if (!data) return;  // falló: el contador no cambia y ya se mostró el aviso
 
-    if (data.ok) {
-      total.textContent = data.total;
-      btn.classList.toggle('activa', data.activa);
-    }
-  } catch (e) {
-    console.error('Error al reaccionar:', e);
-  }
+  total.textContent = data.total;
+  btn.classList.toggle('activa', data.activa);
 }
 
 // ── Guardar / quitar de guardados (Issue #92) ────────────

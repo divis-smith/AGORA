@@ -33,9 +33,10 @@ delegar('click', '[data-marcar-leida]', function (boton) {
         actualizarBotonLeerTodas();
       } else {
         boton.disabled = false;
+        mostrarAviso(data.error || AVISO_ACCION_FALLIDA, 'error');
       }
     })
-    .catch(() => { boton.disabled = false; });
+    .catch(() => { boton.disabled = false; mostrarAviso(AVISO_ACCION_FALLIDA, 'error'); });
 });
 
 delegar('click', '[data-eliminar-notificacion]', function (boton) {
@@ -50,18 +51,18 @@ delegar('click', '[data-eliminar-notificacion]', function (boton) {
         document.getElementById('notif-vacio').hidden = false;
       }
     })
-    .catch(() => { boton.disabled = false; });
+    .catch(() => { boton.disabled = false; mostrarAviso(AVISO_ACCION_FALLIDA, 'error'); });
 });
 
 delegar('click', '[data-leer-todas]', function (boton) {
   boton.disabled = true;
   enviarAccionNotificacion('/notificaciones/leer-todas')
     .then(data => {
-      if (!data.ok) { boton.disabled = false; return; }
+      if (!data.ok) { boton.disabled = false; mostrarAviso(AVISO_ACCION_FALLIDA, 'error'); return; }
       document.querySelectorAll('.notif-card.no-leida').forEach(quitarMarcaNoLeida);
       boton.remove();
     })
-    .catch(() => { boton.disabled = false; });
+    .catch(() => { boton.disabled = false; mostrarAviso(AVISO_ACCION_FALLIDA, 'error'); });
 });
 
 /* Al abrir una notificación no leída, se marca como leída antes de ir a su enlace. */

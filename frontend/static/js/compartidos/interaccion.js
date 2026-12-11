@@ -136,3 +136,47 @@ delegar('submit', 'form', function (form) {
     boton.setAttribute('aria-label', 'Mostrar contraseña');
   });
 });
+
+/* ── Aviso cuando falla una acción sin recargar (#114) ──
+   mostrarAviso crea un toast como los de base.html (mismas clases .toast).
+   enviarAccion hace el POST y devuelve los datos si salió bien; si no, muestra
+   el aviso y devuelve null, para que la página no cambie botones ni contadores. */
+const AVISO_ACCION_FALLIDA = 'No se pudo completar la acción. Revisa tu conexión.';
+
+function mostrarAviso(texto, categoria) {
+  let contenedor = document.getElementById('toast-container');
+  if (!contenedor) {
+    contenedor = document.createElement('div');
+    contenedor.className = 'toast-container';
+    contenedor.id = 'toast-container';
+    document.body.appendChild(contenedor);
+  }
+  const tipo = categoria || 'error';
+  const aviso = document.createElement('div');
+  aviso.className = 'toast toast--' + tipo;
+  // Los lectores de pantalla lo anuncian sin mover el foco.
+  aviso.setAttribute('role', tipo === 'error' ? 'alert' : 'status');
+  aviso.textContent = texto;
+  contenedor.appendChild(aviso);
+  setTimeout(function () {
+    aviso.classList.add('toast--hide');
+    setTimeout(function () { aviso.remove(); }, 400);
+  }, 5000);
+}
+
+async function enviarAccion(url, opciones) {
+  let respuesta;
+  try {
+    respuesta = await fetch(url, Object.assign({ method: 'POST' }, opciones));
+  } catch (e) {
+    mostrarAviso(AVISO_ACCION_FALLIDA, 'error');  // sin conexión
+    return null;
+  }
+  let datos = null;
+  try { datos = await respuesta.json(); } catch (e) { datos = null; }
+  if (respuesta.ok && datos && datos.ok) return datos;
+  // Un 4xx puede traer un motivo claro ("Ya no quedan cupos"); un 5xx nunca muestra detalles técnicos.
+  const motivo = respuesta.status < 500 && datos && datos.error;
+  mostrarAviso(motivo || AVISO_ACCION_FALLIDA, 'error');
+  return null;
+}

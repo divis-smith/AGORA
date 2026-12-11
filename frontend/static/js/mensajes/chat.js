@@ -85,10 +85,10 @@ async function enviarMensaje() {
       inputMsg.value = '';
       // La burbuja la agrega el socket.on('mensaje_nuevo') cuando rebota del servidor
     } else {
-      alert('Error al enviar. Intenta de nuevo.');
+      mostrarAviso('No se pudo enviar el mensaje. Inténtalo de nuevo.', 'error');
     }
   } catch (e) {
-    alert('Sin conexión.');
+    mostrarAviso(AVISO_ACCION_FALLIDA, 'error');
   } finally {
     btnEnviar.classList.remove('enviando');
     btnEnviar.disabled = false;
