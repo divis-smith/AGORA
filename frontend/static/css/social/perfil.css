@@ -109,8 +109,8 @@
   margin-bottom: 16px;
 }
 .perfil-rol.moderador {
-  background: #1a2e1a;
-  color: #6fcf6f;
+  background: var(--exito-fondo);
+  color: var(--exito);
 }
 
 .perfil-acciones {
@@ -125,9 +125,9 @@
   align-items: center;
   gap: 6px;
   padding: 10px 20px;
-  background: #2e1a1a;
-  border: 1px solid #5a2a2a;
-  color: #cf6f6f;
+  background: var(--peligro-fondo);
+  border: 1px solid var(--peligro-borde);
+  color: var(--peligro);
   font-family: var(--fuente-body);
   font-size: 10px;
   font-weight: 700;
@@ -141,8 +141,8 @@
   justify-content: center;
 }
 .btn-logout:hover {
-  background: #3e2020;
-  border-color: #cf6f6f;
+  background: var(--peligro-fondo);
+  border-color: var(--peligro);
 }
 
 /* ── MODALES ─────────────────────────────────────────── */
@@ -204,7 +204,7 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .modal-eliminar-aviso {
-  font-size: 10px; color: #cf6f6f;
+  font-size: 10px; color: var(--peligro);
   margin-bottom: 24px; line-height: 1.5;
 }
 
@@ -222,7 +222,7 @@
   gap: 16px;
   transition: border-color 0.12s;
 }
-.mini-card:hover { border-color: #444; }
+.mini-card:hover { border-color: var(--borde-fuerte); }
 
 .mini-card-info { flex: 1; min-width: 0; }
 .mini-cat {
@@ -271,11 +271,11 @@
   transition: background 0.12s;
   font-family: var(--fuente-body);
 }
-.mini-card-btn:hover { background: #3A3A3A; }
-.mini-card-btn.btn-editar { color: #aaaaaa; }
-.mini-card-btn.btn-editar:hover { background: #2a2a40; color: #9090ff; }
-.mini-card-btn.btn-eliminar { color: #888; }
-.mini-card-btn.btn-eliminar:hover { background: #2e1a1a; color: #cf6f6f; }
+.mini-card-btn:hover { background: var(--borde-fuerte); }
+.mini-card-btn.btn-editar { color: var(--texto-suave); }
+.mini-card-btn.btn-editar:hover { background: var(--info-fondo); color: var(--info); }
+.mini-card-btn.btn-eliminar { color: var(--texto-dim); }
+.mini-card-btn.btn-eliminar:hover { background: var(--peligro-fondo); color: var(--peligro); }
 
 .sin-posts {
   text-align: center;

@@ -45,7 +45,7 @@
   min-width: 0;
 }
 .busqueda-input::placeholder { color: var(--texto-dim); }
-.busqueda-input:focus { background: #1a1a1a; }
+.busqueda-input:focus { background: var(--panel-alto); }
 .busqueda-btn {
   background: var(--acento);
   color: var(--acento-txt);
@@ -170,8 +170,8 @@
   transition: border-color 0.15s, background 0.15s;
 }
 .persona-card:hover {
-  border-color: #444;
-  background: #202020;
+  border-color: var(--borde-fuerte);
+  background: var(--panel-alto);
 }
 .persona-avatar {
   width: 38px;

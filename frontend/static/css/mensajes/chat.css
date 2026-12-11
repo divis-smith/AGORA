@@ -43,10 +43,10 @@
 }
 #dot-conectado {
   width:7px; height:7px; border-radius:50%;
-  background:#888; display:inline-block;
+  background:var(--texto-dim); display:inline-block;
   transition:background .3s;
 }
-#dot-conectado.online { background:#6fcf6f; }
+#dot-conectado.online { background:var(--exito); }
 
 .btn-perfil-link {
   font-size:10px; color:var(--texto-dim);

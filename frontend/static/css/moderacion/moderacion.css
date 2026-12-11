@@ -40,7 +40,7 @@
   color: var(--texto-dim);
   margin-top: 4px;
 }
-.stat-card.alerta .num { color: #cf6f6f; }
+.stat-card.alerta .num { color: var(--peligro); }
 
 /* Sección título */
 .sec-titulo {
@@ -76,9 +76,9 @@
   border: 1px solid var(--borde);
   color: var(--texto-dim);
 }
-.reporte-tipo.publicacion { border-color: #4a7c59; color: #6fcf6f; }
-.reporte-tipo.comentario { border-color: #7c6a4a; color: #cfb06f; }
-.reporte-tipo.usuario  { border-color: #7c4a4a; color: #cf6f6f; }
+.reporte-tipo.publicacion { border-color: var(--exito-borde); color: var(--exito); }
+.reporte-tipo.comentario { border-color: var(--aviso-borde); color: var(--aviso); }
+.reporte-tipo.usuario  { border-color: var(--peligro-borde); color: var(--peligro); }
 .reporte-meta { font-size: 10px; color: var(--texto-dim); }
 
 .reporte-body { padding: 14px 16px; }
@@ -108,9 +108,9 @@
   border-radius: 0;
 }
 .btn-accion:hover      { background: var(--panel); color: var(--texto); }
-.btn-accion.ignorar:hover  { border-color: #555; }
-.btn-accion.eliminar:hover { border-color: #cf6f6f; color: #cf6f6f; }
-.btn-accion.suspender:hover{ border-color: #cfb06f; color: #cfb06f; }
+.btn-accion.ignorar:hover  { border-color: var(--borde-fuerte); }
+.btn-accion.eliminar:hover { border-color: var(--peligro); color: var(--peligro); }
+.btn-accion.suspender:hover{ border-color: var(--aviso); color: var(--aviso); }
 
 .sin-reportes {
   text-align: center; padding: 48px; color: var(--texto-dim); font-size: 13px;

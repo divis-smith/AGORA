@@ -12,6 +12,9 @@
   <!-- Fuente principal desde Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 
+  <!-- Tema claro u oscuro guardado en el navegador; va antes de los estilos para no parpadear (Issue #113) -->
+  <script src="{{ url_for('static', filename='js/compartidos/tema.js') }}"></script>
+
   <!-- Sistema de diseño global -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/compartidos/base.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/compartidos/sidebar.css') }}"/>

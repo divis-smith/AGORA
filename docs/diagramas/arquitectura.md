@@ -4,9 +4,9 @@ Es una aplicación web en Python con Flask, sin base de datos externa (SQLite en
 
 ## Por qué Flask y no FastAPI
 
-Propuesta del equipo de desarrollo, el 2026-12-09 (#159): **Ágora sigue en Flask 3.1 con Flask-SocketIO**. No se migra a FastAPI.
+Decisión del equipo de desarrollo (#159, cerrada el 2026-12-10): **Ágora sigue en Flask 3.1 con Flask-SocketIO**. No se migra a FastAPI.
 
-> **Pendiente:** la confirmación del profe por escrito. El punto 29 de la checklist del curso se evalúa contra FastAPI. Cuando el profe responda, se anota aquí y en #159 quién lo confirmó, cuándo y por qué.
+> No se le consultó al profe. El punto 29 de la checklist del curso pregunta si la app está en FastAPI, así que puede contar como NO en la exposición. El equipo aceptó ese riesgo.
 
 - **Encaja con lo que es Ágora.** Las páginas se generan en el servidor con Jinja2 (casi 40 plantillas). Flask trae las piezas que usa la app: sesión firmada, `flash`, `url_for` y Blueprints. Flask-SocketIO da el chat y las notificaciones en tiempo real sobre la misma sesión. FastAPI rinde mejor en APIs JSON asíncronas, y Ágora casi no tiene: sus pocas respuestas JSON son para `fetch` desde sus propias páginas.
 - **Cumple los requerimientos.** RNF-05 pide agregar módulos sin tocar el núcleo, y eso lo dan los Blueprints (un módulo por carpeta en `rutas/`, `servicios/` y `nucleo/`). Ningún requerimiento pide un framework en particular.
@@ -64,6 +64,7 @@ flowchart TB
 ## Cosas que tener en cuenta
 - Cada módulo funcional tiene un Blueprint en `backend/rutas/`, un servicio en `backend/servicios/` (con las consultas SQL) y su carpeta en `frontend/templates/` y `frontend/static/`. Así se agrega un módulo sin tocar el núcleo (RNF-05).
 - El menú lateral se define una sola vez en `frontend/static/css/compartidos/base.css`; las hojas de cada página solo contienen sus propios estilos y reglas de distribución.
+- Los colores viven solo como variables en `:root` de `compartidos/base.css`. `:root[data-tema="claro"]` y `:root[data-tema="automatico"]` (con `prefers-color-scheme: light`) cambian esos valores. `static/js/compartidos/tema.js` se carga en el `<head>` antes de los estilos, lee la elección guardada en `localStorage` y pone `data-tema` en `<html>`; si no hay elección, queda el tema oscuro (#113).
 - En pantallas de hasta 640 px, el menú compartido se abre como cajón superpuesto; en escritorio conserva su posición lateral fija.
 - Protección CSRF (`nucleo/csrf.py`): cada sesión tiene un token. Los formularios POST lo mandan en un campo oculto y los `fetch` en la cabecera `X-CSRFToken` (`static/js/compartidos/csrf.js`); antes de cada petición que cambia datos se compara con el de la sesión. Socket.IO solo acepta conexiones del mismo sitio. Cerrar sesión (`/logout`) también es POST con token.
 - La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`, `LOG_LEVEL`); si existe un `.env` en la raíz, `nucleo/configuracion.py` lo carga sin pisar las variables ya definidas (#117). Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.

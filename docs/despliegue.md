@@ -5,7 +5,7 @@ Cómo publicar Ágora, paso a paso, para que cualquiera del equipo pueda hacerlo
 Ágora se publica en **Render** con la imagen de Docker que se guarda en **GitHub Container Registry (GHCR)**. Así queda el flujo:
 
 1. Se fusiona un PR en `main` y pasan lint y pruebas.
-2. GitHub Actions construye la imagen y la publica en `ghcr.io/divis-smith/agora` (#132, #133).
+2. GitHub Actions construye la imagen y la publica en `ghcr.io/divis-smith/agora` (#132, #133). Desde #132, el workflow `docker.yml` construye la imagen en cada Pull Request, la arranca con variables de prueba y le pasa `scripts/prueba_humo.py`: si el `Dockerfile` se rompe, el check `docker` queda en rojo y no se puede fusionar. Ese workflow todavía no publica nada.
 3. Actions llama al Deploy Hook de Render y Render descarga la imagen nueva (#131).
 
 La sección 8 explica cómo se configura Render. Para probar en local o en otro servidor hay dos caminos:
