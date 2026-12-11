@@ -105,6 +105,26 @@ Lo maneja `frontend/static/js/compartidos/formularios.js`, que se carga en todas
 - El error va en `.campo-error` debajo del campo, con `aria-invalid="true"`, y se queda hasta que el campo queda bien.
 - Los avisos de error del servidor no desaparecen solos: tienen el botón «Cerrar».
 
+## Identidad visual
+
+El logo es la «A» de Ágora con un birrete universitario. El rojo va solo en la borla. Usa la paleta Piedra y rojo Univalle (#239, #240) y hay una versión para cada tema (#144):
+
+| Tema | Trazo | Borla |
+|---|---|---|
+| Claro | `#1F1B17` | `#B3122C` |
+| Oscuro | `#F3EFEA` | `#FF8592` |
+
+| Archivo en `frontend/static/` | Uso |
+|---|---|
+| `img/logo.svg`, `img/logo-oscuro.svg` | Logo junto al nombre en el inicio de sesión y en el menú lateral. Se incluye con `compartidos/logo.html` y `base.css` muestra el del tema activo (`.marca-logo`) |
+| `img/favicon.svg` | Favicon de la pestaña; cambia de color con el tema del sistema |
+| `img/icono-32.png` | Favicon para navegadores sin SVG |
+| `img/icono-180.png` | Ícono de la pantalla de inicio en iPhone (`apple-touch-icon`) |
+| `img/icono-192.png`, `img/icono-512.png` | Íconos de `manifest.json` para Android |
+| `img/compartir.png` | Imagen de 1200 × 630 de la vista previa al compartir un enlace (Open Graph) |
+
+Los PNG usan la versión oscura sobre `#23201E`, el fondo oscuro de la paleta nueva. Los de la pantalla de inicio van sin esquinas redondeadas porque el sistema las recorta, y en los de Android la marca va reducida para quedar dentro de ese recorte. Si cambia el logo, hay que volver a exportarlos. El título de cada pestaña tiene el formato `<página> — Ágora`, y las etiquetas `description`, `theme-color` y Open Graph están en `compartidos/base.html`.
+
 ## Reglas para cambios
 
 1. Define colores y familias tipográficas globales en `:root` de `compartidos/base.css` y sus variantes de tema en los selectores de tema existentes.

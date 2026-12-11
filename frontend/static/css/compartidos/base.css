@@ -309,6 +309,18 @@ a {
   padding: 0 16px 14px;
   border-bottom: 1px solid var(--borde);
   margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Logo junto al nombre (#144): se muestra la versión del tema activo. */
+.marca-logo { display: block; flex: none; }
+.marca-logo--claro { display: none; }
+:root[data-tema="claro"] .marca-logo--claro { display: block; }
+:root[data-tema="claro"] .marca-logo--oscuro { display: none; }
+@media (prefers-color-scheme: light) {
+  :root[data-tema="automatico"] .marca-logo--claro { display: block; }
+  :root[data-tema="automatico"] .marca-logo--oscuro { display: none; }
 }
 
 /* Contenedor de nav (sin estilos propios — solo agrupa) */
