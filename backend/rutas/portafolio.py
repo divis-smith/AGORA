@@ -3,7 +3,7 @@
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
 
 from backend.nucleo import imagenes
-from backend.nucleo.utilidades import url_http_valida
+from backend.nucleo.utilidades import parsear_tecnologias, url_http_valida
 from backend.rutas.decoradores import login_required
 from backend.servicios import portafolio as servicio
 
@@ -103,6 +103,92 @@ def crear_blueprint(get_db):
             conn.close()
 
         return redirect(url_for('portafolio.portafolio'))
+
+    @blueprint.route('/portafolio/<int:proy_id>/editar', methods=['GET', 'POST'])
+    @login_required
+    def editar_proyecto(proy_id):
+        conn = get_db()
+        try:
+            proyecto = servicio.obtener(conn, proy_id)
+            if proyecto is None:
+                flash(servicio.PROYECTO_NO_ENCONTRADO, 'error')
+                return redirect(url_for('portafolio.portafolio'))
+            if proyecto['autor_id'] != session['user_id']:
+                flash('No tienes permiso para editar este proyecto.', 'error')
+                return redirect(url_for('portafolio.ver_proyecto', proy_id=proy_id))
+
+            valores = {
+                'titulo': proyecto['titulo'],
+                'descripcion': proyecto['descripcion'] or '',
+                'tecnologias': ', '.join(parsear_tecnologias(proyecto['tecnologias'])),
+                'materia': proyecto['materia'] or '',
+                'estado': proyecto['estado'],
+                'repo_url': proyecto['repo_url'] or '',
+                'demo_url': proyecto['demo_url'] or '',
+            }
+            if request.method == 'GET':
+                return render_template('portafolio/editar_proyecto.html',
+                                       proyecto=proyecto, valores=valores)
+
+            # Lo que la persona escribió. Si algo falla, el formulario vuelve con estos valores.
+            valores = {
+                'titulo': request.form.get('titulo', '').strip(),
+                'descripcion': request.form.get('descripcion', '').strip(),
+                'tecnologias': request.form.get('tecnologias', '').strip(),
+                'materia': request.form.get('materia', '').strip(),
+                'estado': request.form.get('estado', '').strip(),
+                'repo_url': request.form.get('repo_url', '').strip(),
+                'demo_url': request.form.get('demo_url', '').strip(),
+            }
+            if valores['estado'] not in servicio.ESTADOS:
+                valores['estado'] = proyecto['estado']
+
+            def con_error(mensaje):
+                flash(mensaje, 'error')
+                return render_template('portafolio/editar_proyecto.html',
+                                       proyecto=proyecto, valores=valores)
+
+            if not valores['titulo']:
+                return con_error('El título es obligatorio.')
+            if len(valores['titulo']) > servicio.MAX_TITULO:
+                return con_error(f'El título no puede superar {servicio.MAX_TITULO} caracteres.')
+            if len(valores['descripcion']) > servicio.MAX_DESCRIPCION:
+                return con_error(
+                    f'La descripción no puede superar {servicio.MAX_DESCRIPCION} caracteres.')
+            if any(url and not url_http_valida(url)
+                   for url in (valores['repo_url'], valores['demo_url'])):
+                return con_error('El enlace debe empezar por http:// o https://.')
+
+            try:
+                imagen_nueva = imagenes.guardar_imagen(
+                    request.files.get('imagen'), 'proyectos', 1280, 480)
+            except imagenes.ImagenInvalida as error:
+                return con_error(str(error))
+
+            imagen_actual = proyecto['imagen_url']
+            if imagen_nueva:
+                imagen_final = imagen_nueva
+            elif request.form.get('quitar_imagen'):
+                imagen_final = None
+            else:
+                imagen_final = imagen_actual
+
+            try:
+                servicio.actualizar(
+                    conn, proy_id, valores['titulo'], valores['descripcion'] or None,
+                    servicio.serializar_tecnologias(valores['tecnologias']),
+                    valores['materia'] or None, valores['estado'],
+                    valores['repo_url'] or None, valores['demo_url'] or None, imagen_final)
+            except Exception:
+                imagenes.borrar_imagen(imagen_nueva)
+                return con_error('No pudimos guardar los cambios. Intenta de nuevo.')
+
+            if imagen_final != imagen_actual:
+                imagenes.borrar_imagen(imagen_actual)
+            flash('Proyecto actualizado.', 'success')
+            return redirect(url_for('portafolio.ver_proyecto', proy_id=proy_id))
+        finally:
+            conn.close()
 
     @blueprint.route('/portafolio/<int:proy_id>/aplaudir', methods=['POST'])
     @login_required

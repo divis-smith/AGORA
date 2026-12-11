@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════════════
+   EDITAR PROYECTO — formulario de edición (Issue #100)
+   Reutiliza los campos del modal de "Nuevo proyecto".
+   ═══════════════════════════════════════════════════ */
+
+.ep-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.ep-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 40px 60px;
+  max-width: 680px;
+}
+
+.ep-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto-dim);
+  margin-bottom: 24px;
+  text-decoration: none;
+  transition: color 0.12s;
+}
+.ep-volver:hover { color: var(--texto); }
+
+.ep-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--texto);
+  margin-bottom: 24px;
+}
+
+.ep-main .campo { margin-bottom: 16px; }
+.ep-main .campo label {
+  display: block;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto-dim);
+  margin-bottom: 6px;
+}
+.ep-main .campo input[type="text"],
+.ep-main .campo input[type="url"],
+.ep-main .campo textarea,
+.ep-main .campo select {
+  width: 100%;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  font-family: var(--fuente-body);
+  font-size: 12px;
+  padding: 10px 12px;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ep-main .campo input[type="text"]:focus,
+.ep-main .campo input[type="url"]:focus,
+.ep-main .campo textarea:focus,
+.ep-main .campo select:focus { border-color: var(--texto); }
+.ep-main .campo textarea { resize: vertical; min-height: 120px; }
+.ep-main .campo select option { background: var(--panel); color: var(--texto); }
+
+.campo-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Casilla para quitar la captura actual */
+.ep-quitar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+  font-size: 12px;
+  color: var(--texto);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ep-main .campo label.ep-quitar {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto);
+}
+
+.ep-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+@media (max-width: 640px) {
+  .ep-main { padding: 18px 16px 40px; }
+  .campo-fila { grid-template-columns: 1fr; }
+}

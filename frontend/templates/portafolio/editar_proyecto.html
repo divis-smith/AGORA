@@ -1,0 +1,94 @@
+{% extends "compartidos/base.html" %}
+{% block title %}Editar proyecto · Portafolio{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/portafolio/editar_proyecto.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="ep-layout">
+
+  {% set pagina_activa = 'portafolio' %}
+  {% include 'compartidos/sidebar.html' %}
+
+  <main class="ep-main">
+
+    <a class="ep-volver" href="{{ url_for('portafolio.ver_proyecto', proy_id=proyecto.id) }}">← Volver al proyecto</a>
+
+    <div class="ep-titulo">Editar proyecto</div>
+
+    <form method="POST" action="{{ url_for('portafolio.editar_proyecto', proy_id=proyecto.id) }}" enctype="multipart/form-data">
+      {{ csrf_campo() }}
+
+      <div class="campo">
+        <label for="titulo">Título del proyecto *</label>
+        <input type="text" id="titulo" name="titulo" value="{{ valores.titulo }}"
+               maxlength="120" required>
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" maxlength="600"
+                  placeholder="¿De qué trata el proyecto?">{{ valores.descripcion }}</textarea>
+      </div>
+
+      <div class="campo">
+        <label for="tecnologias">Tecnologías (separadas por coma)</label>
+        <input type="text" id="tecnologias" name="tecnologias" value="{{ valores.tecnologias }}"
+               placeholder="Ej: Flask, Python, SQLite">
+      </div>
+
+      <div class="campo">
+        <label for="materia">Materia o contexto</label>
+        <input type="text" id="materia" name="materia" value="{{ valores.materia }}"
+               placeholder="Ej: Bases de Datos I · 2025">
+      </div>
+
+      <div class="campo-fila">
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <div class="select-wrap">
+            <select id="estado" name="estado">
+              <option value="en_desarrollo" {% if valores.estado == 'en_desarrollo' %}selected{% endif %}>En desarrollo</option>
+              <option value="completado" {% if valores.estado == 'completado' %}selected{% endif %}>Completado</option>
+              <option value="pausado" {% if valores.estado == 'pausado' %}selected{% endif %}>Pausado</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="repo_url">URL Repositorio</label>
+          <input type="url" id="repo_url" name="repo_url" value="{{ valores.repo_url }}"
+                 placeholder="https://github.com/…">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="demo_url">URL Demo (opcional)</label>
+        <input type="url" id="demo_url" name="demo_url" value="{{ valores.demo_url }}"
+               placeholder="https://mi-proyecto.vercel.app">
+      </div>
+
+      <div class="campo">
+        <label for="imagen">Captura del proyecto (opcional)</label>
+        {% if proyecto.imagen_url %}
+          <div class="img-actual">
+            <img src="{{ proyecto.imagen_url|media(true) }}" alt="Captura actual del proyecto">
+          </div>
+          <label class="ep-quitar">
+            <input type="checkbox" name="quitar_imagen" value="1"> Quitar captura actual
+          </label>
+        {% endif %}
+        <input type="file" id="imagen" name="imagen"
+               accept="image/jpeg,image/png,image/webp" data-validar-imagen>
+        <div class="campo-hint">JPG, PNG o WebP, máximo 2 MB.{% if proyecto.imagen_url %} Si eliges una nueva, reemplaza la actual.{% endif %}</div>
+      </div>
+
+      <div class="ep-footer">
+        <a class="btn-secondary" href="{{ url_for('portafolio.ver_proyecto', proy_id=proyecto.id) }}">Cancelar</a>
+        <button type="submit" class="btn-primary">Guardar cambios →</button>
+      </div>
+    </form>
+
+  </main>
+</div>
+{% endblock %}

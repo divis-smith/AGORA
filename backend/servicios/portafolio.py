@@ -61,6 +61,29 @@ def crear(conn, autor_id, titulo, descripcion, tecnologias, materia, estado, rep
     conn.commit()
 
 
+MAX_TITULO = 120
+MAX_DESCRIPCION = 600
+
+
+def obtener(conn, proyecto_id):
+    """Devuelve el proyecto como diccionario, o None si no existe."""
+    fila = conn.execute("SELECT * FROM proyectos WHERE id = ?", (proyecto_id,)).fetchone()
+    return dict(fila) if fila else None
+
+
+def actualizar(conn, proyecto_id, titulo, descripcion, tecnologias, materia, estado,
+               repo_url, demo_url, imagen_url):
+    """Guarda los cambios de un proyecto. `imagen_url` es la ruta final (la misma, otra o None)."""
+    conn.execute("""
+        UPDATE proyectos
+        SET titulo = ?, descripcion = ?, tecnologias = ?, materia = ?, estado = ?,
+            repo_url = ?, demo_url = ?, imagen_url = ?
+        WHERE id = ?
+    """, (titulo, descripcion, tecnologias, materia, estado, repo_url, demo_url, imagen_url,
+          proyecto_id))
+    conn.commit()
+
+
 def alternar_aplauso(conn, proyecto_id, usuario_id):
     """Pone o quita el aplauso del usuario. Devuelve (activo, total)."""
     ya_aplaudio = conn.execute(

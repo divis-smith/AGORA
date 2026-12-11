@@ -28,6 +28,16 @@
   padding-bottom: 20px;
   border-bottom: 1px solid var(--borde);
 }
+/* Título con el botón de editar al lado (solo para quien creó el proyecto) */
+.vp-titulo-fila {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.vp-titulo-fila .vp-titulo { margin-bottom: 0; }
+.vp-editar { flex-shrink: 0; padding: 8px 14px; }
 .vp-titulo {
   font-size: 20px;
   font-weight: 700;
