@@ -81,7 +81,7 @@
   margin-bottom: 8px;
   transition: border-color 0.12s;
 }
-.usuario-card:hover { border-color: #444; }
+.usuario-card:hover { border-color: var(--borde-fuerte); }
 
 .u-avatar {
   width: 44px;
@@ -144,7 +144,7 @@
   flex-shrink: 0;
   border-radius: 0;
 }
-.btn-seg.siguiendo { background: var(--superficie); border-color: #444; }
+.btn-seg.siguiendo { background: var(--superficie); border-color: var(--borde-fuerte); }
 .btn-seg:hover { background: var(--superficie); }
 
 /* ── Vacío ── */

@@ -72,7 +72,7 @@
 .post-body {
   font-size: 13px;
   line-height: 1.8;
-  color: #DDDDDD;
+  color: var(--texto-suave);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -187,7 +187,7 @@
 .com-texto {
   font-size: 12px;
   line-height: 1.7;
-  color: #CCCCCC;
+  color: var(--texto-suave);
   padding-left: 36px;
   word-break: break-word;
 }
@@ -212,7 +212,7 @@
 .post-boton-compacto { font-size: 10px; padding: 8px 14px; }
 /* Mensaje de error al guardar (Issue #92) */
 .guardar-mensaje:empty { display: none; }
-.post-boton-eliminar { font-size: 10px; padding: 8px 14px; color: #cf6f6f; border-color: #5a2a2a; }
+.post-boton-eliminar { font-size: 10px; padding: 8px 14px; color: var(--peligro); border-color: var(--peligro-borde); }
 .modal-eliminar-capa { z-index: 900; }
 .modal-eliminar-caja { max-width: 380px; }
 
@@ -250,5 +250,5 @@
 .reporte-motivos { display: grid; gap: 8px; margin-bottom: 16px; }
 .reporte-motivo { font-size: 12px; color: var(--texto-dim); cursor: pointer; }
 .reporte-mensaje { font-size: 11px; min-height: 16px; margin-bottom: 16px; }
-.reporte-mensaje.ok { color: #6fcf8f; }
-.reporte-mensaje.error { color: #cf6f6f; }
+.reporte-mensaje.ok { color: var(--exito); }
+.reporte-mensaje.error { color: var(--peligro); }

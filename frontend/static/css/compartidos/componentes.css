@@ -20,7 +20,7 @@
 }
 
 .cat-btn:hover, .cat-btn.active {
-  background: var(--superficie); color: var(--texto); border-color: #444;
+  background: var(--superficie); color: var(--texto); border-color: var(--borde-fuerte);
 }
 
 .select-wrap { position: relative; }
@@ -60,15 +60,15 @@
 
 .char-count { font-size: 9px; color: var(--texto-dim); text-align: right; margin-top: 4px; }
 
-.char-count.over { color: #cf6f6f; }
+.char-count.over { color: var(--peligro); }
 
 .nav-item.nav-logout {
-  color: #cf6f6f;
+  color: var(--peligro);
   border-top: 1px solid var(--borde);
   margin-top: 4px;
 }
 
-.nav-item.nav-logout:hover { background: #2e1a1a; color: #cf6f6f; }
+.nav-item.nav-logout:hover { background: var(--peligro-fondo); color: var(--peligro); }
 
 .perfil-layout {
   display: flex;

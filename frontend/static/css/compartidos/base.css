@@ -4,20 +4,115 @@
    ════════════════════════════════════════════ */
 
 /* ── VARIABLES ───────────────────────────── */
+/* Tema oscuro: es el de siempre y el que se usa si no se elige nada (Issue #113).
+   Todos los colores de las hojas de estilo salen de aquí. */
 :root {
+  color-scheme: dark;
+
   /* Paleta */
   --fondo:       #0A0A0A;
   --panel:       #141414;
+  --panel-alto:  #1A1A1A;
   --superficie:  #1E1E1E;
   --borde:       #2A2A2A;
+  --borde-fuerte:#444444;
   --texto:       #FFFFFF;
+  --texto-suave: #CCCCCC;
   --texto-dim:   #888888;
+  --texto-tenue: #555555;
   --acento:      #FFFFFF;
   --acento-txt:  #0A0A0A;
+
+  /* Estados: cada uno con su texto, su fondo y su borde */
+  --peligro:        #CF6F6F;
+  --peligro-fondo:  #2E1A1A;
+  --peligro-borde:  #3A1A1A;
+  --peligro-fuerte: #8B2020;
+  --exito:          #6FCF6F;
+  --exito-fondo:    #1A2E1A;
+  --exito-borde:    #1A3A1A;
+  --aviso:          #CFB06F;
+  --aviso-fondo:    #3A2E1A;
+  --aviso-borde:    #7C6A4A;
+  --info:           #7AB0D0;
+  --info-fondo:     #2A2A40;
+  --info-borde:     #4A7A9B;
+  --morado:         #A07AD0;
+  --morado-borde:   #7A4A9B;
 
   /* Tipografía */
   --fuente-body:    'Nunito', sans-serif;
   --fuente-display: Georgia, serif;
+}
+
+/* Tema claro: se elige en Ajustes → Apariencia (Issue #113). "Automático"
+   lo usa cuando el dispositivo está en modo claro. */
+:root[data-tema="claro"] {
+  color-scheme: light;
+
+  --fondo:       #F4F4F1;
+  --panel:       #FFFFFF;
+  --panel-alto:  #ECECE8;
+  --superficie:  #FFFFFF;
+  --borde:       #DADAD5;
+  --borde-fuerte:#ADADA8;
+  --texto:       #141414;
+  --texto-suave: #333333;
+  --texto-dim:   #595959;
+  --texto-tenue: #707070;
+  --acento:      #141414;
+  --acento-txt:  #FFFFFF;
+
+  --peligro:        #B42318;
+  --peligro-fondo:  #FDECEA;
+  --peligro-borde:  #F0B4AD;
+  --peligro-fuerte: #8B2020;
+  --exito:          #1E7B34;
+  --exito-fondo:    #E6F4E9;
+  --exito-borde:    #9CCFA8;
+  --aviso:          #855600;
+  --aviso-fondo:    #FFF3D6;
+  --aviso-borde:    #E2C273;
+  --info:           #1F5F8B;
+  --info-fondo:     #E5EFF7;
+  --info-borde:     #9BC0DC;
+  --morado:         #6B3FA0;
+  --morado-borde:   #C2A6E0;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-tema="automatico"] {
+    color-scheme: light;
+
+    --fondo:       #F4F4F1;
+    --panel:       #FFFFFF;
+    --panel-alto:  #ECECE8;
+    --superficie:  #FFFFFF;
+    --borde:       #DADAD5;
+    --borde-fuerte:#ADADA8;
+    --texto:       #141414;
+    --texto-suave: #333333;
+    --texto-dim:   #595959;
+    --texto-tenue: #707070;
+    --acento:      #141414;
+    --acento-txt:  #FFFFFF;
+
+    --peligro:        #B42318;
+    --peligro-fondo:  #FDECEA;
+    --peligro-borde:  #F0B4AD;
+    --peligro-fuerte: #8B2020;
+    --exito:          #1E7B34;
+    --exito-fondo:    #E6F4E9;
+    --exito-borde:    #9CCFA8;
+    --aviso:          #855600;
+    --aviso-fondo:    #FFF3D6;
+    --aviso-borde:    #E2C273;
+    --info:           #1F5F8B;
+    --info-fondo:     #E5EFF7;
+    --info-borde:     #9BC0DC;
+    --morado:         #6B3FA0;
+    --morado-borde:   #C2A6E0;
+  }
 }
 
 /* ── RESET MÍNIMO ────────────────────────── */
@@ -91,7 +186,7 @@ a {
 }
 .btn-secondary:hover {
   background: var(--superficie);
-  border-color: #444;
+  border-color: var(--borde-fuerte);
 }
 
 /* ── TOASTS (mensajes flash) ─────────────── */
@@ -128,9 +223,9 @@ a {
 }
 
 /* Variantes por categoría */
-.toast--success { border-left-color: #6fcf6f; }
-.toast--error   { border-left-color: #cf6f6f; }
-.toast--warning { border-left-color: #cfb96f; }
+.toast--success { border-left-color: var(--exito); }
+.toast--error   { border-left-color: var(--peligro); }
+.toast--warning { border-left-color: var(--aviso); }
 
 /* Salida: desliza a la derecha y desaparece */
 .toast--hide {
@@ -265,9 +360,9 @@ button.sidebar-logout {
 }
 .sidebar-logout:hover {
   background: var(--superficie);
-  color: #cf6f6f;              /* rojo suave al hacer hover */
+  color: var(--peligro);              /* rojo suave al hacer hover */
   opacity: 1;
-  border-left-color: #cf6f6f;
+  border-left-color: var(--peligro);
 }
 
 /* ── BLOQUE DE USUARIO (pie del sidebar) ─── */
@@ -422,7 +517,7 @@ button.sidebar-logout {
 /* ── Subida de imágenes (formularios) ── */
 .img-error {
   font-size: 11px;
-  color: #cf6f6f;
+  color: var(--peligro);
   margin-top: 6px;
 }
 

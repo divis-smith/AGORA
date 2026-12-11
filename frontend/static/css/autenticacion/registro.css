@@ -71,7 +71,7 @@
 }
 .campo input:focus {
   border-color: var(--texto);
-  background: #222;
+  background: var(--panel-alto);
 }
 .campo input::placeholder {
   color: var(--texto-dim);
@@ -81,7 +81,7 @@
 /* Aviso de contraseñas no coinciden */
 .campo-error {
   font-size: 10px;
-  color: #cf6f6f;
+  color: var(--peligro);
   display: none;
   margin-top: -4px;
 }

@@ -25,7 +25,7 @@
   margin-bottom:6px; text-decoration:none; color:var(--texto);
   transition:border-color .12s;
 }
-.part-card:hover { border-color:#444; }
+.part-card:hover { border-color:var(--borde-fuerte); }
 
 .part-av {
   width:44px; height:44px; border-radius:50%;

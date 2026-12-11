@@ -44,11 +44,11 @@ function validarPasswordsMatch() {
 
   if (nueva === conf) {
     msg.textContent  = '✓ Las contraseñas coinciden';
-    msg.style.color  = '#6fcf6f';
+    msg.style.color  = 'var(--exito)';
     btn.disabled     = false;
   } else {
     msg.textContent  = '✗ Las contraseñas no coinciden';
-    msg.style.color  = '#cf6f6f';
+    msg.style.color  = 'var(--peligro)';
     btn.disabled     = true;
   }
 }
