@@ -145,69 +145,6 @@
   border-color: var(--peligro);
 }
 
-/* ── MODALES ─────────────────────────────────────────── */
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 500;
-  background: rgba(0,0,0,0.75);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.2s;
-}
-.modal-overlay.visible {
-  opacity: 1; pointer-events: all;
-}
-.modal-box {
-  background: var(--panel);
-  border: 1px solid var(--borde);
-  padding: 32px 36px;
-  max-width: 360px;
-  width: 90%;
-}
-.modal-titulo {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--texto);
-  margin-bottom: 10px;
-}
-.modal-sub {
-  font-size: 11px;
-  color: var(--texto-dim);
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-.modal-acciones {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-.modal-eliminar-overlay {
-  position: fixed; inset: 0; z-index: 600;
-  background: rgba(0,0,0,0.80);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.2s;
-}
-.modal-eliminar-overlay.visible {
-  opacity: 1; pointer-events: all;
-}
-.modal-eliminar-box {
-  background: var(--panel);
-  border: 1px solid var(--borde);
-  padding: 28px 32px;
-  max-width: 380px; width: 90%;
-}
-
-.modal-eliminar-post {
-  font-size: 11px; color: var(--texto-dim);
-  font-style: italic; margin-bottom: 8px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.modal-eliminar-aviso {
-  font-size: 10px; color: var(--peligro);
-  margin-bottom: 24px; line-height: 1.5;
-}
-
 /* ── PUBLICACIONES ───────────────────────────────────── */
 .mis-posts { margin-top: 0; }
 
@@ -276,19 +213,6 @@
 .mini-card-btn.btn-editar:hover { background: var(--info-fondo); color: var(--info); }
 .mini-card-btn.btn-eliminar { color: var(--texto-dim); }
 .mini-card-btn.btn-eliminar:hover { background: var(--peligro-fondo); color: var(--peligro); }
-
-.sin-posts {
-  text-align: center;
-  padding: 40px 0;
-  font-size: 12px;
-  color: var(--texto-dim);
-}
-.sin-posts strong {
-  display: block;
-  font-size: 15px;
-  color: var(--texto);
-  margin-bottom: 6px;
-}
 
 /* ── RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 900px) {

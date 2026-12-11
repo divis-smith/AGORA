@@ -254,25 +254,6 @@
   flex-shrink: 0;
 }
 
-/* ── ESTADO VACÍO (sin resultados) ────────────────── */
-.vacio-wrap {
-  text-align: center;
-  padding: 60px 20px;
-  border: 1px dashed var(--borde);
-  margin-top: 8px;
-}
-.vacio-icono {
-  font-size: 36px;
-  margin-bottom: 16px;
-  opacity: 0.4;
-}
-.vacio-titulo {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--texto);
-  margin-bottom: 8px;
-}
-
 /* ── LABEL DESTACADO (cuando no hay búsqueda) ──────── */
 .label-destacado {
   display: inline-block;

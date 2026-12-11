@@ -1,12 +1,3 @@
-/* ── Cerrar modal ── */
-const modalEv = document.getElementById('modal-nuevo-evento');
-modalEv.addEventListener('click', e => {
-  if (e.target === modalEv) modalEv.classList.remove('visible');
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') modalEv.classList.remove('visible');
-});
-
 /* ── Inscribirse / cancelar inscripción (AJAX) ── */
 async function inscribirse(eventoId, btn) {
   try {

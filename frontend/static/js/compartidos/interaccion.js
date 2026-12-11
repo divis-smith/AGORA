@@ -17,6 +17,17 @@ delegar('click', '[data-cerrar-modal]', function (el) {
   document.getElementById(el.dataset.cerrarModal).classList.remove('visible');
 });
 
+delegar('click', '.modal-overlay', function (el, e) {
+  if (e.target === el) el.classList.remove('visible');
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.modal-overlay.visible').forEach(function (modal) {
+    modal.classList.remove('visible');
+  });
+});
+
 /* ── Confirmaciones ── */
 delegar('click', 'a[data-confirmar], button[data-confirmar]', function (el, e) {
   if (!confirm(el.dataset.confirmar)) e.preventDefault();

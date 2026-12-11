@@ -52,56 +52,6 @@
   padding: 24px 20px;
 }
 
-/* ── Campos de formulario ───────────────── */
-.campo {
-  margin-bottom: 20px;
-}
-
-.campo:last-child {
-  margin-bottom: 0;
-}
-
-.campo label {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--texto-dim);
-  margin-bottom: 8px;
-}
-
-.campo input,
-.campo textarea {
-  width: 100%;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  color: var(--texto);
-  font-family: var(--fuente-body);
-  font-size: 13px;
-  padding: 10px 14px;
-  border-radius: 0;
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.campo input:focus,
-.campo textarea:focus {
-  border-color: var(--texto);
-}
-
-.campo textarea {
-  resize: vertical;
-  min-height: 80px;
-}
-
-/* ── Fila de dos columnas ───────────────── */
-.campo-fila {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
 /* ── Preview del avatar ─────────────────── */
 .avatar-preview-wrap {
   display: flex;

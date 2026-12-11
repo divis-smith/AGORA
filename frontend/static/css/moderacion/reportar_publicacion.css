@@ -27,14 +27,10 @@
 
 /* Formulario */
 .card { background: var(--panel); border: 1px solid var(--borde); padding: 24px 28px; }
-.campo { margin-bottom: 20px; }
-.campo label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-dim); margin-bottom: 8px; }
 .motivo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .motivo-op { position: relative; }
 .motivo-op input { position: absolute; opacity: 0; width: 0; height: 0; }
 .motivo-op label { display: flex; align-items: center; gap: 10px; background: var(--superficie); border: 1px solid var(--borde); padding: 11px 14px; cursor: pointer; font-size: 12px; color: var(--texto-dim); transition: border-color .12s, color .12s; }
 .motivo-op input:checked + label { border-color: var(--texto); color: var(--texto); }
 .motivo-op label:hover { border-color: var(--borde-fuerte); color: var(--texto); }
-.campo textarea { width: 100%; background: var(--superficie); border: 1px solid var(--borde); color: var(--texto); font-family: var(--fuente-body); font-size: 12px; padding: 10px 14px; outline: none; resize: vertical; min-height: 80px; transition: border-color .15s; box-sizing: border-box; }
-.campo textarea:focus { border-color: var(--texto); }
 .card-footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 16px; border-top: 1px solid var(--borde); margin-top: 16px; }

@@ -62,10 +62,12 @@ Los tamaños aún se declaran en los componentes y las hojas de cada página; no
 | `.nav-item` | 11 px | `compartidos/base.css` |
 | `.toast` | 12 px | `compartidos/base.css` |
 | `.sidebar-logo` | 16 px | `compartidos/base.css` |
-| `.campo-hint` | 10 px | `compartidos/base.css` |
-| Etiquetas `.campo label` | 8–10 px, según la página | Hojas CSS del módulo |
+| `.campo` input, textarea y select | 13 px | `compartidos/componentes.css` |
+| Etiquetas `.campo > label` | 10 px | `compartidos/componentes.css` |
+| `.campo-hint`, `.campo-error` | 10 px | `compartidos/componentes.css` |
+| `.modal-titulo`, `.vacio-titulo` | 13 px | `compartidos/componentes.css` |
 
-Los tamaños pequeños existentes no se corrigen en esta historia; su ajuste corresponde al Issue #140.
+Los tamaños pequeños de otros textos existentes no se corrigen en esta historia; su ajuste corresponde al Issue #140.
 
 ## Componentes y clases
 
@@ -74,16 +76,17 @@ Los tamaños pequeños existentes no se corrigen en esta historia; su ajuste cor
 | Botón principal y secundario | `.btn-primary`, `.btn-secondary` | `compartidos/base.css` |
 | Navegación lateral | `.sidebar`, `.sidebar-nav`, `.nav-item`, `.nav-icon` | `compartidos/base.css` y `compartidos/sidebar.css` |
 | Mensaje temporal | `.toast-container`, `.toast`, `.toast--success`, `.toast--error`, `.toast--warning` | `compartidos/base.css` |
-| Campo de formulario | `.campo`, `.campo-hint`, `.img-error` | Hoja CSS del módulo y `compartidos/base.css` |
-| Modal | `.modal-overlay`, `.modal-box`, `.modal-titulo`, `.modal-footer` | Hoja CSS de cada módulo |
-| Estado vacío | `.vacio-wrap`, `.vacio-titulo`, `.vacio-sub`, `.vacio-accion` | Hoja CSS del módulo y `compartidos/componentes.css` |
+| Campo de formulario | `.campo`, `.campo-fila`, `.campo-hint`, `.campo-error` | `compartidos/componentes.css` |
+| Modal | `.modal-overlay`, `.modal-box`, `.modal-header`, `.modal-titulo`, `.modal-cerrar`, `.modal-sub`, `.modal-footer` | `compartidos/componentes.css` |
+| Estado vacío | `.vacio-wrap`, `.vacio-icono`, `.vacio-titulo`, `.vacio-sub`, `.vacio-accion` | `compartidos/componentes.css` |
 | Foco de teclado | `:focus-visible` | `compartidos/base.css` |
+| Apertura y cierre de modales | `data-abrir-modal`, `data-cerrar-modal` | `js/compartidos/interaccion.js` |
 
-Las clases documentan los puntos de uso compartidos, pero los estilos de campos y modales todavía están repetidos entre páginas. La unificación de esas definiciones corresponde al Issue #139; esta guía no afirma que ya tengan una única implementación visual.
+Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
 
 ## Reglas para cambios
 
 1. Define colores y familias tipográficas globales en `:root` de `compartidos/base.css` y sus variantes de tema en los selectores de tema existentes.
 2. Usa los tokens con `var(...)`; no agregues valores de color o familias tipográficas duplicados a hojas de página.
-3. Usa las clases de componente documentadas y conserva los estilos específicos de cada módulo hasta completar la unificación del Issue #139.
+3. Usa las clases de componente documentadas y deja en las hojas de cada módulo solo los estilos y la distribución específicos de esa página.
 4. Si cambia un token o su significado, actualiza esta guía y verifica visualmente las pantallas que lo usan.

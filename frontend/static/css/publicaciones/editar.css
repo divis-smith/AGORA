@@ -28,33 +28,6 @@
   margin-bottom: 24px;
 }
 
-/* Campos del formulario — mismos que el modal del feed */
-.campo { margin-bottom: 16px; }
-.campo label {
-  display: block; font-size: 8px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--texto-dim); margin-bottom: 6px;
-}
-.campo input[type="text"],
-.campo textarea,
-.campo select {
-  width: 100%;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  color: var(--texto);
-  font-family: var(--fuente-body);
-  font-size: 12px; padding: 10px 12px;
-  outline: none; border-radius: 0;
-  transition: border-color 0.15s;
-  -webkit-appearance: none; appearance: none;
-}
-.campo input[type="text"]:focus,
-.campo textarea:focus,
-.campo select:focus { border-color: var(--texto); }
-.campo textarea { resize: vertical; min-height: 140px; }
-
-.campo select option { background: var(--panel); color: var(--texto); }
-
 /* Fila de acciones al pie del formulario */
 .form-footer {
   display: flex; align-items: center;
