@@ -114,7 +114,7 @@ def crear_blueprint(get_db):
 
         if evento['creador_id'] != session['user_id']:
             conn.close()
-            flash('No tienes permiso para editar este evento.', 'error')
+            flash('Solo quien creó el evento puede editarlo. Si ves un error, escríbele un mensaje.', 'error')
             return redirect(url_for('eventos.ver_evento', evento_id=evento_id))
 
         if request.method == 'POST':
@@ -178,7 +178,7 @@ def crear_blueprint(get_db):
 
         if evento['creador_id'] != user_id and not es_mod:
             conn.close()
-            flash('No tienes permiso para eliminar este evento.', 'error')
+            flash('Solo quien creó el evento o el equipo de moderación pueden eliminarlo.', 'error')
             return redirect(url_for('eventos.ver_evento', evento_id=evento_id))
 
         servicio.eliminar(conn, evento_id)

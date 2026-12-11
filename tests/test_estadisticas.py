@@ -234,7 +234,7 @@ class OtrosRolesNoEntran(EstadisticasBase):
         respuesta = client.get('/admin/estadisticas')
         self.assertEqual(respuesta.status_code, 302)
         self.assertTrue(respuesta.headers['Location'].endswith('/feed'))
-        self.assertIn('Acceso denegado.', self.mensajes_flash(client))
+        self.assertIn('Esta sección es solo para administradores.', self.mensajes_flash(client))
 
     def test_estudiante_ve_acceso_denegado(self):
         self.assert_acceso_denegado(ANA)

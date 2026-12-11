@@ -114,7 +114,7 @@ def crear_blueprint(get_db):
                 flash(servicio.PROYECTO_NO_ENCONTRADO, 'error')
                 return redirect(url_for('portafolio.portafolio'))
             if proyecto['autor_id'] != session['user_id']:
-                flash('No tienes permiso para editar este proyecto.', 'error')
+                flash('Solo quien publicó el proyecto puede editarlo. Puedes dejarle un comentario con tu sugerencia.', 'error')
                 return redirect(url_for('portafolio.ver_proyecto', proy_id=proy_id))
 
             valores = {

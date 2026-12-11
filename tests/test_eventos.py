@@ -152,7 +152,7 @@ class EditarEventoTest(EventosBase):
         for usuario in (BETO, MODERADOR, ADMIN):
             with self.subTest(usuario=CUENTAS[usuario - 1][0]):
                 html = self.editar(self.cliente(usuario), evento_id).get_data(as_text=True)
-                self.assertIn('No tienes permiso para editar este evento.', html)
+                self.assertIn('Solo quien creó el evento puede editarlo. Si ves un error, escríbele un mensaje.', html)
                 self.assertEqual(self.evento(evento_id)['titulo'], 'Charla de bienvenida')
 
     def test_quien_no_es_el_creador_no_ve_el_formulario(self):
@@ -188,7 +188,7 @@ class EliminarEventoTest(EventosBase):
     def test_otro_estudiante_no_puede_eliminar(self):
         evento_id = self.crear_evento()
         html = self.eliminar(self.cliente(BETO), evento_id).get_data(as_text=True)
-        self.assertIn('No tienes permiso para eliminar este evento.', html)
+        self.assertIn('Solo quien creó el evento o el equipo de moderación pueden eliminarlo.', html)
         self.assertIsNotNone(self.evento(evento_id))
 
     def test_eliminar_el_evento_borra_tambien_sus_inscripciones(self):

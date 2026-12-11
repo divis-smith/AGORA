@@ -68,7 +68,7 @@ def crear_blueprint(get_db):
     def resolver_reporte(reporte_id):
         accion = request.form.get('accion', 'ignorar')  # ignorar | eliminar | suspender
         if accion not in servicio.ACCIONES_REPORTE:
-            flash('Acción no válida.', 'error')
+            flash('Elige qué hacer con el reporte: ignorarlo, eliminar el contenido o suspender la cuenta.', 'error')
             return redirect(url_for('moderacion.moderacion'))
         conn = get_db()
         try:
@@ -154,7 +154,7 @@ def crear_blueprint(get_db):
                     else:
                         flash(foros.FORO_NO_ENCONTRADO, 'error')
                 else:
-                    flash('Acción no válida.', 'error')
+                    flash('Elige si quieres crear un foro o eliminar uno de la lista.', 'error')
                 return redirect(url_for('moderacion.admin_foros'))
             lista = foros.listar_foros(conn)
         finally:
@@ -192,7 +192,7 @@ def crear_blueprint(get_db):
     def admin_cambiar_estado(usuario_id):
         accion = request.form.get('accion', '')
         if accion not in ACCIONES_ESTADO:
-            flash('Acción no válida.', 'error')
+            flash('Elige si quieres suspender o reactivar la cuenta.', 'error')
             return redirect(url_for('moderacion.admin_usuarios'))
         activo, mensaje = ACCIONES_ESTADO[accion]
         conn = get_db()
