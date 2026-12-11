@@ -137,9 +137,9 @@ Revisión del 2026-12-09, antes de #152. Es el punto de partida de #152 (botones
 | Panel y estadísticas | «Posts por categoría» | «Publicaciones por categoría» | #152 |
 | Editar publicación | «← Volver al post» | «← Volver a la publicación» | #152 |
 | Mensajes, perfil, administración | «✕» (archivar, eliminar), «Enviar», «Cambiar», «VER →» | «Archivar», «✕ Eliminar», «Enviar mensaje», «Cambiar rol», «Ver publicación →» | #152 |
-| Confirmación de eliminar publicación | «Eliminar →» | «Eliminar publicación» | #153 |
+| Confirmación de eliminar publicación | «Eliminar →» | «Eliminar publicación» | #153 (hecho) |
 | Mis reportes | estado «en revision» (sin tilde) | «en revisión» | #152 |
-| Rutas de foros y eventos | «Sin permiso.», «Acción no válida.» | Explicar quién puede hacerlo | #153 |
+| Rutas de foros y eventos | «Sin permiso.», «Acción no válida.» | Explicar quién puede hacerlo | #153 (hecho) |
 | Rutas varias | «Error al publicar: {e}», «Error: {e}» | Mensaje sin detalles técnicos | #81 |
 
 ## Antes de abrir un PR con textos

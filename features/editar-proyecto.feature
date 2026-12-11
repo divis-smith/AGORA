@@ -17,7 +17,7 @@ Característica: Editar un proyecto
   Escenario: Proyecto de otra persona
     Dado que abro la edición de un proyecto que no es mío
     Cuando se carga la página
-    Entonces veo el mensaje "No tienes permiso para editar este proyecto."
+    Entonces veo el mensaje "Solo quien publicó el proyecto puede editarlo. Puedes dejarle un comentario con tu sugerencia."
     Y soy llevado al detalle
 
   Escenario: Enlace no válido

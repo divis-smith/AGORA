@@ -62,7 +62,7 @@ class SuspenderCuenta(EstadoBase):
         self.cambiar_estado(client, PEDRO, 'suspender')
         html = client.get('/admin/usuarios?q=pedro').get_data(as_text=True)
         self.assertIn('Suspendido', html)
-        self.assertIn('Activar', html)
+        self.assertIn('Reactivar', html)
 
     def test_ya_no_puede_iniciar_sesion(self):
         self.cambiar_estado(self.cliente(ADMIN), PEDRO, 'suspender')
@@ -121,7 +121,7 @@ class CasosBorde(EstadoBase):
     def test_una_accion_inventada_se_rechaza(self):
         client = self.cliente(ADMIN)
         self.cambiar_estado(client, PEDRO, 'borrar')
-        self.assertIn('Acción no válida.', self.mensajes_flash(client))
+        self.assertIn('Elige si quieres suspender o reactivar la cuenta.', self.mensajes_flash(client))
         self.assertTrue(self.activo(PEDRO))
 
     def test_un_usuario_que_no_existe_da_mensaje(self):

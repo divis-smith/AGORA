@@ -256,7 +256,7 @@ class AceptarRespuesta(ForosPreguntasBase):
     def test_otra_persona_no_puede_aceptar_una_respuesta(self):
         html = self.aceptar(CARLA).get_data(as_text=True)
         self.assertEqual(self.aceptadas(), [])
-        self.assertIn('Sin permiso.', html)
+        self.assertIn('Solo quien hizo la pregunta puede marcar la respuesta correcta.', html)
 
     def test_aceptar_otra_respuesta_reemplaza_a_la_anterior(self):
         self.aceptar(ANA, RESP_BETO)

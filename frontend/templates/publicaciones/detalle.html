@@ -180,16 +180,16 @@
       <button type="button" class="modal-cerrar" data-cerrar-modal="modal-eliminar-post" aria-label="Cerrar">✕</button>
     </div>
     <p class="modal-sub modal-sub--danger">
-      Esta acción no se puede deshacer. La publicación dejará de ser visible.
+      La publicación, sus comentarios y sus reacciones dejarán de verse para todos. No se puede deshacer.
     </p>
     <div class="modal-footer">
-      <button type="button" class="btn-secondary" data-cerrar-modal="modal-eliminar-post">
+      <button type="button" class="btn-secondary" data-cerrar-modal="modal-eliminar-post" data-foco-inicial>
         Cancelar
       </button>
       <form class="u-en-linea" method="POST" action="{{ url_for('publicaciones.eliminar_publicacion', post_id=post.id) }}">
         {{ csrf_campo() }}
         <button type="submit" class="btn-primary u-boton-peligro">
-          Eliminar →
+          Eliminar publicación
         </button>
       </form>
     </div>
