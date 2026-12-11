@@ -100,7 +100,7 @@
     </div>
 
     <form method="POST"
-          action="{{ url_for('foros.foro_nueva_pregunta', foro_id=foro.id) }}">
+          action="{{ url_for('foros.foro_nueva_pregunta', foro_id=foro.id) }}" data-conservar="nueva-pregunta">
       {{ csrf_campo() }}
 
       <!-- Tipo -->
@@ -122,14 +122,14 @@
         <label for="titulo">Título</label>
         <input type="text" id="titulo" name="titulo"
                placeholder="¿Cuál es tu pregunta?"
-               maxlength="200" required>
+               maxlength="200" required data-contar>
       </div>
 
       <!-- Contenido opcional -->
       <div class="campo">
         <label for="contenido">Descripción (opcional)</label>
         <textarea id="contenido" name="contenido"
-                  maxlength="2000"
+                  maxlength="2000" data-contar
                   placeholder="Añade más contexto si lo necesitas…"></textarea>
       </div>
 

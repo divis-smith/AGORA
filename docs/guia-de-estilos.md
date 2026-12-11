@@ -86,6 +86,21 @@ Los tamaños pequeños de otros textos existentes no se corrigen en esta histori
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
 
+## Formularios
+
+Lo maneja `frontend/static/js/compartidos/formularios.js`, que se carga en todas las páginas (Issue #155):
+
+| Atributo | Dónde va | Qué hace |
+|---|---|---|
+| `data-contar` | campo con `maxlength` | Muestra debajo «Quedan N caracteres». |
+| `data-conservar="nombre"` | `<form>` | Guarda lo escrito al enviar. Si el servidor lo rechaza, al volver se rellena, se abre su modal y el error queda debajo del campo que nombra el mensaje. |
+| `data-nombre-error="…"` | campo | Cómo lo llama el servidor cuando no coincide con la etiqueta (por ejemplo, «hora de fin»). |
+| `data-error-requerido="…"` | campo obligatorio | Mensaje propio cuando queda vacío. Si no está, se usa «Completa «Etiqueta».». |
+
+- La regla de un campo se escribe antes de que la persona se equivoque, con `.campo-hint` debajo del campo y enlazada con `aria-describedby` (por ejemplo, «Mínimo 6 caracteres.»).
+- El error va en `.campo-error` debajo del campo, con `aria-invalid="true"`, y se queda hasta que el campo queda bien.
+- Los avisos de error del servidor no desaparecen solos: tienen el botón «Cerrar».
+
 ## Reglas para cambios
 
 1. Define colores y familias tipográficas globales en `:root` de `compartidos/base.css` y sus variantes de tema en los selectores de tema existentes.

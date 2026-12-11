@@ -224,10 +224,22 @@ a {
 
 /* Variantes por categoría */
 .toast--success { border-left-color: var(--exito); }
-.toast--error   { border-left-color: var(--peligro); }
+.toast--error   { border-left-color: var(--peligro); display: flex; align-items: center; justify-content: space-between; }
 .toast--warning { border-left-color: var(--aviso); }
 
 /* Salida: desliza a la derecha y desaparece */
+.toast-cerrar {
+  margin-left: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
 .toast--hide {
   animation: toastOut 0.4s ease forwards;
 }
