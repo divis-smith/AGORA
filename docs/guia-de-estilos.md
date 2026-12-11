@@ -86,6 +86,20 @@ Los tamaños pequeños de otros textos existentes no se corrigen en esta histori
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
 
+## Identidad visual
+
+El logo es el pórtico de la plaza griega (frontón, tres columnas y base) en blanco `#FFFFFF` sobre `--fondo` oscuro `#0A0A0A`: la misma metáfora de «La plaza de tu universidad». Es geométrico para que se lea igual a 16 px que a 512 px (#144).
+
+| Archivo en `frontend/static/` | Uso |
+|---|---|
+| `img/logo.svg` | Logo y favicon de la pestaña |
+| `img/icono-32.png` | Favicon para navegadores sin SVG |
+| `img/icono-180.png` | Ícono de la pantalla de inicio en iPhone (`apple-touch-icon`) |
+| `img/icono-192.png`, `img/icono-512.png` | Íconos de `manifest.json` para Android |
+| `img/compartir.png` | Imagen de 1200 × 630 de la vista previa al compartir un enlace (Open Graph) |
+
+Los PNG salen de `logo.svg`; los de la pantalla de inicio van sin esquinas redondeadas porque el sistema las recorta. Si cambia el logo, hay que volver a exportarlos. El título de cada pestaña tiene el formato `<página> — Ágora`, y las etiquetas `description`, `theme-color` y Open Graph están en `compartidos/base.html`.
+
 ## Reglas para cambios
 
 1. Define colores y familias tipográficas globales en `:root` de `compartidos/base.css` y sus variantes de tema en los selectores de tema existentes.
