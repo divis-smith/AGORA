@@ -1,0 +1,87 @@
+name: Desplegar
+
+# Despliegue continuo (Issue #131): cuando las pruebas terminan en verde sobre main, llama al
+# Deploy Hook de Render y comprueba que el sitio responda. Así lo que está en línea es lo que
+# está en main, sin desplegar a mano. Solo despliega main: las demás ramas no lo activan.
+#
+# Hace falta configurar en GitHub (Settings → Secrets and variables → Actions), ver docs/despliegue.md:
+#   - Secreto  RENDER_DEPLOY_HOOK: la URL del Deploy Hook de Render. Es una clave.
+#   - Variable URL_SITIO: la dirección del sitio, por ejemplo https://agora-rgtd.onrender.com
+# Si falta alguna, el workflow lo avisa y no despliega, sin poner en rojo cada fusión.
+#
+# También se puede lanzar a mano desde la pestaña Actions (Run workflow), por ejemplo para
+# volver a desplegar sin cambiar el código.
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un despliegue a la vez. Si fusionan dos PR seguidos, el segundo espera al primero.
+concurrency:
+  group: desplegar
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    # Solo si las pruebas terminaron en verde y fueron sobre main (o si se lanzó a mano).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Entorno de GitHub "produccion": los secretos del despliegue viven aquí o en el repositorio.
+    environment: produccion
+    env:
+      RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+      URL_SITIO: ${{ vars.URL_SITIO }}
+    steps:
+      - name: Check the configuration
+        id: config
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ] || [ -z "$URL_SITIO" ]; then
+            echo "::warning::Falta el secreto RENDER_DEPLOY_HOOK o la variable URL_SITIO: no se despliega. Ver docs/despliegue.md, sección 8.3."
+            echo "listo=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "listo=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out repository
+        if: steps.config.outputs.listo == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Call the Render Deploy Hook
+        if: steps.config.outputs.listo == 'true'
+        run: |
+          # --fail hace que un error de Render (hook inválido, 4xx o 5xx) ponga el job en rojo.
+          # No se imprime la URL: es una clave.
+          curl --silent --show-error --fail --request POST --output /dev/null "$RENDER_DEPLOY_HOOK"
+          echo "Render recibió la orden de desplegar."
+      - name: Wait for /salud
+        if: steps.config.outputs.listo == 'true'
+        run: |
+          # Render tarda en construir y arrancar la versión nueva (y el plan gratis, en despertar).
+          # Se espera un minuto y luego se pregunta cada 10 segundos, hasta 10 minutos.
+          sleep 60
+          for intento in $(seq 1 60); do
+            if curl --silent --fail --max-time 10 "${URL_SITIO%/}/salud" > /dev/null; then
+              echo "/salud respondió 200 en el intento $intento."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::/salud no respondió 200 en 10 minutos después de desplegar. Revisa el despliegue en Render."
+          exit 1
+      - name: Smoke test
+        if: steps.config.outputs.listo == 'true'
+        run: python3 scripts/prueba_humo.py "${URL_SITIO%/}"
+      - name: Show a summary
+        if: steps.config.outputs.listo == 'true'
+        run: echo "Desplegado ${GITHUB_SHA::7} en ${URL_SITIO}" >> "$GITHUB_STEP_SUMMARY"
