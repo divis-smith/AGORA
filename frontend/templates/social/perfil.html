@@ -42,16 +42,18 @@
               <a class="mini-card-btn" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">Ver publicación →</a>
               <a class="mini-card-btn btn-editar" href="{{ url_for('publicaciones.editar_publicacion', post_id=p.id) }}">✎ Editar</a>
               <!-- data-id y data-titulo evitan el problema de comillas anidadas en onclick -->
-              <button class="mini-card-btn btn-eliminar js-eliminar"
+              <button type="button" class="mini-card-btn btn-eliminar js-eliminar"
+                      data-abrir-modal="modal-eliminar"
                       data-id="{{ p.id }}"
                       data-titulo="{{ p.titulo }}">✕ Eliminar</button>
             </div>
           </div>
           {% endfor %}
         {% else %}
-          <div class="sin-posts">
-            <strong>Sin publicaciones aún</strong>
-            Ve al feed y comparte algo con tu comunidad.
+          <div class="vacio-wrap">
+            <div class="vacio-icono">▤</div>
+            <div class="vacio-titulo">Sin publicaciones aún</div>
+            <div class="vacio-sub">Ve al feed y comparte algo con tu comunidad.</div>
             <a class="btn-secondary vacio-accion" href="{{ url_for('publicaciones.feed') }}">Ir al feed</a>
           </div>
         {% endif %}
@@ -90,7 +92,7 @@
         </div>
 
         <div class="perfil-acciones">
-          <button class="btn-logout" data-abrir-logout>⏻ Cerrar sesión</button>
+          <button type="button" class="btn-logout" data-abrir-modal="modal-logout">⏻ Cerrar sesión</button>
         </div>
       </div>
     </aside>
@@ -99,14 +101,17 @@
 </div>
 
 <!-- ══ MODAL: CERRAR SESIÓN ══ -->
-<div class="modal-overlay" id="modal-logout">
+<div class="modal-overlay" id="modal-logout" role="dialog" aria-modal="true" aria-labelledby="modal-logout-titulo">
   <div class="modal-box">
-    <div class="modal-titulo">¿Cerrar sesión?</div>
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-logout-titulo">¿Cerrar sesión?</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-logout" aria-label="Cerrar">✕</button>
+    </div>
     <p class="modal-sub">
       Se cerrará tu sesión actual. Podrás volver a entrar con tu correo y contraseña.
     </p>
-    <div class="modal-acciones">
-      <button class="btn-secondary" data-cerrar-logout>Cancelar</button>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" data-cerrar-modal="modal-logout">Cancelar</button>
       <form method="post" action="{{ url_for('autenticacion.logout') }}">
         {{ csrf_campo() }}
         <button type="submit" class="btn-primary">Sí, cerrar →</button>
@@ -116,15 +121,18 @@
 </div>
 
 <!-- ══ MODAL: CONFIRMAR ELIMINACIÓN ══ -->
-<div class="modal-eliminar-overlay" id="modal-eliminar">
-  <div class="modal-eliminar-box">
-    <div class="modal-eliminar-titulo">¿Eliminar publicación?</div>
+<div class="modal-overlay" id="modal-eliminar" role="dialog" aria-modal="true" aria-labelledby="modal-eliminar-titulo">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-eliminar-titulo">¿Eliminar publicación?</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-eliminar" aria-label="Cerrar">✕</button>
+    </div>
     <div class="modal-eliminar-post" id="eliminar-titulo-preview"></div>
-    <p class="modal-eliminar-aviso">
+    <p class="modal-sub modal-sub--danger">
       Esta acción no se puede deshacer. La publicación dejará de ser visible para todos.
     </p>
-    <div class="modal-eliminar-acciones">
-      <button class="btn-secondary" data-cerrar-eliminar>Cancelar</button>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" data-cerrar-modal="modal-eliminar">Cancelar</button>
       <form id="form-eliminar" method="POST" action="">
         {{ csrf_campo() }}
         <button type="submit" class="btn-primary u-boton-peligro">

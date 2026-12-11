@@ -38,63 +38,16 @@
   margin-bottom: 24px;
 }
 
-.ep-main .campo { margin-bottom: 16px; }
-.ep-main .campo label {
-  display: block;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--texto-dim);
-  margin-bottom: 6px;
-}
-.ep-main .campo input[type="text"],
-.ep-main .campo input[type="url"],
-.ep-main .campo textarea,
-.ep-main .campo select {
-  width: 100%;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  color: var(--texto);
-  font-family: var(--fuente-body);
-  font-size: 12px;
-  padding: 10px 12px;
-  outline: none;
-  border-radius: 0;
-  transition: border-color 0.15s;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.ep-main .campo input[type="text"]:focus,
-.ep-main .campo input[type="url"]:focus,
-.ep-main .campo textarea:focus,
-.ep-main .campo select:focus { border-color: var(--texto); }
-.ep-main .campo textarea { resize: vertical; min-height: 120px; }
-.ep-main .campo select option { background: var(--panel); color: var(--texto); }
-
-.campo-fila {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-/* Casilla para quitar la captura actual */
-.ep-quitar {
+.ep-main label.ep-quitar {
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 8px 0 12px;
   font-size: 12px;
-  color: var(--texto);
-  letter-spacing: 0;
-  text-transform: none;
-}
-.ep-main .campo label.ep-quitar {
-  font-size: 12px;
   font-weight: 400;
+  color: var(--texto);
   letter-spacing: 0;
   text-transform: none;
-  color: var(--texto);
 }
 
 .ep-footer {
@@ -109,5 +62,4 @@
 
 @media (max-width: 640px) {
   .ep-main { padding: 18px 16px 40px; }
-  .campo-fila { grid-template-columns: 1fr; }
 }

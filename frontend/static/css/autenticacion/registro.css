@@ -41,51 +41,6 @@
   flex-direction: column;
 }
 
-/* Campos — idénticos al login */
-.campo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 16px;
-}
-.campo label {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--texto-dim);
-}
-.campo input {
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-bottom: 1px solid var(--texto);   /* línea blanca inferior del draw.io */
-  color: var(--texto);
-  font-family: var(--fuente-body);
-  font-size: 11px;
-  padding: 0 14px;
-  height: 38px;
-  outline: none;
-  border-radius: 0;
-  width: 100%;
-  transition: border-color 0.15s, background 0.15s;
-}
-.campo input:focus {
-  border-color: var(--texto);
-  background: var(--panel-alto);
-}
-.campo input::placeholder {
-  color: var(--texto-dim);
-  font-size: 11px;
-}
-
-/* Aviso de contraseñas no coinciden */
-.campo-error {
-  font-size: 10px;
-  color: var(--peligro);
-  display: none;
-  margin-top: -4px;
-}
-
 /* Separador antes del botón */
 .campo-sep {
   height: 1px;

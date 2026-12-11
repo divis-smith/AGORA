@@ -275,15 +275,5 @@
   justify-content: flex-end;
 }
 
-/* Estado vacío comentarios */
-.com-vacio {
-  text-align: center;
-  padding: 30px 20px;
-  color: var(--texto-dim);
-  font-size: 12px;
-  border: 1px dashed var(--borde);
-  margin-bottom: 16px;
-}
-
 /* Ajustes puntuales de la página */
 .proyecto-reportar { margin-left: auto; font-size: 9px; color: var(--texto-dim); text-decoration: none; letter-spacing: 1px; }

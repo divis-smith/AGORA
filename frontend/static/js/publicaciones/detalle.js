@@ -49,18 +49,6 @@ async function guardar(postId) {
   }
 }
 
-// ── Cerrar modales al hacer clic fuera o con Escape ──────
-document.addEventListener('click', function (e) {
-  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('visible');
-});
-
-document.addEventListener('keydown', function (e) {
-  if (e.key !== 'Escape') return;
-  document.querySelectorAll('.modal-overlay.visible').forEach(function (m) {
-    m.classList.remove('visible');
-  });
-});
-
 // ── Reportar contenido (AJAX) ────────────────────────────
 async function enviarReporte(form, tipo, contenidoId) {
   const mensaje = form.querySelector('.reporte-mensaje');

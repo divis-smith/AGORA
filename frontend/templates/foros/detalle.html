@@ -92,9 +92,12 @@
 </div>
 
 <!-- ══ MODAL NUEVA PREGUNTA ══ -->
-<div class="modal-overlay" id="modal-nueva-preg">
+<div class="modal-overlay" id="modal-nueva-preg" role="dialog" aria-modal="true" aria-labelledby="modal-pregunta-titulo">
   <div class="modal-box">
-    <div class="modal-titulo">Nueva pregunta en "{{ foro.nombre }}"</div>
+    <div class="modal-header">
+      <h2 class="modal-titulo" id="modal-pregunta-titulo">Nueva pregunta en "{{ foro.nombre }}"</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal="modal-nueva-preg" aria-label="Cerrar">✕</button>
+    </div>
 
     <form method="POST"
           action="{{ url_for('foros.foro_nueva_pregunta', foro_id=foro.id) }}">
