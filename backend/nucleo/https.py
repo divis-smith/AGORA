@@ -29,8 +29,10 @@ def configurar_https(app, activo):
     """Prepara la app para servirse por HTTPS detrás de un proxy, si `activo`.
 
     La cookie usa SameSite=Lax siempre: no viaja en formularios enviados desde
-    otros sitios, lo que suma a la protección CSRF (#38).
+    otros sitios, lo que suma a la protección CSRF (#38). También lleva siempre
+    HttpOnly: JavaScript no la puede leer (#77).
     """
+    app.config['SESSION_COOKIE_HTTPONLY'] = True
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
     app.config['SESSION_COOKIE_SECURE'] = bool(activo)
     if not activo:
