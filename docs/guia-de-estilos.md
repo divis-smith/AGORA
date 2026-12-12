@@ -99,6 +99,7 @@ Reglas que revisa `tests/test_tipografia.py`:
 | Foco de teclado | `:focus-visible` | `compartidos/base.css` |
 | Apertura y cierre de modales | `data-abrir-modal`, `data-cerrar-modal` | `js/compartidos/interaccion.js` |
 | Campo de contraseña con "Mostrar"/"Ocultar" | `.campo-contrasena`, `.btn-ver-contrasena` y `data-ver-contrasena` | `compartidos/componentes.css` y `js/compartidos/interaccion.js` (#111) |
+| Vista previa de la imagen elegida (miniatura 16:9, nombre y «Quitar imagen») | `data-validar-imagen` en el `<input type="file">`; el JavaScript arma `.imagen-previa`, `.imagen-previa-pie` y `.imagen-previa-quitar` | `compartidos/componentes.css` y `js/compartidos/interaccion.js` (#143) |
 | Tabla que en el celular (640 px o menos) muestra cada fila como tarjeta | `.tabla-tarjetas` en la `<table>`, `data-etiqueta` con el encabezado en cada `<td>` y `.tabla-acciones` en la celda de botones | `compartidos/componentes.css` (#141) |
 
 **Forma (#241).** Radios: 8 px en lo pequeño (botón de cerrar un modal), 12 px en botones y campos, 16 px en tarjetas y estados vacíos, 18 px en modales; las píldoras van redondas del todo. El ícono de un estado vacío va en un recuadro de 64 px con fondo `--acento-suave`.

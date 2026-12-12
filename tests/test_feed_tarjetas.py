@@ -10,6 +10,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 FEED_CSS = RAIZ / 'frontend' / 'static' / 'css' / 'publicaciones' / 'feed.css'
+COMPONENTES_CSS = RAIZ / 'frontend' / 'static' / 'css' / 'compartidos' / 'componentes.css'
 PLANTILLAS = RAIZ / 'frontend' / 'templates' / 'publicaciones'
 
 
@@ -32,7 +33,7 @@ class PublicacionConImagen(unittest.TestCase):
                 self.assertIn(declaracion, imagen)
 
     def test_la_vista_previa_al_publicar_tiene_su_estilo(self):
-        css = leer(FEED_CSS)
+        css = leer(COMPONENTES_CSS)  # compartido con proyectos y edición desde #143
         for selector in ('.imagen-previa', '.imagen-previa-pie', '.imagen-previa-quitar'):
             with self.subTest(selector=selector):
                 self.assertTrue(regla(css, selector))

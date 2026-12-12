@@ -214,38 +214,3 @@
   border-radius: 12px;
   background: var(--panel-alto);
 }
-
-/* Vista previa de la imagen al publicar: la lógica en JS llega con #143 */
-.imagen-previa {
-  position: relative;
-  margin-top: 10px;
-}
-.imagen-previa img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-}
-.imagen-previa-pie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-  color: var(--texto-dim);
-  font-size: 14px;
-}
-.imagen-previa-quitar {
-  min-height: 36px;
-  padding: 6px 14px;
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-  background: transparent;
-  color: var(--peligro);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.imagen-previa-quitar:hover { border-color: var(--peligro); background: var(--peligro-fondo); }

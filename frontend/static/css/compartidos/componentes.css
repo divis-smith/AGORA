@@ -515,6 +515,52 @@
 
 .btn-ver-contrasena:focus-visible { outline-offset: -3px; }
 
+/* ── Vista previa de la imagen elegida (#143) ──
+   La arma interaccion.js debajo de cada campo con data-validar-imagen. */
+.imagen-previa {
+  position: relative;
+  max-width: 500px;
+  margin-top: 12px;
+}
+.imagen-previa img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--panel-alto);
+}
+.imagen-previa-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--texto-dim);
+  font-size: 14px;
+}
+.imagen-previa-nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.imagen-previa-quitar {
+  flex: none;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--peligro);
+  font-family: var(--fuente-body);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.imagen-previa-quitar:hover { border-color: var(--peligro); background: var(--peligro-fondo); }
+
 /* ── Administración en el celular (#141) ──
    En 640 px o menos las páginas de administración reducen sus márgenes y las tablas
    con .tabla-tarjetas muestran cada fila como una tarjeta: cada celda lleva su
