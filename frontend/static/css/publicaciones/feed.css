@@ -37,28 +37,10 @@
   color: var(--texto);
 }
 
-/* Filtros TODO / ACADÉMICO / FOROS */
+/* Filtros Todas / Académico / Foros: las píldoras están en componentes.css (#241) */
 .filtros {
   display: flex;
   gap: 6px;
-}
-.filtro-btn {
-  padding: 6px 14px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0;
-  border: 1px solid var(--borde);
-  background: var(--superficie);
-  color: var(--texto-dim);
-  cursor: pointer;
-  border-radius: 0;
-  transition: background 0.12s, color 0.12s;
-}
-.filtro-btn.active,
-.filtro-btn:hover {
-  background: var(--texto);
-  color: var(--fondo);
-  border-color: var(--texto);
 }
 
 /* Caja "¿Qué está pasando?" */
@@ -97,11 +79,7 @@
 
 /* Etiqueta de categoría */
 .post-cat {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--acento-texto);
+  align-self: flex-start;
   margin-bottom: 8px;
 }
 

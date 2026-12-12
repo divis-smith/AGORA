@@ -35,15 +35,6 @@
   display: flex; gap: 4px; flex-wrap: wrap;
   margin-bottom: 28px;
 }
-.cat-btn {
-  font-size: 14px; font-weight: 700;
-  letter-spacing: 0;
-  padding: 6px 14px;
-  border: 1px solid var(--borde);
-  background: transparent; color: var(--texto-dim);
-  cursor: pointer; text-decoration: none;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
-}
 
 /* ── TARJETA DE EVENTO ── */
 .evento-card {

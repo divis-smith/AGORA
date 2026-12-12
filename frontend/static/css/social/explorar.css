@@ -116,12 +116,8 @@
 }
 .post-card:hover .post-card-titulo { color: var(--texto-dim); }
 .post-cat-badge {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--texto-dim);
-  margin-bottom: 5px;
+  align-self: flex-start;
+  margin-bottom: 6px;
 }
 .post-card-titulo {
   font-size: 15px;
