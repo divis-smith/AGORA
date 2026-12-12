@@ -13,7 +13,7 @@
   {% include 'compartidos/sidebar.html' %}
 
   <!-- ══ COLUMNA CENTRAL ══ -->
-  <main class="detalle-main">
+  <main class="detalle-main marco-pagina">
 
     <!-- Botón volver -->
     <a class="btn-back" href="{{ url_for('publicaciones.feed') }}">← Volver a Inicio</a>
@@ -36,7 +36,7 @@
           {% else %}{{ post.autor_nombre[0].upper() }}{% endif %}
         </div>
         <span>
-          {% if post.es_anonimo %}ANÓNIMO
+          {% if post.es_anonimo %}Anónimo
           {% else %}
             <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=post.autor_id) if post.autor_id else '#' }}">{{ post.autor_nombre }}</a>
           {% endif %}

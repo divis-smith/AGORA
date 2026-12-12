@@ -8,11 +8,10 @@
 }
 
 /* ── Área central ── */
+/* El relleno viene de .marco-pagina (#241); la edición queda en 960 px (#244). */
 .editar-main {
   flex: 1; min-width: 0;
-  padding: 28px 40px 60px;
   max-width: 960px;
-  margin-inline: auto;
 }
 
 .btn-back {
@@ -20,12 +19,6 @@
   font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--texto-dim);
   margin-bottom: 24px; text-decoration: none;
   transition: color 0.12s;
-}
-
-.editar-titulo {
-  font-size: 16px; font-weight: 700;
-  letter-spacing: 0; color: var(--texto);
-  margin-bottom: 24px;
 }
 
 /* Fila de acciones al pie del formulario */
@@ -36,6 +29,3 @@
   border-top: 1px solid var(--borde);
 }
 
-@media (max-width: 640px) {
-  .editar-main { padding: 18px 16px 40px; }
-}
