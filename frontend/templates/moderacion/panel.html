@@ -49,6 +49,15 @@
         <div class="menu-card-titulo">Estadísticas</div>
         <div class="menu-card-desc">Publicaciones por categoría, top publicadores y registros de la semana.</div>
       </a>
+      <a href="{{ url_for('moderacion.admin_soporte') }}" class="menu-card">
+        <div class="menu-card-icon">📨</div>
+        <div class="menu-card-titulo">Solicitudes de soporte</div>
+        <div class="menu-card-desc">
+          {%- if solicitudes_pendientes == 1 %}1 solicitud pendiente.
+          {%- elif solicitudes_pendientes %}{{ solicitudes_pendientes }} solicitudes pendientes.
+          {%- else %}Ver lo que piden los estudiantes desde Ayuda.{% endif -%}
+        </div>
+      </a>
     </div>
   </main>
 </div>

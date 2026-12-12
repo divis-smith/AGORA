@@ -5,6 +5,7 @@ from flask import Blueprint, flash, jsonify, redirect, render_template, request,
 from backend.rutas.decoradores import crear_admin_required, crear_moderador_required, login_required
 from backend.servicios import cuentas, foros
 from backend.servicios import moderacion as servicio
+from backend.servicios import soporte
 
 # accion del formulario de /admin/usuarios -> (nuevo valor de activo, mensaje)
 ACCIONES_ESTADO = {
@@ -117,8 +118,33 @@ def crear_blueprint(get_db):
     def admin_panel():
         conn = get_db()
         stats = servicio.totales_panel(conn)
+        solicitudes_pendientes = soporte.contar_pendientes(conn)
         conn.close()
-        return render_template('moderacion/panel.html', stats=stats, pagina_activa='admin')
+        return render_template('moderacion/panel.html', stats=stats,
+                               solicitudes_pendientes=solicitudes_pendientes, pagina_activa='admin')
+
+    # Solicitudes enviadas desde Ayuda (Issue #96).
+    @blueprint.route('/admin/soporte')
+    @login_required
+    @admin_required
+    def admin_soporte():
+        conn = get_db()
+        solicitudes = soporte.listar(conn)
+        conn.close()
+        return render_template('moderacion/soporte.html', solicitudes=solicitudes, pagina_activa='admin')
+
+    @blueprint.route('/admin/soporte/<int:solicitud_id>/atender', methods=['POST'])
+    @login_required
+    @admin_required
+    def admin_atender_solicitud(solicitud_id):
+        conn = get_db()
+        atendida = soporte.marcar_atendida(conn, solicitud_id)
+        conn.close()
+        if atendida:
+            flash('Solicitud marcada como atendida.', 'success')
+        else:
+            flash('Esa solicitud ya estaba atendida o no existe.', 'error')
+        return redirect(url_for('moderacion.admin_soporte'))
 
     @blueprint.route('/admin/estadisticas')
     @login_required
