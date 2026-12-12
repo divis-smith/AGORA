@@ -8,11 +8,11 @@
 {% block content %}
 <div class="notif-layout">
   {% include 'compartidos/sidebar.html' %}
-  <main class="notif-main">
+  <main class="notif-main marco-pagina">
 
     <div class="notif-header">
       <div>
-        <h1>Notificaciones</h1>
+        <h1 class="titulo-pagina">Notificaciones</h1>
         <p>Las últimas 50 notificaciones de tu actividad en Ágora.</p>
       </div>
       {% if notificaciones|selectattr('leida', 'equalto', 0)|list %}

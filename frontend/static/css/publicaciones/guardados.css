@@ -7,21 +7,15 @@
   min-height: 100vh;
 }
 
+/* El ancho y el relleno vienen de .marco-pagina (#241), también en la página de un hashtag. */
 .guard-main {
   flex: 1;
-  max-width: 1600px;
-  padding: 32px 44px 80px;
-  margin-inline: auto;
 }
-
-/* La página de un hashtag muestra las tarjetas del feed: usa el mismo ancho (#243). */
-.guard-main--tarjetas { max-width: 1600px;margin-inline:auto}
 
 .guard-header {
-  margin-bottom: 28px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--borde);
+  margin-bottom: 24px;
 }
+/* Título de la página de un hashtag (#91). */
 .guard-titulo {
   font-size: 26px;
   font-weight: 700;
@@ -44,6 +38,8 @@
   display: block;
   background: var(--panel);
   border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
   padding: 18px 22px;
   margin-bottom: 10px;
   color: inherit;
@@ -100,6 +96,7 @@
   color: var(--texto-dim);
   font-size: 16px;
   border: 1px dashed var(--borde);
+  border-radius: 16px;
 }
 .guard-vacio strong {
   display: block;
@@ -108,6 +105,3 @@
   margin-bottom: 8px;
 }
 
-@media (max-width: 768px) {
-  .guard-main { padding: 24px 18px 80px; }
-}
