@@ -143,3 +143,15 @@ def actualizar_password(conn, usuario_id, password):
         (generate_password_hash(password), usuario_id),
     )
     conn.commit()
+
+
+def cifras_comunidad(conn):
+    """Cuenta lo que se muestra en el inicio de sesión (Issue #112).
+
+    Solo entran las cuentas activas y las publicaciones vigentes.
+    """
+    return dict(conn.execute("""
+        SELECT (SELECT COUNT(*) FROM usuarios WHERE activo = 1) AS estudiantes,
+               (SELECT COUNT(*) FROM foros) AS foros,
+               (SELECT COUNT(*) FROM publicaciones WHERE estado = 'publicado') AS publicaciones
+    """).fetchone())
