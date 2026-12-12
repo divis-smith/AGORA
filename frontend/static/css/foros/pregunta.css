@@ -7,11 +7,11 @@
   min-height: 100vh;
 }
 
+/* El relleno viene de .marco-pagina (#241); la lectura queda en 960 px, como el
+   detalle de publicación (#244), y usa sus mismos tamaños y botones (#245). */
 .preg-det-main {
   flex: 1; min-width: 0;
-  padding: 28px 40px 60px;
   max-width: 960px;
-  margin-inline: auto;
 }
 
 /* Botón volver */
@@ -26,6 +26,7 @@
 /* ── CABECERA DE LA PREGUNTA ── */
 .preg-header {
   border: 1px solid var(--borde);
+  border-radius: 16px;
   padding: 24px 28px;
   margin-bottom: 28px;
   background: var(--superficie);
@@ -34,6 +35,7 @@
   font-size: 13px; font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase;
   padding: 4px 10px; border: 1px solid var(--borde);
+  border-radius: 999px;
   color: var(--texto-dim); display: inline-block;
   margin-bottom: 12px;
 }
@@ -62,7 +64,7 @@
   font-size: 14px; font-weight: 700; color: var(--texto);
 }
 .preg-cuerpo {
-  font-size: 16px; line-height: 1.8;
+  font-size: 16px; line-height: 1.7;
   color: var(--texto-suave); white-space: pre-wrap;
   word-break: break-word;
 }
@@ -83,6 +85,7 @@
 .resp-form {
   background: var(--superficie);
   border: 1px solid var(--borde);
+  border-radius: 12px;
   padding: 14px 16px;
   margin-bottom: 28px;
 }
@@ -147,7 +150,7 @@
   margin-left: auto;
 }
 .resp-texto {
-  font-size: 15px; line-height: 1.75;
+  font-size: 15px; line-height: 1.7;
   color: var(--texto-suave); word-break: break-word;
   padding-left: 36px;
 }
@@ -161,13 +164,20 @@
   display: flex; align-items: center; gap: 6px;
   font-size: 15px; color: var(--texto-dim);
 }
+/* Votar y marcar como correcta: como los botones del detalle de publicación,
+   10 px de radio y al menos 40 px de alto (#244, #245). */
 .voto-btn {
-  background: none; border: none;
+  box-sizing: border-box;
+  min-width: 40px; min-height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
   color: var(--texto-dim); cursor: pointer;
-  font-size: 16px; padding: 2px 6px;
-  transition: color 0.12s;
+  font-size: 16px; padding: 4px 10px;
+  transition: color 0.12s, border-color 0.12s;
 }
-.voto-btn:hover { color: var(--texto); }
+.voto-btn:hover { color: var(--texto); border-color: var(--borde-fuerte); }
 .voto-btn.up.activo   { color: var(--exito); }
 .voto-btn.down.activo { color: var(--peligro); }
 .voto-total {
@@ -176,10 +186,13 @@
   color: var(--texto); min-width: 24px; text-align: center;
 }
 .btn-aceptar {
+  box-sizing: border-box;
+  min-height: 40px;
   font-size: 15px; font-weight: 700;
   letter-spacing: 0;
-  padding: 5px 12px;
+  padding: 8px 14px;
   background: transparent; border: 1px solid var(--borde);
+  border-radius: 10px;
   color: var(--texto-dim); cursor: pointer;
   transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: var(--fuente-body);
@@ -191,13 +204,12 @@
 /* Sin respuestas */
 .sin-resp {
   text-align: center; padding: 40px 20px;
-  border: 1px dashed var(--borde); margin-bottom: 20px;
+  border: 1px dashed var(--borde); border-radius: 16px; margin-bottom: 20px;
 }
 .sin-resp-icon { font-size: 28px; opacity: 0.4; margin-bottom: 12px; }
 .sin-resp-txt  { font-size: 15px; color: var(--texto-dim); }
 
 /* Responsive */
 @media (max-width: 640px) {
-  .preg-det-main  { padding: 18px 16px 40px; }
   .preg-header    { padding: 16px; }
 }

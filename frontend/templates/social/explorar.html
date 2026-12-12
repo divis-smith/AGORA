@@ -14,9 +14,9 @@
   {% include 'compartidos/sidebar.html' %}
 
   <!-- ══ ÁREA CENTRAL ══ -->
-  <main class="explorar-main">
+  <main class="explorar-main marco-pagina">
 
-    <div class="explorar-titulo">Explorar</div>
+    <h1 class="titulo-pagina">Explorar</h1>
 
     <!-- ── BARRA DE BÚSQUEDA ── -->
     <form method="GET" action="{{ url_for('social.explorar') }}">
@@ -38,7 +38,7 @@
       <!-- ── TABS DE FILTRO ── -->
       <div class="filtros-row">
         {% for tab_id, tab_label in [('todo','Todos'), ('posts','Publicaciones'), ('personas','Personas'), ('foros','Foros'), ('proyectos','Proyectos')] %}
-          <a class="filtro-tab {% if tipo == tab_id %}active{% endif %}"
+          <a class="filtro-btn {% if tipo == tab_id %}active{% endif %}"
              href="{{ url_for('social.explorar', q=q, tipo=tab_id) }}">
             {{ tab_label }}
           </a>

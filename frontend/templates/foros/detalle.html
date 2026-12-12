@@ -14,7 +14,7 @@
   {% include 'compartidos/sidebar.html' %}
 
   <!-- ══ ÁREA CENTRAL ══ -->
-  <main class="foro-det-main">
+  <main class="foro-det-main marco-pagina">
 
     <a class="btn-back" href="{{ url_for('foros.foros') }}">← Volver a foros</a>
 
@@ -24,7 +24,7 @@
         {% if foro.categoria %}
           <div class="foro-cat-badge pildora">{{ foro.categoria | upper }}</div>
         {% endif %}
-        <div class="foro-titulo-grande">{{ foro.nombre }}</div>
+        <h1 class="foro-titulo-grande">{{ foro.nombre }}</h1>
         {% if foro.descripcion %}
           <div class="foro-desc-text">{{ foro.descripcion }}</div>
         {% endif %}
