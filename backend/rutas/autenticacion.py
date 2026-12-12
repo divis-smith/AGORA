@@ -17,6 +17,19 @@ def crear_blueprint(get_db):
     """Crea el Blueprint de autenticación con acceso a la base de datos."""
     blueprint = Blueprint('autenticacion', __name__)
 
+    def mostrar_login():
+        """Muestra el inicio de sesión con las cifras reales de la comunidad (Issue #112)."""
+        conn = get_db()
+        try:
+            cifras = cuentas.cifras_comunidad(conn)
+        except sqlite3.Error:
+            # Las cifras son un adorno: si fallan, se ocultan y se puede entrar igual.
+            current_app.logger.exception('No se pudieron contar las cifras del inicio de sesión')
+            cifras = None
+        finally:
+            conn.close()
+        return render_template('autenticacion/login.html', cifras=cifras)
+
     @blueprint.route('/login', methods=['GET', 'POST'])
     def login():
         if session.get('user_id'):
@@ -28,14 +41,14 @@ def crear_blueprint(get_db):
 
             if not correo or not password:
                 flash('Completa todos los campos.', 'error')
-                return render_template('autenticacion/login.html')
+                return mostrar_login()
 
             # Después de 5 fallos seguidos el correo espera 10 minutos (Issue #78).
             conn = get_db()
             try:
                 if not intentos_login.registrar_intento(conn, correo):
                     flash(intentos_login.DEMASIADOS_INTENTOS, 'error')
-                    return render_template('autenticacion/login.html')
+                    return mostrar_login()
                 usuario = cuentas.obtener_por_correo(conn, correo)
                 correcta = bool(usuario) and cuentas.verificar_password(usuario, password)
                 if correcta:
@@ -49,7 +62,7 @@ def crear_blueprint(get_db):
                         'Tu cuenta está suspendida. Contacta a un administrador.',
                         'error',
                     )
-                    return render_template('autenticacion/login.html')
+                    return mostrar_login()
 
                 session.clear()
                 session['user_id'] = usuario['id']
@@ -60,7 +73,7 @@ def crear_blueprint(get_db):
                 return redirect(url_for('publicaciones.feed'))
             flash('El correo o la contraseña no son correctos. Revísalos e intenta de nuevo.', 'error')
 
-        return render_template('autenticacion/login.html')
+        return mostrar_login()
 
     @blueprint.route('/registro', methods=['GET', 'POST'])
     def registro():

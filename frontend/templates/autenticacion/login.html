@@ -61,21 +61,23 @@
       </p>
     </div>
 
-    <!-- Cifras de la plataforma: de ejemplo hasta #112 -->
+    {# Cifras reales (#112). Si no se pudieron contar, no se muestran. #}
+    {% if cifras %}
     <div class="login-stats">
       <div class="stat-item">
-        <span class="stat-num">12k</span>
-        <span class="stat-lbl">Estudiantes</span>
+        <span class="stat-num">{{ cifras.estudiantes }}</span>
+        <span class="stat-lbl">{{ 'Estudiante' if cifras.estudiantes == 1 else 'Estudiantes' }}</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num">340</span>
-        <span class="stat-lbl">Foros</span>
+        <span class="stat-num">{{ cifras.foros }}</span>
+        <span class="stat-lbl">{{ 'Foro' if cifras.foros == 1 else 'Foros' }}</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num">89k</span>
-        <span class="stat-lbl">Publicaciones</span>
+        <span class="stat-num">{{ cifras.publicaciones }}</span>
+        <span class="stat-lbl">{{ 'Publicación' if cifras.publicaciones == 1 else 'Publicaciones' }}</span>
       </div>
     </div>
+    {% endif %}
 
   </div><!-- /login-panel -->
 
