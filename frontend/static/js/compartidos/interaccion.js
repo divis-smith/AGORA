@@ -328,6 +328,15 @@ delegar('submit', 'form', function (form) {
    Con estadosAceptados (por ejemplo [404]) esos códigos no avisan: devuelve { ok: false }. */
 const AVISO_ACCION_FALLIDA = 'No se pudo completar la acción. Revisa tu conexión.';
 
+/* Hace que un lector de pantalla lea un texto sin mover el foco (#145). La región ya está en
+   base.html y se llena un momento después: si no, muchos lectores no lo anuncian. */
+function anunciar(texto) {
+  setTimeout(function () {
+    const region = document.getElementById('anuncio');
+    if (region) region.textContent = texto;
+  }, 150);
+}
+
 function mostrarAviso(texto, categoria) {
   let contenedor = document.getElementById('toast-container');
   if (!contenedor) {

@@ -26,7 +26,7 @@
 .solicitud-estado--atendida { border-color: var(--exito-borde); color: var(--exito); }
 
 .solicitud-meta { margin: 6px 0 0; color: var(--texto-dim); font-size: 13px; }
-.solicitud-meta a { color: var(--texto); }
+.solicitud-meta a { color: var(--texto); text-decoration: underline; }
 
 /* pre-line: respeta los renglones que escribió la persona. */
 .solicitud-mensaje { margin: 12px 0 0; color: var(--texto); font-size: 15px; line-height: 1.6; white-space: pre-line; }

@@ -89,7 +89,7 @@
       {% endfor %}
     {% else %}
       <div class="vacio-wrap">
-        <div class="vacio-icono">▤</div>
+        <div class="vacio-icono" aria-hidden="true">▤</div>
         <div class="vacio-titulo">Sin publicaciones aún</div>
         <div class="vacio-sub">Este usuario aún no ha publicado nada.</div>
       </div>
@@ -109,7 +109,7 @@
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
     <form id="form-reportar-usuario" data-reportar-usuario="{{ usuario.id }}" data-sin-bloqueo>
-      <div class="perfil-reporte-motivos">
+      <div class="perfil-reporte-motivos" role="radiogroup" aria-label="Motivo del reporte">
         {% for valor, etiqueta in [
           ('spam', 'Spam'),
           ('acoso', 'Acoso'),

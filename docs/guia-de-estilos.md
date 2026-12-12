@@ -148,6 +148,18 @@ El logo es la «A» de Ágora con un birrete universitario. El rojo va solo en l
 
 Los PNG usan la versión oscura sobre `#23201E`, el fondo oscuro de la paleta nueva. Los de la pantalla de inicio van sin esquinas redondeadas porque el sistema las recorta, y en los de Android la marca va reducida para quedar dentro de ese recorte. Si cambia el logo, hay que volver a exportarlos. El título de cada pestaña tiene el formato `<página> — Ágora`, y las etiquetas `description`, `theme-color` y Open Graph están en `compartidos/base.html`.
 
+## Accesibilidad
+
+Reglas que revisa `tests/test_estructura_accesible.py` (#145):
+
+- Cada página tiene un solo `<main>` y un solo `<h1>`. El menú ya trae su `<nav>`.
+- Un botón que solo muestra un ícono lleva `aria-label`. Si se activa y desactiva (votar, aplaudir), lleva también `aria-pressed`, y el script lo actualiza.
+- Los íconos decorativos llevan `aria-hidden="true"`.
+- Todo campo tiene un `<label for>` o, si no cabe, un `aria-label`. El texto de ejemplo no cuenta como etiqueta.
+- Dentro de un enlace no van otros enlaces, botones ni formularios.
+- Para que un lector de pantalla lea un aviso sin mover el foco, usa `anunciar(texto)` de `interaccion.js`. `mostrarAviso` y los mensajes del servidor ya se anuncian.
+- Nada depende solo de pasar el mouse: lo que aparece con `:hover` también aparece con el teclado y se ve en el celular.
+
 ## Reglas para cambios
 
 1. Define colores y familias tipográficas globales en `:root` de `compartidos/base.css` y sus variantes de tema en los selectores de tema existentes.

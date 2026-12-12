@@ -93,8 +93,9 @@
     <!-- Aplausos -->
     <div class="vp-acciones">
       <button class="btn-aplaudir {% if ya_aplaudi %}activo{% endif %}"
-              id="btn-aplaudir" data-aplaudir="{{ proyecto.id }}">
-        ★ Aplaudir
+              id="btn-aplaudir" data-aplaudir="{{ proyecto.id }}"
+              aria-pressed="{{ 'true' if ya_aplaudi else 'false' }}">
+        <span aria-hidden="true">★</span> Aplaudir
       </button>
       <span class="aplausos-count" id="aplausos-count">
         <span id="num-aplausos">{{ proyecto.total_aplausos }}</span> <span id="palabra-aplausos">{{ 'aplauso' if proyecto.total_aplausos == 1 else 'aplausos' }}</span>
@@ -119,7 +120,7 @@
       {% endfor %}
     {% else %}
       <div class="vacio-wrap">
-        <div class="vacio-icono">▤</div>
+        <div class="vacio-icono" aria-hidden="true">▤</div>
         <div class="vacio-titulo">Aún no hay comentarios.</div>
         <div class="vacio-sub">Sé el primero en comentar este proyecto.</div>
       </div>

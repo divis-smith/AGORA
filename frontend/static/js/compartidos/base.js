@@ -9,6 +9,11 @@ toasts.forEach(toast => {
   }, 3500);
 });
 
+// Los avisos de error se anuncian solos (role="alert"); los demás, por la región de base.html (#145).
+if (toasts.length) {
+  anunciar([...toasts].map(toast => toast.textContent.trim()).join('. '));
+}
+
 document.querySelectorAll('[data-cerrar-aviso]').forEach(function (boton) {
   boton.addEventListener('click', function () {
     boton.closest('.toast').remove();

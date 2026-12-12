@@ -70,6 +70,9 @@
     {% endif %}
   {% endwith %}
 
+  <!-- Avisos que leen los lectores de pantalla, sin mover el foco (Issue #145) -->
+  <div class="u-solo-lector" id="anuncio" role="status"></div>
+
   <!-- ══ CONTENIDO DE CADA PÁGINA ══ -->
   {% block content %}{% endblock %}
 

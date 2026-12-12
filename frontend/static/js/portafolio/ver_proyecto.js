@@ -13,6 +13,7 @@ async function aplaudir(proyId) {
   num.textContent  = data.total;
   palabra.textContent = data.total === 1 ? 'aplauso' : 'aplausos';
   btn.classList.toggle('activo', data.activo);
+  btn.setAttribute('aria-pressed', data.activo);
 }
 
 delegar('click', '[data-aplaudir]', function (el) {

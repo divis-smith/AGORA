@@ -65,8 +65,10 @@
     <!-- Barra de reacciones -->
     <div class="reacciones-bar">
       <button class="reaccion-btn {% if ya_reaccione %}activa{% endif %}"
-              id="btn-reaccion" data-reaccionar="{{post.id}}">
-        <span class="emoji">
+              id="btn-reaccion" data-reaccionar="{{post.id}}"
+              aria-pressed="{{ 'true' if ya_reaccione else 'false' }}">
+        <span class="u-solo-lector">Reaccionar. Reacciones:</span>
+        <span class="emoji" aria-hidden="true">
           {% if post.categoria == 'meme' %}💀
           {% elif post.categoria == 'foro' %}🙌
           {% elif post.categoria == 'portafolio' %}⭐
@@ -165,7 +167,7 @@
       {% endfor %}
     {% else %}
       <div class="vacio-wrap">
-        <div class="vacio-icono">▤</div>
+        <div class="vacio-icono" aria-hidden="true">▤</div>
         <div class="vacio-titulo">Sin comentarios aún</div>
         <div class="vacio-sub">¡Sé el primero en comentar!</div>
       </div>
@@ -212,7 +214,7 @@
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
     <form id="form-reportar" data-reportar-publicacion="{{ post.id }}" data-sin-bloqueo>
-      <div class="reporte-motivos">
+      <div class="reporte-motivos" role="radiogroup" aria-label="Motivo del reporte">
         {% for valor, etiqueta in [
           ('spam', 'Spam'),
           ('acoso', 'Acoso'),
@@ -247,7 +249,7 @@
       Elige un motivo. Los moderadores revisarán tu reporte.
     </p>
     <form id="form-reportar-comentario" data-reportar-comentario="" data-sin-bloqueo>
-      <div class="reporte-motivos">
+      <div class="reporte-motivos" role="radiogroup" aria-label="Motivo del reporte">
         {% for valor, etiqueta in [
           ('spam', 'Spam'),
           ('acoso', 'Acoso'),

@@ -41,18 +41,19 @@
             </div>
             <div class="mini-card-acciones">
               <a class="mini-card-btn" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">Ver publicación →</a>
-              <a class="mini-card-btn btn-editar" href="{{ url_for('publicaciones.editar_publicacion', post_id=p.id) }}">✎ Editar</a>
+              <a class="mini-card-btn btn-editar" href="{{ url_for('publicaciones.editar_publicacion', post_id=p.id) }}" aria-label="Editar «{{ p.titulo }}»">✎ Editar</a>
               <!-- data-id y data-titulo evitan el problema de comillas anidadas en onclick -->
               <button type="button" class="mini-card-btn btn-eliminar js-eliminar"
                       data-abrir-modal="modal-eliminar"
                       data-id="{{ p.id }}"
-                      data-titulo="{{ p.titulo }}">✕ Eliminar</button>
+                      data-titulo="{{ p.titulo }}"
+                      aria-label="Eliminar «{{ p.titulo }}»">✕ Eliminar</button>
             </div>
           </div>
           {% endfor %}
         {% else %}
           <div class="vacio-wrap">
-            <div class="vacio-icono">▤</div>
+            <div class="vacio-icono" aria-hidden="true">▤</div>
             <div class="vacio-titulo">Sin publicaciones aún</div>
             <div class="vacio-sub">Ve a Inicio y comparte algo con tu comunidad.</div>
             <a class="btn-secondary vacio-accion" href="{{ url_for('publicaciones.feed') }}">Ir al feed</a>

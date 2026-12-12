@@ -17,7 +17,7 @@
 
     <!-- Cabecera: título + filtros -->
     <div class="feed-header">
-      <span class="feed-titulo">Inicio</span>
+      <h1 class="feed-titulo">Inicio</h1>
       <div class="filtros">
         <button class="filtro-btn {% if not filtro or filtro == 'todo' %}active{% endif %}" data-filtrar="todo">Todas</button>
         <button class="filtro-btn {% if filtro == 'academico' %}active{% endif %}" data-filtrar="academico">Académico</button>
@@ -26,9 +26,9 @@
     </div>
 
     <!-- Caja de composición -->
-    <div class="compose-box" data-abrir-modal="modal-post">
-      <span class="compose-placeholder">¿Qué está pasando en el campus?</span>
-    </div>
+    <button type="button" class="compose-box" data-abrir-modal="modal-post">
+      <span class="u-solo-lector">Crear publicación: </span><span class="compose-placeholder">¿Qué está pasando en el campus?</span>
+    </button>
 
     <!-- Grid de posts -->
     <div class="posts-grid" id="posts-grid">
@@ -38,7 +38,7 @@
 
       {% else %}
         <div class="vacio-wrap feed-empty">
-          <div class="vacio-icono">◉</div>
+          <div class="vacio-icono" aria-hidden="true">◉</div>
           <div class="vacio-titulo">Aún no hay publicaciones</div>
           <div class="vacio-sub">Sé el primero en publicar algo en el campus.</div>
           <button type="button" class="btn-primary vacio-accion" data-abrir-modal="modal-post">Crear publicación</button>

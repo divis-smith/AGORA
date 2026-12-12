@@ -12,6 +12,16 @@
 .u-ayuda-campo { font-size: 14px; margin-top: 4px; display: block; }
 .u-ayuda-tenue { font-size: 14px; color: var(--texto-dim); }
 
+/* Texto que no se ve, pero lo leen los lectores de pantalla (Issue #145) */
+.u-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Disposición */
 .u-oculto { display: none; }
 .u-en-linea { display: inline; }

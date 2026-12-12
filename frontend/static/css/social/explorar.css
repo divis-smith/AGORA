@@ -87,11 +87,16 @@
 /* ── TARJETA DE POST ───────────────────────────────── */
 .post-card {
   display: block;
+  position: relative;
   padding: 14px 0;
   border-bottom: 1px solid var(--borde);
   text-decoration: none;
   transition: background 0.1s;
 }
+/* El enlace del título cubre la tarjeta; el del autor queda por encima (#145) */
+.post-card-enlace { color: inherit; text-decoration: none; }
+.post-card-enlace::after { content: ''; position: absolute; inset: 0; }
+.post-card-autor { position: relative; z-index: 1; }
 .post-card:hover .post-card-titulo { color: var(--texto-dim); }
 .post-cat-badge {
   align-self: flex-start;
