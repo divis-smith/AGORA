@@ -21,19 +21,19 @@
   border-bottom: 1px solid var(--borde);
 }
 .port-titulo {
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-size: 26px; font-weight: 700;
+  letter-spacing: 0;
   color: var(--texto-dim);
 }
 .port-sub {
-  font-size: 9px; color: var(--texto-dim);
-  margin-top: 4px; letter-spacing: 0.5px;
+  font-size: 13px; color: var(--texto-dim);
+  margin-top: 4px; letter-spacing: 0;
 }
 
 /* ── SECCIÓN LABEL ── */
 .seccion-label {
-  font-size: 9px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 16px; margin-top: 32px;
   display: flex; align-items: center; gap: 10px;
@@ -66,8 +66,8 @@
 /* Badge "Destacado" */
 .proy-destacado-badge {
   position: absolute; top: 0; right: 0;
-  font-size: 7px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   padding: 4px 10px;
   background: var(--texto); color: var(--fondo);
 }
@@ -75,8 +75,8 @@
 /* Estado del proyecto */
 .proy-estado {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim);
 }
 .proy-estado-dot {
@@ -89,17 +89,17 @@
 
 /* Info del proyecto */
 .proy-titulo {
-  font-size: 14px; font-weight: 700;
+  font-size: 16px; font-weight: 700;
   color: var(--texto); line-height: 1.3;
 }
 .proy-titulo a { color: inherit; text-decoration: none; }
 .proy-titulo a:hover { text-decoration: underline; }
 .proy-materia {
-  font-size: 9px; color: var(--texto-dim);
-  letter-spacing: 0.5px;
+  font-size: 13px; color: var(--texto-dim);
+  letter-spacing: 0;
 }
 .proy-desc {
-  font-size: 11px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -112,8 +112,8 @@
   display: flex; flex-wrap: wrap; gap: 6px;
 }
 .proy-tech {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 1px;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0;
   padding: 3px 8px;
   border: 1px solid var(--borde);
   color: var(--texto-dim);
@@ -128,8 +128,8 @@
 }
 .proy-links { display: flex; gap: 8px; }
 .proy-link {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0;
   padding: 5px 10px;
   border: 1px solid var(--borde);
   color: var(--texto-dim);
@@ -139,11 +139,11 @@
 .proy-link:hover { color: var(--texto); border-color: var(--borde-fuerte); }
 .proy-aplausos {
   display: flex; align-items: center; gap: 6px;
-  font-size: 11px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
 }
 .aplauso-btn {
   background: none; border: none;
-  cursor: pointer; font-size: 14px;
+  cursor: pointer; font-size: 16px;
   color: var(--texto-dim);
   padding: 4px; transition: color 0.12s;
 }
@@ -151,13 +151,13 @@
 
 /* Autor (en vista pública) */
 .proy-autor {
-  font-size: 9px; color: var(--texto-dim);
+  font-size: 13px; color: var(--texto-dim);
   display: flex; align-items: center; gap: 6px;
   margin-top: -4px;
 }
 .proy-autor-avatar {
   width: 18px; height: 18px; border-radius: 50%;
-  background: var(--borde); font-size: 8px;
+  background: var(--borde); font-size: 12px;
   display: flex; align-items: center; justify-content: center;
   font-weight: 700; color: var(--texto);
 }

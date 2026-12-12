@@ -31,9 +31,9 @@
   margin-bottom: 16px;
 }
 .feed-titulo {
-  font-size: 14px;
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   color: var(--texto);
 }
 
@@ -44,10 +44,9 @@
 }
 .filtro-btn {
   padding: 6px 14px;
-  font-size: 8px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   border: 1px solid var(--borde);
   background: var(--superficie);
   color: var(--texto-dim);
@@ -73,7 +72,7 @@
 }
 .compose-box:hover { border-color: var(--borde-fuerte); }
 .compose-placeholder {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--texto-dim);
 }
 
@@ -98,9 +97,9 @@
 
 /* Etiqueta de categoría */
 .post-cat {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--acento-texto);
   margin-bottom: 8px;
@@ -108,7 +107,7 @@
 
 /* Título del post */
 .post-titulo {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--texto);
   line-height: 1.4;
@@ -121,10 +120,9 @@
 
 /* Autor y tiempo */
 .post-meta {
-  font-size: 9px;
+  font-size: 13px;
   color: var(--texto-dim);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   margin-bottom: 8px;
 }
 
@@ -142,7 +140,7 @@
   justify-content: space-between;
 }
 .post-reacciones {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--texto-suave);
   display: flex;
   gap: 12px;
@@ -151,10 +149,9 @@
 
 /* Botón VER → */
 .btn-ver {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto);
   background: var(--borde);
   border: none;
@@ -168,13 +165,12 @@
 
 /* Botón "Ver más" del feed (Issue #104) */
 .feed-mas { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
-.feed-mas-error { margin: 0; font-size: 13px; color: var(--texto); }
+.feed-mas-error { margin: 0; font-size: 15px; color: var(--texto); }
 .feed-mas-error::before { content: '⚠ '; }
 .btn-ver-mas {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto);
   background: var(--borde);
   border: none;
@@ -202,7 +198,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--texto-dim);
   cursor: pointer;
   user-select: none;

@@ -21,12 +21,12 @@
   border-bottom: 1px solid var(--borde);
 }
 .eventos-titulo {
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-size: 26px; font-weight: 700;
+  letter-spacing: 0;
   color: var(--texto-dim);
 }
 .eventos-sub {
-  font-size: 9px; color: var(--texto-dim);
+  font-size: 13px; color: var(--texto-dim);
   margin-top: 4px;
 }
 
@@ -36,8 +36,8 @@
   margin-bottom: 28px;
 }
 .cat-btn {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0;
   padding: 6px 14px;
   border: 1px solid var(--borde);
   background: transparent; color: var(--texto-dim);
@@ -71,8 +71,8 @@
   margin-bottom: 4px;
 }
 .evento-mes {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0;
   color: var(--texto-dim);
 }
 
@@ -80,8 +80,8 @@
 .evento-info { flex: 1; min-width: 0; }
 
 .evento-cat-badge {
-  font-size: 7px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim); margin-bottom: 6px;
 }
 /* Colores por categoría */
@@ -91,7 +91,7 @@
 .evento-cat-badge.bienestar  { color: var(--morado); }
 
 .evento-titulo {
-  font-size: 15px; font-weight: 700;
+  font-size: 17px; font-weight: 700;
   color: var(--texto); margin-bottom: 8px;
   line-height: 1.3;
 }
@@ -100,11 +100,11 @@
   gap: 6px 16px; margin-bottom: 8px;
 }
 .evento-meta-item {
-  font-size: 9px; color: var(--texto-dim);
+  font-size: 13px; color: var(--texto-dim);
   display: flex; align-items: center; gap: 4px;
 }
 .evento-desc {
-  font-size: 11px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -120,18 +120,18 @@
   min-width: 110px;
 }
 .evento-cupos {
-  font-size: 9px; color: var(--texto-dim);
-  letter-spacing: 0.5px;
+  font-size: 13px; color: var(--texto-dim);
+  letter-spacing: 0;
 }
 .evento-cupos strong {
   display: block;
   font-family: var(--fuente-display);
-  font-size: 18px; font-weight: bold;
+  font-size: 20px; font-weight: bold;
   color: var(--texto);
 }
 .btn-inscribir {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0;
   padding: 8px 14px;
   border: 1px solid var(--borde);
   background: transparent; color: var(--texto-dim);

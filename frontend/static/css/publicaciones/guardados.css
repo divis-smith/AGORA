@@ -19,14 +19,13 @@
   border-bottom: 1px solid var(--borde);
 }
 .guard-titulo {
-  font-size: 11px;
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto);
 }
 .guard-sub {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-top: 4px;
 }
@@ -50,22 +49,21 @@
 
 .guard-meta {
   display: block;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto-dim);
   margin-bottom: 6px;
 }
 .guard-card-titulo {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--texto);
 }
 .guard-extracto {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--texto-dim);
   line-height: 1.6;
   margin-top: 6px;
@@ -74,20 +72,20 @@
 /* Página de un hashtag (Issue #91): reutiliza estas tarjetas */
 .guard-volver {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--texto-dim);
   text-decoration: none;
   margin-bottom: 10px;
 }
 .guard-volver:hover { color: var(--texto); }
 .guard-titulo-hashtag {
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: 0;
   text-transform: none;
 }
 .guard-etiquetas {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-top: 8px;
 }
@@ -96,12 +94,12 @@
   text-align: center;
   padding: 60px 20px;
   color: var(--texto-dim);
-  font-size: 13px;
+  font-size: 15px;
   border: 1px dashed var(--borde);
 }
 .guard-vacio strong {
   display: block;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--texto);
   margin-bottom: 8px;
 }

@@ -9,7 +9,7 @@
   border-left: 3px solid var(--borde);
   padding: 14px 18px;
   margin-bottom: 24px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--texto-dim);
   line-height: 1.6;
 }
@@ -17,7 +17,7 @@
 
 /* Advertencia */
 .advertencia {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--texto-dim);
   padding: 10px 14px;
   border: 1px solid var(--borde);
@@ -30,7 +30,7 @@
 .motivo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .motivo-op { position: relative; }
 .motivo-op input { position: absolute; opacity: 0; width: 0; height: 0; }
-.motivo-op label { display: flex; align-items: center; gap: 10px; background: var(--superficie); border: 1px solid var(--borde); padding: 11px 14px; cursor: pointer; font-size: 12px; color: var(--texto-dim); transition: border-color .12s, color .12s; }
+.motivo-op label { display: flex; align-items: center; gap: 10px; background: var(--superficie); border: 1px solid var(--borde); padding: 11px 14px; cursor: pointer; font-size: 14px; color: var(--texto-dim); transition: border-color .12s, color .12s; }
 .motivo-op input:checked + label { border-color: var(--texto); color: var(--texto); }
 .motivo-op label:hover { border-color: var(--borde-fuerte); color: var(--texto); }
 .card-footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 16px; border-top: 1px solid var(--borde); margin-top: 16px; }

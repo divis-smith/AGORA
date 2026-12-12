@@ -17,10 +17,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto-dim);
   text-decoration: none;
   margin-bottom: 12px;
@@ -30,13 +29,13 @@
 
 .seg-titulo {
   font-family: var(--fuente-display);
-  font-size: 18px;
+  font-size: 26px;
   font-weight: normal;
   color: var(--texto);
 }
 
 .seg-subtitulo {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-top: 4px;
 }
@@ -53,10 +52,9 @@
   flex: 1;
   text-align: center;
   padding: 10px;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto-dim);
   text-decoration: none;
   border-right: 1px solid var(--borde);
@@ -91,7 +89,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--texto);
   overflow: hidden;
@@ -102,7 +100,7 @@
 .u-info { flex: 1; min-width: 0; }
 
 .u-nombre {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--texto);
   text-decoration: none;
@@ -114,13 +112,13 @@
 .u-nombre:hover { text-decoration: underline; }
 
 .u-carrera {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--texto-dim);
   margin-top: 2px;
 }
 
 .u-bio {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-top: 4px;
   white-space: nowrap;
@@ -131,10 +129,9 @@
 /* ── Botón seguir inline ── */
 .btn-seg {
   padding: 6px 14px;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   border: 1px solid var(--borde);
   background: transparent;
   color: var(--texto);
@@ -149,7 +146,7 @@
 
 /* ── Vacío ── */
 .seg-vacio {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--texto-dim);
   padding: 24px 0;
   text-align: center;

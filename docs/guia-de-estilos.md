@@ -51,28 +51,36 @@ Para añadir un color reutilizable, define su token y sus valores de tema en `ba
 
 ## Tipografía y tamaños
 
+Ágora usa una sola fuente, **Plus Jakarta Sans**, elegida por el equipo el 11/12/2026 (Issue #224, RNF-10). Se carga desde Google Fonts en `base.html` con los pesos 400, 500, 600, 700 y 800. Si no carga, el navegador usa la fuente del sistema (`system-ui`).
+
 | Token | Fuente | Uso |
 |---|---|---|
-| `--fuente-body` | Nunito, sans-serif | Texto, controles y botones |
-| `--fuente-display` | Georgia, serif | Títulos y encabezados destacados |
+| `--fuente-body` | Plus Jakarta Sans, system-ui, sans-serif | Texto, controles y botones |
+| `--fuente-display` | Plus Jakarta Sans, system-ui, sans-serif | Títulos (se deja el token para no tocar cada hoja) |
 
-Nunito se carga desde Google Fonts en `base.html`; el navegador usa la alternativa genérica si la fuente no está disponible. Las hojas de página deben usar estos tokens en lugar de declarar otra familia.
+`button, input, select, textarea` heredan la fuente, porque el navegador les pone otra por defecto.
 
-Los tamaños aún se declaran en los componentes y las hojas de cada página; no son una escala de tokens. Referencias actuales:
+### Escala
 
-| Selector | Tamaño habitual | Archivo de referencia |
-|---|---:|---|
-| `.btn-primary`, `.btn-secondary` | 10 px | `compartidos/base.css` |
-| `.nav-item` | 11 px | `compartidos/base.css` |
-| `.toast` | 12 px | `compartidos/base.css` |
-| `.sidebar-logo` | 16 px | `compartidos/base.css` |
-| `.campo` input, textarea y select | 13 px | `compartidos/componentes.css` |
-| Etiquetas `.campo > label` | 10 px | `compartidos/componentes.css` |
-| `.campo-hint`, `.campo-error` | 10 px | `compartidos/componentes.css` |
-| `.btn-ver-contrasena` | 11 px | `compartidos/componentes.css` |
-| `.modal-titulo`, `.vacio-titulo` | 13 px | `compartidos/componentes.css` |
+| Antes | Ahora | Ejemplos |
+|---:|---:|---|
+| 7–8 px | 12 px | Etiquetas de categoría, contadores |
+| 9–10 px | 13 px | Fechas, autores, ayuda de los campos |
+| 11–12 px | 14 px | Texto de lectura, botones, menú |
+| 13 px | 15 px | Campos de formulario, títulos de tarjeta |
+| 14 px | 16 px | Subtítulos |
+| 16 px | 18 px | Logo del menú |
+| 18 px | 20 px | Títulos de sección grandes |
+| 20 px | 24 px | Cifras destacadas |
+| — | **26 px** | Título de cada página (`.feed-titulo`, `.page-titulo`, `.ad-header h1`…) |
+| — | **30 px** | Título del detalle (publicación, pregunta, foro, evento y proyecto); 24 px en el celular |
 
-Los tamaños pequeños de otros textos existentes no se corrigen en esta historia; su ajuste corresponde al Issue #140.
+Reglas que revisa `tests/test_tipografia.py`:
+
+- Ningún texto mide menos de 12 px.
+- Los botones miden al menos 14 px.
+- `letter-spacing` va en `em`: 0.06em en las etiquetas en mayúsculas y 0 en lo demás.
+- Las mayúsculas quedan solo en etiquetas cortas (categoría, tipo, estado, rol, encabezados de sección y de tabla). Botones, fechas, autores y títulos van en minúscula normal.
 
 ## Componentes y clases
 

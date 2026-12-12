@@ -16,7 +16,7 @@
   <main class="detalle-main">
 
     <!-- Botón volver -->
-    <a class="btn-back" href="{{ url_for('publicaciones.feed') }}">← Volver al feed</a>
+    <a class="btn-back" href="{{ url_for('publicaciones.feed') }}">← Volver a Inicio</a>
 
     <!-- Encabezado del post -->
     <div class="post-header">
@@ -38,7 +38,7 @@
         <span>
           {% if post.es_anonimo %}ANÓNIMO
           {% else %}
-            <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=post.autor_id) if post.autor_id else '#' }}">{{ post.autor_nombre.upper() }}</a>
+            <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=post.autor_id) if post.autor_id else '#' }}">{{ post.autor_nombre }}</a>
           {% endif %}
         </span>
         <span>·</span>

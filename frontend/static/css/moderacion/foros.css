@@ -2,13 +2,13 @@
 .ad-header{margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--borde)}
 
 .crear-card{background:var(--panel);border:1px solid var(--borde);padding:24px 28px;margin-bottom:28px}
-.crear-titulo{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--texto-dim);margin-bottom:16px}
+.crear-titulo{font-size:13px;font-weight:700;letter-spacing:0;color:var(--texto-dim);margin-bottom:16px}
 .crear-footer{display:flex;justify-content:flex-end;margin-top:16px}
 table{width:100%;border-collapse:collapse}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borde);font-size:12px}
-th{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--texto-dim);background:var(--superficie)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borde);font-size:14px}
+th{font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--texto-dim);background:var(--superficie)}
 tr:hover td{background:var(--panel)}
-.del-btn{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;background:transparent;color:var(--peligro);border:1px solid var(--peligro-borde);cursor:pointer;font-family:var(--fuente-body)}
+.del-btn{font-size:14px;font-weight:700;letter-spacing:0;padding:5px 12px;background:transparent;color:var(--peligro);border:1px solid var(--peligro-borde);cursor:pointer;font-family:var(--fuente-body)}
 
 /* Celular (#141) */
 @media (max-width: 640px) {
