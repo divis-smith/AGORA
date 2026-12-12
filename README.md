@@ -98,6 +98,7 @@ La aplicación lee estas variables del entorno y, si existe, del archivo `.env` 
 | `DATABASE_PATH` | Ruta del archivo SQLite. | `data/agora.db` |
 | `FLASK_DEBUG` | `1` activa el modo de depuración. Solo en desarrollo: con `AGORA_ENTORNO=produccion` la aplicación no arranca si está activo. | apagado |
 | `LOG_LEVEL` | Qué se guarda en `logs/agora.log`: `DEBUG`, `INFO`, `WARNING`, `ERROR` o `CRITICAL`. El archivo rota al pasar 1 MB y se guardan 5 anteriores (`agora.log.1` a `agora.log.5`); la carpeta `logs/` se crea sola y Git la ignora (#118). | `INFO` |
+| `ORIGENES_PERMITIDOS` | Direcciones desde las que se acepta la conexión en tiempo real (Socket.IO), separadas por comas, por ejemplo `https://agora.example.com,https://www.agora.example.com`. Sin definirla, solo se acepta la del propio sitio, que es lo normal. Si la defines, incluye también la del sitio. No acepta `*` ni rutas (#79). | el propio sitio |
 
 ## Pruebas
 

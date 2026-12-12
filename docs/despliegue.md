@@ -29,6 +29,7 @@ Los dos usan las mismas variables de entorno y los mismos scripts.
 | `ADMIN_CORREO` y `ADMIN_PASSWORD` | Solo para crear la base | La cuenta de administrador de la base de producción (#73). La contraseña debe tener al menos 6 caracteres. |
 | `ADMIN_NOMBRE` | No | Nombre visible del administrador. Por defecto, "Administrador". |
 | `SITIO_HTTPS` | No | `1` cuando el sitio va por HTTPS detrás de un proxy, como en Render: la cookie de sesión lleva la marca `Secure`, la app lee `X-Forwarded-Proto` y responde con HSTS (#128). Por defecto es `1` en producción y `0` en desarrollo. `docker-compose.yml` lo pone en `0` para probar por `http://localhost`. Sin un proxy delante no se activa, porque cualquiera podría mandar esas cabeceras. |
+| `ORIGENES_PERMITIDOS` | No | Direcciones desde las que se acepta la conexión en tiempo real (Socket.IO), separadas por comas, por ejemplo `https://agora.example.com,https://www.agora.example.com`. Sin definirla, solo se acepta la del propio sitio, que es lo normal. Si la defines, incluye también la del sitio. No acepta `*` ni rutas (#79). |
 
 Si en el servidor existe un archivo `.env` en la raíz del proyecto, la app lo carga sola. Las variables definidas en el sistema tienen prioridad (#117). Para empezar, copia `.env.example` como `.env` y cambia los valores.
 
@@ -146,9 +147,11 @@ Para actualizar: `git pull`, `pip install -r backend/requirements.txt` y `python
 | `SECRET_KEY tiene un valor de ejemplo o de desarrollo` | Dejaste el valor de `.env.example`. | Cámbialo por una clave aleatoria tuya. |
 | `SECRET_KEY es muy corta: en producción debe tener al menos 32 caracteres.` | La clave es corta. | Usa `secrets.token_hex(32)` (64 caracteres). |
 | `En producción no se puede activar FLASK_DEBUG` | `FLASK_DEBUG=1`. | Quítala o ponla en `0`. |
+| `ORIGENES_PERMITIDOS debe tener direcciones como https://agora.example.com` | Un origen está mal escrito: sin `https://`, con una ruta o con `*`. | Escribe solo la dirección, o quita la variable para aceptar únicamente el propio sitio. |
 | `Define ADMIN_CORREO y ADMIN_PASSWORD para crear el administrador.` | Es el primer arranque (no hay base) y faltan los datos del administrador. | Defínelos y vuelve a arrancar. |
 | `Ya existe una base en ...` | `crear_db.py --sin-demo` no reemplaza una base. | Si de verdad quieres empezar de cero, haz un respaldo y mueve el archivo. |
 | `/salud` responde 503 | La app no encuentra la base o no puede abrirla. | Revisa `DATABASE_PATH` y que el volumen o la carpeta `data/` existan. |
+| Los mensajes y avisos no llegan hasta recargar la página | Definiste `ORIGENES_PERMITIDOS` sin la dirección con la que se abre el sitio. | Agrégala, con `http://` o `https://` y el puerto si tiene, o quita la variable. |
 
 ## 6. Copias de seguridad y restauración
 

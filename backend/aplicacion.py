@@ -35,9 +35,10 @@ app = Flask(
     template_folder='../frontend/templates',
     static_folder='../frontend/static',
 )
-# Sin cors_allowed_origins='*': Socket.IO solo acepta conexiones desde el mismo sitio (Issue #38).
-socketio = SocketIO(app, async_mode='threading')
 CONFIGURACION = obtener_configuracion()
+# Socket.IO solo acepta los orígenes de ORIGENES_PERMITIDOS (Issue #79). Con None, si no
+# está definida, solo el mismo sitio. Nunca '*': otro sitio usaría la sesión abierta (#38).
+socketio = SocketIO(app, async_mode='threading', cors_allowed_origins=CONFIGURACION['ORIGENES_PERMITIDOS'])
 app.config['SECRET_KEY'] = CONFIGURACION['SECRET_KEY']
 # Tope de la petición completa: una imagen (2 MB) más 1 MB para el resto del formulario.
 app.config['MAX_CONTENT_LENGTH'] = imagenes.MAX_BYTES + 1024 * 1024
