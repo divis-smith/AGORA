@@ -10,9 +10,10 @@
 .chat-main {
   flex:1;
   display:flex; flex-direction:column;
-  max-width:1180px;
+  max-width: 1600px;
   min-width:0;       /* evita que flex desborde */
-  overflow:hidden;   /* deja que solo .chat-mensajes haga scroll */
+  overflow:hidden;   /* deja que solo .chat-mensajes haga scroll */;
+  margin-inline: auto;
 }
 
 /* ── Header del chat ── */

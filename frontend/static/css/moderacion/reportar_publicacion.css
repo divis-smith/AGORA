@@ -1,5 +1,5 @@
 .rp-layout { display: flex; min-height: 100vh; }
-.rp-main { flex: 1; max-width: 1180px; }
+.rp-main { flex: 1; max-width: 1600px;margin-inline:auto}
 .rp-header { margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--borde); }
 
 /* Tarjeta de referencia */

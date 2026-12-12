@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════ */
 
 .msgs-layout { display:flex; min-height:100vh; }
-.msgs-main   { flex:1; max-width:1180px; display:flex; flex-direction:column; }
+.msgs-main   { flex:1; max-width: 1600px; display:flex; flex-direction:column;margin-inline:auto}
 
 /* ── Encabezado ── */
 .msgs-header {

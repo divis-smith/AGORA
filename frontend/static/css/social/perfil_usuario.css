@@ -3,8 +3,9 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  max-width: 1180px;
+  max-width: 1600px;
   padding: 40px 32px;
+  margin-inline: auto;
 }
 
 /* ── Tarjeta de cabecera ── */

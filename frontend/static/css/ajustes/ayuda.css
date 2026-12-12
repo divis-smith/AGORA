@@ -1,5 +1,5 @@
 .ay-layout{display:flex;min-height:100vh}
-.ay-main{flex:1;max-width:1180px;}
+.ay-main{flex:1;max-width: 1600px;margin-inline:auto}
 .ay-header{margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--borde)}
 .ay-header p{font-size:15px;color:var(--texto-dim);margin-top:6px}
 .faq-sec{margin-bottom:32px}

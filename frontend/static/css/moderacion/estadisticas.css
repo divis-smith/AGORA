@@ -1,4 +1,4 @@
-.ad-main{flex:1;max-width:1180px}
+.ad-main{flex:1;max-width: 1600px;margin-inline:auto}
 .ad-header{margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--borde)}
 
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}

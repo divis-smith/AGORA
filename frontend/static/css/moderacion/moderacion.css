@@ -1,5 +1,5 @@
 .mod-layout { display: flex; min-height: 100vh; }
-.mod-main { flex: 1; max-width: 1180px; }
+.mod-main { flex: 1; max-width: 1600px;margin-inline:auto}
 
 .mod-header {
   margin-bottom: 32px;

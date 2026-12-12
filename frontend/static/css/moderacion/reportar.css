@@ -1,5 +1,5 @@
 .rp-layout{display:flex;min-height:100vh}
-.rp-main{flex:1;max-width:1180px;}
+.rp-main{flex:1;max-width: 1600px;margin-inline:auto}
 .rp-header{margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--borde)}
 .rp-header p{font-size:15px;color:var(--texto-dim);margin-top:6px}
 .ref-card{background:var(--superficie);border:1px solid var(--borde);padding:14px 18px;margin-bottom:24px;font-size:16px;color:var(--texto-dim);line-height:1.6;border-radius:16px;box-shadow:0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05)}

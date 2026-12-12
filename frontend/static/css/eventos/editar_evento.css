@@ -1,5 +1,5 @@
 .ee-layout{display:flex;min-height:100vh}
-.ee-main{flex:1;max-width:960px;padding:40px 48px 80px}
+.ee-main{flex:1;max-width:960px;padding:40px 48px 80px;margin-inline:auto}
 .ee-header{margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--borde)}
 .ee-header h1{font-family:var(--fuente-display);font-size: 26px;font-weight:normal;color:var(--texto)}
 .card{background:var(--panel);border:1px solid var(--borde);padding:24px 28px}

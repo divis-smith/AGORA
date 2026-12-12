@@ -1,5 +1,5 @@
 .td-layout{display:flex;min-height:100vh}
-.td-main{flex:1;max-width:1180px;padding:32px 40px 80px}
+.td-main{flex:1;max-width: 1600px;padding:32px 40px 80px;margin-inline:auto}
 .td-header{margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--borde)}
 .td-header h1{font-family:var(--fuente-display);font-size: 26px;font-weight:normal;color:var(--texto)}
 .td-header p{font-size:15px;color:var(--texto-dim);margin-top:6px}

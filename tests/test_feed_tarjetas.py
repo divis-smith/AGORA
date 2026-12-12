@@ -42,9 +42,9 @@ class PublicacionConImagen(unittest.TestCase):
 class AnchoDeLaPantalla(unittest.TestCase):
     """Escenario «Ancho de la pantalla»."""
 
-    def test_el_feed_llega_a_1180px_y_se_centra(self):
+    def test_el_feed_llega_al_ancho_del_marco_y_se_centra(self):
         principal = regla(leer(FEED_CSS), '.feed-main')
-        self.assertIn('max-width: 1180px', principal)
+        self.assertIn('max-width: 1600px', principal)
         self.assertIn('margin: 0 auto', principal)
 
     def test_tarjetas_redondeadas_con_sombra_suave(self):

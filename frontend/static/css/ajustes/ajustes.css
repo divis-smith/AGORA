@@ -7,7 +7,8 @@
 .ajustes-main {
   flex: 1;
   padding: 40px 48px;
-  max-width: 1180px;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 /* ── Encabezado de página ───────────────── */
