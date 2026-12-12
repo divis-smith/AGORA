@@ -91,7 +91,7 @@ Reglas que revisa `tests/test_tipografia.py`:
 | Filtro en píldora (feed, foros y eventos) | `.filtro-btn`, `.cat-btn` y `.active` para el elegido: se rellena con `--texto`, sin el rojo de marca | `compartidos/componentes.css` (#241) |
 | Píldora de categoría y de hashtag | `.pildora` junto a la clase propia del elemento (`.post-cat`, `.foro-cat-badge`…) y `.post-etiquetas a` para los hashtags; fondo `--acento-suave` y letra `--acento-texto` | `compartidos/componentes.css` (#241) |
 | Marco de página | `.marco-pagina` (hasta 1180 px, `padding: 28px 36px 48px`) y `.titulo-pagina` (26 px sin mayúsculas) | `compartidos/componentes.css` (#241) |
-| Navegación lateral | `.sidebar`, `.sidebar-nav`, `.nav-item`, `.nav-icon` | `compartidos/base.css` y `compartidos/sidebar.css` |
+| Navegación lateral | `.sidebar`, `.sidebar-nav`, `.nav-item`, `.nav-icon`; los íconos salen de `icono()` en `compartidos/iconos.html` | `compartidos/base.css` y `compartidos/sidebar.css` |
 | Mensaje temporal | `.toast-container`, `.toast`, `.toast--success`, `.toast--error`, `.toast--warning` | `compartidos/base.css` |
 | Aviso cuando falla una acción sin recargar | `enviarAccion(url, opciones)` hace el POST y, si falla, llama a `mostrarAviso(texto, categoria)`, que crea un `.toast` con `role="alert"`. Texto: «No se pudo completar la acción. Revisa tu conexión.» | `js/compartidos/interaccion.js` (#114) |
 | Campo de formulario | `.campo`, `.campo-fila`, `.campo-hint`, `.campo-error` | `compartidos/componentes.css` |
@@ -106,6 +106,14 @@ Reglas que revisa `tests/test_tipografia.py`:
 **Forma (#241).** Radios: 8 px en lo pequeño (botón de cerrar un modal), 12 px en botones y campos, 16 px en tarjetas y estados vacíos, 18 px en modales; las píldoras van redondas del todo. El ícono de un estado vacío va en un recuadro de 64 px con fondo `--acento-suave`.
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
+
+### Menú lateral
+
+Queda fijo a la izquierda desde 900 px de ancho. Por debajo se guarda tras el botón «Menú» y el contenido usa todo el ancho (#82, #226).
+
+- Las opciones se reparten el alto de la ventana, así que el menú no saca una segunda barra junto a la de la página. Si la ventana es muy baja, se desplaza sin barra y una sombra avisa que hay más opciones.
+- Para agregar una opción, añade su ícono de línea en `compartidos/iconos.html`. No se usan símbolos ni emojis.
+- Si cambias el límite de 900 px, cámbialo también en `menu-movil.js` y en `mensajes/chat.css`.
 
 ### Barras deslizantes
 

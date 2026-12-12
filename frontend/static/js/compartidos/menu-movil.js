@@ -3,11 +3,19 @@
   const toggle = document.getElementById('mobile-menu-toggle');
   const closeButton = menu.querySelector('.sidebar-close');
   const backdrop = document.getElementById('sidebar-backdrop');
-  const mobileViewport = window.matchMedia('(max-width: 640px)');
+  const nav = menu.querySelector('.sidebar-nav');
+  const mobileViewport = window.matchMedia('(max-width: 899px)');
+
+  // Con el menú abierto, el foco no se va a lo que queda detrás (Issue #226).
+  function bloquearContenido(bloquear) {
+    const contenido = document.querySelector('main');
+    if (contenido) contenido.inert = bloquear;
+  }
 
   function closeMenu(returnFocus) {
     menu.classList.remove('is-open');
-    backdrop.hidden = true;
+    backdrop.classList.remove('is-open');
+    bloquearContenido(false);
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Abrir menú de navegación');
     document.body.classList.remove('mobile-menu-open');
@@ -18,8 +26,10 @@
   function openMenu() {
     if (!mobileViewport.matches) return;
 
+    document.body.classList.add('menu-animado');
     menu.classList.add('is-open');
-    backdrop.hidden = false;
+    backdrop.classList.add('is-open');
+    bloquearContenido(true);
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Cerrar menú de navegación');
     document.body.classList.add('mobile-menu-open');
@@ -55,6 +65,14 @@
   });
 
   mobileViewport.addEventListener('change', function (event) {
+    document.body.classList.remove('menu-animado');
     if (!event.matches) closeMenu(false);
   });
+
+  // Si el menú no cabe entero, la sección actual queda a la vista (Issue #226).
+  const activa = nav.querySelector('.nav-item.active');
+  if (activa) {
+    const sobra = activa.getBoundingClientRect().bottom - nav.getBoundingClientRect().bottom;
+    if (sobra > 0) nav.scrollTop = sobra + 40;
+  }
 })();

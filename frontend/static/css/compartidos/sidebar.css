@@ -22,7 +22,13 @@
 .sidebar-contador--mensajes { background: var(--info-fuerte); }
 
 .sidebar-enlace-separado {
-  margin-top: 4px;
+  position: relative;
+  margin-top: 8px;
+}
+.sidebar-enlace-separado::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0 auto;
   border-top: 1px solid var(--borde);
 }
 
