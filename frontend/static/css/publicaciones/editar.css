@@ -16,15 +16,14 @@
 
 .btn-back {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--texto-dim);
+  font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--texto-dim);
   margin-bottom: 24px; text-decoration: none;
   transition: color 0.12s;
 }
 
 .editar-titulo {
-  font-size: 13px; font-weight: 700;
-  letter-spacing: 1px; color: var(--texto);
+  font-size: 15px; font-weight: 700;
+  letter-spacing: 0; color: var(--texto);
   margin-bottom: 24px;
 }
 

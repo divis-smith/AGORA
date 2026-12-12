@@ -6,11 +6,11 @@
 .u-peso-600 { font-weight: 600; }
 .u-peso-700 { font-weight: 700; }
 .u-texto-tenue { color: var(--texto-dim); }
-.u-texto-vacio { font-size: 12px; color: var(--texto-dim); }
+.u-texto-vacio { font-size: 14px; color: var(--texto-dim); }
 .u-texto-peligro { color: var(--peligro); }
 .u-nota { margin-top: 6px; color: var(--texto-dim); }
-.u-ayuda-campo { font-size: 10px; margin-top: 4px; display: block; }
-.u-ayuda-tenue { font-size: 10px; color: var(--texto-dim); }
+.u-ayuda-campo { font-size: 13px; margin-top: 4px; display: block; }
+.u-ayuda-tenue { font-size: 13px; color: var(--texto-dim); }
 
 /* Disposición */
 .u-oculto { display: none; }

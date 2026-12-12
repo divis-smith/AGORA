@@ -25,9 +25,9 @@
 
 /* Título de sección */
 .seccion-titulo {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-suave);
   margin-bottom: 18px;
@@ -57,29 +57,28 @@
 }
 
 .perfil-nombre {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--texto);
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
   margin-bottom: 4px;
 }
 .perfil-carrera {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto-suave);
   margin-bottom: 2px;
 }
 .perfil-uni {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--texto-dim);
   margin-bottom: 2px;
 }
 .perfil-correo {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--texto-dim);
-  letter-spacing: 0.3px;
+  letter-spacing: 0;
 }
 
 .sep { height: 1px; background: var(--borde); margin: 20px 0; }
@@ -92,7 +91,7 @@
 .stat-item { display: flex; flex-direction: column; gap: 3px; }
 .stat-num {
   font-family: var(--fuente-display);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: bold;
   color: var(--texto);
 }
@@ -101,9 +100,9 @@
   display: inline-block;
   padding: 3px 10px;
   background: var(--borde);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-suave);
   margin-bottom: 16px;
@@ -129,10 +128,9 @@
   border: 1px solid var(--peligro-borde);
   color: var(--peligro);
   font-family: var(--fuente-body);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s;
   text-decoration: none;
@@ -163,15 +161,15 @@
 
 .mini-card-info { flex: 1; min-width: 0; }
 .mini-cat {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-suave);
   margin-bottom: 4px;
 }
 .mini-titulo {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--texto);
   line-height: 1.4;
@@ -181,7 +179,7 @@
   margin-bottom: 4px;
 }
 .mini-meta {
-  font-size: 9px;
+  font-size: 13px;
   color: var(--texto-dim);
   display: flex;
   gap: 12px;
@@ -193,10 +191,9 @@
   flex-shrink: 0;
 }
 .mini-card-btn {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto);
   background: var(--borde);
   border: none;

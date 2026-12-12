@@ -7,7 +7,7 @@
     {% if post.categoria == 'academico' %}
       ACADÉMICO
     {% elif post.categoria == 'meme' %}
-      {{ post.autor_nombre.upper() if not post.es_anonimo else 'ANÓNIMO' }} · MEME
+      {{ post.autor_nombre if not post.es_anonimo else 'Anónimo' }} · MEME
     {% elif post.categoria == 'foro' %}
       FORO
     {% elif post.categoria == 'portafolio' %}
@@ -37,9 +37,9 @@
       ANÓNIMO
     {% else %}
       {% if post.autor_id %}
-        <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=post.autor_id) }}">{{ post.autor_nombre.upper() }}</a>
+        <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=post.autor_id) }}">{{ post.autor_nombre }}</a>
       {% else %}
-        {{ post.autor_nombre.upper() }}
+        {{ post.autor_nombre }}
       {% endif %}
     {% endif %}
     · {{ post.tiempo_relativo }}
