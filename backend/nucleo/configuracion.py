@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 RAIZ_PROYECTO = Path(__file__).resolve().parents[2]
@@ -16,6 +17,7 @@ LARGO_MINIMO_CLAVE = 32
 VALORES_ACTIVOS = {'1', 'true', 'yes'}
 VALORES_INACTIVOS = {'0', 'false', 'no'}
 NIVELES_REGISTRO = {'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'}
+PUERTOS_POR_DEFECTO = {'http': 80, 'https': 443}
 
 
 class ConfiguracionInvalida(RuntimeError):
@@ -83,6 +85,36 @@ def _validar_clave_produccion(clave):
         )
 
 
+def leer_origenes(texto):
+    """Convierte ORIGENES_PERMITIDOS en una lista de orígenes, o None si está vacía (Issue #79).
+
+    Los orígenes van separados por comas y quedan como los manda el navegador: en
+    minúsculas, sin barra final y sin el puerto por defecto. Uno mal escrito no
+    coincidiría nunca, así que se avisa al arrancar.
+    """
+    origenes = []
+    for valor in filter(None, (parte.strip() for parte in texto.split(','))):
+        try:
+            partes = urlsplit(valor)
+            esquema, dominio, puerto = partes.scheme, partes.hostname, partes.port
+        except ValueError:
+            esquema = dominio = puerto = None
+        es_origen = esquema in PUERTOS_POR_DEFECTO and dominio and '*' not in dominio and '@' not in valor
+        if not es_origen or partes.path not in ('', '/') or partes.query or partes.fragment:
+            raise ConfiguracionInvalida(
+                'ORIGENES_PERMITIDOS debe tener direcciones como https://agora.example.com, '
+                f'sin rutas ni *, separadas por comas. No sirve "{valor}".'
+            )
+        if ':' in dominio:
+            dominio = f'[{dominio}]'
+        origen = f'{esquema}://{dominio}'
+        if puerto and puerto != PUERTOS_POR_DEFECTO[esquema]:
+            origen += f':{puerto}'
+        if origen not in origenes:
+            origenes.append(origen)
+    return origenes or None
+
+
 def obtener_configuracion(entorno=None) -> dict[str, object]:
     """Devuelve la configuración de ejecución de ÁGORA.
 
@@ -137,4 +169,5 @@ def obtener_configuracion(entorno=None) -> dict[str, object]:
         'FLASK_DEBUG': depuracion,
         'LOG_LEVEL': nivel_registro,
         'SITIO_HTTPS': sitio_https,
+        'ORIGENES_PERMITIDOS': leer_origenes(variables.get('ORIGENES_PERMITIDOS', '')),
     }
