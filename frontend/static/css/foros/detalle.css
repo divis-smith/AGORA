@@ -159,5 +159,9 @@
 /* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 640px) {
   .foro-header    { flex-direction: column; }
+  .foro-header-info { max-width: 100%; }
+  .foro-titulo-grande { font-size: 24px; }
+  .pregunta-card  { flex-direction: column; gap: 8px; padding: 14px 16px; }
+  .pregunta-info  { width: 100%; }
   .pregunta-respuestas { display: none; }
 }

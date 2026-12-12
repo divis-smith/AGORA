@@ -285,3 +285,10 @@
 
 /* Ajustes puntuales de la página */
 .proyecto-reportar { margin-left: auto; font-size: 14px; color: var(--texto-dim); text-decoration: none; letter-spacing: 0; }
+
+/* ── Celular (#142) ── */
+@media (max-width: 640px) {
+  .vp-titulo-fila { flex-direction: column; }
+  .vp-titulo { max-width: 100%; font-size: 24px; }
+  .tech-tag { max-width: 100%; box-sizing: border-box; }
+}
