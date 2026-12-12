@@ -13,11 +13,11 @@
   {% include 'compartidos/sidebar.html' %}
 
   <!-- ══ ÁREA CENTRAL ══ -->
-  <main class="editar-main">
+  <main class="editar-main marco-pagina">
 
     <a class="btn-back" href="{{ url_for('publicaciones.post_detalle', post_id=post.id) }}">← Volver a la publicación</a>
 
-    <div class="editar-titulo">Editar publicación</div>
+    <h1 class="titulo-pagina">Editar publicación</h1>
 
     <form method="POST" action="{{ url_for('publicaciones.editar_publicacion', post_id=post.id) }}" enctype="multipart/form-data">
       {{ csrf_campo() }}

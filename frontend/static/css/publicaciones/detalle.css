@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════
    POST DETALLE — Layout fiel al sistema de diseño Ágora
-   Sidebar izq (180px) · Columna central (max 680px)
+   El marco y su relleno vienen de .marco-pagina (#241); la lectura
+   queda en 960 px como las demás pantallas de lectura (#244).
    ═══════════════════════════════════════════════════════ */
 
 .detalle-layout {
@@ -12,9 +13,7 @@
 .detalle-main {
   flex: 1;
   min-width: 0;
-  padding: 28px 40px 60px;
   max-width: 960px;
-  margin-inline: auto;
 }
 
 /* Botón volver */
@@ -65,7 +64,7 @@
 /* Cuerpo del post */
 .post-body {
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--texto-suave);
   white-space: pre-wrap;
   word-break: break-word;
@@ -79,26 +78,36 @@
   gap: 8px;
   margin: 28px 0;
 }
+/* Reaccionar, guardar, editar, eliminar y reportar (#244): 10 px de radio,
+   al menos 40 px de alto y sin mayúsculas. */
 .reaccion-btn {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 6px;
+  min-height: 40px;
   padding: 8px 16px;
   background: var(--superficie);
   border: 1px solid var(--borde);
+  border-radius: 10px;
   color: var(--texto-dim);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.12s, color 0.12s, border-color 0.12s;
-  border-radius: 0;
 }
-.reaccion-btn:hover,
+.reaccion-btn:hover {
+  border-color: var(--borde-fuerte);
+  color: var(--texto);
+}
+/* Reacción o guardado activos: fondo suave del acento, como las píldoras. */
 .reaccion-btn.activa {
-  background: var(--acento);
-  color: var(--acento-txt);
-  border-color: var(--acento);
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  border-color: var(--acento-suave);
 }
 .reaccion-btn .emoji { font-size: 17px; }
 
@@ -119,6 +128,7 @@
   margin-bottom: 28px;
   background: var(--superficie);
   border: 1px solid var(--borde);
+  border-radius: 12px;
   padding: 14px 16px;
 }
 .comentario-form textarea {
@@ -172,6 +182,7 @@
   padding: 4px 8px;
   background: transparent;
   border: 1px solid var(--borde);
+  border-radius: 8px;
   color: var(--texto-dim);
   font-size: 15px;
   cursor: pointer;
@@ -187,7 +198,6 @@
 
 /* ── RESPONSIVE ────────────────────────────────────── */
 @media (max-width: 640px) {
-  .detalle-main { padding: 18px 16px 40px; }
   .post-titulo-grande { font-size: 24px; }
 }
 
@@ -204,6 +214,7 @@
   max-height: 520px;
   object-fit: contain;
   border: 1px solid var(--borde);
+  border-radius: 16px;
   margin: 16px 0;
 }
 
