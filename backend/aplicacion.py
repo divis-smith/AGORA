@@ -2,7 +2,7 @@
 
 import sys
 
-from flask import Flask, flash, redirect, request, session, url_for
+from flask import Flask, flash, g, redirect, request, session, url_for
 from flask_socketio import SocketIO
 
 from backend.nucleo import imagenes
@@ -10,6 +10,7 @@ from backend.nucleo.base_datos import abrir_conexion
 from backend.nucleo.cabeceras import registrar_cabeceras
 from backend.nucleo.configuracion import obtener_configuracion
 from backend.nucleo.csrf import registrar_csrf
+from backend.nucleo.errores import registrar_errores
 from backend.nucleo.https import configurar_https
 from backend.nucleo.registro import configurar_registro
 from backend.nucleo.utilidades import url_http_valida
@@ -55,6 +56,9 @@ configurar_https(app, CONFIGURACION['SITIO_HTTPS'])
 
 # nosniff, sin <iframe> ajenos y Referer solo dentro del sitio (Issue #109).
 registrar_cabeceras(app)
+
+# Páginas de 404 y 500 sin detalles técnicos (Issue #81).
+registrar_errores(app)
 
 
 def get_db():
@@ -120,7 +124,8 @@ def archivo_demasiado_grande(_error):
 def inyectar_avatar():
     """Deja la foto del usuario en sesión disponible como `mi_avatar` en todas las plantillas."""
     user_id = session.get('user_id')
-    if not user_id:
+    # La página de error no consulta la base: puede ser justo lo que falló (Issue #81).
+    if not user_id or g.get('pagina_de_error'):
         return {}
     conn = get_db()
     usuario = cuentas.obtener_por_id(conn, user_id)

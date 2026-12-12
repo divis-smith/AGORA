@@ -216,7 +216,7 @@ def crear_respuesta(conn, pregunta_id, autor_id, contenido, es_anonimo, url):
         "SELECT autor_id FROM preguntas_foro WHERE id = ?", (pregunta_id,)
     ).fetchone()
     if pregunta is None:
-        raise ValueError(PREGUNTA_NO_ENCONTRADA)
+        raise LookupError(PREGUNTA_NO_ENCONTRADA)
 
     conn.execute(
         "INSERT INTO respuestas_foro (pregunta_id, autor_id, contenido, es_anonimo) VALUES (?,?,?,?)",

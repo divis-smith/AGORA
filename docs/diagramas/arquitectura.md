@@ -75,3 +75,4 @@ flowchart TB
 - Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). `before_request` expulsa las sesiones de cuentas suspendidas.
 - Los tests (`tests/`) y el workflow de CI (`.github/workflows/tests.yml`) corren con `unittest`.
 - `nucleo/registro.py` agrega a `app.logger` el archivo `logs/agora.log`, que rota cada 1 MB y guarda 5 anteriores; los errores no manejados quedan con fecha, hora y traza (#118).
+- `nucleo/errores.py` muestra las páginas de 404 y 500 (`templates/errores/`), o JSON si la petición es del JavaScript. Las rutas nunca muestran el texto de una excepción inesperada: avisan con un mensaje genérico y la guardan con `current_app.logger.exception` (#81).
