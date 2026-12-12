@@ -41,7 +41,7 @@ Cada estado tiene su color de texto, un fondo muy oscuro (o muy claro) del mismo
 | `--peligro-fondo` | `#2E1A1A` | `#FDECEA` | Fondo de acciones de peligro | El mismo rojo, apenas insinuado. |
 | `--peligro-borde` | `#3A1A1A` | `#F0B4AD` | Borde de acciones de peligro | |
 | `--peligro-fuerte` | `#8B2020` | `#8B2020` | Botón que confirma una eliminación, contador de notificaciones | Rojo intenso para lo que no se deshace; igual en los dos temas. |
-| `--exito` | `#6FCF6F` | `#1E7B34` | Avisos de éxito, «Inscrito», estado «resuelto», rol moderador | Verde: listo, todo bien. |
+| `--exito` | `#6FCF6F` | `#1B7030` | Avisos de éxito, «Inscrito», estado «resuelto», rol moderador | Verde: listo, todo bien. |
 | `--exito-fondo` | `#1A2E1A` | `#E6F4E9` | Fondo de «Inscrito» y del rol moderador | |
 | `--exito-borde` | `#1A3A1A` | `#9CCFA8` | Borde de estados de éxito | |
 | `--aviso` | `#CFB06F` | `#855600` | Estado «en revisión», tipo «duda», aplausos | Ámbar: algo pendiente o que merece atención, sin ser error. |
@@ -76,8 +76,9 @@ Razón de contraste según WCAG 2.1 (mínimo 4.5 : 1 para texto normal). Se calc
 | `--peligro` sobre `--panel` | Errores y acciones de eliminar | 7.14 | 5.63 |
 | `--peligro` sobre `--superficie` | Salir al pasar el cursor | 6.15 | 6.09 |
 | `--peligro` sobre `--peligro-fondo` | Cancelar inscripción, salir del menú | 6.82 | 5.75 |
-| `--exito` sobre `--panel` | Mensajes de éxito y estado «resuelto» | 8.86 | 4.57 |
-| `--exito` sobre `--exito-fondo` | Inscrito, rol moderador | 7.47 | 4.69 |
+| `--exito` sobre `--panel` | Mensajes de éxito y estado «resuelto» | 8.86 | 5.28 |
+| `--exito` sobre `--fondo` | Usuario activo, rol moderador y respuesta aceptada | 8.35 | 4.91 |
+| `--exito` sobre `--exito-fondo` | Inscrito, rol moderador | 7.47 | 5.42 |
 | `--aviso` sobre `--panel` | Estado «en revisión», tipo «duda» | 8.25 | 5.40 |
 | `--aviso` sobre `--aviso-fondo` | Fondo de aviso | 6.37 | 5.72 |
 | `--info` sobre `--panel` | Categoría académica, tipo «pregunta» | 7.32 | 5.86 |
@@ -106,6 +107,17 @@ Al cambiar a Piedra y rojo Univalle (#240) se ajustó esto:
 | «Salir» al pasar el cursor, tema oscuro | `--peligro` `#CF6F6F` sobre `--superficie` nueva: 4.2 | `--peligro` `#EB8D8D`: 6.15 |
 | Botón «Inscribirse» al pasar el cursor y etiqueta destacada del portafolio, tema oscuro | `--acento-txt` sobre `--texto`: con el acento blanco era casi negro; con el rojo pasa a blanco y daría 1.1 | `--fondo` sobre `--texto`: 14.15 en oscuro y 13.64 en claro |
 | Filtros del feed («Todas», «Académico», «Foros») | Activos con `--acento` | Activos con `--texto` y `--fondo`: el rojo queda solo para el botón principal, el logo, el menú activo y las etiquetas de categoría |
+
+La verificación final (#140) midió el texto ya dibujado en el navegador: 40 páginas con sus ventanas, en los dos temas, a 375 y 1280 px, también al pasar el cursor. La tabla de arriba no detectaba estos casos, porque el color se mezclaba con una opacidad o lo ponía el navegador:
+
+| Dónde | Antes (oscuro / claro) | Ahora (oscuro / claro) |
+|---|---|---|
+| Hora de los mensajes del chat | 3.15 / 2.33, por la opacidad | 7.17 / 5.76 |
+| «Salir» en el menú | 3.59 / 2.63, por la opacidad | 7.60 / 6.19 |
+| Texto de ejemplo en el chat, al comentar un proyecto y otros campos | 3.21 / 4.27, gris del navegador | 6.55 / 6.69, con `--texto-dim` |
+| «Publicaciones», «Seguidores» y «Siguiendo» al pasar el cursor | 4.40 / 3.20, por la opacidad | `--texto`: 12.25 / 12.33 o más |
+| «Buscar» al pasar el cursor, tema oscuro | 4.42 | 4.64 |
+| «Activo», rol moderador y «Respuesta aceptada», tema claro | `--exito` `#1E7B34` sobre `--fondo`: 4.25 | `--exito` `#1B7030`: 4.91 |
 
 ## El estado no depende solo del color
 

@@ -147,7 +147,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.vp-info-valor a:hover { opacity: 0.7; }
+.vp-info-valor a:hover { color: var(--texto-dim); }
 
 /* Botón aplaudir */
 .vp-acciones {

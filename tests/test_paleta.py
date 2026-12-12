@@ -37,6 +37,7 @@ PARES = [
     ('peligro', 'superficie', 'Salir al pasar el cursor'),
     ('peligro', 'peligro-fondo', 'Cancelar inscripción, salir del menú'),
     ('exito', 'panel', 'Mensajes de éxito y estado «resuelto»'),
+    ('exito', 'fondo', 'Usuario activo, rol moderador y respuesta aceptada'),
     ('exito', 'exito-fondo', 'Inscrito, rol moderador'),
     ('aviso', 'panel', 'Estado «en revisión», tipo «duda»'),
     ('aviso', 'aviso-fondo', 'Fondo de aviso'),

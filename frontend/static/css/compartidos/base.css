@@ -75,7 +75,7 @@
   --peligro-fuerte: #8B2020;
   --info-fuerte:    #1F5F8B;
   --texto-sobre-color: #FFFFFF;
-  --exito:          #1E7B34;
+  --exito:          #1B7030;
   --exito-fondo:    #E6F4E9;
   --exito-borde:    #9CCFA8;
   --aviso:          #855600;
@@ -113,7 +113,7 @@
     --peligro-fuerte: #8B2020;
     --info-fuerte:    #1F5F8B;
     --texto-sobre-color: #FFFFFF;
-    --exito:          #1E7B34;
+    --exito:          #1B7030;
     --exito-fondo:    #E6F4E9;
     --exito-borde:    #9CCFA8;
     --aviso:          #855600;
@@ -160,6 +160,8 @@ html { scrollbar-color: var(--borde-fuerte) var(--panel); }
 
 /* Los controles heredan la fuente; el navegador les pone otra por defecto (Issue #224). */
 button, input, select, textarea { font-family: inherit; }
+/* El gris que pone el navegador no llega a 4.5 : 1 (Issue #140). */
+::placeholder { color: var(--texto-dim); opacity: 1; }
 
 body {
   font-family: var(--fuente-body);
@@ -367,7 +369,6 @@ a {
   border-top: 1px solid var(--borde);
   border-left: 2px solid transparent;
   transition: background 0.12s, color 0.12s;
-  opacity: 0.6;                /* más apagado que los ítems normales */
 }
 /* Cerrar sesión es un formulario POST (Issue #38): el botón se ve igual que el enlace */
 .sidebar-logout-form { margin: 0; }
@@ -383,7 +384,6 @@ button.sidebar-logout {
 .sidebar-logout:hover {
   background: var(--superficie);
   color: var(--peligro);              /* rojo suave al hacer hover */
-  opacity: 1;
   border-left-color: var(--peligro);
 }
 
