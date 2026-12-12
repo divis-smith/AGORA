@@ -358,6 +358,11 @@
   transition: transform 0.2s ease;
 }
 
+/* El riel de la barra deslizante empieza después de la curva, para no dejar cuadradas
+   las esquinas (Issue #225). El resto de su estilo está en base.css. */
+.modal-box::-webkit-scrollbar-track { margin-block: 20px; }
+textarea::-webkit-scrollbar-track { margin-block: 12px; }
+
 .modal-overlay.visible .modal-box {
   transform: translateY(0) scale(1);
 }

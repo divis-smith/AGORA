@@ -134,6 +134,30 @@
   padding: 0;
 }
 
+/* ── BARRAS DESLIZANTES ──────────────────── */
+/* Iguales en todas las páginas (Issue #225). En el celular y en Firefox se usa la barra
+   del sistema con estos colores: en el celular no le quita espacio a la página. */
+html { scrollbar-color: var(--borde-fuerte) var(--panel); }
+
+/* Con mouse, Edge, Brave, Chrome y Safari muestran la barra propia, que cambia al pasar el
+   cursor. Hace falta el "auto": si no, el navegador ignora las reglas ::-webkit-scrollbar. */
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    html { scrollbar-color: auto; }
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner { background: var(--panel); }
+    ::-webkit-scrollbar-thumb {
+      min-height: 32px;
+      background: var(--borde-fuerte);
+      border: 3px solid var(--panel);
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active { background: var(--texto-dim); }
+  }
+}
+
 /* Los controles heredan la fuente; el navegador les pone otra por defecto (Issue #224). */
 button, input, select, textarea { font-family: inherit; }
 
