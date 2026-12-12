@@ -123,7 +123,8 @@ class ComponentesRedondeados(unittest.TestCase):
         cuerpo = regla(self.css, '.btn-primary,\n.btn-secondary')
         self.assertIn('border-radius: 12px', cuerpo)
         self.assertIn('min-height: 42px', cuerpo)
-        self.assertIn('font-size: 14px', cuerpo)
+        # Al menos 14 px (#241); la escala puede subir después.
+        self.assertGreaterEqual(int(re.search(r'font-size:\s*(\d+)px', cuerpo).group(1)), 14)
         self.assertIn('text-transform: none', cuerpo)
 
     def test_los_filtros_son_pildoras_y_el_activo_no_usa_el_acento(self):

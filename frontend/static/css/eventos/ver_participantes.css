@@ -1,4 +1,4 @@
-.vp-main   { flex:1; max-width:640px; padding:40px 32px; }
+.vp-main   { flex:1; max-width:1180px; padding:40px 32px; }
 
 .vp-header {
   margin-bottom:28px; padding-bottom:16px;
@@ -6,7 +6,7 @@
 }
 .vp-back {
   display:inline-flex; align-items:center; gap:6px;
-  font-size:13px; font-weight:700; letter-spacing:0; color:var(--texto-dim);
+  font-size:14px; font-weight:700; letter-spacing:0; color:var(--texto-dim);
   text-decoration:none; margin-bottom:12px; transition:color .12s;
 }
 .vp-back:hover { color:var(--texto); }
@@ -14,7 +14,7 @@
   font-family:var(--fuente-display); font-size: 26px;
   font-weight:normal; color:var(--texto);
 }
-.vp-sub { font-size:14px; color:var(--texto-dim); margin-top:4px; }
+.vp-sub { font-size:15px; color:var(--texto-dim); margin-top:4px; }
 
 /* Tarjeta de participante */
 .part-card {
@@ -29,20 +29,20 @@
 .part-av {
   width:44px; height:44px; border-radius:50%;
   background:var(--borde); display:flex; align-items:center;
-  justify-content:center; font-size:18px; font-weight:700;
+  justify-content:center; font-size:19px; font-weight:700;
   color:var(--texto); overflow:hidden; flex-shrink:0;
 }
 .part-av img { width:100%; height:100%; object-fit:cover; }
 
 .part-info { flex:1; min-width:0; }
 .part-nombre {
-  font-size:15px; font-weight:600; color:var(--texto);
+  font-size:16px; font-weight:600; color:var(--texto);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
-.part-carrera { font-size:13px; color:var(--texto-dim); margin-top:2px; }
-.part-fecha   { font-size:13px; color:var(--texto-dim); flex-shrink:0; }
+.part-carrera { font-size:14px; color:var(--texto-dim); margin-top:2px; }
+.part-fecha   { font-size:14px; color:var(--texto-dim); flex-shrink:0; }
 
 .vp-vacio {
-  text-align:center; padding:48px; color:var(--texto-dim); font-size:15px;
+  text-align:center; padding:48px; color:var(--texto-dim); font-size:16px;
 }
 .vp-vacio span { display:block; font-size:32px; margin-bottom:12px; }

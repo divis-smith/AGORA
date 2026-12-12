@@ -61,7 +61,7 @@
 }
 .compose-box:hover { border-color: var(--borde-fuerte); }
 .compose-placeholder {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--texto-dim);
 }
 
@@ -96,7 +96,7 @@
 
 /* Título del post */
 .post-titulo {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--texto);
   line-height: 1.35;
@@ -111,7 +111,7 @@
 .post-meta {
   margin-bottom: 8px;
   color: var(--texto-dim);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -131,7 +131,7 @@
   gap: 12px;
 }
 .post-reacciones {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--texto-suave);
   display: flex;
   gap: 12px;
@@ -148,7 +148,7 @@
   border-radius: 12px;
   background: var(--panel-alto);
   color: var(--texto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -161,10 +161,10 @@
 
 /* Botón "Ver más" del feed (Issue #104) */
 .feed-mas { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
-.feed-mas-error { margin: 0; font-size: 15px; color: var(--texto); }
+.feed-mas-error { margin: 0; font-size: 16px; color: var(--texto); }
 .feed-mas-error::before { content: '⚠ '; }
 .btn-ver-mas {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
   color: var(--texto);
@@ -196,7 +196,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--texto-dim);
   cursor: pointer;
   user-select: none;
@@ -235,7 +235,7 @@
   gap: 12px;
   margin-top: 8px;
   color: var(--texto-dim);
-  font-size: 13px;
+  font-size: 14px;
 }
 .imagen-previa-quitar {
   min-height: 36px;
@@ -244,7 +244,7 @@
   border-radius: 12px;
   background: transparent;
   color: var(--peligro);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
 }

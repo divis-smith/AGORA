@@ -2,21 +2,21 @@
 .ad-header{margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--borde);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 .search-form{display:flex;gap:8px}
-.search-form input{background:var(--superficie);border:1px solid var(--borde);color:var(--texto);font-family:var(--fuente-body);font-size:14px;padding:8px 14px;outline:none;width:220px;border-radius:12px}
+.search-form input{background:var(--superficie);border:1px solid var(--borde);color:var(--texto);font-family:var(--fuente-body);font-size:15px;padding:8px 14px;outline:none;width:220px;border-radius:12px}
 .search-form input:focus{border-color:var(--texto)}
 table{width:100%;border-collapse:collapse}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borde);font-size:14px}
-th{font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--texto-dim);background:var(--superficie)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borde);font-size:15px}
+th{font-size:14px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--texto-dim);background:var(--superficie)}
 td{color:var(--texto)}
 tr:hover td{background:var(--panel)}
-.rol-badge{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--borde);border-radius:999px}
+.rol-badge{font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--borde);border-radius:999px}
 .rol-admin{color:var(--aviso);border-color:var(--aviso-borde)}
 .rol-moderador{color:var(--exito);border-color:var(--exito-borde)}
 .rol-estudiante{color:var(--texto-dim);border-color:var(--borde)}
 .activo-si{color:var(--exito)}
 .activo-no{color:var(--peligro)}
 .acc-form{display:flex;gap:6px;flex-wrap:wrap}
-.acc-form select{background:var(--superficie);border:1px solid var(--borde);color:var(--texto);font-family:var(--fuente-body);font-size:13px;padding:4px 8px;outline:none;border-radius:12px}
-.acc-btn{font-size:14px;font-weight:700;letter-spacing:0;padding:5px 10px;border:1px solid var(--borde);background:transparent;color:var(--texto-dim);cursor:pointer;font-family:var(--fuente-body);border-radius:8px}
+.acc-form select{background:var(--superficie);border:1px solid var(--borde);color:var(--texto);font-family:var(--fuente-body);font-size:14px;padding:4px 8px;outline:none;border-radius:12px}
+.acc-btn{font-size:15px;font-weight:700;letter-spacing:0;padding:5px 10px;border:1px solid var(--borde);background:transparent;color:var(--texto-dim);cursor:pointer;font-family:var(--fuente-body);border-radius:8px}
 .acc-btn:hover{border-color:var(--borde-fuerte);color:var(--texto)}
 .acc-btn.danger{color:var(--peligro);border-color:var(--peligro-borde)}

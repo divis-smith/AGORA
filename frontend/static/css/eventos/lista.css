@@ -10,7 +10,7 @@
 .eventos-main {
   flex: 1; min-width: 0;
   padding: 28px 40px 60px;
-  max-width: 900px;
+  max-width: 1180px;
 }
 
 /* ── CABECERA ── */
@@ -26,7 +26,7 @@
   color: var(--texto-dim);
 }
 .eventos-sub {
-  font-size: 13px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   margin-top: 4px;
 }
 
@@ -62,7 +62,7 @@
   margin-bottom: 4px;
 }
 .evento-mes {
-  font-size: 12px; font-weight: 700;
+  font-size: 13px; font-weight: 700;
   letter-spacing: 0;
   color: var(--texto-dim);
 }
@@ -71,7 +71,7 @@
 .evento-info { flex: 1; min-width: 0; }
 
 .evento-cat-badge {
-  font-size: 12px; font-weight: 700;
+  font-size: 13px; font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim); margin-bottom: 6px;
 }
@@ -82,7 +82,7 @@
 .evento-cat-badge.bienestar  { color: var(--morado); }
 
 .evento-titulo {
-  font-size: 17px; font-weight: 700;
+  font-size: 18px; font-weight: 700;
   color: var(--texto); margin-bottom: 8px;
   line-height: 1.3;
 }
@@ -91,11 +91,11 @@
   gap: 6px 16px; margin-bottom: 8px;
 }
 .evento-meta-item {
-  font-size: 13px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   display: flex; align-items: center; gap: 4px;
 }
 .evento-desc {
-  font-size: 14px; color: var(--texto-dim);
+  font-size: 15px; color: var(--texto-dim);
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -111,7 +111,7 @@
   min-width: 110px;
 }
 .evento-cupos {
-  font-size: 13px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   letter-spacing: 0;
 }
 .evento-cupos strong {
@@ -121,7 +121,7 @@
   color: var(--texto);
 }
 .btn-inscribir {
-  font-size: 14px; font-weight: 700;
+  font-size: 15px; font-weight: 700;
   letter-spacing: 0;
   padding: 8px 14px;
   border: 1px solid var(--borde);

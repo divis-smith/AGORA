@@ -3,7 +3,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  max-width: 680px;
+  max-width: 1180px;
   padding: 40px 32px;
 }
 
@@ -49,13 +49,13 @@
 }
 
 .perfil-carrera {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--texto-dim);
   margin-bottom: 10px;
 }
 
 .perfil-bio {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--texto-dim);
   line-height: 1.6;
   margin-top: 12px;
@@ -88,7 +88,7 @@
   color: var(--texto);
 }
 .stat-label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -101,7 +101,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 18px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
   border: 1px solid var(--borde);
@@ -120,7 +120,7 @@
 
 /* ── Posts ── */
 .perfil-posts-titulo {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
   color: var(--texto-dim);
@@ -143,7 +143,7 @@
 .post-fila:hover { border-color: var(--borde-fuerte); }
 
 .post-fila-titulo {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -151,7 +151,7 @@
   flex: 1;
 }
 .post-fila-meta {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--texto-dim);
   white-space: nowrap;
   flex-shrink: 0;
@@ -169,13 +169,13 @@
   background: transparent;
   color: var(--texto-dim);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
 }
 .btn-reportar-usuario:hover { color: var(--peligro); border-color: var(--peligro-borde); }
 
 .perfil-reporte-motivos { display: grid; gap: 8px; margin-bottom: 16px; }
-.perfil-reporte-motivos label { font-size: 14px; color: var(--texto-dim); cursor: pointer; }
-.perfil-reporte-mensaje { min-height: 16px; margin-bottom: 16px; font-size: 14px; }
+.perfil-reporte-motivos label { font-size: 15px; color: var(--texto-dim); cursor: pointer; }
+.perfil-reporte-mensaje { min-height: 16px; margin-bottom: 16px; font-size: 15px; }
 .perfil-reporte-mensaje.ok { color: var(--exito); }
 .perfil-reporte-mensaje.error { color: var(--peligro); }
