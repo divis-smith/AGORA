@@ -40,3 +40,37 @@ def crear(conn, usuario_id, asunto, mensaje):
     )
     conn.commit()
     return cursor.lastrowid
+
+
+def listar(conn, limite=100):
+    """Devuelve las solicitudes con quién escribió, las pendientes primero (Issue #96).
+
+    Dentro de cada estado, la más reciente va primero.
+    """
+    conn.execute(_ESQUEMA)
+    return conn.execute("""
+        SELECT s.id, s.asunto, s.mensaje, s.estado, s.creado_en,
+               u.id AS usuario_id, u.nombre, u.correo
+        FROM solicitudes_soporte s
+        JOIN usuarios u ON u.id = s.usuario_id
+        ORDER BY s.estado = 'pendiente' DESC, s.creado_en DESC, s.id DESC
+        LIMIT ?
+    """, (limite,)).fetchall()
+
+
+def contar_pendientes(conn):
+    conn.execute(_ESQUEMA)
+    return conn.execute(
+        "SELECT COUNT(*) AS n FROM solicitudes_soporte WHERE estado = 'pendiente'"
+    ).fetchone()['n']
+
+
+def marcar_atendida(conn, solicitud_id):
+    """Cambia una solicitud pendiente a 'atendida'. Devuelve False si no hay una pendiente con ese id."""
+    conn.execute(_ESQUEMA)
+    cursor = conn.execute(
+        "UPDATE solicitudes_soporte SET estado = 'atendida' WHERE id = ? AND estado = 'pendiente'",
+        (solicitud_id,),
+    )
+    conn.commit()
+    return cursor.rowcount > 0

@@ -132,5 +132,5 @@ classDiagram
 - Los hashtags de una `Publicacion` se extraen del contenido con `extraer_hashtags` en `servicios/publicaciones.py` al crear y al editar, y se guardan en `hashtags` (#90); `listar_por_hashtag` trae las publicaciones de un hashtag para `/hashtag/<tema>` (#91).
 - Las publicaciones guardadas (`guardados`) se manejan con `alternar_guardado` en `servicios/publicaciones.py` (#92) y se listan con `listar_guardadas` en la página "Guardados" (#93).
 - Las preferencias de notificaciones de cada `Usuario` (`preferencias_notificacion`) se manejan en `servicios/preferencias_notificacion.py`; antes de crear una notificación de seguidor, comentario, reacción (#98) o respuesta en foro se revisa si el usuario la quiere recibir (#94).
-- Las solicitudes de soporte de cada `Usuario` (`solicitudes_soporte`) se crean desde Ayuda con `servicios/soporte.py` y quedan con estado "pendiente" (#95).
+- Las solicitudes de soporte de cada `Usuario` (`solicitudes_soporte`) se crean desde Ayuda con `servicios/soporte.py` y quedan con estado "pendiente" (#95). El administrador las ve desde el panel y las pasa a "atendida" (#96).
 - Las suscripciones de un `Usuario` a un `Foro` (`suscripciones_foro`) se manejan con `alternar_suscripcion` en `servicios/foros.py`; `eliminar_foro` también las borra (#97).

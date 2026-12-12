@@ -113,6 +113,7 @@ class SeccionEnPestanaYMenuTest(BaseOrientacion):
             '/reportes', '/notificaciones', '/mensajes', '/mensajes/2',
             '/ajustes', '/ayuda', '/moderacion',
             '/admin', '/admin/estadisticas', '/admin/foros', '/admin/usuarios',
+            '/admin/soporte',
         ]
         for ruta in rutas:
             with self.subTest(ruta=ruta):
