@@ -28,6 +28,14 @@ SELECTORES = (
     'vacio-titulo',
     'vacio-sub',
     'vacio-accion',
+    'btn-primary',
+    'btn-secondary',
+    'filtro-btn',
+    'cat-btn',
+    'pildora',
+    'post-etiquetas',
+    'marco-pagina',
+    'titulo-pagina',
 )
 
 
@@ -96,3 +104,71 @@ class ComponentesUnificados(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def regla(css, selector):
+    """Cuerpo de la primera regla cuyo selector es exactamente el dado."""
+    coincidencia = re.search(rf'(?m)^{re.escape(selector)}\s*\{{([^}}]*)\}}', css)
+    return coincidencia.group(1) if coincidencia else ''
+
+
+class ComponentesRedondeados(unittest.TestCase):
+    """Escenarios de features/componentes-redondeados.feature (Issue #241)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.css = re.sub(r'/\*.*?\*/', '', leer(CSS_COMPONENTES), flags=re.S)
+
+    def test_botones_con_esquinas_de_12px_y_al_menos_42px_de_alto(self):
+        cuerpo = regla(self.css, '.btn-primary,\n.btn-secondary')
+        self.assertIn('border-radius: 12px', cuerpo)
+        self.assertIn('min-height: 42px', cuerpo)
+        # Al menos 14 px (#241); la escala puede subir después.
+        self.assertGreaterEqual(int(re.search(r'font-size:\s*(\d+)px', cuerpo).group(1)), 14)
+        self.assertIn('text-transform: none', cuerpo)
+
+    def test_los_filtros_son_pildoras_y_el_activo_no_usa_el_acento(self):
+        base = regla(self.css, '.filtro-btn,\n.cat-btn')
+        self.assertIn('border-radius: 999px', base)
+        activo = regla(self.css, '.filtro-btn.active,\n.cat-btn.active')
+        self.assertIn('background: var(--texto)', activo)
+        self.assertIn('color: var(--fondo)', activo)
+        self.assertNotIn('acento', activo)
+
+    def test_categorias_y_hashtags_van_en_pildora_con_acento_suave(self):
+        for selector in ('.pildora', '.post-etiquetas a'):
+            with self.subTest(selector=selector):
+                cuerpo = regla(self.css, selector)
+                self.assertIn('border-radius: 999px', cuerpo)
+                self.assertIn('background: var(--acento-suave)', cuerpo)
+
+    def test_las_categorias_de_las_plantillas_usan_la_pildora(self):
+        for ruta, clase in (
+            ('publicaciones/_tarjetas_feed.html', 'post-cat'),
+            ('publicaciones/detalle.html', 'post-cat-badge'),
+            ('social/explorar.html', 'post-cat-badge'),
+            ('social/perfil.html', 'mini-cat'),
+            ('foros/lista.html', 'foro-cat-badge'),
+            ('foros/detalle.html', 'foro-cat-badge'),
+        ):
+            with self.subTest(ruta=ruta):
+                self.assertIn(f'class="{clase} pildora"', leer(os.path.join(PLANTILLAS, ruta)))
+
+    def test_campos_y_modales_redondeados(self):
+        self.assertRegex(self.css, r'\.campo select \{[^}]*border-radius: 12px')
+        self.assertIn('border-radius: 18px', regla(self.css, '.modal-box'))
+        self.assertIn('border-radius: 12px', regla(self.css, '.campo input[type="file"]::file-selector-button'))
+
+    def test_estado_vacio_con_icono_en_recuadro_de_64px(self):
+        cuerpo = regla(self.css, '.vacio-icono')
+        self.assertIn('width: 64px', cuerpo)
+        self.assertIn('height: 64px', cuerpo)
+        self.assertIn('background: var(--acento-suave)', cuerpo)
+
+    def test_marco_de_pagina(self):
+        marco = regla(self.css, '.marco-pagina')
+        self.assertIn('max-width: 1600px', marco)  # #241 pedía 1180; se amplió para pantallas anchas
+        self.assertIn('padding: 28px 36px 48px', marco)
+        titulo = regla(self.css, '.titulo-pagina')
+        self.assertIn('font-size: 26px', titulo)
+        self.assertIn('text-transform: none', titulo)

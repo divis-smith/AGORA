@@ -44,7 +44,8 @@ def token_valido():
                                str(enviado).encode('utf-8', 'replace'))
 
 
-def _es_peticion_js():
+def es_peticion_js():
+    """Indica si la petición la hizo el JavaScript de Ágora y espera JSON."""
     return (
         request.headers.get('X-Requested-With') == 'XMLHttpRequest'
         or request.is_json
@@ -74,7 +75,7 @@ def registrar_csrf(app):
             return None
         if token_valido():
             return None
-        if _es_peticion_js():
+        if es_peticion_js():
             return jsonify({'ok': False, 'error': MENSAJE_EXPIRADO}), 400
         flash(MENSAJE_EXPIRADO, 'error')
         return redirect(_pagina_anterior())

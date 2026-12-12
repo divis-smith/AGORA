@@ -11,14 +11,15 @@
 .foro-det-main {
   flex: 1; min-width: 0;
   padding: 28px 40px 60px;
-  max-width: 860px;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 /* Botón volver */
 .btn-back {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 9px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 15px; font-weight: 700;
+  letter-spacing: 0;
   color: var(--texto-dim); margin-bottom: 20px;
   text-decoration: none; transition: color 0.12s;
 }
@@ -35,17 +36,15 @@
 }
 .foro-header-info { flex: 1; }
 .foro-cat-badge {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--texto-dim); margin-bottom: 6px;
+  margin-bottom: 6px;
 }
 .foro-titulo-grande {
-  font-size: 20px; font-weight: 700;
+  font-size: 30px; font-weight: 700;
   color: var(--texto); line-height: 1.3;
   margin-bottom: 6px;
 }
 .foro-desc-text {
-  font-size: 11px; color: var(--texto-dim);
+  font-size: 15px; color: var(--texto-dim);
   line-height: 1.7;
 }
 .foro-header-stat {
@@ -56,8 +55,8 @@
   font-size: 28px; font-weight: bold; color: var(--texto);
 }
 .stat-lbl-grande {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim); margin-top: 2px;
 }
 
@@ -80,13 +79,13 @@
   border-color: var(--texto);
 }
 .suscripcion-mensaje {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--peligro);
 }
 .suscripcion-mensaje:empty { display: none; }
 .seccion-label {
-  font-size: 9px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim);
 }
 
@@ -97,8 +96,8 @@
 }
 .check-row input[type="checkbox"] { width: 14px; height: 14px; cursor: pointer; }
 .check-row label {
-  font-size: 10px; color: var(--texto-dim); cursor: pointer;
-  letter-spacing: 0.3px;
+  font-size: 14px; color: var(--texto-dim); cursor: pointer;
+  letter-spacing: 0;
 }
 
 /* ── TARJETAS DE PREGUNTAS ──────────────────────────── */
@@ -115,8 +114,8 @@
 
 /* Badge de tipo */
 .tipo-badge {
-  font-size: 7px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   padding: 4px 8px;
   border: 1px solid var(--borde);
   color: var(--texto-dim);
@@ -132,12 +131,12 @@
 
 .pregunta-info { flex: 1; min-width: 0; }
 .pregunta-titulo {
-  font-size: 13px; font-weight: 700;
+  font-size: 16px; font-weight: 700;
   color: var(--texto); line-height: 1.4;
   margin-bottom: 6px;
 }
 .pregunta-meta {
-  font-size: 9px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   display: flex; gap: 10px; align-items: center;
 }
 
@@ -146,11 +145,11 @@
 }
 .resp-num {
   font-family: var(--fuente-display);
-  font-size: 18px; font-weight: bold; color: var(--texto);
+  font-size: 20px; font-weight: bold; color: var(--texto);
 }
 .resp-lbl {
-  font-size: 8px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim);
 }
 

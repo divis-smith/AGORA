@@ -13,15 +13,15 @@
   flex: 1;
   min-width: 0;
   padding: 28px 40px 60px;
-  max-width: 860px;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 /* ── ENCABEZADO ────────────────────────────────────── */
 .explorar-titulo {
-  font-size: 11px;
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto-dim);
   margin-bottom: 20px;
 }
@@ -39,7 +39,7 @@
   border: none;
   color: var(--texto);
   font-family: var(--fuente-body);
-  font-size: 13px;
+  font-size: 16px;
   padding: 12px 16px;
   outline: none;
   min-width: 0;
@@ -52,10 +52,9 @@
   border: none;
   padding: 0 20px;
   font-family: var(--fuente-body);
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   cursor: pointer;
   transition: opacity 0.15s;
   flex-shrink: 0;
@@ -71,10 +70,9 @@
   padding-bottom: 0;
 }
 .filtro-tab {
-  font-size: 9px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto-dim);
   padding: 10px 16px;
   text-decoration: none;
@@ -90,9 +88,9 @@
 
 /* ── SEPARADOR DE SECCIÓN ──────────────────────────── */
 .seccion-titulo {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 14px;
@@ -119,15 +117,11 @@
 }
 .post-card:hover .post-card-titulo { color: var(--texto-dim); }
 .post-cat-badge {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--texto-dim);
-  margin-bottom: 5px;
+  align-self: flex-start;
+  margin-bottom: 6px;
 }
 .post-card-titulo {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--texto);
   line-height: 1.4;
@@ -135,14 +129,14 @@
   transition: color 0.12s;
 }
 .post-card-meta {
-  font-size: 9px;
+  font-size: 14px;
   color: var(--texto-dim);
   display: flex;
   gap: 12px;
   align-items: center;
 }
 .post-card-snippet {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--texto-dim);
   line-height: 1.6;
   margin-bottom: 8px;
@@ -181,14 +175,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--texto);
   flex-shrink: 0;
 }
 .persona-info { min-width: 0; }
 .persona-nombre {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--texto);
   white-space: nowrap;
@@ -196,7 +190,7 @@
   text-overflow: ellipsis;
 }
 .persona-carrera {
-  font-size: 9px;
+  font-size: 14px;
   color: var(--texto-dim);
   white-space: nowrap;
   overflow: hidden;
@@ -204,7 +198,7 @@
   margin-top: 2px;
 }
 .persona-uni {
-  font-size: 9px;
+  font-size: 14px;
   color: var(--texto-dim);
   white-space: nowrap;
   overflow: hidden;
@@ -229,18 +223,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 17px;
   flex-shrink: 0;
 }
 
 .foro-nombre {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--texto);
   transition: color 0.12s;
 }
 .foro-desc {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-top: 2px;
   white-space: nowrap;
@@ -248,18 +242,18 @@
   text-overflow: ellipsis;
 }
 .foro-stat {
-  font-size: 9px;
+  font-size: 14px;
   color: var(--texto-dim);
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
   flex-shrink: 0;
 }
 
 /* ── LABEL DESTACADO (cuando no hay búsqueda) ──────── */
 .label-destacado {
   display: inline-block;
-  font-size: 8px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   border: 1px solid var(--borde);

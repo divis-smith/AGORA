@@ -2,6 +2,7 @@
 {% block title %}Crear cuenta{% endblock %}
 
 {% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/autenticacion/login.css') }}"/>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/autenticacion/registro.css') }}"/>
 {% endblock %}
 
@@ -12,8 +13,9 @@
   <!-- ══ PANEL IZQUIERDO: formulario ══ -->
   <div class="registro-panel">
 
-    <div class="reg-titulo">Crear cuenta</div>
-    <div class="reg-divider"></div>
+    <div class="login-logo reg-logo">{% with tamano = 40 %}{% include 'compartidos/logo.html' %}{% endwith %}Ágora</div>
+    <h1 class="reg-titulo">Crear cuenta</h1>
+    <p class="reg-sub">Únete a la plaza de tu universidad en un minuto.</p>
 
     {# Error de un campo que rechazó el servidor; se queda hasta que se corrige (Issue #155). #}
     {% macro error_de(campo) -%}
@@ -131,11 +133,7 @@
         {{ error_de('confirmar') }}
       </div>
 
-      <div class="campo-sep"></div>
-
-      <button type="submit" class="btn-crear" id="btn-crear">
-        Crear cuenta →
-      </button>
+      <button type="submit" class="btn-crear" id="btn-crear">Crear cuenta</button>
 
     </form>
 
@@ -146,38 +144,25 @@
 
   </div><!-- /registro-panel -->
 
-  <!-- ══ PANEL DERECHO: informativo ══ -->
+  <!-- ══ PANEL DERECHO: qué puedes hacer ══ -->
   <div class="registro-deco">
-    <div class="deco-grid"></div>
-    <div class="deco-content">
+    <div class="deco-contenido">
+      <p class="deco-titular">Tu plaza<br/><span>académica.</span></p>
 
-      <div class="deco-titulo">Tu plaza<br/>académica</div>
-      <div class="deco-linea"></div>
-
-      <div class="deco-pasos">
-        <div class="paso">
-          <span class="paso-num">I</span>
-          <span class="paso-txt">
-            <strong>Publica</strong> ideas, proyectos y reflexiones
-            con tu comunidad universitaria.
-          </span>
-        </div>
-        <div class="paso">
-          <span class="paso-num">II</span>
-          <span class="paso-txt">
-            <strong>Participa</strong> en foros de discusión académica
-            y debates de tu carrera.
-          </span>
-        </div>
-        <div class="paso">
-          <span class="paso-num">III</span>
-          <span class="paso-txt">
-            <strong>Descubre</strong> eventos, tendencias y proyectos
-            que están ocurriendo en tu campus.
-          </span>
-        </div>
-      </div>
-
+      <ol class="deco-pasos">
+        <li class="paso">
+          <span class="paso-num" aria-hidden="true">1</span>
+          <span class="paso-txt"><strong>Publica</strong> ideas, proyectos y reflexiones con tu comunidad universitaria.</span>
+        </li>
+        <li class="paso">
+          <span class="paso-num" aria-hidden="true">2</span>
+          <span class="paso-txt"><strong>Participa</strong> en foros de discusión académica y debates de tu carrera.</span>
+        </li>
+        <li class="paso">
+          <span class="paso-num" aria-hidden="true">3</span>
+          <span class="paso-txt"><strong>Descubre</strong> eventos, tendencias y proyectos que están pasando en tu campus.</span>
+        </li>
+      </ol>
     </div>
   </div>
 

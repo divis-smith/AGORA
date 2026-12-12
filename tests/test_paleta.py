@@ -48,6 +48,10 @@ PARES = [
     ('acento-texto', 'acento-suave', 'Menú activo'),
     ('acento-texto', 'superficie', 'Etiqueta de categoría en las tarjetas del feed'),
     ('acento-texto', 'panel', 'Logo del menú'),
+    ('texto-suave', 'panel-alto', 'Etiquetas «Evento» y «Foro» del inicio de sesión'),
+    ('acento-texto', 'fondo', 'Segunda línea del titular del inicio de sesión'),
+    ('texto-suave', 'fondo', 'Texto del panel derecho del inicio de sesión'),
+    ('texto-suave', 'superficie', 'Pasos del registro'),
 ]
 
 # Excepciones documentadas: decoración que no es texto (WCAG 1.4.3 no la exige).

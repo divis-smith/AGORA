@@ -44,7 +44,7 @@ SECCION_EN_PESTANA = {
 }
 
 PATRON_ACTIVO = re.compile(
-    r'class="nav-item active[^"]*"[^>]*>\s*<span class="nav-icon">[^<]*</span>\s*([^<\n]+?)\s*<')
+    r'class="nav-item active[^"]*"[^>]*>\s*<span class="nav-icon"[^>]*>(?:[^<]|<(?!/span>))*</span>\s*([^<\n]+?)\s*<')
 PATRON_TITULO = re.compile(r'<title>(.*?)</title>', re.S)
 
 
@@ -113,6 +113,7 @@ class SeccionEnPestanaYMenuTest(BaseOrientacion):
             '/reportes', '/notificaciones', '/mensajes', '/mensajes/2',
             '/ajustes', '/ayuda', '/moderacion',
             '/admin', '/admin/estadisticas', '/admin/foros', '/admin/usuarios',
+            '/admin/soporte',
         ]
         for ruta in rutas:
             with self.subTest(ruta=ruta):

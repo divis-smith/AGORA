@@ -9,8 +9,8 @@
 
 .rep-main {
   flex: 1;
-  max-width: 760px;
-  padding: 32px 44px 80px;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 /* Cabecera */
@@ -22,15 +22,8 @@
   align-items: flex-end;
   justify-content: space-between;
 }
-.rep-titulo {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--texto);
-}
 .rep-sub {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--texto-dim);
   margin-top: 4px;
 }
@@ -42,16 +35,16 @@
   margin-bottom: 28px;
 }
 .rep-btn {
-  font-size: 9px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   padding: 8px 16px;
   border: 1px solid var(--borde);
   background: var(--superficie);
   color: var(--texto-dim);
   text-decoration: none;
   transition: background 0.12s, color 0.12s;
+  border-radius: 8px;
 }
 .rep-btn:hover {
   background: var(--acento);
@@ -69,45 +62,49 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .reporte-card:hover { border-color: var(--borde-fuerte); }
 
 .rep-info { flex: 1; min-width: 0; }
 .rep-tipo {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 4px;
+  border-radius: 999px;
 }
 .rep-motivo {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--texto);
   margin-bottom: 4px;
 }
 .rep-desc {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--texto-dim);
   line-height: 1.6;
 }
 .rep-fecha {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-top: 6px;
 }
 
 /* Badge de estado */
 .estado-badge {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 10px;
   border: 1px solid var(--borde);
   flex-shrink: 0;
   white-space: nowrap;
+  border-radius: 999px;
 }
 .estado-enviado      { color: var(--texto-dim); border-color: var(--borde); }
 .estado-en_revision  { color: var(--aviso); border-color: var(--aviso-borde); }
@@ -119,12 +116,12 @@
   text-align: center;
   padding: 60px 20px;
   color: var(--texto-dim);
-  font-size: 13px;
+  font-size: 16px;
   border: 1px dashed var(--borde);
 }
 .rep-vacio strong {
   display: block;
-  font-size: 16px;
+  font-size: 19px;
   color: var(--texto);
   margin-bottom: 8px;
 }

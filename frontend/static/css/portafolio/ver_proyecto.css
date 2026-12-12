@@ -6,15 +6,15 @@
   flex: 1;
   min-width: 0;
   padding: 28px 44px 80px;
-  max-width: 860px;
+  max-width: 960px;
+  margin-inline: auto;
 }
 
 /* Breadcrumb */
 .breadcrumb {
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--texto-dim);
   margin-bottom: 20px;
 }
@@ -39,7 +39,7 @@
 .vp-titulo-fila .vp-titulo { margin-bottom: 0; }
 .vp-editar { flex-shrink: 0; padding: 8px 14px; }
 .vp-titulo {
-  font-size: 20px;
+  font-size: 30px;
   font-weight: 700;
   color: var(--texto);
   line-height: 1.3;
@@ -64,24 +64,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--texto);
   flex-shrink: 0;
 }
 .vp-nombre {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--texto);
 }
 .vp-carrera {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--texto-dim);
 }
 .vp-fecha {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--texto-dim);
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
 }
 
 /* Tags de tecnologías */
@@ -92,9 +92,9 @@
   margin: 16px 0;
 }
 .tech-tag {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 10px;
   background: var(--superficie);
@@ -108,7 +108,7 @@
   border: 1px solid var(--borde);
   padding: 20px 24px;
   margin-bottom: 20px;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--texto);
   line-height: 1.8;
   white-space: pre-wrap;
@@ -128,15 +128,15 @@
   padding: 14px 18px;
 }
 .vp-info-label {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 6px;
 }
 .vp-info-valor {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--texto);
   word-break: break-all;
 }
@@ -162,10 +162,9 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   border: 1px solid var(--borde);
   background: var(--superficie);
   color: var(--texto-dim);
@@ -179,15 +178,15 @@
   border-color: var(--texto);
 }
 .aplausos-count {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--texto-dim);
 }
 
 /* Sección de comentarios */
 .vp-seccion-titulo {
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 16px;
@@ -215,23 +214,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--texto);
   flex-shrink: 0;
 }
 .com-autor {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--texto);
 }
 .com-fecha {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-left: auto;
 }
 .com-contenido {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--texto);
   line-height: 1.7;
   white-space: pre-wrap;
@@ -251,7 +250,7 @@
   border: 1px solid var(--borde);
   color: var(--texto);
   font-family: var(--fuente-body);
-  font-size: 12px;
+  font-size: 15px;
   padding: 10px 14px;
   outline: none;
   resize: vertical;
@@ -263,9 +262,9 @@
 .vp-nuevo-com textarea:focus { border-color: var(--texto); }
 .vp-nuevo-com label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 8px;
@@ -276,4 +275,4 @@
 }
 
 /* Ajustes puntuales de la página */
-.proyecto-reportar { margin-left: auto; font-size: 9px; color: var(--texto-dim); text-decoration: none; letter-spacing: 1px; }
+.proyecto-reportar { margin-left: auto; font-size: 14px; color: var(--texto-dim); text-decoration: none; letter-spacing: 0; }

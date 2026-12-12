@@ -45,8 +45,8 @@
   --morado-borde:   #7A4A9B;
 
   /* Tipografía */
-  --fuente-body:    'Nunito', sans-serif;
-  --fuente-display: Georgia, serif;
+  --fuente-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --fuente-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 /* Tema claro: se elige en Ajustes → Apariencia (Issue #113). "Automático"
@@ -134,6 +134,9 @@
   padding: 0;
 }
 
+/* Los controles heredan la fuente; el navegador les pone otra por defecto (Issue #224). */
+button, input, select, textarea { font-family: inherit; }
+
 body {
   font-family: var(--fuente-body);
   background: var(--fondo);
@@ -149,56 +152,6 @@ a {
 :focus-visible {
   outline: 2px solid var(--texto) !important;
   outline-offset: 3px;
-}
-
-/* ── BOTONES BASE ────────────────────────── */
-
-/* Botón sólido (acción principal) */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  background: var(--acento);
-  color: var(--acento-txt);
-  font-family: var(--fuente-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-  transition: opacity 0.15s, transform 0.12s;
-  text-decoration: none;
-}
-.btn-primary:hover {
-  opacity: 0.88;
-  transform: translateY(-1px);
-}
-
-/* Botón fantasma (acción secundaria) */
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  background: transparent;
-  color: var(--texto);
-  font-family: var(--fuente-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  border: 1px solid var(--borde);
-  border-radius: 0;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-  text-decoration: none;
-}
-.btn-secondary:hover {
-  background: var(--superficie);
-  border-color: var(--borde-fuerte);
 }
 
 /* ── TOASTS (mensajes flash) ─────────────── */
@@ -220,9 +173,9 @@ a {
   min-width: 240px;
   max-width: 340px;
   padding: 14px 18px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.3px;
+  letter-spacing: 0;
   border-left: 3px solid var(--texto);
   background: var(--panel);
   color: var(--texto);
@@ -253,7 +206,7 @@ a {
   background: transparent;
   color: var(--texto);
   font: inherit;
-  font-size: 11px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -278,8 +231,8 @@ a {
   (arriba) del avatar de usuario (abajo).
 */
 .sidebar {
-  width: 180px;
-  min-width: 180px;
+  width: 240px;               /* más ancho para leer el menú sin esfuerzo */
+  min-width: 240px;
   height: 100vh;
   background: var(--panel);
   border-right: 1px solid var(--borde);
@@ -302,11 +255,11 @@ a {
 /* Logo */
 .sidebar-logo {
   font-family: var(--fuente-display);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: bold;
   color: var(--acento-texto);
-  letter-spacing: 1px;
-  padding: 0 16px 14px;
+  letter-spacing: 0;
+  padding: 0 20px 14px;
   border-bottom: 1px solid var(--borde);
   margin-bottom: 8px;
   display: flex;
@@ -334,10 +287,10 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
-  font-size: 11px;
+  padding: 12px 20px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
   color: var(--texto-dim);
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
@@ -360,11 +313,14 @@ a {
 
 /* Ícono dentro del nav-item */
 .nav-icon {
-  font-size: 14px;
+  font-size: 17px;
   width: 18px;
   text-align: center;
   flex-shrink: 0;
 }
+/* Íconos de línea para Notificaciones, Mensajes, Moderación y Administración:
+   toman el color del texto como los demás símbolos del menú, sin emojis de colores. */
+.nav-icon svg { display: block; width: 17px; height: 17px; margin: 0 auto; }
 
 /* ── ZONA INFERIOR DEL SIDEBAR ────────────── */
 .sidebar-bottom {
@@ -378,9 +334,9 @@ a {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
   color: var(--texto-dim);
   text-decoration: none;
   border-top: 1px solid var(--borde);
@@ -424,7 +380,7 @@ button.sidebar-logout {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--texto);
   overflow: hidden;
@@ -442,17 +398,17 @@ button.sidebar-logout {
 }
 
 .user-name {
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--texto);
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .user-carrera {
-  font-size: 9px;
+  font-size: 14px;
   color: var(--texto-dim);
   white-space: nowrap;
   overflow: hidden;
@@ -485,13 +441,13 @@ button.sidebar-logout {
     border: 0;
     border-bottom: 1px solid var(--borde);
     color: var(--texto);
-    font: 600 12px var(--fuente-body);
+    font: 600 15px var(--fuente-body);
     text-align: left;
     cursor: pointer;
   }
 
   .mobile-menu-toggle span {
-    font-size: 20px;
+    font-size: 24px;
     line-height: 1;
   }
 
@@ -557,7 +513,7 @@ button.sidebar-logout {
 
 /* ── Subida de imágenes (formularios) ── */
 .img-error {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--peligro);
   margin-top: 6px;
 }
@@ -570,7 +526,7 @@ button.sidebar-logout {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 15px;
   color: var(--texto-dim);
   margin-top: 8px;
   cursor: pointer;
@@ -589,28 +545,8 @@ button.sidebar-logout {
 }
 
 /* Hashtags de una publicación (Issue #90) */
-.post-etiquetas {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0;
-  padding: 0;
-}
-.post-etiquetas li {
-  font-size: 12px;
-  border: 1px solid var(--borde);
-}
-/* Cada hashtag lleva a sus publicaciones (Issue #91) */
-.post-etiquetas a {
-  display: block;
-  padding: 3px 8px;
-  color: var(--texto-dim);
-  text-decoration: none;
-}
-.post-etiquetas a:hover { color: var(--texto); }
 .campo-ayuda-hashtags {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--texto-dim);
   margin: 4px 0 0;
 }

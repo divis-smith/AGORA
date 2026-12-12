@@ -7,7 +7,8 @@
 .ajustes-main {
   flex: 1;
   padding: 40px 48px;
-  max-width: 720px;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 /* ── Encabezado de página ───────────────── */
@@ -19,14 +20,14 @@
 
 .ajustes-header h1 {
   font-family: var(--fuente-display);
-  font-size: 22px;
+  font-size: 26px;
   font-weight: normal;
   color: var(--texto);
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
 }
 
 .ajustes-header p {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--texto-dim);
   margin-top: 6px;
 }
@@ -41,9 +42,9 @@
 .seccion-titulo {
   padding: 16px 20px;
   border-bottom: 1px solid var(--borde);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
 }
@@ -68,7 +69,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--texto);
   overflow: hidden;
@@ -83,7 +84,7 @@
 }
 
 .avatar-preview-info {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--texto-dim);
   line-height: 1.6;
 }
@@ -99,7 +100,7 @@
 }
 
 .seccion-footer span {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--texto-dim);
 }
 
@@ -119,7 +120,7 @@
 }
 
 /* Ajustes puntuales de la página */
-.mensaje-coincidencia { font-size: 10px; margin-top: -10px; display: none; }
+.mensaje-coincidencia { font-size: 14px; margin-top: -10px; display: none; }
 .avatar-img-previa { width: 100%; height: 100%; object-fit: cover; }
 
 /* Preferencias de notificaciones (Issue #94) */
@@ -135,7 +136,7 @@
 .preferencias-notificacion legend {
   padding: 0;
   margin-bottom: 4px;
-  font-size: 11px;
+  font-size: 15px;
   color: var(--texto-dim);
 }
 
@@ -143,7 +144,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--texto);
   cursor: pointer;
 }

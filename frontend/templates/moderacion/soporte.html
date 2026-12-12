@@ -1,0 +1,39 @@
+{% extends "compartidos/base.html" %}
+{% block title %}Soporte · Administración{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/moderacion/soporte.css') }}"/>
+{% endblock %}
+{% block content %}
+<div class="ad-layout">
+  {% include 'compartidos/sidebar.html' %}
+  <main class="ad-main marco-pagina">
+    <a href="{{ url_for('moderacion.admin_panel') }}" class="back-link">← Volver al panel</a>
+    <div class="ad-header"><h1 class="titulo-pagina">Solicitudes de soporte</h1></div>
+
+    {% for s in solicitudes %}
+      <article class="solicitud">
+        <header class="solicitud-cabeza">
+          <h2 class="solicitud-asunto">{{ s.asunto }}</h2>
+          <span class="solicitud-estado solicitud-estado--{{ s.estado }}">{{ s.estado|capitalize }}</span>
+        </header>
+        <p class="solicitud-meta">
+          <a href="{{ url_for('social.ver_perfil_usuario', usuario_id=s.usuario_id) }}">{{ s.nombre }}</a>
+          · {{ s.correo }} · {{ s.creado_en[:10] }}
+        </p>
+        <p class="solicitud-mensaje">{{ s.mensaje }}</p>
+        {% if s.estado == 'pendiente' %}
+          <form method="POST" action="{{ url_for('moderacion.admin_atender_solicitud', solicitud_id=s.id) }}">
+            {{ csrf_campo() }}
+            <button type="submit" class="btn-secondary" aria-label="Marcar atendida la solicitud «{{ s.asunto }}»">Marcar atendida</button>
+          </form>
+        {% endif %}
+      </article>
+    {% else %}
+      <div class="vacio-wrap">
+        <p class="vacio-titulo">Todavía no hay solicitudes de soporte.</p>
+        <p class="vacio-sub">Aquí aparecen las que envíen los estudiantes desde Ayuda.</p>
+      </div>
+    {% endfor %}
+  </main>
+</div>
+{% endblock %}

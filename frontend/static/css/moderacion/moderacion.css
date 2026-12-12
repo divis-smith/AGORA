@@ -1,18 +1,12 @@
 .mod-layout { display: flex; min-height: 100vh; }
-.mod-main { flex: 1; padding: 40px 40px; max-width: 900px; }
+.mod-main { flex: 1; max-width: 1600px;margin-inline:auto}
 
 .mod-header {
   margin-bottom: 32px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--borde);
 }
-.mod-header h1 {
-  font-family: var(--fuente-display);
-  font-size: 22px;
-  font-weight: normal;
-  color: var(--texto);
-}
-.mod-header p { font-size: 11px; color: var(--texto-dim); margin-top: 4px; }
+.mod-header p { font-size: 15px; color: var(--texto-dim); margin-top: 4px; }
 
 /* Stats rápidas */
 .mod-stats {
@@ -26,6 +20,8 @@
   border: 1px solid var(--borde);
   padding: 16px 20px;
   text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .stat-card .num {
   font-size: 28px;
@@ -33,9 +29,9 @@
   color: var(--texto);
 }
 .stat-card .lbl {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-top: 4px;
@@ -44,9 +40,9 @@
 
 /* Sección título */
 .sec-titulo {
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 14px;
@@ -58,6 +54,8 @@
   border: 1px solid var(--borde);
   margin-bottom: 10px;
   overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .reporte-head {
   display: flex;
@@ -68,26 +66,27 @@
   background: var(--superficie);
 }
 .reporte-tipo {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 3px 8px;
   border: 1px solid var(--borde);
   color: var(--texto-dim);
+  border-radius: 999px;
 }
 .reporte-tipo.publicacion { border-color: var(--exito-borde); color: var(--exito); }
 .reporte-tipo.comentario { border-color: var(--aviso-borde); color: var(--aviso); }
 .reporte-tipo.usuario  { border-color: var(--peligro-borde); color: var(--peligro); }
-.reporte-meta { font-size: 10px; color: var(--texto-dim); }
+.reporte-meta { font-size: 14px; color: var(--texto-dim); }
 
 .reporte-body { padding: 14px 16px; }
 /* El contenido reportado (Issue #99) */
-.reporte-contenido { margin-bottom: 12px; font-size: 14px; overflow-wrap: anywhere; }
+.reporte-contenido { margin-bottom: 12px; font-size: 16px; overflow-wrap: anywhere; }
 .reporte-contenido p { margin: 0 0 4px; color: var(--texto); }
-.reporte-contenido a { color: var(--texto); font-size: 12px; }
-.reporte-motivo { font-size: 12px; color: var(--texto); margin-bottom: 4px; }
-.reporte-info   { font-size: 10px; color: var(--texto-dim); }
+.reporte-contenido a { color: var(--texto); font-size: 15px; }
+.reporte-motivo { font-size: 15px; color: var(--texto); margin-bottom: 4px; }
+.reporte-info   { font-size: 14px; color: var(--texto-dim); }
 
 .reporte-acciones {
   display: flex;
@@ -99,17 +98,16 @@
 
 .btn-accion {
   padding: 6px 14px;
-  font-size: 9px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   border: 1px solid var(--borde);
   background: transparent;
   color: var(--texto-dim);
   cursor: pointer;
   transition: all 0.12s;
   font-family: var(--fuente-body);
-  border-radius: 0;
+  border-radius: 8px;
 }
 .btn-accion:hover      { background: var(--panel); color: var(--texto); }
 .btn-accion.ignorar:hover  { border-color: var(--borde-fuerte); }
@@ -117,6 +115,12 @@
 .btn-accion.suspender:hover{ border-color: var(--aviso); color: var(--aviso); }
 
 .sin-reportes {
-  text-align: center; padding: 48px; color: var(--texto-dim); font-size: 13px;
+  text-align: center; padding: 48px; color: var(--texto-dim); font-size: 16px;
 }
 .sin-reportes span { display: block; font-size: 32px; margin-bottom: 12px; }
+
+/* Celular (#248): las tres cifras no caben en fila a 390 px */
+@media (max-width: 640px) {
+  .mod-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-card { padding: 14px 10px; }
+}
