@@ -8,11 +8,9 @@
 }
 
 /* ── ÁREA CENTRAL ───────────────────────────────────── */
+/* El ancho y el relleno vienen de .marco-pagina (#241). */
 .foro-det-main {
   flex: 1; min-width: 0;
-  padding: 28px 40px 60px;
-  max-width: 1600px;
-  margin-inline: auto;
 }
 
 /* Botón volver */
@@ -100,24 +98,29 @@
   letter-spacing: 0;
 }
 
-/* ── TARJETAS DE PREGUNTAS ──────────────────────────── */
+/* ── TARJETAS DE PREGUNTAS: 16 px de radio (#245) ───── */
 .pregunta-card {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--borde);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
   text-decoration: none;
-  transition: opacity 0.12s;
+  transition: border-color 0.12s;
 }
-.pregunta-card:hover { opacity: 0.8; }
+.pregunta-card:hover { border-color: var(--borde-fuerte); }
 
 /* Badge de tipo */
 .tipo-badge {
   font-size: 13px; font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border: 1px solid var(--borde);
+  border-radius: 999px;
   color: var(--texto-dim);
   white-space: nowrap;
   flex-shrink: 0;
@@ -155,7 +158,6 @@
 
 /* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 640px) {
-  .foro-det-main  { padding: 18px 16px 40px; }
   .foro-header    { flex-direction: column; }
   .pregunta-respuestas { display: none; }
 }

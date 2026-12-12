@@ -11,7 +11,7 @@
   {% set pagina_activa = 'foros' %}
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="preg-det-main">
+  <main class="preg-det-main marco-pagina">
 
     <!-- Botón volver al foro -->
     <a class="btn-back" href="{{ url_for('foros.foro_detalle', foro_id=foro.id) }}">
@@ -30,7 +30,7 @@
           {% else %}{{ pregunta.autor_nombre[0].upper() }}{% endif %}
         </div>
         <span>
-          {% if pregunta.es_anonimo %}ANÓNIMO
+          {% if pregunta.es_anonimo %}Anónimo
           {% else %}
             <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=pregunta.autor_id) if pregunta.autor_id else '#' }}">{{ pregunta.autor_nombre }}</a>
           {% endif %}

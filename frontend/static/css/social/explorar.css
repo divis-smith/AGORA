@@ -9,31 +9,25 @@
 }
 
 /* ── ÁREA CENTRAL ──────────────────────────────────── */
+/* El ancho y el relleno vienen de .marco-pagina (#241); el título, de .titulo-pagina (#245). */
 .explorar-main {
   flex: 1;
   min-width: 0;
-  padding: 28px 40px 60px;
-  max-width: 1600px;
-  margin-inline: auto;
-}
-
-/* ── ENCABEZADO ────────────────────────────────────── */
-.explorar-titulo {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--texto-dim);
-  margin-bottom: 20px;
 }
 
 /* ── BARRA DE BÚSQUEDA ─────────────────────────────── */
+/* Campo de 48 px con el botón «Buscar» en el acento, dentro de una caja de 12 px (#245). */
 .busqueda-wrap {
   display: flex;
   gap: 0;
   margin-bottom: 20px;
   border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow: hidden;
 }
 .busqueda-input {
+  box-sizing: border-box;
+  height: 48px;
   flex: 1;
   background: var(--superficie);
   border: none;
@@ -61,29 +55,12 @@
 }
 .busqueda-btn:hover { opacity: 0.85; }
 
-/* ── FILTROS DE TIPO ───────────────────────────────── */
+/* ── FILTROS DE TIPO: píldoras compartidas de #241 ─── */
 .filtros-row {
   display: flex;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 28px;
-  border-bottom: 1px solid var(--borde);
-  padding-bottom: 0;
-}
-.filtro-tab {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--texto-dim);
-  padding: 10px 16px;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition: color 0.12s, border-color 0.12s;
-}
-.filtro-tab:hover { color: var(--texto); }
-.filtro-tab.active {
-  color: var(--texto);
-  border-bottom-color: var(--texto);
 }
 
 /* ── SEPARADOR DE SECCIÓN ──────────────────────────── */
@@ -156,6 +133,7 @@
 .persona-card {
   background: var(--superficie);
   border: 1px solid var(--borde);
+  border-radius: 16px;
   padding: 16px;
   display: flex;
   align-items: center;
@@ -218,8 +196,9 @@
 .foro-icono {
   width: 36px;
   height: 36px;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -263,6 +242,5 @@
 
 /* ── RESPONSIVE ────────────────────────────────────── */
 @media (max-width: 640px) {
-  .explorar-main   { padding: 18px 16px 40px; }
   .personas-grid   { grid-template-columns: 1fr 1fr; }
 }

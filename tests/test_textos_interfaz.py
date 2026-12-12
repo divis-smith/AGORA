@@ -132,7 +132,7 @@ class TestPantallasRenderizadas(unittest.TestCase):
     def test_explorar_dice_publicaciones(self):
         _, html = self.paginas['/explorar']
         pestanas = [re.sub(r'\s+', ' ', t).strip() for t in re.findall(
-            r'class="filtro-tab[^"]*"[^>]*>(.*?)</a>', html, flags=re.DOTALL)]
+            r'class="filtro-btn[^"]*"[^>]*>(.*?)</a>', html, flags=re.DOTALL)]
         self.assertEqual(pestanas, ['Todos', 'Publicaciones', 'Personas', 'Foros', 'Proyectos'])
 
 

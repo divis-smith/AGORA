@@ -1,14 +1,14 @@
 .td-layout{display:flex;min-height:100vh}
-.td-main{flex:1;max-width: 1600px;padding:32px 40px 80px;margin-inline:auto}
-.td-header{margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--borde)}
-.td-header h1{font-family:var(--fuente-display);font-size: 26px;font-weight:normal;color:var(--texto)}
-.td-header p{font-size:15px;color:var(--texto-dim);margin-top:6px}
+/* El ancho y el relleno vienen de .marco-pagina (#241); el título, de .titulo-pagina (#245). */
+.td-main{flex:1;min-width:0}
+.td-header{margin-bottom:28px}
+.td-header p{font-size:15px;color:var(--texto-dim);margin-top:4px}
 .sec-titulo{font-size:14px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--texto-dim);margin-bottom:14px}
 .tags-lista{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
-.tag-chip{background:var(--superficie);border:1px solid var(--borde);padding:6px 14px;font-size:15px;font-weight:600;color:var(--texto);text-decoration:none;transition:border-color .12s}
+.tag-chip{background:var(--superficie);border:1px solid var(--borde);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;color:var(--texto);text-decoration:none;transition:border-color .12s}
 .tag-chip:hover{border-color:var(--borde-fuerte)}
 .tag-count{font-size:14px;color:var(--texto-dim);margin-left:4px}
-.post-card{background:var(--panel);border:1px solid var(--borde);padding:18px 22px;margin-bottom:10px;text-decoration:none;display:block;color:var(--texto);transition:border-color .12s}
+.post-card{background:var(--panel);border:1px solid var(--borde);border-radius:16px;box-shadow:0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);padding:18px 22px;margin-bottom:10px;text-decoration:none;display:block;color:var(--texto);transition:border-color .12s}
 .post-card:hover{border-color:var(--borde-fuerte)}
 .post-rank{font-size:14px;font-weight:700;letter-spacing:0;color:var(--texto-dim);margin-bottom:6px}
 .post-titulo{font-size:17px;font-weight:700;margin-bottom:6px}
