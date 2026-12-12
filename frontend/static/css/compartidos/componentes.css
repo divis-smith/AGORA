@@ -441,7 +441,9 @@
 
 @media (max-width: 640px) {
   .campo-fila { grid-template-columns: 1fr; gap: 0; }
-  .modal-box { padding: 20px; }
+  /* Los botones se quedan abajo mientras el formulario se desplaza, también con el teclado abierto (#142) */
+  .modal-box { max-height: 90dvh; padding: 20px 20px 0; }
+  .modal-footer { position: sticky; bottom: 0; z-index: 1; padding-bottom: 16px; background: var(--panel); }
   .modal-footer--split { align-items: flex-start; flex-direction: column; }
   .modal-footer-actions { align-self: flex-end; }
 }

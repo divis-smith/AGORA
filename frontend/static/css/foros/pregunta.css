@@ -212,4 +212,6 @@
 /* Responsive */
 @media (max-width: 640px) {
   .preg-header    { padding: 16px; }
+  .preg-titulo-grande { font-size: 24px; }
+  .preg-meta      { flex-wrap: wrap; gap: 6px 10px; }
 }

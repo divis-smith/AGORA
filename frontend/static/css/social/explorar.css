@@ -242,5 +242,7 @@
 
 /* ── RESPONSIVE ────────────────────────────────────── */
 @media (max-width: 640px) {
-  .personas-grid   { grid-template-columns: 1fr 1fr; }
+  .personas-grid   { grid-template-columns: minmax(0, 1fr); }
+  .foro-desc       { white-space: normal; }
+  .post-card-meta  { flex-wrap: wrap; gap: 2px 10px; }
 }

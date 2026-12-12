@@ -220,10 +220,14 @@
 
 /* ── RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 900px) {
-  .perfil-main { flex-direction: column-reverse; }
+  .perfil-main { flex-direction: column-reverse; align-items: stretch; }
   .perfil-aside { width: 100%; min-width: unset; position: static; }
 }
 @media (max-width: 640px) {
   .perfil-stats { gap: 16px; }
   .perfil-acciones { flex-wrap: wrap; }
+  /* Los botones pasan debajo del título, que se lee completo (#142) */
+  .mini-card { flex-direction: column; align-items: stretch; gap: 12px; }
+  .mini-titulo { white-space: normal; }
+  .mini-card-acciones { flex-wrap: wrap; }
 }

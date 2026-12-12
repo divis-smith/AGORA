@@ -142,6 +142,7 @@ body {
   background: var(--fondo);
   color: var(--texto);
   min-height: 100vh;
+  overflow-wrap: break-word; /* una palabra o un enlace muy largo se parte en vez de salirse (#142) */
 }
 
 a {

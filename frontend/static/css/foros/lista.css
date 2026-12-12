@@ -102,4 +102,5 @@
 /* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 640px) {
   .foro-stats { display: none; }
+  .foro-desc  { white-space: normal; }
 }

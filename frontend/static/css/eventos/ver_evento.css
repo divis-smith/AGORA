@@ -31,3 +31,11 @@
 /* Ajustes puntuales de la página */
 .evento-seccion { padding: 20px 28px; }
 .evento-bloque { margin-top: 24px; }
+
+/* ── Celular (#142) ── */
+@media (max-width: 640px) {
+  .ve-card { padding: 20px 16px; }
+  .ve-head { gap: 14px; }
+  .ve-head > :last-child { min-width: 0; }
+  .ve-titulo { font-size: 24px; }
+}

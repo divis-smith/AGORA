@@ -185,3 +185,14 @@
 .perfil-reporte-mensaje { min-height: 16px; margin-bottom: 16px; font-size: 15px; }
 .perfil-reporte-mensaje.ok { color: var(--exito); }
 .perfil-reporte-mensaje.error { color: var(--peligro); }
+
+/* ── Celular (#142) ── */
+@media (max-width: 640px) {
+  .perfil-card { padding: 20px 16px; }
+  .perfil-stats { gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+  .stat-label { font-size: 13px; letter-spacing: 0.03em; }
+  .btn-seguir { padding: 8px 12px; }
+  .perfil-enlace-mensaje { margin-left: 0; }
+  .post-fila { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .post-fila-titulo { white-space: normal; max-width: 100%; }
+}
