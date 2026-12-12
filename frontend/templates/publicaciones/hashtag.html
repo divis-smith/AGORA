@@ -3,6 +3,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/guardados.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/feed.css') }}"/>
 {% endblock %}
 
 {% block content %}
@@ -11,7 +12,7 @@
   {% include 'compartidos/sidebar.html' %}
 
   <!-- Publicaciones de un hashtag (Issue #91) -->
-  <main class="guard-main">
+  <main class="guard-main guard-main--tarjetas">
 
     <div class="guard-header">
       <a class="guard-volver" href="{{ url_for('publicaciones.feed') }}">← Volver a Inicio</a>
@@ -20,22 +21,10 @@
     </div>
 
     {% if publicaciones %}
-      <ul class="guard-lista">
-        {% for p in publicaciones %}
-          <li>
-            <a class="guard-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
-              <span class="guard-meta">
-                {{ 'Anónimo' if p.es_anonimo else p.autor_nombre }}{% if p.categoria %} · {{ p.categoria }}{% endif %} · {{ p.tiempo_relativo }}
-              </span>
-              <span class="guard-card-titulo">{{ p.titulo or 'Sin título' }}</span>
-              {% if p.contenido %}
-                <span class="guard-extracto">{{ p.contenido[:160] }}{% if p.contenido|length > 160 %}…{% endif %}</span>
-              {% endif %}
-              <span class="guard-etiquetas">{{ p.etiquetas|join(' ') }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
+      <!-- Las mismas tarjetas del feed (#243) -->
+      <div class="posts-grid">
+        {% with posts = publicaciones %}{% include 'publicaciones/_tarjetas_feed.html' %}{% endwith %}
+      </div>
     {% else %}
       <div class="guard-vacio">
         <strong>No hay publicaciones con {{ etiqueta }}.</strong>

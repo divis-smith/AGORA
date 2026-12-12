@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════
-   FEED — Layout fiel al draw.io
-   Sidebar izq (180px) · Columna central (flex:1)
+   FEED (#243): tarjetas de 16 px de radio, imagen recortada a 16:9
+   y contenido hasta 1180 px, centrado en pantallas anchas.
+   La píldora de categoría y la de hashtag vienen de componentes.css (#241).
    ═══════════════════════════════════════════════════════ */
 
 /* Emojis de reacción por categoría */
@@ -17,10 +18,12 @@
 
 /* ── ÁREA CENTRAL ──────────────────────────────────── */
 .feed-main {
+  box-sizing: border-box;
   flex: 1;
   min-width: 0;
-  padding: 18px 28px 40px;
-  max-width: 960px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 36px 48px;
 }
 
 /* Cabecera del feed */
@@ -28,11 +31,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 .feed-titulo {
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0;
   color: var(--texto);
 }
@@ -40,39 +45,45 @@
 /* Filtros Todas / Académico / Foros: las píldoras están en componentes.css (#241) */
 .filtros {
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* Caja "¿Qué está pasando?" */
 .compose-box {
   background: var(--superficie);
   border: 1px solid var(--borde);
-  padding: 14px 18px;
+  border-radius: 16px;
+  padding: 16px 20px;
   margin-bottom: 20px;
   cursor: pointer;
   transition: border-color 0.15s;
 }
 .compose-box:hover { border-color: var(--borde-fuerte); }
 .compose-placeholder {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--texto-dim);
 }
 
 /* Grid de tarjetas: 2 columnas */
 .posts-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;  /* una tarjeta con imagen no estira a la de al lado */
+  gap: 16px;
 }
 
 /* ── TARJETA DE POST ───────────────────────────────── */
 .post-card {
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  padding: 16px 18px 14px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  min-width: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--superficie);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
   transition: border-color 0.15s;
 }
 .post-card:hover { border-color: var(--borde-fuerte); }
@@ -80,16 +91,16 @@
 /* Etiqueta de categoría */
 .post-cat {
   align-self: flex-start;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 /* Título del post */
 .post-titulo {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--texto);
-  line-height: 1.4;
-  margin-bottom: 10px;
+  line-height: 1.35;
+  margin-bottom: 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -98,17 +109,18 @@
 
 /* Autor y tiempo */
 .post-meta {
-  font-size: 13px;
-  color: var(--texto-dim);
-  letter-spacing: 0;
   margin-bottom: 8px;
+  color: var(--texto-dim);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Separador */
 .post-sep {
   height: 1px;
+  margin: 8px 0 12px;
   background: var(--borde);
-  margin: 8px 0;
 }
 
 /* Fila inferior: reacciones + botón */
@@ -116,30 +128,36 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 .post-reacciones {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--texto-suave);
   display: flex;
   gap: 12px;
 }
 .post-reacciones span { display: flex; align-items: center; gap: 4px; }
 
-/* Botón VER → */
+/* «Ver publicación»: gris; al pasar el cursor, el rojo suave */
 .btn-ver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--panel-alto);
+  color: var(--texto);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
-  color: var(--texto);
-  background: var(--borde);
-  border: none;
-  padding: 6px 12px;
-  cursor: pointer;
-  transition: background 0.12s;
+  text-transform: none;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
 }
-.btn-ver:hover { background: var(--borde-fuerte); color: var(--texto); }
+.btn-ver:hover { background: var(--acento-suave); color: var(--acento-texto); }
 
 /* Botón "Ver más" del feed (Issue #104) */
 .feed-mas { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
@@ -150,12 +168,14 @@
   font-weight: 700;
   letter-spacing: 0;
   color: var(--texto);
-  background: var(--borde);
+  background: var(--panel-alto);
   border: none;
+  border-radius: 12px;
+  min-height: 42px;
   padding: 10px 24px;
   cursor: pointer;
 }
-.btn-ver-mas:hover { background: var(--borde-fuerte); }
+.btn-ver-mas:hover { background: var(--acento-suave); color: var(--acento-texto); }
 .btn-ver-mas:disabled { opacity: .5; cursor: wait; }
 
 /* Estado vacío */
@@ -168,7 +188,7 @@
   .posts-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .feed-main { padding: 14px 16px 30px; }
+  .feed-main { padding: 20px 16px 64px; }
 }
 
 /* Fila inferior: anónimo + botón enviar */
@@ -183,11 +203,49 @@
 }
 .check-anonimo input { accent-color: var(--texto); cursor: pointer; }
 
+/* Imagen de la publicación: todo el ancho de la tarjeta, recortada a 16:9 (#243) */
 .post-img {
   display: block;
   width: 100%;
-  max-height: 240px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 4px 0 12px;
+  border-radius: 12px;
+  background: var(--panel-alto);
+}
+
+/* Vista previa de la imagen al publicar: la lógica en JS llega con #143 */
+.imagen-previa {
+  position: relative;
+  margin-top: 10px;
+}
+.imagen-previa img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border: 1px solid var(--borde);
-  margin: 10px 0;
+  border-radius: 12px;
 }
+.imagen-previa-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--texto-dim);
+  font-size: 13px;
+}
+.imagen-previa-quitar {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--peligro);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.imagen-previa-quitar:hover { border-color: var(--peligro); background: var(--peligro-fondo); }

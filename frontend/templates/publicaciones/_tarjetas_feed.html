@@ -1,4 +1,4 @@
-{# Tarjetas del feed: las usan feed.html y la ruta /feed/mas (Issue #104). #}
+{# Tarjetas del feed: las usan feed.html, la ruta /feed/mas (Issue #104) y la página de un hashtag (#243). #}
 {% for post in posts %}
 <div class="post-card">
 
@@ -7,7 +7,7 @@
     {% if post.categoria == 'academico' %}
       ACADÉMICO
     {% elif post.categoria == 'meme' %}
-      {{ post.autor_nombre if not post.es_anonimo else 'Anónimo' }} · MEME
+      MEME
     {% elif post.categoria == 'foro' %}
       FORO
     {% elif post.categoria == 'portafolio' %}
@@ -28,13 +28,14 @@
   {% endif %}
 
   {% if post.imagen_url %}
-    <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="{{ post.titulo }}" loading="lazy">
+    <!-- Imagen recortada a 16:9 (#243) -->
+    <img class="post-img" src="{{ post.imagen_url|media(true) }}" alt="{{ post.titulo }}" loading="lazy" width="640" height="360">
   {% endif %}
 
   <!-- Autor · tiempo -->
   <div class="post-meta">
     {% if post.es_anonimo %}
-      ANÓNIMO
+      Anónimo
     {% else %}
       {% if post.autor_id %}
         <a class="u-enlace-limpio u-peso-700" href="{{ url_for('social.ver_perfil_usuario', usuario_id=post.autor_id) }}">{{ post.autor_nombre }}</a>

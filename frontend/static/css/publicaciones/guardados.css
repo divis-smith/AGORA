@@ -13,6 +13,9 @@
   padding: 32px 44px 80px;
 }
 
+/* La página de un hashtag muestra las tarjetas del feed: usa el mismo ancho (#243). */
+.guard-main--tarjetas { max-width: 1180px; }
+
 .guard-header {
   margin-bottom: 28px;
   padding-bottom: 16px;
