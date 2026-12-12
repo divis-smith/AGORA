@@ -11,7 +11,7 @@
 .foros-main {
   flex: 1; min-width: 0;
   padding: 28px 40px 60px;
-  max-width: 860px;
+  max-width: 1180px;
 }
 
 /* Encabezado de página */
@@ -29,7 +29,7 @@
   color: var(--texto-dim);
 }
 .page-sub {
-  font-size: 13px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   margin-top: 4px; letter-spacing: 0;
 }
 
@@ -65,13 +65,13 @@
 }
 
 .foro-nombre {
-  font-size: 15px; font-weight: 700;
+  font-size: 16px; font-weight: 700;
   color: var(--texto);
   margin-bottom: 4px;
   transition: opacity 0.12s;
 }
 .foro-desc {
-  font-size: 13px; color: var(--texto-dim);
+  font-size: 14px; color: var(--texto-dim);
   line-height: 1.6;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -90,7 +90,7 @@
   color: var(--texto);
 }
 .foro-stat-lbl {
-  font-size: 12px; font-weight: 700;
+  font-size: 13px; font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--texto-dim);
   margin-top: 2px;
@@ -98,7 +98,7 @@
 
 /* Flecha indicadora */
 .foro-arrow {
-  font-size: 14px; color: var(--texto-dim);
+  font-size: 15px; color: var(--texto-dim);
   flex-shrink: 0;
 }
 

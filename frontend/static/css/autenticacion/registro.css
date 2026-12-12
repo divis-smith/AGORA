@@ -36,7 +36,7 @@
 .reg-sub {
   margin: 0 0 28px;
   color: var(--texto-dim);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* Formulario */
@@ -55,7 +55,7 @@
   background: var(--acento);
   color: var(--acento-txt);
   font-family: var(--fuente-body);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0;
   cursor: pointer;
@@ -73,7 +73,7 @@
 .reg-link {
   margin-top: 18px;
   color: var(--texto-dim);
-  font-size: 14px;
+  font-size: 15px;
   text-align: center;
 }
 .reg-link a {
@@ -125,12 +125,12 @@
   background: var(--acento-suave);
   color: var(--acento-texto);
   font-family: var(--fuente-display);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
 }
 .paso-txt {
   color: var(--texto-suave);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .paso-txt strong {

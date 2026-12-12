@@ -25,7 +25,7 @@
 
 /* Título de sección */
 .seccion-titulo {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -64,19 +64,19 @@
   margin-bottom: 4px;
 }
 .perfil-carrera {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--texto-suave);
   margin-bottom: 2px;
 }
 .perfil-uni {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--texto-dim);
   margin-bottom: 2px;
 }
 .perfil-correo {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--texto-dim);
   letter-spacing: 0;
 }
@@ -100,7 +100,7 @@
   display: inline-block;
   padding: 3px 10px;
   background: var(--borde);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -128,7 +128,7 @@
   border: 1px solid var(--peligro-borde);
   color: var(--peligro);
   font-family: var(--fuente-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
   cursor: pointer;
@@ -164,7 +164,7 @@
   margin-bottom: 6px;
 }
 .mini-titulo {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--texto);
   line-height: 1.4;
@@ -174,7 +174,7 @@
   margin-bottom: 4px;
 }
 .mini-meta {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--texto-dim);
   display: flex;
   gap: 12px;
@@ -186,7 +186,7 @@
   flex-shrink: 0;
 }
 .mini-card-btn {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
   color: var(--texto);

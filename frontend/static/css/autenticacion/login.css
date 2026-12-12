@@ -50,7 +50,7 @@
 .login-tagline {
   margin: 0 0 32px;
   color: var(--texto-dim);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* Formulario */
@@ -69,7 +69,7 @@
   background: var(--acento);
   color: var(--acento-txt);
   font-family: var(--fuente-body);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0;
   cursor: pointer;
@@ -83,7 +83,7 @@
 .login-link {
   margin-top: 20px;
   color: var(--texto-dim);
-  font-size: 14px;
+  font-size: 15px;
   text-align: center;
 }
 .login-link a {
@@ -147,7 +147,7 @@
   max-width: 420px;
   margin: 0 0 32px;
   color: var(--texto-suave);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
 }
 
@@ -175,7 +175,7 @@
   border-radius: 999px;
   background: var(--panel-alto);
   color: var(--texto-suave);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -188,13 +188,13 @@
 .deco-tarjeta-titulo {
   margin: 10px 0 4px;
   color: var(--texto);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
 }
 .deco-tarjeta-meta {
   margin: 0;
   color: var(--texto-dim);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* ── RESPONSIVE ──────────────────────────── */

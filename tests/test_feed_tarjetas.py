@@ -54,9 +54,12 @@ class AnchoDeLaPantalla(unittest.TestCase):
 
     def test_tamanos_de_titulo_meta_y_reacciones(self):
         css = leer(FEED_CSS)
-        self.assertIn('font-size: 17px', regla(css, '.post-titulo'))
-        self.assertIn('font-size: 13px', regla(css, '.post-meta'))
-        self.assertIn('font-size: 14px', regla(css, '.post-reacciones'))
+        # Tamaños mínimos de #243; la escala puede subir después (letra más grande).
+        def tamano(selector):
+            return int(re.search(r'font-size:\s*(\d+)px', regla(css, selector)).group(1))
+        self.assertGreaterEqual(tamano('.post-titulo'), 17)
+        self.assertGreaterEqual(tamano('.post-meta'), 13)
+        self.assertGreaterEqual(tamano('.post-reacciones'), 14)
 
 
 class EtiquetaDeCategoria(unittest.TestCase):

@@ -12,14 +12,14 @@
   flex: 1;
   min-width: 0;
   padding: 28px 40px 60px;
-  max-width: 680px;
+  max-width: 960px;
 }
 
 .ep-volver {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
   color: var(--texto-dim);
@@ -30,7 +30,7 @@
 .ep-volver:hover { color: var(--texto); }
 
 .ep-titulo {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0;
   color: var(--texto);
@@ -42,7 +42,7 @@
   align-items: center;
   gap: 8px;
   margin: 8px 0 12px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--texto);
   letter-spacing: 0;
