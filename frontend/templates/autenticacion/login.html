@@ -13,10 +13,11 @@
   <div class="login-panel">
 
     <div>
-      <!-- Marca -->
-      <div class="login-logo">{% with tamano = 72 %}{% include 'compartidos/logo.html' %}{% endwith %}Ágora</div>
-      <div class="login-tagline">La plaza de tu universidad</div>
-      <div class="login-divider"></div>
+      <!-- Marca: la «A» con birrete y el nombre (#144) -->
+      <div class="login-logo">{% with tamano = 40 %}{% include 'compartidos/logo.html' %}{% endwith %}Ágora</div>
+
+      <h1 class="login-titulo">Qué bueno verte de nuevo</h1>
+      <p class="login-tagline">Entra con tu correo de la universidad.</p>
 
       <!-- Formulario -->
       <form class="login-form" method="POST" action="{{ url_for('autenticacion.login') }}">
@@ -50,9 +51,7 @@
           </div>
         </div>
 
-        <div class="campo-sep"></div>
-
-        <button type="submit" class="btn-login">Entrar →</button>
+        <button type="submit" class="btn-login">Entrar</button>
 
       </form>
 
@@ -62,7 +61,7 @@
       </p>
     </div>
 
-    <!-- Estadísticas de la plataforma -->
+    <!-- Cifras de la plataforma: de ejemplo hasta #112 -->
     <div class="login-stats">
       <div class="stat-item">
         <span class="stat-num">12k</span>
@@ -80,12 +79,30 @@
 
   </div><!-- /login-panel -->
 
-  <!-- ══ PANEL DERECHO: decorativo ══ -->
-  <div class="login-deco">
-    <div class="deco-grid"></div>
-    <p class="deco-cita">
-      El meme del parcial de cálculo<br/>está en tendencia ahora 🔥
-    </p>
+  <!-- ══ PANEL DERECHO: lo que pasa en Ágora ══ -->
+  <div class="login-deco" aria-hidden="true">
+    <div class="deco-contenido">
+      <p class="deco-titular">La plaza de tu universidad<br/><span>en un solo lugar.</span></p>
+      <p class="deco-sub">Publica, pregunta en los foros y entérate de los eventos del campus.</p>
+
+      <div class="deco-tarjetas">
+        <div class="deco-tarjeta">
+          <span class="deco-etiqueta deco-etiqueta--marca">En tendencia</span>
+          <p class="deco-tarjeta-titulo">El meme del parcial de cálculo 🔥</p>
+          <p class="deco-tarjeta-meta">84 reacciones · 23 comentarios</p>
+        </div>
+        <div class="deco-tarjeta">
+          <span class="deco-etiqueta">Evento</span>
+          <p class="deco-tarjeta-titulo">Feria de proyectos de Sistemas</p>
+          <p class="deco-tarjeta-meta">Viernes, 2:00 p. m. · Auditorio</p>
+        </div>
+        <div class="deco-tarjeta">
+          <span class="deco-etiqueta">Foro</span>
+          <p class="deco-tarjeta-titulo">¿Alguien tiene apuntes de Cálculo III?</p>
+          <p class="deco-tarjeta-meta">Matemáticas · 5 respuestas</p>
+        </div>
+      </div>
+    </div>
   </div>
 
 </div><!-- /login-wrap -->

@@ -88,8 +88,12 @@ Razón de contraste según WCAG 2.1 (mínimo 4.5 : 1 para texto normal). Se calc
 | `--acento-texto` sobre `--acento-suave` | Menú activo | 5.43 | 5.81 |
 | `--acento-texto` sobre `--superficie` | Etiqueta de categoría en las tarjetas del feed | 6.36 | 7.02 |
 | `--acento-texto` sobre `--panel` | Logo del menú | 7.38 | 6.49 |
+| `--texto-suave` sobre `--panel-alto` | Etiquetas «Evento» y «Foro» del inicio de sesión | 9.66 | 8.46 |
+| `--acento-texto` sobre `--fondo` | Segunda línea del titular del inicio de sesión | 6.96 | 6.04 |
+| `--texto-suave` sobre `--fondo` | Texto del panel derecho del inicio de sesión | 11.15 | 9.35 |
+| `--texto-suave` sobre `--superficie` | Pasos del registro | 10.20 | 10.87 |
 
-**Excepción:** `--borde` sobre `--superficie` (1.30 en oscuro, 1.39 en claro) solo se usa en las comillas decorativas de la pantalla de inicio de sesión (`.deco-cita::before`). No es texto que haya que leer, y WCAG 1.4.3 no exige contraste a la decoración.
+**Excepción:** `--borde` sobre `--superficie` (1.30 en oscuro, 1.39 en claro) se usaba en las comillas decorativas del inicio de sesión, que salieron con el login renovado (#242); queda anotada por si vuelve a usarse en decoración. No es texto que haya que leer, y WCAG 1.4.3 no exige contraste a la decoración.
 
 ### Lo que se corrigió
 
