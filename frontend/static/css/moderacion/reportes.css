@@ -10,7 +10,6 @@
 .rep-main {
   flex: 1;
   max-width: 760px;
-  padding: 32px 44px 80px;
 }
 
 /* Cabecera */
@@ -21,12 +20,6 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-}
-.rep-titulo {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--texto);
 }
 .rep-sub {
   font-size: 14px;
@@ -50,6 +43,7 @@
   color: var(--texto-dim);
   text-decoration: none;
   transition: background 0.12s, color 0.12s;
+  border-radius: 8px;
 }
 .rep-btn:hover {
   background: var(--acento);
@@ -67,6 +61,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .reporte-card:hover { border-color: var(--borde-fuerte); }
 
@@ -78,6 +74,7 @@
   text-transform: uppercase;
   color: var(--texto-dim);
   margin-bottom: 4px;
+  border-radius: 999px;
 }
 .rep-motivo {
   font-size: 15px;
@@ -106,6 +103,7 @@
   border: 1px solid var(--borde);
   flex-shrink: 0;
   white-space: nowrap;
+  border-radius: 999px;
 }
 .estado-enviado      { color: var(--texto-dim); border-color: var(--borde); }
 .estado-en_revision  { color: var(--aviso); border-color: var(--aviso-borde); }

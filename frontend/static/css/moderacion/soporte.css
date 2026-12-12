@@ -1,5 +1,5 @@
 /* Solicitudes de soporte (Issue #96) */
-.ad-main { flex: 1; min-width: 0; max-width: 900px; padding: 32px 40px 80px; }
+.ad-main { flex: 1; min-width: 0; max-width: 900px; }
 .ad-header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--borde); }
 
 .solicitud {
@@ -8,6 +8,8 @@
   border: 1px solid var(--borde);
   background: var(--panel);
   overflow-wrap: anywhere;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .solicitud-cabeza {
@@ -19,7 +21,7 @@
 
 .solicitud-asunto { margin: 0; color: var(--texto); font-size: 15px; font-weight: 700; }
 
-.solicitud-estado { flex: none; padding: 3px 10px; border: 1px solid var(--borde); color: var(--texto-dim); font-size: 12px; }
+.solicitud-estado { flex: none; padding: 3px 10px; border: 1px solid var(--borde); color: var(--texto-dim); font-size: 12px;border-radius:999px}
 .solicitud-estado--pendiente { border-color: var(--aviso-borde); color: var(--aviso); }
 .solicitud-estado--atendida { border-color: var(--exito-borde); color: var(--exito); }
 

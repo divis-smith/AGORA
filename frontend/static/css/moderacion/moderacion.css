@@ -1,16 +1,10 @@
 .mod-layout { display: flex; min-height: 100vh; }
-.mod-main { flex: 1; padding: 40px 40px; max-width: 900px; }
+.mod-main { flex: 1; max-width: 900px; }
 
 .mod-header {
   margin-bottom: 32px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--borde);
-}
-.mod-header h1 {
-  font-family: var(--fuente-display);
-  font-size: 26px;
-  font-weight: normal;
-  color: var(--texto);
 }
 .mod-header p { font-size: 14px; color: var(--texto-dim); margin-top: 4px; }
 
@@ -26,6 +20,8 @@
   border: 1px solid var(--borde);
   padding: 16px 20px;
   text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .stat-card .num {
   font-size: 28px;
@@ -58,6 +54,8 @@
   border: 1px solid var(--borde);
   margin-bottom: 10px;
   overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .reporte-head {
   display: flex;
@@ -75,6 +73,7 @@
   padding: 3px 8px;
   border: 1px solid var(--borde);
   color: var(--texto-dim);
+  border-radius: 999px;
 }
 .reporte-tipo.publicacion { border-color: var(--exito-borde); color: var(--exito); }
 .reporte-tipo.comentario { border-color: var(--aviso-borde); color: var(--aviso); }
@@ -104,7 +103,7 @@
   cursor: pointer;
   transition: all 0.12s;
   font-family: var(--fuente-body);
-  border-radius: 0;
+  border-radius: 8px;
 }
 .btn-accion:hover      { background: var(--panel); color: var(--texto); }
 .btn-accion.ignorar:hover  { border-color: var(--borde-fuerte); }
@@ -115,3 +114,9 @@
   text-align: center; padding: 48px; color: var(--texto-dim); font-size: 15px;
 }
 .sin-reportes span { display: block; font-size: 32px; margin-bottom: 12px; }
+
+/* Celular (#248): las tres cifras no caben en fila a 390 px */
+@media (max-width: 640px) {
+  .mod-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-card { padding: 14px 10px; }
+}
