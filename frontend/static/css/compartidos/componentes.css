@@ -170,7 +170,6 @@
   opacity: 0.15;
 }
 
-
 .select-wrap { position: relative; }
 
 .select-wrap select {
@@ -459,13 +458,9 @@
 
 .ad-layout{display:flex;min-height:100vh}
 
-.ad-header h1{font-family:var(--fuente-display);font-size: 26px;font-weight:normal;color:var(--texto)}
-
 .back-link{font-size:14px;color:var(--texto-dim);text-decoration:none;margin-bottom:16px;display:inline-block}
 
 .back-link:hover{color:var(--texto)}
-
-.rp-titulo { font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--texto); }
 
 .rp-sub { font-size: 14px; color: var(--texto-dim); margin-top: 5px; }
 

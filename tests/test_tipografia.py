@@ -59,7 +59,7 @@ class TamanoMinimo(unittest.TestCase):
         css = {a: c for a, c in ((r.relative_to(CSS).as_posix(), r.read_text(encoding='utf-8'))
                                  for r in CSS.rglob('*.css'))}
         self.assertRegex(css['publicaciones/feed.css'], r'\.feed-titulo \{[^}]*font-size: 26px')
-        self.assertRegex(css['compartidos/componentes.css'], r'\.ad-header h1\s*\{[^}]*font-size: 26px')
+        self.assertRegex(css['compartidos/componentes.css'], r'\.titulo-pagina\s*\{[^}]*font-size: 26px')
         self.assertRegex(css['publicaciones/detalle.css'], r'\.post-titulo-grande \{[^}]*font-size: 30px')
         self.assertRegex(css['foros/pregunta.css'], r'\.preg-titulo-grande \{[^}]*font-size: 30px')
 
