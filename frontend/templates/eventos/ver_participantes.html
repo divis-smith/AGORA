@@ -9,13 +9,13 @@
 <div class="vp-layout">
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="vp-main">
+  <main class="vp-main marco-pagina">
 
     <div class="vp-header">
       <a class="vp-back" href="{{ url_for('eventos.ver_evento', evento_id=evento.id) }}">
         ← {{ evento.titulo }}
       </a>
-      <div class="vp-titulo">Participantes inscritos</div>
+      <h1 class="titulo-pagina">Participantes inscritos</h1>
       <div class="vp-sub">
         {{ participantes|length }} persona{{ '' if participantes|length == 1 else 's' }} inscrita{{ '' if participantes|length == 1 else 's' }}
         {% if evento.cupos %}· {{ evento.cupos }} cupos totales{% endif %}

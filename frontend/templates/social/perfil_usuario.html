@@ -9,7 +9,7 @@
 <div class="perfil-layout">
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="perfil-main">
+  <main class="perfil-main marco-pagina">
 
     <!-- ── Tarjeta de perfil ── -->
     <div class="perfil-card">
@@ -27,7 +27,7 @@
 
         <!-- Info + botón -->
         <div class="perfil-info">
-          <div class="perfil-nombre">{{ usuario.nombre }}</div>
+          <h1 class="titulo-pagina perfil-nombre">{{ usuario.nombre }}</h1>
           <div class="perfil-carrera">
             {{ usuario.carrera or '' }}{% if usuario.carrera and usuario.universidad %} · {% endif %}{{ usuario.universidad or '' }}
           </div>

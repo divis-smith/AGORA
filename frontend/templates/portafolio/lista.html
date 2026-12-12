@@ -12,12 +12,12 @@
   {% set pagina_activa = 'portafolio' %}
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="port-main">
+  <main class="port-main marco-pagina">
 
     <!-- Cabecera -->
     <div class="port-header">
       <div>
-        <div class="port-titulo">Portafolio</div>
+        <h1 class="titulo-pagina">Portafolio</h1>
         <div class="port-sub">{{ mis_proyectos|length }} proyecto{{ 's' if mis_proyectos|length != 1 else '' }} tuyos · {{ todos_proyectos|length }} en la comunidad</div>
       </div>
       <button class="btn-primary" data-abrir-modal="modal-nuevo-proy">

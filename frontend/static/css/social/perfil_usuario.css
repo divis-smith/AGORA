@@ -1,11 +1,10 @@
 /* ── Columna central ── */
+/* El ancho y el relleno vienen de .marco-pagina (#241); el nombre usa el título de página (#246). */
 .perfil-main {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  max-width: 1600px;
-  padding: 40px 32px;
-  margin-inline: auto;
 }
 
 /* ── Tarjeta de cabecera ── */
@@ -14,6 +13,8 @@
   border: 1px solid var(--borde);
   padding: 28px 28px 20px;
   margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .perfil-top {
@@ -42,10 +43,6 @@
 .perfil-info { flex: 1; min-width: 0; }
 
 .perfil-nombre {
-  font-family: var(--fuente-display);
-  font-size: 24px;
-  font-weight: normal;
-  color: var(--texto);
   margin-bottom: 4px;
 }
 
@@ -110,8 +107,11 @@
   transition: background 0.15s, border-color 0.15s, color 0.15s;
   background: transparent;
   color: var(--texto);
-  border-radius: 0;
+  border-radius: 10px;
   font-family: var(--fuente-body);
+  min-height: 40px;
+  box-sizing: border-box;
+  text-transform: none;
 }
 .btn-seguir.siguiendo {
   background: var(--superficie);
@@ -132,7 +132,7 @@
   background: var(--panel);
   border: 1px solid var(--borde);
   padding: 14px 16px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -140,6 +140,8 @@
   text-decoration: none;
   color: var(--texto);
   transition: border-color 0.12s;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .post-fila:hover { border-color: var(--borde-fuerte); }
 
@@ -172,6 +174,9 @@
   font: inherit;
   font-size: 15px;
   cursor: pointer;
+  border-radius: 10px;
+  min-height: 40px;
+  box-sizing: border-box;
 }
 .btn-reportar-usuario:hover { color: var(--peligro); border-color: var(--peligro-borde); }
 

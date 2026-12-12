@@ -6,8 +6,8 @@
 {% block content %}
 <div class="ee-layout">
   {% include 'compartidos/sidebar.html' %}
-  <main class="ee-main">
-    <div class="ee-header"><h1>Editar evento</h1></div>
+  <main class="ee-main marco-pagina">
+    <div class="ee-header"><h1 class="titulo-pagina">Editar evento</h1></div>
     <form method="POST">
       {{ csrf_campo() }}
       <div class="card">
