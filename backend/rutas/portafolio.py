@@ -1,6 +1,6 @@
 """Rutas del portafolio de proyectos."""
 
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, flash, jsonify, redirect, render_template, request, session, url_for
 
 from backend.nucleo import imagenes
 from backend.nucleo.utilidades import parsear_tecnologias, url_http_valida
@@ -96,9 +96,10 @@ def crear_blueprint(get_db):
             servicio.crear(conn, session['user_id'], titulo, descripcion or None, tecnologias,
                            materia or None, estado, repo_url, demo_url, imagen_url)
             flash('¡Proyecto publicado!', 'success')
-        except Exception as e:
+        except Exception:
+            current_app.logger.exception('No se pudo crear el proyecto')
             imagenes.borrar_imagen(imagen_url)
-            flash(f'Error al crear proyecto: {e}', 'error')
+            flash('No se pudo crear el proyecto. Inténtalo de nuevo.', 'error')
         finally:
             conn.close()
 
@@ -180,6 +181,7 @@ def crear_blueprint(get_db):
                     valores['materia'] or None, valores['estado'],
                     valores['repo_url'] or None, valores['demo_url'] or None, imagen_final)
             except Exception:
+                current_app.logger.exception('No se pudo actualizar el proyecto')
                 imagenes.borrar_imagen(imagen_nueva)
                 return con_error('No pudimos guardar los cambios. Intenta de nuevo.')
 
@@ -197,8 +199,9 @@ def crear_blueprint(get_db):
         try:
             activo, total = servicio.alternar_aplauso(conn, proy_id, session['user_id'])
             return jsonify({'ok': True, 'activo': activo, 'total': total})
-        except Exception as e:
-            return jsonify({'ok': False, 'error': str(e)}), 500
+        except Exception:
+            current_app.logger.exception('No se pudo registrar el aplauso')
+            return jsonify({'ok': False, 'error': 'No se pudo registrar el aplauso. Inténtalo de nuevo.'}), 500
         finally:
             conn.close()
 

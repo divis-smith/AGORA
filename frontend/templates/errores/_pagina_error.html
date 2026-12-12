@@ -1,0 +1,22 @@
+{# Página de error (#81). No lleva el menú: consulta la base y puede ser justo lo que falló. #}
+{% extends "compartidos/base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/errores/error.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<main class="error-main">
+  <div class="error-marca">
+    {% with tamano = 40 %}{% include 'compartidos/logo.html' %}{% endwith %}
+    <span>Ágora</span>
+  </div>
+  <h1 class="error-titulo">{{ self.titulo() }}</h1>
+  <p class="error-texto">{% block texto %}{% endblock %}</p>
+  {% if session.get('user_id') %}
+    <a class="btn-primary error-accion" href="{{ url_for('publicaciones.feed') }}">Ir al feed</a>
+  {% else %}
+    <a class="btn-primary error-accion" href="{{ url_for('autenticacion.login') }}">Iniciar sesión</a>
+  {% endif %}
+</main>
+{% endblock %}

@@ -84,8 +84,9 @@ def crear_blueprint(get_db, socketio):
                 return redirect(url_for('foros.foros'))
             servicio.crear_pregunta(conn, foro_id, session['user_id'], titulo, contenido, tipo, es_anonimo)
             flash('Pregunta publicada.', 'success')
-        except Exception as e:
-            flash(f'Error al publicar: {e}', 'error')
+        except Exception:
+            current_app.logger.exception('No se pudo publicar la pregunta')
+            flash('No se pudo publicar la pregunta. Inténtalo de nuevo.', 'error')
         finally:
             conn.close()
 
@@ -138,8 +139,12 @@ def crear_blueprint(get_db, socketio):
                 conn, pregunta_id, session['user_id'], contenido, es_anonimo, url,
             )
             flash('Respuesta publicada.', 'success')
-        except Exception as e:
-            flash(f'Error al responder: {e}', 'error')
+        except LookupError as e:
+            flash(str(e), 'error')
+            return redirect(url_for('foros.foro_detalle', foro_id=foro_id))
+        except Exception:
+            current_app.logger.exception('No se pudo publicar la respuesta')
+            flash('No se pudo publicar la respuesta. Inténtalo de nuevo.', 'error')
         finally:
             conn.close()
 
@@ -170,9 +175,10 @@ def crear_blueprint(get_db, socketio):
             flash('Respuesta marcada como correcta.', 'success')
         except LookupError as e:
             flash(str(e), 'error')
-        except Exception as e:
-            flash(f'Error: {e}', 'error')
-            foro_id = 0
+        except Exception:
+            current_app.logger.exception('No se pudo marcar la respuesta como correcta')
+            flash('No se pudo marcar la respuesta. Inténtalo de nuevo.', 'error')
+            return redirect(url_for('foros.foros'))
         finally:
             conn.close()
 
@@ -192,8 +198,9 @@ def crear_blueprint(get_db, socketio):
             return jsonify({'ok': True, 'total': total, 'mi_voto': mi_voto})
         except LookupError as e:
             return jsonify({'ok': False, 'error': str(e)}), 404
-        except Exception as e:
-            return jsonify({'ok': False, 'error': str(e)}), 500
+        except Exception:
+            current_app.logger.exception('No se pudo registrar el voto')
+            return jsonify({'ok': False, 'error': 'No se pudo registrar el voto. Inténtalo de nuevo.'}), 500
         finally:
             conn.close()
 

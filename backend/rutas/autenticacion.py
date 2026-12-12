@@ -2,7 +2,7 @@
 
 import sqlite3
 
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 
 from backend.servicios import cuentas, intentos_login
 
@@ -104,8 +104,9 @@ def crear_blueprint(get_db):
             except sqlite3.IntegrityError:
                 return mostrar_registro(valores, {
                     'correo': 'Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.'})
-            except Exception as error:
-                flash(f'Error inesperado: {error}', 'error')
+            except Exception:
+                current_app.logger.exception('No se pudo crear la cuenta')
+                flash('No se pudo crear la cuenta. Inténtalo de nuevo.', 'error')
                 return mostrar_registro(valores)
             finally:
                 if conn:

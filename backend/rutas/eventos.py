@@ -1,6 +1,8 @@
 """Rutas de eventos e inscripciones."""
 
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import (
+    Blueprint, current_app, flash, jsonify, redirect, render_template, request, session, url_for,
+)
 
 from backend.rutas.decoradores import login_required
 from backend.servicios import cuentas
@@ -52,8 +54,9 @@ def crear_blueprint(get_db):
             servicio.crear(conn, session['user_id'], titulo, descripcion or None, categoria, fecha,
                            hora_inicio, hora_fin, lugar, cupos, organizador)
             flash('¡Evento publicado!', 'success')
-        except Exception as e:
-            flash(f'Error al crear evento: {e}', 'error')
+        except Exception:
+            current_app.logger.exception('No se pudo crear el evento')
+            flash('No se pudo crear el evento. Inténtalo de nuevo.', 'error')
         finally:
             conn.close()
 
@@ -74,8 +77,9 @@ def crear_blueprint(get_db):
 
             cupos_libres = servicio.calcular_cupos_libres(conn, evento_id, evento['cupos'])
             return jsonify({'ok': True, 'inscrito': inscrito, 'cupos_libres': cupos_libres})
-        except Exception as e:
-            return jsonify({'ok': False, 'error': str(e)}), 500
+        except Exception:
+            current_app.logger.exception('No se pudo cambiar la inscripción')
+            return jsonify({'ok': False, 'error': 'No se pudo cambiar la inscripción. Inténtalo de nuevo.'}), 500
         finally:
             conn.close()
 

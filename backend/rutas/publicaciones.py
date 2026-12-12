@@ -80,9 +80,10 @@ def crear_blueprint(get_db, socketio):
             servicio.crear(conn, session['user_id'], titulo, contenido, categoria,
                            es_anonimo, imagen_url)
             flash('¡Publicación creada!', 'success')
-        except Exception as e:
+        except Exception:
+            current_app.logger.exception('No se pudo crear la publicación')
             imagenes.borrar_imagen(imagen_url)
-            flash(f'Error al publicar: {e}', 'error')
+            flash('No se pudo crear la publicación. Inténtalo de nuevo.', 'error')
         finally:
             conn.close()
 
@@ -133,8 +134,9 @@ def crear_blueprint(get_db, socketio):
             url = url_for('publicaciones.post_detalle', post_id=post_id)
             notificacion = servicio.comentar(conn, post_id, session['user_id'], contenido, url)
             flash('Comentario publicado.', 'success')
-        except Exception as e:
-            flash(f'Error al comentar: {e}', 'error')
+        except Exception:
+            current_app.logger.exception('No se pudo publicar el comentario')
+            flash('No se pudo publicar el comentario. Inténtalo de nuevo.', 'error')
         finally:
             conn.close()
 
@@ -277,9 +279,10 @@ def crear_blueprint(get_db, socketio):
                     servicio.actualizar_imagen(conn, post_id, imagen_final)
                     imagenes.borrar_imagen(imagen_actual)
                 flash('Publicación actualizada.', 'success')
-            except Exception as e:
+            except Exception:
+                current_app.logger.exception('No se pudo actualizar la publicación')
                 imagenes.borrar_imagen(imagen_nueva)
-                flash(f'Error al actualizar: {e}', 'error')
+                flash('No se pudo actualizar la publicación. Inténtalo de nuevo.', 'error')
             finally:
                 conn.close()
 
@@ -299,8 +302,9 @@ def crear_blueprint(get_db, socketio):
 
             servicio.marcar_eliminada(conn, post_id)
             flash('Publicación eliminada.', 'success')
-        except Exception as e:
-            flash(f'Error al eliminar: {e}', 'error')
+        except Exception:
+            current_app.logger.exception('No se pudo eliminar la publicación')
+            flash('No se pudo eliminar la publicación. Inténtalo de nuevo.', 'error')
         finally:
             conn.close()
 
