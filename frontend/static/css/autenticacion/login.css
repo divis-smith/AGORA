@@ -1,79 +1,77 @@
 /* ════════════════════════════════════════════
-   LOGIN — Layout split: panel izq + panel der
-   Panel izq (440px): formulario
-   Panel der (flex:1): decorativo con grid
+   LOGIN (#242): dos paneles en escritorio.
+   Izquierda: marca, saludo, formulario y cifras.
+   Derecha: titular y tres tarjetas de ejemplo (tendencia, evento y foro).
+   Con menos de 1100 px solo queda el formulario.
    ════════════════════════════════════════════ */
 
-/* Wrapper que ocupa toda la pantalla */
 .login-wrap {
-  min-height: 100vh;
   display: flex;
+  min-height: 100vh;
 }
 
 /* ── PANEL IZQUIERDO ─────────────────────── */
 .login-panel {
-  width: 440px;
-  min-width: 440px;
-  background: var(--panel);
-  border-right: 1px solid var(--borde);
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;   /* logo+form arriba · stats abajo */
-  padding: 48px 40px 36px;
+  justify-content: space-between;
+  gap: 40px;
+  width: 480px;
+  min-width: 480px;
+  padding: 48px 48px 36px;
+  border-right: 1px solid var(--borde);
+  background: var(--panel);
 }
 
-/* Marca / logo */
+/* Marca: logo y nombre */
 .login-logo {
-  font-family: var(--fuente-display);
-  font-size: clamp(48px, 16vw, 72px);  /* en el celular se ajusta para caber junto al logo */
-  font-weight: bold;
-  color: var(--texto);
-  line-height: 1;
-  margin-bottom: 6px;
   display: flex;
   align-items: center;
-  gap: 0.25em;
+  gap: 10px;
+  margin-bottom: 48px;
+  color: var(--texto);
+  font-family: var(--fuente-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
 }
-.login-logo .marca-logo { width: 1em; height: 1em; }
+.login-logo .marca-logo { width: 40px; height: 40px; }
+
+.login-titulo {
+  margin: 0 0 8px;
+  color: var(--texto);
+  font-family: var(--fuente-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
 .login-tagline {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0;
+  margin: 0 0 32px;
   color: var(--texto-dim);
-  margin-bottom: 24px;
-}
-.login-divider {
-  height: 1px;
-  background: var(--borde);
-  margin-bottom: 28px;
+  font-size: 15px;
 }
 
 /* Formulario */
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
-/* Separador entre contraseña y botón */
-.campo-sep {
-  height: 1px;
-  background: var(--borde);
-  margin: 28px 0;
-}
-
-/* Botón principal de login */
+/* Botón principal: el rojo de marca, sólido */
 .btn-login {
   width: 100%;
-  height: 44px;
+  height: 48px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 12px;
   background: var(--acento);
   color: var(--acento-txt);
   font-family: var(--fuente-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
-  border: none;
-  border-radius: 0;
   cursor: pointer;
   transition: opacity 0.15s, transform 0.12s;
 }
@@ -82,25 +80,24 @@
   transform: translateY(-1px);
 }
 
-/* Link a registro */
 .login-link {
   margin-top: 20px;
-  text-align: center;
-  font-size: 13px;
   color: var(--texto-dim);
+  font-size: 14px;
+  text-align: center;
 }
 .login-link a {
-  color: var(--texto);
+  color: var(--acento-texto);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* ── ESTADÍSTICAS (pie del panel) ────────── */
+/* ── CIFRAS (pie del panel) ──────────────── */
 .login-stats {
   display: flex;
   gap: 32px;
-  padding-top: 28px;
+  padding-top: 24px;
   border-top: 1px solid var(--borde);
 }
 .stat-item {
@@ -109,51 +106,106 @@
   gap: 3px;
 }
 .stat-num {
-  font-family: var(--fuente-display);
-  font-size: 22px;
-  font-weight: bold;
   color: var(--texto);
+  font-family: var(--fuente-display);
+  font-size: 24px;
+  font-weight: 800;
 }
 
-/* ── PANEL DERECHO (decorativo) ──────────── */
+/* ── PANEL DERECHO ───────────────────────── */
+/* Fondo con un resplandor del acento al 22 %, sin degradados de color. */
 .login-deco {
-  flex: 1;
-  background: var(--fondo);
+  position: relative;
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  padding: 60px;
-  position: relative;
   overflow: hidden;
+  padding: 64px;
+  background:
+    radial-gradient(60% 55% at 85% 15%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%),
+    var(--fondo);
 }
 
-/* Cita flotante */
-.deco-cita {
-  position: relative;
-  z-index: 1;
-  font-family: var(--fuente-display);
-  font-size: 16px;
-  font-style: italic;
-  color: var(--texto-dim);
-  text-align: center;
-  max-width: 480px;
-  line-height: 1.8;
+.deco-contenido {
+  width: 100%;
+  max-width: 520px;
 }
-/* Comilla decorativa grande */
-.deco-cita::before {
-  content: '"';
-  display: block;
-  font-size: 80px;
-  color: var(--borde);
+
+.deco-titular {
+  margin: 0 0 14px;
+  color: var(--texto);
   font-family: var(--fuente-display);
-  line-height: 0.6;
-  margin-bottom: 20px;
-  text-align: left;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.deco-titular span { color: var(--acento-texto); }
+
+.deco-sub {
+  max-width: 420px;
+  margin: 0 0 32px;
+  color: var(--texto-suave);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.deco-tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deco-tarjeta {
+  padding: 16px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--superficie);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+/* Escalonadas, para que se lean como un feed que se mueve */
+.deco-tarjeta:nth-child(2) { margin-left: 28px; }
+.deco-tarjeta:nth-child(3) { margin-left: 56px; }
+
+/* Solo «En tendencia» lleva el acento; «Evento» y «Foro» van en gris. */
+.deco-etiqueta {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--panel-alto);
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.deco-etiqueta--marca {
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+}
+
+.deco-tarjeta-titulo {
+  margin: 10px 0 4px;
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 700;
+}
+.deco-tarjeta-meta {
+  margin: 0;
+  color: var(--texto-dim);
+  font-size: 13px;
 }
 
 /* ── RESPONSIVE ──────────────────────────── */
-@media (max-width: 768px) {
-  /* En móvil: ocultar panel derecho, panel izq ocupa todo */
+@media (max-width: 1100px) {
   .login-deco  { display: none; }
-  .login-panel { width: 100%; min-width: unset; border-right: none; }
+  .login-panel { width: 100%; min-width: 0; max-width: 560px; margin: 0 auto; border-right: none; }
+  .login-wrap  { justify-content: center; background: var(--panel); }
+}
+
+@media (max-width: 640px) {
+  .login-panel { padding: 32px 20px 28px; }
+  .login-titulo { font-size: 28px; }
+  .login-stats { gap: 24px; }
 }
