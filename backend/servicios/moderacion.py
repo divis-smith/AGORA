@@ -6,6 +6,9 @@ ACCIONES_REPORTE = ('ignorar', 'eliminar', 'suspender')
 ESTADOS_ABIERTOS = ('enviado', 'en_revision')
 SQL_REPORTE_ABIERTO = "estado IN ('enviado', 'en_revision')"
 
+# Cuántos caracteres de un comentario reportado se muestran en moderación (Issue #99).
+LARGO_EXTRACTO = 120
+
 CONSULTAS_USUARIO_REPORTADO = {
     'usuario': "SELECT id, rol FROM usuarios WHERE id = ?",
     'publicacion': """SELECT u.id, u.rol FROM publicaciones p
@@ -38,16 +41,38 @@ def motivo_para_no_suspender(objetivo, usuario_id, rol):
 
 
 def listar_reportes_abiertos(conn):
-    return conn.execute(f"""
+    """Devuelve los reportes abiertos con el contenido que señalan (Issue #99).
+
+    `contenido` es el título de la publicación, el comienzo del comentario o el nombre
+    del usuario, y None si ya no existe. `publicacion_id` es la publicación que se abre.
+    No se trae el autor: una publicación anónima no debe revelarlo (RNF-08).
+    """
+    filas = conn.execute(f"""
         SELECT r.id, r.tipo, r.motivo, r.creado_en, r.estado,
                u.nombre AS reportador,
-               r.referencia_id AS contenido_id
+               r.referencia_id AS contenido_id,
+               p.id AS publicacion_id,
+               CASE r.tipo
+                   WHEN 'publicacion' THEN p.titulo
+                   WHEN 'comentario' THEN CASE WHEN p.id IS NOT NULL THEN c.contenido END
+                   WHEN 'usuario' THEN reportado.nombre
+               END AS contenido
         FROM reportes r
         JOIN usuarios u ON u.id = r.reportado_por
+        LEFT JOIN comentarios c ON r.tipo = 'comentario' AND c.id = r.referencia_id
+        LEFT JOIN publicaciones p ON p.estado = 'publicado'
+             AND p.id = CASE r.tipo WHEN 'publicacion' THEN r.referencia_id ELSE c.publicacion_id END
+        LEFT JOIN usuarios reportado ON r.tipo = 'usuario' AND reportado.id = r.referencia_id
         WHERE r.{SQL_REPORTE_ABIERTO}
         ORDER BY r.creado_en DESC
         LIMIT 50
     """).fetchall()
+    reportes = [dict(fila) for fila in filas]
+    for reporte in reportes:
+        texto = reporte['contenido']
+        if reporte['tipo'] == 'comentario' and texto and len(texto) > LARGO_EXTRACTO:
+            reporte['contenido'] = texto[:LARGO_EXTRACTO].rstrip() + '…'
+    return reportes
 
 
 def contar_reportes_abiertos(conn):

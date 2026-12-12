@@ -46,7 +46,22 @@
           </div>
 
           <div class="reporte-body">
-            <div class="reporte-motivo">{{ r.motivo }}</div>
+            {# Qué se reportó (#99). Nunca el autor: puede ser una publicación anónima (RNF-08). #}
+            <div class="reporte-contenido">
+              {% if r.contenido is none %}
+                <span class="u-texto-tenue">El contenido ya no existe.</span>
+              {% elif r.tipo == 'usuario' %}
+                <p>{{ r.contenido }}</p>
+                <a href="{{ url_for('social.ver_perfil_usuario', usuario_id=r.contenido_id) }}">Ver perfil →</a>
+              {% elif r.tipo == 'comentario' %}
+                <p>«{{ r.contenido }}»</p>
+                <a href="{{ url_for('publicaciones.post_detalle', post_id=r.publicacion_id, _anchor='comentarios') }}">Ver publicación →</a>
+              {% else %}
+                <p>{{ r.contenido }}</p>
+                <a href="{{ url_for('publicaciones.post_detalle', post_id=r.publicacion_id) }}">Ver publicación →</a>
+              {% endif %}
+            </div>
+            <div class="reporte-motivo">Motivo: {{ r.motivo }}</div>
             <div class="reporte-info">{{ r.creado_en }}</div>
           </div>
 

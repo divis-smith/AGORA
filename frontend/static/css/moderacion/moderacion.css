@@ -81,6 +81,10 @@
 .reporte-meta { font-size: 14px; color: var(--texto-dim); }
 
 .reporte-body { padding: 14px 16px; }
+/* El contenido reportado (Issue #99) */
+.reporte-contenido { margin-bottom: 12px; font-size: 16px; overflow-wrap: anywhere; }
+.reporte-contenido p { margin: 0 0 4px; color: var(--texto); }
+.reporte-contenido a { color: var(--texto); font-size: 15px; }
 .reporte-motivo { font-size: 15px; color: var(--texto); margin-bottom: 4px; }
 .reporte-info   { font-size: 14px; color: var(--texto-dim); }
 
