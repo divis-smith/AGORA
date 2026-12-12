@@ -227,6 +227,39 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+/* ── Imágenes: vista previa de la que se eligió (#143) ──
+   Va al final del campo. Ajustes no la usa: muestra la foto en su propio círculo. */
+function quitarVistaPrevia(campo) {
+  const previa = campo.parentElement.querySelector('.imagen-previa');
+  if (!previa) return;
+  URL.revokeObjectURL(previa.querySelector('img').src);
+  previa.remove();
+}
+
+function mostrarVistaPrevia(campo, archivo, alFallar) {
+  const previa = document.createElement('div');
+  previa.className = 'imagen-previa';
+  previa.innerHTML =
+    '<img alt="Vista previa de la imagen elegida">' +
+    '<div class="imagen-previa-pie">' +
+      '<span class="imagen-previa-nombre"></span>' +
+      '<button type="button" class="imagen-previa-quitar">Quitar imagen</button>' +
+    '</div>';
+  const nombre = previa.querySelector('.imagen-previa-nombre');
+  nombre.textContent = archivo.name;
+  nombre.title = archivo.name;
+  previa.querySelector('.imagen-previa-quitar').addEventListener('click', function () {
+    campo.value = '';
+    quitarVistaPrevia(campo);
+    campo.focus();
+  });
+  const img = previa.querySelector('img');
+  // Si ya se eligió otra, el fallo de esta no importa.
+  img.addEventListener('error', function () { if (previa.isConnected) alFallar(); });
+  img.src = URL.createObjectURL(archivo);
+  campo.parentElement.appendChild(previa);
+}
+
 /* ── Imágenes: avisar de tipo o tamaño no válido antes de enviar ──
    El servidor vuelve a validar; esto solo evita esperar a que suba un archivo inútil. */
 delegar('change', 'input[type="file"][data-validar-imagen]', function (el) {
@@ -240,20 +273,30 @@ delegar('change', 'input[type="file"][data-validar-imagen]', function (el) {
     el.insertAdjacentElement('afterend', aviso);
   }
   aviso.textContent = '';
+  quitarVistaPrevia(el);
 
   const archivo = el.files[0];
   if (!archivo) return;
 
+  const FORMATO = 'Formato no permitido. Usa JPG, PNG o WebP.';
   let error = '';
   if (!TIPOS.includes(archivo.type)) {
-    error = 'Formato no permitido. Usa JPG, PNG o WebP.';
+    error = FORMATO;
   } else if (archivo.size > MAX_BYTES) {
     error = 'La imagen supera los 2 MB.';
   }
   if (error) {
     aviso.textContent = error;
     el.value = '';
+    return;
   }
+  if (el.hasAttribute('data-previsualizar-avatar')) return;
+  mostrarVistaPrevia(el, archivo, function () {
+    // Otro tipo de archivo con la extensión de una imagen: el navegador no puede abrirlo.
+    quitarVistaPrevia(el);
+    aviso.textContent = FORMATO;
+    el.value = '';
+  });
 });
 
 /* ── Contraseñas: mostrar u ocultar lo escrito (#111) ── */
