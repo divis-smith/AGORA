@@ -73,7 +73,7 @@
           <div class="seccion-titulo">Publicaciones ({{ posts|length }})</div>
           {% for p in posts %}
             <a class="post-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
-              <div class="post-cat-badge">
+              <div class="post-cat-badge pildora">
                 {% if p.categoria == 'academico' %}ACADÉMICO
                 {% elif p.categoria == 'meme' %}MEME
                 {% elif p.categoria == 'foro' %}FORO
@@ -142,7 +142,7 @@
           <div class="seccion-titulo">Proyectos ({{ proyectos|length }})</div>
           {% for pr in proyectos %}
             <a class="post-card" href="{{ url_for('portafolio.ver_proyecto', proy_id=pr.id) }}">
-              <div class="post-cat-badge">PROYECTO</div>
+              <div class="post-cat-badge pildora">PROYECTO</div>
               <div class="post-card-titulo">{{ pr.titulo }}</div>
               {% if pr.descripcion %}<div class="post-card-snippet">{{ pr.descripcion }}</div>{% endif %}
               <div class="post-card-meta">
@@ -169,7 +169,7 @@
         <div class="seccion-titulo">Publicaciones recientes</div>
         {% for p in posts %}
           <a class="post-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
-            <div class="post-cat-badge">
+            <div class="post-cat-badge pildora">
               {% if p.categoria == 'academico' %}ACADÉMICO
               {% elif p.categoria == 'meme' %}MEME
               {% elif p.categoria == 'foro' %}FORO

@@ -154,54 +154,6 @@ a {
   outline-offset: 3px;
 }
 
-/* ── BOTONES BASE ────────────────────────── */
-
-/* Botón sólido (acción principal) */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  background: var(--acento);
-  color: var(--acento-txt);
-  font-family: var(--fuente-body);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0;
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-  transition: opacity 0.15s, transform 0.12s;
-  text-decoration: none;
-}
-.btn-primary:hover {
-  opacity: 0.88;
-  transform: translateY(-1px);
-}
-
-/* Botón fantasma (acción secundaria) */
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  background: transparent;
-  color: var(--texto);
-  font-family: var(--fuente-body);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0;
-  border: 1px solid var(--borde);
-  border-radius: 0;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-  text-decoration: none;
-}
-.btn-secondary:hover {
-  background: var(--superficie);
-  border-color: var(--borde-fuerte);
-}
-
 /* ── TOASTS (mensajes flash) ─────────────── */
 
 /* Contenedor fijo en esquina inferior derecha */
@@ -590,26 +542,6 @@ button.sidebar-logout {
 }
 
 /* Hashtags de una publicación (Issue #90) */
-.post-etiquetas {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0;
-  padding: 0;
-}
-.post-etiquetas li {
-  font-size: 14px;
-  border: 1px solid var(--borde);
-}
-/* Cada hashtag lleva a sus publicaciones (Issue #91) */
-.post-etiquetas a {
-  display: block;
-  padding: 3px 8px;
-  color: var(--texto-dim);
-  text-decoration: none;
-}
-.post-etiquetas a:hover { color: var(--texto); }
 .campo-ayuda-hashtags {
   font-size: 14px;
   color: var(--texto-dim);

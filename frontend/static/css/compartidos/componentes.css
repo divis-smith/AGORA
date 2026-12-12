@@ -1,5 +1,156 @@
 /* Componentes reutilizados por varias páginas (formularios, tarjetas, modales...). */
 
+/* ── Forma de los componentes (#241) ──
+   Radios: 8 px pequeño, 12 px botones y campos, 16 px tarjetas, 18 px modales.
+   Las píldoras (filtros, categorías y hashtags) van redondas del todo. */
+
+/* Botones */
+.btn-primary,
+.btn-secondary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: var(--fuente-body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Sólido: la acción principal, con el rojo de marca. */
+.btn-primary {
+  border: 1px solid var(--acento);
+  background: var(--acento);
+  color: var(--acento-txt);
+  transition: opacity 0.15s, transform 0.12s;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* Fantasma: la acción secundaria. */
+.btn-secondary {
+  border: 1px solid var(--borde);
+  background: transparent;
+  color: var(--texto);
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn-secondary:hover {
+  background: var(--superficie);
+  border-color: var(--borde-fuerte);
+}
+
+/* Filtros del feed, los foros y los eventos. El activo se rellena con el texto,
+   sin el rojo de marca, para que se note por la forma y no por el color. */
+.filtro-btn,
+.cat-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: var(--fuente-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.filtro-btn:hover,
+.cat-btn:hover {
+  border-color: var(--borde-fuerte);
+  color: var(--texto);
+}
+.filtro-btn.active,
+.cat-btn.active {
+  border-color: var(--texto);
+  background: var(--texto);
+  color: var(--fondo);
+  font-weight: 700;
+}
+
+/* Píldora de categoría: se usa en el feed, el detalle, explorar, el perfil y los foros. */
+.pildora {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Hashtags de una publicación: la misma píldora, en minúscula (#90, #91). */
+.post-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+.post-etiquetas a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+}
+.post-etiquetas a:hover {
+  background: var(--acento);
+  color: var(--acento-txt);
+}
+
+/* Marco de página: el contenido de cada pantalla, hasta 1180 px. */
+.marco-pagina {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1180px;
+  padding: 28px 36px 48px;
+}
+
+.titulo-pagina {
+  margin: 0 0 20px;
+  color: var(--texto);
+  font-family: var(--fuente-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 640px) {
+  .marco-pagina { padding: 20px 16px 64px; }
+}
+
 .stat-lbl {
   font-size: 12px;
   font-weight: 700;
@@ -19,9 +170,6 @@
   opacity: 0.15;
 }
 
-.cat-btn:hover, .cat-btn.active {
-  background: var(--superficie); color: var(--texto); border-color: var(--borde-fuerte);
-}
 
 .select-wrap { position: relative; }
 
@@ -45,16 +193,24 @@
 /* Estados vacíos */
 .vacio-wrap {
   margin-top: 8px;
-  padding: 60px 20px;
+  padding: 56px 20px;
   border: 1px dashed var(--borde);
+  border-radius: 16px;
   text-align: center;
 }
 
+/* El ícono va en un recuadro de 64 px con el rojo suave (#241). */
 .vacio-icono {
-  margin-bottom: 14px;
-  color: var(--texto-dim);
-  font-size: 32px;
-  opacity: 0.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 16px;
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  font-size: 28px;
 }
 
 .vacio-titulo {
@@ -83,9 +239,10 @@
 .campo select {
   box-sizing: border-box;
   width: 100%;
-  padding: 10px 14px;
+  min-height: 46px;
+  padding: 11px 14px;
   border: 1px solid var(--borde);
-  border-radius: 0;
+  border-radius: 12px;
   background: var(--superficie);
   color: var(--texto);
   font-family: var(--fuente-body);
@@ -109,18 +266,28 @@
   cursor: pointer;
 }
 
+/* Igual que el botón secundario (#241). */
 .campo input[type="file"]::file-selector-button {
-  margin-right: 10px;
-  padding: 6px 10px;
+  margin-right: 12px;
+  padding: 8px 16px;
   border: 1px solid var(--borde);
-  background: var(--panel);
+  border-radius: 12px;
+  background: transparent;
   color: var(--texto);
-  font: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.campo input[type="file"]::file-selector-button:hover {
+  background: var(--superficie);
+  border-color: var(--borde-fuerte);
 }
 
 .campo textarea {
-  min-height: 100px;
+  min-height: 110px;
   resize: vertical;
 }
 
@@ -185,6 +352,7 @@
   overflow-y: auto;
   padding: 28px 32px 24px;
   border: 1px solid var(--borde);
+  border-radius: 18px;
   background: var(--panel);
   transform: translateY(8px) scale(0.98);
   transition: transform 0.2s ease;
@@ -219,6 +387,7 @@
   height: 32px;
   padding: 0;
   border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
   color: var(--texto-dim);
   font-family: var(--fuente-body);
@@ -322,6 +491,11 @@
 
 .campo-contrasena input { flex: 1 1 auto; min-width: 0; }
 
+/* El campo y el botón forman una sola pieza: el radio va por fuera. */
+.campo .campo-contrasena input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]) {
+  border-radius: 12px 0 0 12px;
+}
+
 /* Edge agrega su propio ojo; con el botón quedarían dos controles. */
 .campo-contrasena input::-ms-reveal { display: none; }
 
@@ -331,7 +505,7 @@
   padding: 0 14px;
   border: 1px solid var(--borde);
   border-left: 0;
-  border-radius: 0;
+  border-radius: 0 12px 12px 0;
   background: var(--superficie);
   color: var(--texto-dim);
   font-family: var(--fuente-body);
@@ -356,11 +530,11 @@
 
   .tabla-tarjetas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tabla-tarjetas, .tabla-tarjetas tbody, .tabla-tarjetas tr, .tabla-tarjetas td { display: block; width: 100%; }
-  .tabla-tarjetas tr { border: 1px solid var(--borde); background: var(--panel); padding: 6px 14px; margin-bottom: 12px; }
+  .tabla-tarjetas tr { border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); padding: 6px 14px; margin-bottom: 12px; }
   .tabla-tarjetas tr:hover td { background: transparent; }
   .tabla-tarjetas td { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--borde); overflow-wrap: anywhere; text-align: right; }
   .tabla-tarjetas td:last-child { border-bottom: 0; }
-  .tabla-tarjetas td[data-etiqueta]::before { content: attr(data-etiqueta); flex: none; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-dim); text-align: left; }
+  .tabla-tarjetas td[data-etiqueta]::before { content: attr(data-etiqueta); flex: none; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-dim); text-align: left; }
   .tabla-tarjetas td.tabla-acciones { display: block; text-align: left; }
   .tabla-tarjetas td.tabla-acciones::before { display: block; margin-bottom: 8px; }
   .tabla-tarjetas td.tabla-acciones form + form { margin-top: 8px; }
