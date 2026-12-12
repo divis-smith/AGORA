@@ -7,33 +7,25 @@
   min-height: 100vh;
 }
 
+/* El ancho y el relleno vienen de .marco-pagina (#241); el título, de .titulo-pagina (#246). */
 .eventos-main {
   flex: 1; min-width: 0;
-  padding: 28px 40px 60px;
-  max-width: 1600px;
-  margin-inline: auto;
 }
 
 /* ── CABECERA ── */
 .eventos-header {
   display: flex; align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 28px; padding-bottom: 16px;
-  border-bottom: 1px solid var(--borde);
-}
-.eventos-titulo {
-  font-size: 26px; font-weight: 700;
-  letter-spacing: 0;
-  color: var(--texto-dim);
+  margin-bottom: 24px;
 }
 .eventos-sub {
-  font-size: 14px; color: var(--texto-dim);
+  font-size: 15px; color: var(--texto-dim);
   margin-top: 4px;
 }
 
 /* ── FILTROS DE CATEGORÍA ── */
 .cat-filtros {
-  display: flex; gap: 4px; flex-wrap: wrap;
+  display: flex; gap: 8px; flex-wrap: wrap;
   margin-bottom: 28px;
 }
 
@@ -42,10 +34,13 @@
   border: 1px solid var(--borde);
   padding: 20px 24px;
   margin-bottom: 12px;
-  display: flex; gap: 24px;
+  display: flex;
+  gap: 24px;
   align-items: flex-start;
   transition: border-color 0.15s;
-  background: var(--superficie);
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .evento-card:hover { border-color: var(--borde-fuerte); }
 
@@ -122,13 +117,21 @@
   color: var(--texto);
 }
 .btn-inscribir {
-  font-size: 15px; font-weight: 700;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0;
   padding: 8px 14px;
   border: 1px solid var(--borde);
-  background: transparent; color: var(--texto-dim);
-  cursor: pointer; font-family: var(--fuente-body);
-  transition: all 0.15s; white-space: nowrap;
+  background: transparent;
+  color: var(--texto-dim);
+  cursor: pointer;
+  font-family: var(--fuente-body);
+  transition: all 0.15s;
+  white-space: nowrap;
+  border-radius: 10px;
+  min-height: 40px;
+  box-sizing: border-box;
+  text-transform: none;
 }
 .btn-inscribir:hover {
   background: var(--texto); color: var(--fondo);
@@ -148,7 +151,6 @@
 .btn-inscribir:not(.inscrito) .lbl-hover { display: none; }
 
 @media (max-width: 640px) {
-  .eventos-main  { padding: 18px 16px 40px; }
   .evento-card   { flex-direction: column; gap: 12px; }
   .evento-fecha-bloque { border-right: none; border-bottom: 1px solid var(--borde); padding: 0 0 12px; width: auto; display: flex; gap: 8px; align-items: baseline; }
   .evento-accion { flex-direction: row; text-align: left; min-width: auto; }

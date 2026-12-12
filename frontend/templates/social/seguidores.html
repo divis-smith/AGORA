@@ -9,26 +9,26 @@
 <div class="seg-layout">
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="seg-main">
+  <main class="seg-main marco-pagina">
 
     <!-- Encabezado -->
     <div class="seg-header">
       <a class="seg-back" href="{{ url_for('social.ver_perfil_usuario', usuario_id=usuario.id) }}">
         ← {{ usuario.nombre }}
       </a>
-      <div class="seg-titulo">
+      <h1 class="titulo-pagina">
         {{ 'Seguidores' if modo == 'seguidores' else 'Siguiendo' }}
-      </div>
+      </h1>
       <div class="seg-subtitulo">{{ lista|length }} {{ 'persona' if lista|length == 1 else 'personas' }}</div>
     </div>
 
     <!-- Pestañas seguidores / siguiendo -->
     <div class="seg-tabs">
-      <a class="seg-tab {{ 'active' if modo == 'seguidores' }}"
+      <a class="filtro-btn {{ 'active' if modo == 'seguidores' }}"
          href="{{ url_for('social.ver_seguidores', usuario_id=usuario.id) }}">
         Seguidores
       </a>
-      <a class="seg-tab {{ 'active' if modo == 'siguiendo' }}"
+      <a class="filtro-btn {{ 'active' if modo == 'siguiendo' }}"
          href="{{ url_for('social.ver_siguiendo', usuario_id=usuario.id) }}">
         Siguiendo
       </a>

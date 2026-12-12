@@ -1,17 +1,14 @@
 .seg-layout { display: flex; min-height: 100vh; }
 
+/* El ancho y el relleno vienen de .marco-pagina (#241); el título, de .titulo-pagina (#246). */
 .seg-main {
   flex: 1;
-  max-width: 1600px;
-  padding: 40px 32px;
-  margin-inline: auto;
+  min-width: 0;
 }
 
 /* ── Encabezado ── */
 .seg-header {
-  margin-bottom: 28px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--borde);
+  margin-bottom: 20px;
 }
 
 .seg-back {
@@ -28,12 +25,6 @@
 }
 .seg-back:hover { color: var(--texto); }
 
-.seg-titulo {
-  font-family: var(--fuente-display);
-  font-size: 26px;
-  font-weight: normal;
-  color: var(--texto);
-}
 
 .seg-subtitulo {
   font-size: 15px;
@@ -42,31 +33,12 @@
 }
 
 /* ── Pestañas ── */
+/* Seguidores / Siguiendo: las píldoras compartidas de #241 (.filtro-btn). */
 .seg-tabs {
   display: flex;
-  gap: 0;
-  border: 1px solid var(--borde);
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 24px;
-}
-
-.seg-tab {
-  flex: 1;
-  text-align: center;
-  padding: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--texto-dim);
-  text-decoration: none;
-  border-right: 1px solid var(--borde);
-  transition: background 0.12s, color 0.12s;
-}
-.seg-tab:last-child { border-right: none; }
-.seg-tab:hover { background: var(--superficie); color: var(--texto); }
-.seg-tab.active {
-  background: var(--superficie);
-  color: var(--texto);
-  border-bottom: 2px solid var(--texto);
 }
 
 /* ── Tarjeta de usuario ── */
@@ -77,8 +49,10 @@
   padding: 14px 16px;
   background: var(--panel);
   border: 1px solid var(--borde);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   transition: border-color 0.12s;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .usuario-card:hover { border-color: var(--borde-fuerte); }
 
@@ -140,7 +114,9 @@
   transition: background 0.12s;
   font-family: var(--fuente-body);
   flex-shrink: 0;
-  border-radius: 0;
+  border-radius: 10px;
+  min-height: 40px;
+  box-sizing: border-box;
 }
 .btn-seg.siguiendo { background: var(--superficie); border-color: var(--borde-fuerte); }
 .btn-seg:hover { background: var(--superficie); }

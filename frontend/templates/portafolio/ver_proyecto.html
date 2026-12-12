@@ -12,7 +12,7 @@
   {% set pagina_activa = 'portafolio' %}
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="vp-main">
+  <main class="vp-main marco-pagina">
 
     <!-- Breadcrumb -->
     <div class="breadcrumb">
@@ -24,7 +24,7 @@
     <!-- Cabecera -->
     <div class="vp-header">
       <div class="vp-titulo-fila">
-        <div class="vp-titulo">{{ proyecto.titulo }}</div>
+        <h1 class="vp-titulo">{{ proyecto.titulo }}</h1>
         {% if proyecto.autor_id == session['user_id'] %}
           <a class="btn-secondary vp-editar" href="{{ url_for('portafolio.editar_proyecto', proy_id=proyecto.id) }}">✎ Editar proyecto</a>
         {% endif %}

@@ -12,12 +12,12 @@
   {% set pagina_activa = 'eventos' %}
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="eventos-main">
+  <main class="eventos-main marco-pagina">
 
     <!-- Cabecera -->
     <div class="eventos-header">
       <div>
-        <div class="eventos-titulo">Eventos</div>
+        <h1 class="titulo-pagina">Eventos</h1>
         <div class="eventos-sub">{{ eventos|length }} evento{{ 's' if eventos|length != 1 else '' }} próximos</div>
       </div>
       <button class="btn-primary" data-abrir-modal="modal-nuevo-evento">

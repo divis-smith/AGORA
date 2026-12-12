@@ -1,6 +1,6 @@
 .ee-layout{display:flex;min-height:100vh}
-.ee-main{flex:1;max-width:960px;padding:40px 48px 80px;margin-inline:auto}
-.ee-header{margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--borde)}
-.ee-header h1{font-family:var(--fuente-display);font-size: 26px;font-weight:normal;color:var(--texto)}
-.card{background:var(--panel);border:1px solid var(--borde);padding:24px 28px}
+/* El relleno viene de .marco-pagina (#241) y el título de .titulo-pagina; la edición queda en 960 px (#246). */
+.ee-main{flex:1;min-width:0;max-width:960px}
+.ee-header{margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--borde);padding:24px 28px;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05)}
 .card-footer{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid var(--borde);margin-top:16px}

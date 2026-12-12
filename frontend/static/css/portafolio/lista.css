@@ -7,27 +7,19 @@
   min-height: 100vh;
 }
 
+/* El ancho y el relleno vienen de .marco-pagina (#241); el título, de .titulo-pagina (#246). */
 .port-main {
   flex: 1; min-width: 0;
-  padding: 28px 40px 60px;
-  max-width: 1600px;
-  margin-inline: auto;
 }
 
 /* ── CABECERA ── */
 .port-header {
   display: flex; align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 28px; padding-bottom: 16px;
-  border-bottom: 1px solid var(--borde);
-}
-.port-titulo {
-  font-size: 26px; font-weight: 700;
-  letter-spacing: 0;
-  color: var(--texto-dim);
+  margin-bottom: 24px;
 }
 .port-sub {
-  font-size: 14px; color: var(--texto-dim);
+  font-size: 15px; color: var(--texto-dim);
   margin-top: 4px; letter-spacing: 0;
 }
 
@@ -54,23 +46,33 @@
 
 /* Tarjeta de proyecto */
 .proy-card {
-  background: var(--superficie);
+  background: var(--panel);
   border: 1px solid var(--borde);
   padding: 20px;
-  display: flex; flex-direction: column;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   transition: border-color 0.15s;
   position: relative;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
 }
 .proy-card:hover { border-color: var(--borde-fuerte); }
 
 /* Badge "Destacado" */
 .proy-destacado-badge {
-  position: absolute; top: 0; right: 0;
-  font-size: 13px; font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   padding: 4px 10px;
-  background: var(--texto); color: var(--fondo);
+  background: var(--texto);
+  color: var(--fondo);
+  border-bottom-left-radius: 10px;
 }
 
 /* Estado del proyecto */
@@ -113,11 +115,13 @@
   display: flex; flex-wrap: wrap; gap: 6px;
 }
 .proy-tech {
-  font-size: 13px; font-weight: 700;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0;
   padding: 3px 8px;
   border: 1px solid var(--borde);
   color: var(--texto-dim);
+  border-radius: 999px;
 }
 
 /* Footer con links + aplausos */
@@ -129,13 +133,15 @@
 }
 .proy-links { display: flex; gap: 8px; }
 .proy-link {
-  font-size: 13px; font-weight: 700;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0;
   padding: 5px 10px;
   border: 1px solid var(--borde);
   color: var(--texto-dim);
   text-decoration: none;
   transition: color 0.12s, border-color 0.12s;
+  border-radius: 8px;
 }
 .proy-link:hover { color: var(--texto); border-color: var(--borde-fuerte); }
 .proy-aplausos {
@@ -164,7 +170,6 @@
 }
 
 @media (max-width: 640px) {
-  .port-main      { padding: 18px 16px 40px; }
   .proyectos-grid { grid-template-columns: 1fr; }
 }
 
@@ -177,4 +182,5 @@
   height: 140px;
   object-fit: cover;
   border: 1px solid var(--borde);
+  border-radius: 10px;
 }

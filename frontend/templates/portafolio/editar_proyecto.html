@@ -11,11 +11,11 @@
   {% set pagina_activa = 'portafolio' %}
   {% include 'compartidos/sidebar.html' %}
 
-  <main class="ep-main">
+  <main class="ep-main marco-pagina">
 
     <a class="ep-volver" href="{{ url_for('portafolio.ver_proyecto', proy_id=proyecto.id) }}">← Volver al proyecto</a>
 
-    <div class="ep-titulo">Editar proyecto</div>
+    <h1 class="titulo-pagina">Editar proyecto</h1>
 
     <form method="POST" action="{{ url_for('portafolio.editar_proyecto', proy_id=proyecto.id) }}" enctype="multipart/form-data">
       {{ csrf_campo() }}

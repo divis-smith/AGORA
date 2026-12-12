@@ -2,12 +2,11 @@
    VER PROYECTO — Detalle completo de un proyecto
    ═══════════════════════════════════════════════════ */
 
+/* El relleno viene de .marco-pagina (#241); el detalle queda en 960 px (#246). */
 .vp-main {
   flex: 1;
   min-width: 0;
-  padding: 28px 44px 80px;
   max-width: 960px;
-  margin-inline: auto;
 }
 
 /* Breadcrumb */
@@ -100,6 +99,7 @@
   background: var(--superficie);
   border: 1px solid var(--borde);
   color: var(--texto-dim);
+  border-radius: 999px;
 }
 
 /* Descripción */
@@ -110,9 +110,10 @@
   margin-bottom: 20px;
   font-size: 16px;
   color: var(--texto);
-  line-height: 1.8;
+  line-height: 1.7;
   white-space: pre-wrap;
   word-wrap: break-word;
+  border-radius: 16px;
 }
 
 /* Info adicional */
@@ -126,6 +127,7 @@
   background: var(--superficie);
   border: 1px solid var(--borde);
   padding: 14px 18px;
+  border-radius: 16px;
 }
 .vp-info-label {
   font-size: 14px;
@@ -170,6 +172,10 @@
   color: var(--texto-dim);
   cursor: pointer;
   transition: all 0.15s;
+  border-radius: 10px;
+  min-height: 40px;
+  box-sizing: border-box;
+  text-transform: none;
 }
 .btn-aplaudir:hover,
 .btn-aplaudir.activo {
@@ -199,6 +205,7 @@
   border: 1px solid var(--borde);
   padding: 14px 18px;
   margin-bottom: 8px;
+  border-radius: 16px;
 }
 .com-header {
   display: flex;
@@ -243,6 +250,7 @@
   border: 1px solid var(--borde);
   padding: 20px 24px;
   margin-top: 20px;
+  border-radius: 16px;
 }
 .vp-nuevo-com textarea {
   width: 100%;
@@ -258,6 +266,7 @@
   transition: border-color .15s;
   box-sizing: border-box;
   margin-bottom: 12px;
+  border-radius: 12px;
 }
 .vp-nuevo-com textarea:focus { border-color: var(--texto); }
 .vp-nuevo-com label {
