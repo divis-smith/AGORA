@@ -1,5 +1,5 @@
 .notif-layout { display: flex; min-height: 100vh; }
-.notif-main { flex: 1; max-width: 1180px; padding: 40px 32px; }
+.notif-main { flex: 1; max-width: 1600px; padding: 40px 32px;margin-inline:auto}
 
 .notif-header {
   display: flex;

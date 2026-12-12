@@ -132,8 +132,9 @@
 .marco-pagina {
   box-sizing: border-box;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1600px;
   padding: 28px 36px 48px;
+  margin-inline: auto;
 }
 
 .titulo-pagina {

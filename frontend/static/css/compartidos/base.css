@@ -318,6 +318,9 @@ a {
   text-align: center;
   flex-shrink: 0;
 }
+/* Íconos de línea para Notificaciones, Mensajes, Moderación y Administración:
+   toman el color del texto como los demás símbolos del menú, sin emojis de colores. */
+.nav-icon svg { display: block; width: 17px; height: 17px; margin: 0 auto; }
 
 /* ── ZONA INFERIOR DEL SIDEBAR ────────────── */
 .sidebar-bottom {

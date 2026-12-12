@@ -9,12 +9,13 @@
 
 .guard-main {
   flex: 1;
-  max-width: 1180px;
+  max-width: 1600px;
   padding: 32px 44px 80px;
+  margin-inline: auto;
 }
 
 /* La página de un hashtag muestra las tarjetas del feed: usa el mismo ancho (#243). */
-.guard-main--tarjetas { max-width: 1180px; }
+.guard-main--tarjetas { max-width: 1600px;margin-inline:auto}
 
 .guard-header {
   margin-bottom: 28px;

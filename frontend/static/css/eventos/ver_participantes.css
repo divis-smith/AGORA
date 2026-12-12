@@ -1,4 +1,4 @@
-.vp-main   { flex:1; max-width:1180px; padding:40px 32px; }
+.vp-main   { flex:1; max-width: 1600px; padding:40px 32px;margin-inline:auto}
 
 .vp-header {
   margin-bottom:28px; padding-bottom:16px;

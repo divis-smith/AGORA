@@ -167,7 +167,7 @@ class ComponentesRedondeados(unittest.TestCase):
 
     def test_marco_de_pagina(self):
         marco = regla(self.css, '.marco-pagina')
-        self.assertIn('max-width: 1180px', marco)
+        self.assertIn('max-width: 1600px', marco)  # #241 pedía 1180; se amplió para pantallas anchas
         self.assertIn('padding: 28px 36px 48px', marco)
         titulo = regla(self.css, '.titulo-pagina')
         self.assertIn('font-size: 26px', titulo)

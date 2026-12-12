@@ -72,7 +72,7 @@
       <a class="nav-item {% if pagina_activa == 'notificaciones' %}active{% endif %} u-relativo"
          href="{{ url_for('social.notificaciones') }}"
          id="nav-notificaciones">
-        <span class="nav-icon">🔔</span> Notificaciones
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span> Notificaciones
         <span class="sidebar-contador sidebar-contador--notificaciones" id="notif-badge">0</span>
       </a>
 
@@ -80,7 +80,7 @@
       <a class="nav-item {% if pagina_activa == 'mensajes' %}active{% endif %} u-relativo"
          href="{{ url_for('mensajes.mensajes') }}"
          id="nav-mensajes">
-        <span class="nav-icon">💬</span> Mensajes
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Mensajes
         <span class="sidebar-contador sidebar-contador--mensajes" id="msgs-badge">0</span>
       </a>
 
@@ -97,7 +97,7 @@
       {% if session.rol in ('admin', 'moderador') %}
         <a class="nav-item {% if pagina_activa == 'moderacion' %}active{% endif %} sidebar-enlace-separado"
            href="{{ url_for('moderacion.moderacion') }}">
-          <span class="nav-icon">🛡</span> Moderación
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></span> Moderación
         </a>
       {% endif %}
 
@@ -105,7 +105,7 @@
       {% if session.rol == 'admin' %}
         <a class="nav-item {% if pagina_activa == 'admin' %}active{% endif %}"
            href="{{ url_for('moderacion.admin_panel') }}">
-          <span class="nav-icon">⚙</span> Administración
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Administración
         </a>
       {% endif %}
 

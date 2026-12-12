@@ -11,7 +11,8 @@
 .foro-det-main {
   flex: 1; min-width: 0;
   padding: 28px 40px 60px;
-  max-width: 1180px;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 /* Botón volver */

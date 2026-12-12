@@ -9,7 +9,8 @@
 
 .rep-main {
   flex: 1;
-  max-width: 1180px;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 /* Cabecera */
