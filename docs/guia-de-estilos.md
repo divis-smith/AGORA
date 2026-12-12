@@ -106,6 +106,13 @@ Reglas que revisa `tests/test_tipografia.py`:
 
 Los componentes compartidos se estructuran igual en todas las páginas. Las hojas CSS de cada módulo conservan únicamente los estilos y la distribución propios de esa página; la apertura y el cierre de modales se delegan al archivo de interacción compartida (#139).
 
+### Barras deslizantes
+
+Se definen una sola vez, en `compartidos/base.css` (#225). Las hojas de módulo no las cambian.
+
+- Riel `--panel`, barra `--borde-fuerte` y `--texto-dim` al pasar el cursor. Nunca el rojo.
+- En el celular y en Firefox se usa la barra del sistema con los mismos colores.
+
 ## Formularios
 
 Lo maneja `frontend/static/js/compartidos/formularios.js`, que se carga en todas las páginas (Issue #155):
