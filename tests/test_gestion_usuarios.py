@@ -34,6 +34,10 @@ CREATE TABLE publicaciones (
     id INTEGER PRIMARY KEY, autor_id INTEGER NOT NULL, titulo TEXT NOT NULL,
     contenido TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'publicado'
 );
+CREATE TABLE comentarios (
+    id INTEGER PRIMARY KEY, publicacion_id INTEGER NOT NULL, autor_id INTEGER NOT NULL,
+    contenido TEXT NOT NULL
+);
 CREATE TABLE eventos (id INTEGER PRIMARY KEY, fecha DATE NOT NULL);
 """
 
