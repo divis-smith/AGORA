@@ -36,7 +36,7 @@
               {% if usuario.avatar_url %}
                 <img src="{{ usuario.avatar_url|media }}" alt="Avatar" id="avatar-img" data-avatar-alterno="avatar-inicial">
               {% endif %}
-              <span id="avatar-inicial" {% if usuario.avatar_url %}style="display:none"{% endif %}>
+              <span id="avatar-inicial" {% if usuario.avatar_url %}hidden{% endif %}>
                 {{ session.nombre[0].upper() }}
               </span>
             </div>

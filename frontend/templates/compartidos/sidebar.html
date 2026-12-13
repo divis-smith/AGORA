@@ -130,7 +130,7 @@
       <div class="user-avatar">
         {% if mi_avatar %}
           <img src="{{ mi_avatar|media(true) }}" alt="" data-avatar-alterno="siguiente">
-          <span style="display:none">{{ session.nombre[0].upper() }}</span>
+          <span hidden>{{ session.nombre[0].upper() }}</span>
         {% else %}
           {{ session.nombre[0].upper() }}
         {% endif %}
