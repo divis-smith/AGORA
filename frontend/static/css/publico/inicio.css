@@ -236,6 +236,66 @@
   line-height: 1.6;
 }
 
+/* ── VISTA PREVIA: contenido real (#280) ── */
+/* Con menos de cuatro tarjetas, las que hay se reparten el ancho. */
+.inicio-previas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.inicio-previa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--superficie);
+}
+.inicio-previa:hover { border-color: var(--borde-fuerte); }
+.inicio-previa h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 14px 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+/* El enlace cubre toda la tarjeta: se puede tocar en cualquier parte, y el foco
+   se dibuja alrededor de ella y no solo del título. */
+.inicio-previa a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  content: "";
+}
+.inicio-previa a:focus-visible { outline: none !important; }
+.inicio-previa a:focus-visible::after {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+}
+.inicio-previa-tema {
+  color: var(--texto-suave);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.inicio-previa-dato {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--texto-dim);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
 /* ── QUÉ ES: lo que hay en Ágora (#279) ─── */
 .inicio-funciones {
   display: grid;
@@ -430,6 +490,7 @@
   .vista-menu, .vista-suelta { display: none; }
   .inicio-funciones { grid-template-columns: minmax(0, 1fr); }
   .inicio-funcion, .inicio-paso { padding: 20px; }
+  .inicio-previas { margin-top: 28px; }
   .inicio-cifras { padding: 0 16px; }
   .inicio-cifras-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .inicio-cifra:nth-child(3) { border-left: 0; }
