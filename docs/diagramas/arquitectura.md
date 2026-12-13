@@ -48,7 +48,7 @@ flowchart TB
         RT[tiempo_real.py<br/>eventos de Socket.IO]
     end
 
-    DB[(SQLite<br/>21 tablas)]
+    DB[(SQLite<br/>26 tablas)]
 
     B -->|HTTP| APP
     B <-->|WebSocket| RT
@@ -74,7 +74,7 @@ flowchart TB
 - `nucleo/cabeceras.py` agrega `Content-Security-Policy` a todas las respuestas: solo corren los scripts de `static/js` y el de Socket.IO. Las plantillas no pueden llevar `<script>` con código, `style="..."` ni `onclick="..."`; un recurso de otro sitio se agrega a `POLITICA_CONTENIDO` (#290).
 - La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`, `LOG_LEVEL`, `SITIO_HTTPS`, `ORIGENES_PERMITIDOS`); si existe un `.env` en la raíz, `nucleo/configuracion.py` lo carga sin pisar las variables ya definidas (#117). Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.
 - Las imágenes subidas se validan, se vuelven a codificar con Pillow y se guardan en `frontend/static/uploads/` (que Git ignora).
-- Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). `before_request` expulsa las sesiones de cuentas suspendidas.
+- Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). Cada cambio de rol hecho por un administrador queda en `cambios_rol` (#288). `before_request` expulsa las sesiones de cuentas suspendidas.
 - Los tests (`tests/`) y el workflow de CI (`.github/workflows/tests.yml`) corren con `unittest`.
 - `nucleo/registro.py` agrega a `app.logger` el archivo `logs/agora.log`, que rota cada 1 MB y guarda 5 anteriores; los errores no manejados quedan con fecha, hora y traza (#118).
 - `nucleo/errores.py` muestra las páginas de 404 y 500 (`templates/errores/`), o JSON si la petición es del JavaScript. Las rutas nunca muestran el texto de una excepción inesperada: avisan con un mensaje genérico y la guardan con `current_app.logger.exception` (#81).

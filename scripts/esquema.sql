@@ -281,7 +281,18 @@ CREATE TABLE IF NOT EXISTS intentos_login (
     ultimo_fallo  DATETIME NOT NULL
 );
 
--- 25. ÍNDICES (Issue #105, RNF-04)
+-- 25. CAMBIOS DE ROL (Issue #288)
+-- Quién cambió el rol de quién y cuándo. Solo se agregan filas; la app nunca las edita ni borra.
+CREATE TABLE IF NOT EXISTS cambios_rol (
+    id            INTEGER  PRIMARY KEY AUTOINCREMENT,
+    usuario_id    INTEGER  NOT NULL REFERENCES usuarios(id),
+    cambiado_por  INTEGER  NOT NULL REFERENCES usuarios(id),
+    rol_anterior  TEXT     NOT NULL,
+    rol_nuevo     TEXT     NOT NULL,
+    creado_en     DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 26. ÍNDICES (Issue #105, RNF-04)
 -- Aceleran las consultas más repetidas. IF NOT EXISTS para poder volver a cargar el script.
 -- Una base ya creada los recibe con la migración 002_indices.sql (python scripts/migrar_db.py).
 -- Si agregas o cambias uno aquí, haz lo mismo en una migración nueva.
