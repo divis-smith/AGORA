@@ -2,12 +2,13 @@
 
 Mermaid no tiene diagrama UML de casos de uso, así que lo dibujamos como un mapa de qué casos de uso usa cada actor. El detalle original (descripciones y flujos) está en `docs/legacy/Diagramas_ICONIX.drawio`; este mapa sale de sus casos de uso (páginas CU).
 
-Los actores son el estudiante (usuario registrado), el moderador y el administrador. El moderador y el administrador también pueden hacer lo que hace el estudiante, y el administrador puede hacer lo del moderador (en el código, `moderador_required` deja pasar a ambos roles).
+Los actores son el visitante (sin sesión), el estudiante (usuario registrado), el moderador y el administrador. El moderador y el administrador también pueden hacer lo que hace el estudiante, y el administrador puede hacer lo del moderador (en el código, `moderador_required` deja pasar a ambos roles).
 
 Los casos de uso con **borde punteado** son los que todavía no funcionan en `main`: no existen o fallan. El estado de cada requerimiento está en [`docs/requerimientos/funcionales.md`](../requerimientos/funcionales.md).
 
 ```mermaid
 flowchart LR
+    V([Visitante])
     E([Estudiante])
     M([Moderador])
     A([Administrador])
@@ -18,6 +19,7 @@ flowchart LR
         U12[Iniciar y cerrar sesión]
         U13[Verificar cuenta]
         U14[Recuperar contraseña]
+        U15[Ver la página de presentación]
     end
     subgraph M2[Feed]
         direction TB
@@ -92,6 +94,7 @@ flowchart LR
         U122[Chatear en tiempo real]
     end
 
+    V --> U15 & U11
     E --> U11 & U12 & U13 & U14 & U21 & U22 & U23 & U24 & U25 & U26
     E --> U31 & U32 & U33 & U34 & U41 & U42 & U43 & U44
     E --> U51 & U52 & U53 & U61 & U62 & U63 & U64

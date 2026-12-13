@@ -1,0 +1,105 @@
+{# Página de presentación (#277): lo que ve en / quien no ha iniciado sesión.
+   No lleva el menú de la app; su cabecera es solo de esta página. #}
+{% extends "compartidos/base.html" %}
+{% block title %}La plaza de tu universidad{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/publico/inicio.css') }}"/>
+{% endblock %}
+
+
+{% block content %}
+<div class="inicio">
+
+  <!-- ══ CABECERA ══ -->
+  <header class="inicio-cabecera">
+    <a class="inicio-marca" href="{{ url_for('publicaciones.index') }}">
+      {% with tamano = 38 %}{% include 'compartidos/logo.html' %}{% endwith %}
+      <span>Ágora</span>
+    </a>
+    <nav class="inicio-enlaces" aria-label="Secciones de la página">
+      <a href="#que-es">Qué es</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="inicio-entrar">
+      <a class="btn-secondary" href="{{ url_for('autenticacion.login') }}">Iniciar sesión</a>
+      <a class="btn-primary" href="{{ url_for('autenticacion.registro') }}">Crear cuenta</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ PORTADA ══ -->
+    <section class="inicio-portada" aria-labelledby="inicio-titulo">
+      <div>
+        <p class="inicio-etiqueta inicio-etiqueta--marca">Para estudiantes de la Universidad del Valle</p>
+        <h1 class="inicio-titulo" id="inicio-titulo">La plaza de tu universidad, <span>ahora en línea.</span></h1>
+        <p class="inicio-texto">Apuntes, memes, eventos y proyectos. Pregunta en el foro de tu materia, entérate de lo que pasa en el campus y muestra lo que construyes.</p>
+        <div class="inicio-acciones">
+          <a class="btn-primary" href="{{ url_for('autenticacion.registro') }}">Crear mi cuenta</a>
+          <a class="btn-secondary" href="{{ url_for('autenticacion.login') }}">Ya tengo cuenta</a>
+        </div>
+        <p class="inicio-nota">Solo necesitas un correo. Es gratis.</p>
+      </div>
+
+      <!-- Dibujo de la app con ejemplos; no son publicaciones reales (eso es del #280) -->
+      <div class="inicio-vista" aria-hidden="true">
+        <div class="vista-ventana">
+          <div class="vista-barra"><span></span><span></span><span></span></div>
+          <div class="vista-cuerpo">
+            <div class="vista-menu"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="vista-feed">
+              <div class="vista-tarjeta">
+                <p class="inicio-etiqueta inicio-etiqueta--marca">Académico</p>
+                <p class="vista-titulo">Resumen: integración por partes y la regla LIATE</p>
+                <p class="vista-dato">42 reacciones · 12 comentarios</p>
+              </div>
+              <div class="vista-tarjeta">
+                <p class="inicio-etiqueta">Evento</p>
+                <p class="vista-titulo">Feria de proyectos de Sistemas</p>
+                <p class="vista-dato">Viernes, 2:00 p. m. · Auditorio</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vista-tarjeta vista-suelta vista-suelta--arriba">
+          <p class="inicio-etiqueta inicio-etiqueta--marca">En tendencia</p>
+          <p class="vista-titulo">El meme del parcial de cálculo</p>
+        </div>
+        <div class="vista-tarjeta vista-suelta vista-suelta--abajo">
+          <p class="inicio-etiqueta">Foro</p>
+          <p class="vista-titulo">¿Alguien tiene apuntes de Cálculo III?</p>
+          <p class="vista-dato">5 respuestas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECCIONES: los destinos de la cabecera. El contenido completo es del #279 ══ -->
+    <section class="inicio-seccion" id="que-es" aria-labelledby="que-es-titulo">
+      <h2 class="inicio-subtitulo" id="que-es-titulo">Todo lo de tu campus, en un solo lugar</h2>
+      <p class="inicio-texto">Ágora reúne las publicaciones, los foros, los eventos, los proyectos y los mensajes de los estudiantes.</p>
+    </section>
+
+    <section class="inicio-seccion" id="como-funciona" aria-labelledby="como-funciona-titulo">
+      <h2 class="inicio-subtitulo" id="como-funciona-titulo">Empieza en tres pasos</h2>
+      <p class="inicio-texto">Crea tu cuenta, suscríbete a los foros de tus materias y participa.</p>
+    </section>
+
+    <section class="inicio-seccion" id="preguntas" aria-labelledby="preguntas-titulo">
+      <h2 class="inicio-subtitulo" id="preguntas-titulo">Preguntas frecuentes</h2>
+      <details class="inicio-pregunta">
+        <summary>¿Tiene algún costo?</summary>
+        <p>No. Ágora es un proyecto de estudiantes y usarlo es gratis.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- ══ PIE ══ -->
+  <footer class="inicio-pie">
+    <p>Ágora · La plaza de tu universidad</p>
+  </footer>
+
+</div>
+{% endblock %}

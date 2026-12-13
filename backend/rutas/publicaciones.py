@@ -15,9 +15,10 @@ def crear_blueprint(get_db, socketio):
 
     @blueprint.route('/')
     def index():
+        """Con sesión va al feed; sin sesión muestra la página de presentación (Issue #277)."""
         if session.get('user_id'):
             return redirect(url_for('publicaciones.feed'))
-        return redirect(url_for('autenticacion.login'))
+        return render_template('publico/inicio.html')
 
     @blueprint.route('/feed')
     @login_required
