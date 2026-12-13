@@ -60,6 +60,10 @@ class AjustesCuentaTest(unittest.TestCase):
         conn.close()
         return usuario
 
+    def test_el_navegador_no_toma_la_universidad_por_un_usuario(self):
+        html = self.client.get('/ajustes').get_data(as_text=True)
+        self.assertRegex(html, r'<input[^>]*id="universidad"[^>]*autocomplete="organization"')
+
     def test_cambia_el_correo_con_la_contrasena_correcta(self):
         respuesta = self.client.post(
             '/ajustes/correo',
