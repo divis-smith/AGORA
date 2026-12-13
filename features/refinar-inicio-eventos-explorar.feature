@@ -11,3 +11,8 @@ Característica: Refinamiento de Inicio, Eventos y Explorar
     Dado que una publicación con imagen está al lado de una más corta
     Cuando veo el Inicio o un hashtag en dos columnas
     Entonces la tarjeta siguiente sube a llenar el espacio que deja la más corta
+
+  Escenario: Día del evento en una sola línea
+    Dado que un evento es un día de dos cifras, como el 20
+    Cuando veo la lista de eventos
+    Entonces el día se lee «20» en una sola línea, con un texto más pequeño que antes

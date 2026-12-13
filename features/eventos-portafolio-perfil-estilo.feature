@@ -22,4 +22,4 @@ Característica: Eventos, Portafolio y Perfil con el estilo nuevo
 
   Escenario: Eventos
     Dado que veo la lista de eventos
-    Entonces el día tiene 28 px y cada categoría conserva su color (azul, ámbar, verde, morado)
+    Entonces el día tiene 24 px y cada categoría conserva su color (azul, ámbar, verde, morado)

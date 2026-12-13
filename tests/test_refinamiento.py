@@ -31,5 +31,16 @@ class TarjetasSinHuecos(unittest.TestCase):
         self.assertIn(f'SEPARACION = {gap};', leer('static', 'js', 'publicaciones', 'tarjetas.js'))
 
 
+class DiaDelEvento(unittest.TestCase):
+    """Escenario «Día del evento en una sola línea»."""
+
+    def test_el_dia_no_se_parte_ni_tiene_ancho_fijo(self):
+        css = leer('static', 'css', 'eventos', 'lista.css')
+        dia = re.search(r'(?m)^\.evento-dia\s*\{([^}]*)\}', css).group(1)
+        bloque = re.search(r'(?m)^\.evento-fecha-bloque\s*\{([^}]*)\}', css).group(1)
+        self.assertIn('white-space: nowrap', dia)
+        self.assertNotRegex(bloque, r'(?<!-)width:')
+
+
 if __name__ == '__main__':
     unittest.main()
