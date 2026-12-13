@@ -4,7 +4,8 @@ import sqlite3
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 
-from backend.servicios import cuentas, intentos_login, sesiones
+from backend.nucleo import origen
+from backend.servicios import cuentas, intentos_login, limite_registros, sesiones
 from backend.tiempo_real import desconectar_sesion
 
 
@@ -44,16 +45,18 @@ def crear_blueprint(get_db, socketio):
                 flash('Completa todos los campos.', 'error')
                 return mostrar_login()
 
-            # Después de 5 fallos seguidos el correo espera 10 minutos (Issue #78).
+            # Después de 5 fallos seguidos hay que esperar 10 minutos (Issue #78). Se cuentan
+            # por correo y origen: los fallos de otra persona no me bloquean (Issue #289).
+            desde = origen.de_acceso(correo)
             conn = get_db()
             try:
-                if not intentos_login.registrar_intento(conn, correo):
+                if not intentos_login.registrar_intento(conn, correo, desde):
                     flash(intentos_login.DEMASIADOS_INTENTOS, 'error')
                     return mostrar_login()
                 usuario = cuentas.obtener_por_correo(conn, correo)
                 correcta = bool(usuario) and cuentas.verificar_password(usuario, password)
                 if correcta:
-                    intentos_login.reiniciar(conn, correo)
+                    intentos_login.reiniciar(conn, correo, desde)
             finally:
                 conn.close()
 
@@ -72,7 +75,7 @@ def crear_blueprint(get_db, socketio):
                 session['universidad'] = usuario['universidad']
                 session['rol'] = usuario['rol']
                 session.update(sesiones.datos_nuevos(usuario['password'], current_app.config['SECRET_KEY']))
-                return redirect(url_for('publicaciones.feed'))
+                return origen.recordar_equipo(redirect(url_for('publicaciones.feed')), correo)
             flash('El correo o la contraseña no son correctos. Revísalos e intenta de nuevo.', 'error')
 
         return mostrar_login()
@@ -113,6 +116,9 @@ def crear_blueprint(get_db, socketio):
             conn = None
             try:
                 conn = get_db()
+                if not limite_registros.permitir(conn, origen.red()):
+                    flash(limite_registros.DEMASIADOS_REGISTROS, 'error')
+                    return mostrar_registro(valores)
                 cuentas.registrar(conn, nombre, correo, carrera, universidad, password)
                 flash('¡Cuenta creada! Ya puedes entrar.', 'success')
                 return redirect(url_for('autenticacion.login'))

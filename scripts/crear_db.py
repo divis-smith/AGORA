@@ -31,8 +31,8 @@ except ImportError:
 CARPETA_SCRIPTS = Path(__file__).resolve().parent
 RUTA_POR_DEFECTO = CARPETA_SCRIPTS.parent / 'data' / 'agora.db'
 
-# La misma regla que el registro y el cambio de contraseña (Issue #37).
-MIN_PASSWORD = 6
+# La misma regla que el registro y el cambio de contraseña (Issues #37 y #289).
+MIN_PASSWORD = 8
 NOMBRE_ADMIN_POR_DEFECTO = 'Administrador'
 
 FALTAN_DATOS_ADMIN = 'Define ADMIN_CORREO y ADMIN_PASSWORD para crear el administrador.'

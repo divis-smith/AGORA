@@ -150,21 +150,22 @@ class TestMigracionesReales(unittest.TestCase):
     """Las migraciones del repositorio llevan una base del Sprint 2 al esquema actual."""
 
     def test_base_del_sprint_2_queda_completa(self):
-        """Una base creada antes de #78, #94, #95, #105 y #284 recibe sus tablas e índices."""
+        """Una base creada antes de #78, #94, #95, #105, #284 y #289 recibe sus tablas e índices."""
         esquema = (Path(__file__).resolve().parent.parent / 'scripts' / 'esquema.sql').read_text(encoding='utf-8')
         esquema = re.sub(r'^CREATE INDEX[^;]*;\n?', '', esquema, flags=re.MULTILINE)
         with tempfile.TemporaryDirectory() as tmp:
             conn = migrar_db.abrir(os.path.join(tmp, 'vieja.db'))
             conn.executescript(esquema)
             conn.executescript('DROP TABLE preferencias_notificacion; DROP TABLE solicitudes_soporte;'
-                               'DROP TABLE intentos_login; DROP TABLE sesiones_cerradas;')
+                               'DROP TABLE intentos_acceso; DROP TABLE registros_recientes; DROP TABLE sesiones_cerradas;')
             migrar_db.aplicar_pendientes(conn)
             tablas = {f[0] for f in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             indices = {f[0] for f in conn.execute(
                 "SELECT name FROM sqlite_master WHERE type='index' AND name LIKE 'idx_%'")}
             conn.close()
-        self.assertTrue({'preferencias_notificacion', 'solicitudes_soporte', 'intentos_login',
-                         'sesiones_cerradas'} <= tablas)
+        self.assertTrue({'preferencias_notificacion', 'solicitudes_soporte', 'intentos_acceso',
+                         'registros_recientes', 'sesiones_cerradas'} <= tablas)
+        self.assertNotIn('intentos_login', tablas)  # la reemplaza intentos_acceso
         self.assertIn('idx_publicaciones_estado_creado', indices)
 
     def test_los_nombres_siguen_el_formato(self):

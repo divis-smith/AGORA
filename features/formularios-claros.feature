@@ -10,7 +10,7 @@ Característica: Formularios claros
   Escenario: Regla visible antes de escribir
     Dado que estoy en "Crear cuenta"
     Cuando miro el campo Contraseña
-    Entonces veo debajo la regla "Mínimo 6 caracteres."
+    Entonces veo debajo la regla "Mínimo 8 caracteres."
 
   Escenario: Error junto al campo
     Dado que dejé el título de la publicación vacío

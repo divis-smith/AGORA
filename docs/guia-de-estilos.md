@@ -133,7 +133,7 @@ Lo maneja `frontend/static/js/compartidos/formularios.js`, que se carga en todas
 | `data-nombre-error="…"` | campo | Cómo lo llama el servidor cuando no coincide con la etiqueta (por ejemplo, «hora de fin»). |
 | `data-error-requerido="…"` | campo obligatorio | Mensaje propio cuando queda vacío. Si no está, se usa «Completa «Etiqueta».». |
 
-- La regla de un campo se escribe antes de que la persona se equivoque, con `.campo-hint` debajo del campo y enlazada con `aria-describedby` (por ejemplo, «Mínimo 6 caracteres.»).
+- La regla de un campo se escribe antes de que la persona se equivoque, con `.campo-hint` debajo del campo y enlazada con `aria-describedby` (por ejemplo, «Mínimo 8 caracteres.»).
 - El error va en `.campo-error` debajo del campo, con `aria-invalid="true"`, y se queda hasta que el campo queda bien.
 - Los avisos de error del servidor no desaparecen solos: tienen el botón «Cerrar».
 

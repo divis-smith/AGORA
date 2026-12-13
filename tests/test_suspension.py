@@ -40,7 +40,8 @@ class SuspensionTest(unittest.TestCase):
             )
         """)
         conn.execute(
-            "CREATE TABLE intentos_login (correo TEXT PRIMARY KEY, fallos INTEGER, ultimo_fallo DATETIME)")
+            "CREATE TABLE intentos_acceso (correo TEXT, origen TEXT, fallos INTEGER, ultimo_fallo DATETIME,"
+            " PRIMARY KEY (correo, origen))")
         conn.execute(
             "INSERT INTO usuarios (nombre, correo, password, carrera, universidad) VALUES (?,?,?,?,?)",
             ('Ana', CORREO, generate_password_hash(PASSWORD), 'Sistemas', 'Univalle'),

@@ -6,16 +6,19 @@
 sequenceDiagram
     actor U as Estudiante
     participant R as rutas/autenticacion.py
+    participant O as nucleo/origen.py
     participant I as servicios/intentos_login.py
     participant S as servicios/cuentas.py
-    participant DB as SQLite (usuarios, intentos_login)
+    participant DB as SQLite (usuarios, intentos_acceso)
 
     U->>R: POST correo + contraseña
     alt falta el correo o la contraseña
         R-->>U: "Completa todos los campos."
     else datos completos
-        R->>I: registrar_intento(correo)
-        I->>DB: suma un intento, salvo que el correo esté bloqueado
+        R->>O: de_acceso(correo)
+        O-->>R: origen: equipo conocido o red (#289)
+        R->>I: registrar_intento(correo, origen)
+        I->>DB: suma un intento, salvo que ese correo esté bloqueado desde ese origen
         alt 5 fallos seguidos y menos de 10 minutos desde el último (#78)
             R-->>U: "Demasiados intentos. Espera 10 minutos e inténtalo de nuevo."
         else se puede intentar
@@ -24,12 +27,12 @@ sequenceDiagram
             DB-->>S: fila (o vacío)
             R->>S: verificar_password(usuario, password)
             opt contraseña correcta
-                R->>I: reiniciar(correo)
-                I->>DB: DELETE FROM intentos_login WHERE correo = ?
+                R->>I: reiniciar(correo, origen)
+                I->>DB: DELETE FROM intentos_acceso WHERE correo = ? AND origen = ?
             end
             alt credenciales correctas y cuenta activa
                 R->>R: session guarda user_id, nombre, carrera, universidad, rol, sesion_id y sesion_huella (#284)
-                R-->>U: redirige a /feed
+                R-->>U: redirige a /feed y deja la cookie agora_equipo (#289)
             else cuenta suspendida
                 R-->>U: "Tu cuenta está suspendida. Contacta a un administrador."
             else credenciales incorrectas

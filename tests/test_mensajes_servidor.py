@@ -183,7 +183,7 @@ class MensajesEnLaApp(unittest.TestCase):
         self.client.post('/ajustes/password', data={
             'password_actual': 'clave-segura', 'password_nueva': 'abc', 'password_conf': 'abc'})
         self.assertEqual(self._mensajes_flash(),
-                         ['La contraseña nueva debe tener al menos 6 caracteres.'])
+                         ['La contraseña nueva debe tener al menos 8 caracteres.'])
 
     def test_publicacion_que_no_existe(self):
         self.client.get('/post/999')

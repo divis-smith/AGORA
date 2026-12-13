@@ -59,7 +59,7 @@ Para un sitio publicado no uses los datos de demostración: crea la base solo co
 ADMIN_CORREO=tu@correo.edu ADMIN_PASSWORD=una-clave-larga python scripts/crear_db.py --sin-demo
 ```
 
-En PowerShell define antes las variables con `$env:ADMIN_CORREO="tu@correo.edu"` y `$env:ADMIN_PASSWORD="una-clave-larga"`. La contraseña debe tener al menos 6 caracteres y el comando no reemplaza una base que ya exista.
+En PowerShell define antes las variables con `$env:ADMIN_CORREO="tu@correo.edu"` y `$env:ADMIN_PASSWORD="una-clave-larga"`. La contraseña debe tener al menos 8 caracteres y el comando no reemplaza una base que ya exista.
 
 Si ya tienes una base creada con una versión anterior, no la borres para recibir las tablas nuevas: aplica las migraciones que le faltan (#126). Los datos se conservan.
 

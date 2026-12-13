@@ -4,8 +4,9 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from backend.nucleo.validacion import CORREO_INVALIDO, correo_valido, supera_largo
 
-# Largo mínimo de la contraseña al registrarse (RF-01).
-MIN_PASSWORD = 6
+# Largo mínimo de una contraseña nueva, al registrarse o al cambiarla (RF-01, Issue #289).
+# Las cuentas con una más corta siguen entrando: solo se revisa al crearla.
+MIN_PASSWORD = 8
 
 # Largo máximo de los textos del perfil (Issue #110). Igual que el maxlength de Ajustes.
 MAX_NOMBRE = 80

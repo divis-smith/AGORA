@@ -22,13 +22,13 @@ Característica: Autenticación de usuarios
 
   Escenario: Registro con una contraseña demasiado corta
     Dado que soy un visitante sin cuenta
-    Cuando completo el registro con una contraseña de 5 caracteres
-    Entonces veo el mensaje "La contraseña debe tener al menos 6 caracteres."
+    Cuando completo el registro con una contraseña de 7 caracteres
+    Entonces veo el mensaje "La contraseña debe tener al menos 8 caracteres."
     Y no se crea una cuenta nueva
 
-  Escenario: Registro con una contraseña de 6 caracteres
+  Escenario: Registro con una contraseña de 8 caracteres
     Dado que soy un visitante sin cuenta
-    Cuando completo el registro con una contraseña de 6 caracteres que coincide con su confirmación
+    Cuando completo el registro con una contraseña de 8 caracteres que coincide con su confirmación
     Entonces veo el mensaje "¡Cuenta creada! Ya puedes entrar."
     Y me lleva a la pantalla de inicio de sesión
 

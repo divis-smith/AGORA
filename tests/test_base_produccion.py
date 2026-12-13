@@ -109,7 +109,7 @@ class TestFaltanDatosAdmin(BaseTemporal):
     def test_contrasena_corta(self):
         codigo, salida = self.ejecutar(['--sin-demo'], {'ADMIN_CORREO': 'a@b.edu', 'ADMIN_PASSWORD': '12345'})
         self.assertEqual(codigo, 1)
-        self.assertIn('al menos 6 caracteres', salida)
+        self.assertIn('al menos 8 caracteres', salida)
         self.assertFalse(os.path.exists(self.ruta))
 
     def test_correo_sin_arroba(self):
