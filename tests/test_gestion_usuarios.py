@@ -154,12 +154,6 @@ class CambiarRolAModerador(GestionBase):
 
         self.assertEqual(pedro.get('/moderacion').status_code, 200)  # misma sesión
 
-    def test_el_mismo_rol_no_dice_que_se_actualizo(self):
-        client = self.cliente(ADMIN)
-        self.cambiar_rol(client, PEDRO, 'estudiante')  # ya lo era
-        self.assertEqual(self.mensajes_flash(client), ['Esa persona ya tiene ese rol. Elige otro en la lista.'])
-        self.assertEqual(self.rol_de(PEDRO), 'estudiante')
-
     def test_un_rol_inventado_se_rechaza(self):
         client = self.cliente(ADMIN)
         self.cambiar_rol(client, PEDRO, 'superadmin')

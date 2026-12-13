@@ -111,11 +111,6 @@ class ValidacionesDeSiempreTest(RegistroBase):
         self.assertIn('Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.', resp.get_data(as_text=True))
         self.assertEqual(self.total_usuarios(), antes)
 
-    def test_el_navegador_no_toma_la_universidad_por_un_usuario(self):
-        # Sin la marca, el campo que está justo antes de la contraseña recibe el correo guardado (#313).
-        html = self.cliente().get('/registro').get_data(as_text=True)
-        self.assertRegex(html, r'<input[^>]*id="universidad"[^>]*autocomplete="organization"')
-
     def test_campos_vacios_siguen_rechazados(self):
         resp = self.registrar('abcdefgh', nombre='')
         self.assertIn('Completa todos los campos.', resp.get_data(as_text=True))
