@@ -4,7 +4,8 @@ import sqlite3
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 
-from backend.servicios import cuentas, intentos_login
+from backend.servicios import cuentas, intentos_login, sesiones
+from backend.tiempo_real import desconectar_sesion
 
 
 def mostrar_registro(valores=None, errores=None):
@@ -13,7 +14,7 @@ def mostrar_registro(valores=None, errores=None):
                            errores=errores or {}, min_password=cuentas.MIN_PASSWORD)
 
 
-def crear_blueprint(get_db):
+def crear_blueprint(get_db, socketio):
     """Crea el Blueprint de autenticación con acceso a la base de datos."""
     blueprint = Blueprint('autenticacion', __name__)
 
@@ -70,6 +71,7 @@ def crear_blueprint(get_db):
                 session['carrera'] = usuario['carrera']
                 session['universidad'] = usuario['universidad']
                 session['rol'] = usuario['rol']
+                session.update(sesiones.datos_nuevos(usuario['password'], current_app.config['SECRET_KEY']))
                 return redirect(url_for('publicaciones.feed'))
             flash('El correo o la contraseña no son correctos. Revísalos e intenta de nuevo.', 'error')
 
@@ -131,6 +133,15 @@ def crear_blueprint(get_db):
     # página no puede cerrar la sesión.
     @blueprint.route('/logout', methods=['POST'])
     def logout():
+        # Borrar la cookie no basta: una copia seguiría sirviendo (Issue #284).
+        sesion_id = session.get('sesion_id')
+        if sesion_id:
+            conn = get_db()
+            try:
+                sesiones.cerrar(conn, sesion_id)
+            finally:
+                conn.close()
+            desconectar_sesion(socketio, sesion_id)
         session.clear()
         flash('Sesión cerrada.', 'success')
         return redirect(url_for('autenticacion.login'))

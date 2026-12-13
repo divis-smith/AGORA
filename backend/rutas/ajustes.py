@@ -1,16 +1,18 @@
 """Rutas de ajustes de cuenta y ayuda."""
 
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 
 from backend.nucleo import imagenes
 from backend.nucleo.validacion import CORREO_INVALIDO, correo_valido
 from backend.rutas.decoradores import login_required
 from backend.servicios import cuentas as servicio
 from backend.servicios import preferencias_notificacion
+from backend.servicios import sesiones
 from backend.servicios import soporte
+from backend.tiempo_real import desconectar_usuario
 
 
-def crear_blueprint(get_db):
+def crear_blueprint(get_db, socketio):
     """Crea el Blueprint de ajustes de cuenta."""
     blueprint = Blueprint('ajustes', __name__)
 
@@ -131,8 +133,12 @@ def crear_blueprint(get_db):
             flash('La contraseña actual no es correcta.', 'error')
             return redirect(url_for('ajustes.ajustes'))
         servicio.actualizar_password(conn, session['user_id'], password_nueva)
+        usuario = servicio.obtener_por_id(conn, session['user_id'])
         conn.close()
-        flash('Contraseña actualizada.', 'success')
+        # Las demás sesiones quedan con la huella anterior y dejan de servir (Issue #284).
+        session.update(sesiones.datos_nuevos(usuario['password'], current_app.config['SECRET_KEY']))
+        desconectar_usuario(socketio, session['user_id'])
+        flash('Contraseña actualizada. Cerramos tus sesiones en otros dispositivos.', 'success')
         return redirect(url_for('ajustes.ajustes'))
 
     @blueprint.route('/ayuda')

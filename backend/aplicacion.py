@@ -24,7 +24,7 @@ from backend.rutas.portafolio import crear_blueprint as crear_blueprint_portafol
 from backend.rutas.publicaciones import crear_blueprint as crear_blueprint_publicaciones
 from backend.rutas.salud import crear_blueprint as crear_blueprint_salud
 from backend.rutas.social import crear_blueprint as crear_blueprint_social
-from backend.servicios import cuentas
+from backend.servicios import cuentas, sesiones
 from backend.tiempo_real import registrar_eventos
 
 # ── FIX: Python 3.14 redujo el límite de recursión por defecto.
@@ -75,9 +75,21 @@ def obtener_cuenta(user_id):
     return cuenta
 
 
+def sesion_vigente():
+    """Indica si la sesión de esta petición no se cerró ni es de una contraseña anterior (#284)."""
+    # Las pruebas que ponen user_id a mano no pasan por el inicio de sesión.
+    if app.config.get('TESTING') and 'sesion_id' not in session:
+        return True
+    conn = get_db()
+    try:
+        return sesiones.vigente(conn, session, app.config['SECRET_KEY'])
+    finally:
+        conn.close()
+
+
 @app.before_request
 def validar_sesion():
-    """Expulsa las sesiones de cuentas suspendidas o borradas y mantiene el rol al día."""
+    """Expulsa las sesiones cerradas y las de cuentas suspendidas, y mantiene el rol al día."""
     user_id = session.get('user_id')
     if not user_id or request.endpoint == 'static':
         return None
@@ -86,6 +98,11 @@ def validar_sesion():
     if not cuenta or not cuenta['activo']:
         session.clear()
         flash('Tu cuenta está suspendida. Contacta a un administrador.', 'error')
+        return redirect(url_for('autenticacion.login'))
+
+    if not sesion_vigente():
+        session.clear()
+        flash('Tu sesión se cerró. Inicia sesión de nuevo.', 'error')
         return redirect(url_for('autenticacion.login'))
 
     session['rol'] = cuenta['rol']
@@ -134,14 +151,14 @@ def inyectar_avatar():
     return {'mi_avatar': usuario['avatar_url'] if usuario else None}
 
 
-app.register_blueprint(crear_blueprint_autenticacion(get_db))
+app.register_blueprint(crear_blueprint_autenticacion(get_db, socketio))
 app.register_blueprint(crear_blueprint_publicaciones(get_db, socketio))
 app.register_blueprint(crear_blueprint_social(get_db, socketio))
 app.register_blueprint(crear_blueprint_foros(get_db, socketio))
 app.register_blueprint(crear_blueprint_portafolio(get_db))
 app.register_blueprint(crear_blueprint_eventos(get_db))
-app.register_blueprint(crear_blueprint_ajustes(get_db))
+app.register_blueprint(crear_blueprint_ajustes(get_db, socketio))
 app.register_blueprint(crear_blueprint_moderacion(get_db))
 app.register_blueprint(crear_blueprint_mensajes(get_db, socketio))
 app.register_blueprint(crear_blueprint_salud(lambda: DB))
-registrar_eventos(socketio, get_db, obtener_cuenta)
+registrar_eventos(socketio, get_db, obtener_cuenta, sesion_vigente)
