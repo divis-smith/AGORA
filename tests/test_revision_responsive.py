@@ -67,9 +67,9 @@ class ChatYFormularios(unittest.TestCase):
     """Escenario «Chat y formularios»."""
 
     def test_el_chat_descuenta_la_barra_del_menu(self):
-        barra = regla(celular('compartidos/base.css'), '.mobile-menu-toggle')
+        barra = regla(celular('compartidos/base.css', 899), '.mobile-menu-toggle')
         self.assertIn('height: 48px', barra)  # si cambia, hay que cambiar también el chat
-        self.assertIn('height:calc(100dvh - 48px)', regla(celular('mensajes/chat.css'), '.chat-layout'))
+        self.assertIn('height:calc(100dvh - 48px)', regla(celular('mensajes/chat.css', 899), '.chat-layout'))
 
     def test_los_botones_de_las_ventanas_quedan_fijos_abajo(self):
         pie = regla(celular('compartidos/componentes.css'), '.modal-footer')

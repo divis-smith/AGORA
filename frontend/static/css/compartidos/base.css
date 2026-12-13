@@ -265,16 +265,16 @@ a {
   border-right: 1px solid var(--borde);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 0 20px;
+  padding: 20px 12px 16px;
   position: sticky;
   top: 0;
-  overflow-y: auto;
   flex-shrink: 0;
 }
 
 /* Bloque superior (logo + nav) */
 .sidebar-top {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -282,11 +282,12 @@ a {
 /* Logo */
 .sidebar-logo {
   font-family: var(--fuente-display);
-  font-size: 19px;
-  font-weight: bold;
+  flex: none;
+  font-size: 22px;
+  font-weight: 800;
   color: var(--acento-texto);
   letter-spacing: 0;
-  padding: 0 20px 14px;
+  padding: 0 12px 14px;
   border-bottom: 1px solid var(--borde);
   margin-bottom: 8px;
   display: flex;
@@ -303,54 +304,66 @@ a {
   :root[data-tema="automatico"] .marca-logo--oscuro { display: none; }
 }
 
-/* Contenedor de nav (sin estilos propios — solo agrupa) */
+/* Las opciones se reparten el alto de la ventana: van de 34 a 46 px para que el menú quepa
+   completo en un portátil, sin una segunda barra al lado de la de la página (Issue #226).
+   En una ventana todavía más baja se desplaza sin mostrar barra, y una sombra en el borde
+   avisa que hay más opciones. */
 .sidebar-nav {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background:
+    linear-gradient(var(--panel) 30%, transparent) top / 100% 32px no-repeat local,
+    linear-gradient(transparent, var(--panel) 70%) bottom / 100% 32px no-repeat local,
+    linear-gradient(var(--borde), transparent) top / 100% 10px no-repeat scroll,
+    linear-gradient(transparent, var(--borde)) bottom / 100% 10px no-repeat scroll;
 }
+.sidebar-nav::-webkit-scrollbar { display: none; }
 
 /* Ítem de navegación */
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
+  gap: 12px;
+  flex: 0 1 46px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 12px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0;
-  color: var(--texto-dim);
+  color: var(--texto-suave);
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
   text-decoration: none;
-  /* La línea izquierda de "activo" siempre ocupa espacio para evitar saltos */
-  border-left: 2px solid transparent;
 }
+/* El foco se dibuja por dentro, porque el menú recorta lo que se sale */
+.nav-item:focus-visible { outline-offset: -2px; }
 
 .nav-item:hover {
-  background: var(--superficie);
+  background: var(--panel-alto);
   color: var(--texto);
 }
 
-/* Estado activo: fondo rojo suave + línea izquierda con el acento (#240) */
+/* Sección activa: fondo rojo suave, texto del acento y negrita (#226) */
 .nav-item.active {
   background: var(--acento-suave);
   color: var(--acento-texto);
-  border-left-color: var(--acento);
+  font-weight: 700;
 }
 
 /* Ícono dentro del nav-item */
-.nav-icon {
-  font-size: 17px;
-  width: 18px;
-  text-align: center;
-  flex-shrink: 0;
-}
-/* Íconos de línea para Notificaciones, Mensajes, Moderación y Administración:
-   toman el color del texto como los demás símbolos del menú, sin emojis de colores. */
-.nav-icon svg { display: block; width: 17px; height: 17px; margin: 0 auto; }
+.nav-icon { flex: none; }
+.nav-icon svg { display: block; }
 
 /* ── ZONA INFERIOR DEL SIDEBAR ────────────── */
 .sidebar-bottom {
+  flex: none;
   display: flex;
   flex-direction: column;
 }
@@ -359,24 +372,23 @@ a {
 .sidebar-logout {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 600;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
   letter-spacing: 0;
   color: var(--texto-dim);
   text-decoration: none;
-  border-top: 1px solid var(--borde);
-  border-left: 2px solid transparent;
+  border: 0;
+  border-radius: 12px;
   transition: background 0.12s, color 0.12s;
 }
 /* Cerrar sesión es un formulario POST (Issue #38): el botón se ve igual que el enlace */
-.sidebar-logout-form { margin: 0; }
+.sidebar-logout-form { margin: 0; padding: 6px 0; border-top: 1px solid var(--borde); }
 button.sidebar-logout {
   width: 100%;
   background: none;
-  border-right: 0;
-  border-bottom: 0;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -384,12 +396,11 @@ button.sidebar-logout {
 .sidebar-logout:hover {
   background: var(--superficie);
   color: var(--peligro);              /* rojo suave al hacer hover */
-  border-left-color: var(--peligro);
 }
 
 /* ── BLOQUE DE USUARIO (pie del sidebar) ─── */
 .sidebar-user {
-  padding: 14px 16px 0;
+  padding: 12px 12px 0;
   border-top: 1px solid var(--borde);
   display: flex;
   align-items: center;
@@ -440,6 +451,17 @@ button.sidebar-logout {
   text-overflow: ellipsis;
 }
 
+/* Portátiles: con poco alto el menú se compacta para caber completo (Issue #226) */
+@media (min-width: 900px) and (max-height: 760px) {
+  .sidebar { padding: 14px 12px 10px; }
+  .sidebar-logo { padding-bottom: 10px; margin-bottom: 6px; }
+  .sidebar-nav { gap: 0; }
+  .nav-item { min-height: 32px; }
+  .sidebar-logout-form { padding: 2px 0; }
+  .sidebar-logout { min-height: 34px; }
+  .sidebar-user { padding-top: 8px; }
+}
+
 .mobile-menu-toggle,
 .sidebar-backdrop,
 .sidebar-close {
@@ -447,7 +469,9 @@ button.sidebar-logout {
 }
 
 /* ── MENÚ RESPONSIVE ───────────────────────── */
-@media (max-width: 640px) {
+/* Por debajo de 900 px el menú se guarda tras el botón «Menú» y el contenido usa todo el
+   ancho (Issue #226). Es el mismo límite de menu-movil.js y de mensajes/chat.css. */
+@media (max-width: 899px) {
   body:has(.mobile-menu-toggle) {
     padding-top: 48px;
   }
@@ -486,18 +510,18 @@ button.sidebar-logout {
     min-width: 0;
     height: 100vh;
     height: 100dvh;
-    padding-top: 16px;
-    overflow-y: auto;
     transform: translateX(-100%);
     visibility: hidden;
-    transition: transform 0.2s ease, visibility 0s linear 0.2s;
   }
 
   .sidebar.is-open {
     transform: translateX(0);
     visibility: visible;
-    transition-delay: 0s;
   }
+
+  /* Con el dedo las opciones no bajan de 44 px; si no caben, el menú se desplaza */
+  .nav-item { flex-shrink: 0; }
+  .sidebar-logout { min-height: 44px; }
 
   .sidebar-logo {
     position: relative;
@@ -521,7 +545,7 @@ button.sidebar-logout {
     color: var(--texto);
   }
 
-  .sidebar-backdrop:not([hidden]) {
+  .sidebar-backdrop {
     position: fixed;
     inset: 0;
     z-index: 1199;
@@ -529,11 +553,32 @@ button.sidebar-logout {
     background: rgba(0, 0, 0, 0.68);
     border: 0;
     cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
   }
+
+  .sidebar-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* menu-movil.js pone .menu-animado al abrir y lo quita al cambiar el tamaño de la ventana:
+     así el menú no cruza la pantalla cuando solo se redimensiona. */
+  .menu-animado .sidebar,
+  .menu-animado .sidebar-backdrop {
+    transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .menu-animado .sidebar.is-open,
+  .menu-animado .sidebar-backdrop.is-open { transition-delay: 0s; }
 
   body.mobile-menu-open {
     overflow: hidden;
   }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .menu-animado .sidebar,
+  .menu-animado .sidebar-backdrop { transition: none; }
 }
 
 /* ── Subida de imágenes (formularios) ── */
