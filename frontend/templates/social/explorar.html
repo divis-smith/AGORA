@@ -1,6 +1,9 @@
 {% extends "compartidos/base.html" %}
 {% block title %}Explorar{% endblock %}
 
+{# «1 reacción», «2 reacciones» (#298) #}
+{% macro conteo(n, uno, varios) %}{{ n }} {{ uno if n == 1 else varios }}{% endmacro %}
+
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/social/explorar.css') }}"/>
 {% endblock %}
@@ -91,9 +94,9 @@
                 <span>·</span>
                 <span>{{ p.tiempo_relativo }}</span>
                 <span>·</span>
-                <span>{{ p.total_reacciones }} reacciones</span>
+                <span>{{ conteo(p.total_reacciones, 'reacción', 'reacciones') }}</span>
                 <span>·</span>
-                <span>{{ p.total_comentarios }} comentarios</span>
+                <span>{{ conteo(p.total_comentarios, 'comentario', 'comentarios') }}</span>
               </div>
             </div>
           {% endfor %}
@@ -104,18 +107,14 @@
           <div class="seccion-titulo">Personas ({{ personas|length }})</div>
           <div class="personas-grid">
             {% for u in personas %}
-              {# Por ahora el perfil solo es del usuario en sesión,
-                 más adelante apuntará a /perfil/<id> ── Prioridad 2 #}
-              <div class="persona-card">
-                <a class="u-sin-subrayado" href="{{ url_for('social.ver_perfil_usuario', usuario_id=u.id) }}" aria-label="Ver perfil de {{ u.nombre }}">
-                  <div class="persona-avatar u-cursor-mano">{{ u.nombre[0].upper() }}</div>
-                </a>
+              <a class="persona-card" href="{{ url_for('social.ver_perfil_usuario', usuario_id=u.id) }}">
+                <div class="persona-avatar" aria-hidden="true">{{ u.nombre[0].upper() }}</div>
                 <div class="persona-info">
                   <div class="persona-nombre">{{ u.nombre }}</div>
                   <div class="persona-carrera">{{ u.carrera }}</div>
                   <div class="persona-uni">{{ u.universidad }}</div>
                 </div>
-              </div>
+              </a>
             {% endfor %}
           </div>
         {% endif %}
@@ -124,8 +123,7 @@
         {% if foros %}
           <div class="seccion-titulo">Foros ({{ foros|length }})</div>
           {% for f in foros %}
-            {# Enlace a /foros/<id> — se activará en el módulo Foros (Prioridad 1) #}
-            <div class="foro-card">
+            <a class="foro-card" href="{{ url_for('foros.foro_detalle', foro_id=f.id) }}">
               <div class="foro-icono" aria-hidden="true">◉</div>
               <div class="foro-info">
                 <div class="foro-nombre">{{ f.nombre }}</div>
@@ -133,8 +131,8 @@
                   <div class="foro-desc">{{ f.descripcion }}</div>
                 {% endif %}
               </div>
-              <div class="foro-stat">{{ f.total_preguntas }} preguntas</div>
-            </div>
+              <div class="foro-stat">{{ conteo(f.total_preguntas, 'pregunta', 'preguntas') }}</div>
+            </a>
           {% endfor %}
         {% endif %}
 
@@ -163,8 +161,6 @@
          ════════════════════════════════════════ -->
     {% else %}
 
-      <span class="label-destacado">Destacado</span>
-
       <!-- Posts recientes -->
       {% if posts %}
         <div class="seccion-titulo">Publicaciones recientes</div>
@@ -186,7 +182,7 @@
               <span>·</span>
               <span>{{ p.tiempo_relativo }}</span>
               <span>·</span>
-              <span>{{ p.total_reacciones }} reacciones</span>
+              <span>{{ conteo(p.total_reacciones, 'reacción', 'reacciones') }}</span>
             </div>
           </div>
         {% endfor %}
@@ -197,14 +193,14 @@
         <div class="seccion-titulo">Personas en Ágora</div>
         <div class="personas-grid">
           {% for u in personas %}
-            <div class="persona-card">
-              <div class="persona-avatar">{{ u.nombre[0].upper() }}</div>
+            <a class="persona-card" href="{{ url_for('social.ver_perfil_usuario', usuario_id=u.id) }}">
+              <div class="persona-avatar" aria-hidden="true">{{ u.nombre[0].upper() }}</div>
               <div class="persona-info">
                 <div class="persona-nombre">{{ u.nombre }}</div>
                 <div class="persona-carrera">{{ u.carrera }}</div>
                 <div class="persona-uni">{{ u.universidad }}</div>
               </div>
-            </div>
+            </a>
           {% endfor %}
         </div>
       {% endif %}
@@ -213,7 +209,7 @@
       {% if foros %}
         <div class="seccion-titulo">Foros populares</div>
         {% for f in foros %}
-          <div class="foro-card">
+          <a class="foro-card" href="{{ url_for('foros.foro_detalle', foro_id=f.id) }}">
             <div class="foro-icono" aria-hidden="true">◉</div>
             <div class="foro-info">
               <div class="foro-nombre">{{ f.nombre }}</div>
@@ -221,8 +217,8 @@
                 <div class="foro-desc">{{ f.descripcion }}</div>
               {% endif %}
             </div>
-            <div class="foro-stat">{{ f.total_preguntas }} preguntas</div>
-          </div>
+            <div class="foro-stat">{{ conteo(f.total_preguntas, 'pregunta', 'preguntas') }}</div>
+          </a>
         {% endfor %}
       {% endif %}
 

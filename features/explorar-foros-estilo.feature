@@ -4,7 +4,7 @@ Característica: Explorar, Tendencias y Foros con el estilo nuevo
   Quiero que Explorar, Tendencias y Foros se vean igual que el feed
   Para sentir que es una sola aplicación
 
-  # Referencia: Issue #245, épica #71, cambio #239, RNF-01, RNF-10.
+  # Referencia: Issues #245 y #298, épica #71, cambio #239, RNF-01, RNF-10.
   # El ancho es el del marco de página de #241 con el ajuste de #266 (hasta 1600 px, centrado);
   # la pregunta de un foro queda a 960 px, como el detalle de publicación (#244).
 
@@ -24,3 +24,22 @@ Característica: Explorar, Tendencias y Foros con el estilo nuevo
   Escenario: Dentro de un foro
     Dado que abro un foro o una pregunta
     Entonces las preguntas son tarjetas y las respuestas usan los mismos botones y tamaños de letra que el detalle de publicación
+
+  Escenario: Buscador seleccionado
+    Dado que abro Explorar
+    Cuando el buscador está seleccionado
+    Entonces conserva su fondo claro y un borde visible muestra que está seleccionado
+
+  Escenario: Tarjetas
+    Dado que veo publicaciones, foros o proyectos en Explorar
+    Entonces cada uno es una tarjeta de 16 px de radio, como en el feed
+    Y al pasar el mouse el título no pierde color
+
+  Escenario: Todo se puede abrir
+    Dado que veo un foro o una persona en Explorar
+    Cuando hago clic en su tarjeta
+    Entonces voy a ese foro o a ese perfil
+
+  Escenario: Conteos bien escritos
+    Dado que una publicación tiene una sola reacción
+    Entonces dice «1 reacción» y no «1 reacciones»
