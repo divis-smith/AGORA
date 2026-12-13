@@ -68,7 +68,7 @@ def get_db():
 
 
 def obtener_cuenta(user_id):
-    """Devuelve el estado actual (activo, rol) de una cuenta, o None si no existe."""
+    """Devuelve el estado actual (activo, rol, eliminada) de una cuenta, o None si no existe."""
     conn = get_db()
     cuenta = cuentas.obtener_estado(conn, user_id)
     conn.close()
@@ -95,6 +95,11 @@ def validar_sesion():
         return None
 
     cuenta = obtener_cuenta(user_id)
+    if cuenta and cuenta['eliminada']:
+        session.clear()
+        flash('Esa cuenta se eliminó.', 'error')
+        return redirect(url_for('autenticacion.login'))
+
     if not cuenta or not cuenta['activo']:
         session.clear()
         flash('Tu cuenta está suspendida. Contacta a un administrador.', 'error')
