@@ -122,29 +122,48 @@ def buscar(conn, q, tipo):
     return posts, personas, foros, proyectos
 
 
-def destacados(conn, usuario_id):
-    """Devuelve el contenido inicial de Explorar: (posts, personas, foros)."""
-    filas = conn.execute(f"""
-        SELECT p.id, p.titulo, p.categoria, p.es_anonimo, p.creado_en,
-               p.autor_id, u.nombre AS autor_nombre,
-               {_SUBCONSULTAS_TOTALES}
-        FROM publicaciones p JOIN usuarios u ON u.id = p.autor_id
-        WHERE p.estado = 'publicado' ORDER BY p.creado_en DESC LIMIT 6
-    """).fetchall()
-    posts = con_tiempo_relativo(filas)
+def destacados(conn, usuario_id, tipo='todo'):
+    """Devuelve el contenido inicial de Explorar, sin búsqueda: (posts, personas, foros, proyectos).
 
-    foros = [dict(r) for r in conn.execute("""
-        SELECT f.id, f.nombre, f.descripcion, f.categoria,
-               (SELECT COUNT(*) FROM preguntas_foro pf WHERE pf.foro_id = f.id) AS total_preguntas
-        FROM foros f ORDER BY total_preguntas DESC LIMIT 5
-    """).fetchall()]
+    «Todos» muestra un resumen de publicaciones, personas y foros; los demás filtros,
+    hasta 20 elementos de un solo tipo, como la búsqueda (#300).
+    """
+    posts, personas, foros, proyectos = [], [], [], []
 
-    personas = [dict(r) for r in conn.execute("""
-        SELECT id, nombre, carrera, universidad FROM usuarios
-        WHERE activo = 1 AND id != ? ORDER BY creado_en DESC LIMIT 6
-    """, (usuario_id,)).fetchall()]
+    if tipo in ('todo', 'posts'):
+        filas = conn.execute(f"""
+            SELECT p.id, p.titulo, p.categoria, p.es_anonimo, p.creado_en,
+                   p.autor_id, u.nombre AS autor_nombre,
+                   {_SUBCONSULTAS_TOTALES}
+            FROM publicaciones p JOIN usuarios u ON u.id = p.autor_id
+            WHERE p.estado = 'publicado' ORDER BY p.creado_en DESC LIMIT ?
+        """, (6 if tipo == 'todo' else 20,)).fetchall()
+        posts = con_tiempo_relativo(filas)
 
-    return posts, personas, foros
+    if tipo in ('todo', 'personas'):
+        personas = [dict(r) for r in conn.execute("""
+            SELECT id, nombre, carrera, universidad FROM usuarios
+            WHERE activo = 1 AND id != ? ORDER BY creado_en DESC LIMIT ?
+        """, (usuario_id, 6 if tipo == 'todo' else 20)).fetchall()]
+
+    if tipo in ('todo', 'foros'):
+        foros = [dict(r) for r in conn.execute("""
+            SELECT f.id, f.nombre, f.descripcion, f.categoria,
+                   (SELECT COUNT(*) FROM preguntas_foro pf WHERE pf.foro_id = f.id) AS total_preguntas
+            FROM foros f ORDER BY total_preguntas DESC LIMIT ?
+        """, (5 if tipo == 'todo' else 20,)).fetchall()]
+
+    if tipo == 'proyectos':
+        proyectos = [dict(r) for r in conn.execute("""
+            SELECT p.id, p.titulo, p.descripcion, p.tecnologias, p.materia,
+                   u.nombre AS autor_nombre
+            FROM proyectos p JOIN usuarios u ON u.id = p.autor_id
+            ORDER BY p.creado_en DESC LIMIT 20
+        """).fetchall()]
+        for proyecto in proyectos:
+            proyecto['tecnologias_lista'] = parsear_tecnologias(proyecto['tecnologias'])
+
+    return posts, personas, foros, proyectos
 
 
 def listar_tendencias(conn):

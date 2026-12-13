@@ -16,3 +16,9 @@ Característica: Refinamiento de Inicio, Eventos y Explorar
     Dado que un evento es un día de dos cifras, como el 20
     Cuando veo la lista de eventos
     Entonces el día se lee «20» en una sola línea, con un texto más pequeño que antes
+
+  Escenario: Filtrar sin buscar
+    Dado que abro Explorar y no escribí nada en el buscador
+    Cuando elijo «Personas»
+    Entonces veo solo personas
+    Y lo mismo pasa con «Publicaciones», «Foros» y «Proyectos»
