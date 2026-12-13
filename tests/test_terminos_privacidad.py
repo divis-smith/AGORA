@@ -69,6 +69,7 @@ class TerminosPrivacidad(unittest.TestCase):
     def test_la_politica_dice_lo_que_pide_la_ley(self):
         texto = unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', self.html('/privacidad'))))
         for parte in ('Qué datos guardamos y para qué', 'Quién los ve', 'Cookies', 'Cómo corregir o borrar tus datos',
+                      'Qué pasa al eliminar tu cuenta', 'firmados como «Cuenta eliminada»',
                       'Ley 1581 de 2012', 'correo', 'carrera', 'mensajes privados'):
             with self.subTest(parte=parte):
                 self.assertIn(parte, texto)

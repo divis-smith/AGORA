@@ -13,7 +13,7 @@ Característica: Términos y política de privacidad
 
   Escenario: Contenido de la política de privacidad
     Dado que abro la página de privacidad
-    Entonces dice qué datos se guardan, para qué, quién los ve, cómo pedir que se corrijan o borren y qué cookie se usa
+    Entonces dice qué datos se guardan, para qué, quién los ve, cómo corregirlos o borrarlos, qué pasa al eliminar la cuenta y qué cookie se usa
 
   Escenario: Aceptación en el registro
     Dado que estoy en el registro
