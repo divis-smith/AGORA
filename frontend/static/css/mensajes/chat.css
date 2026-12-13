@@ -115,6 +115,16 @@
 }
 
 /* ── Input de envío ── */
+/* Aviso en lugar del campo para escribir: la otra persona eliminó su cuenta (#286) */
+.chat-cerrado {
+  flex-shrink:0;
+  padding:18px 24px;
+  border-top:1px solid var(--borde);
+  background:var(--panel);
+  color:var(--texto-dim);
+  font-size:15px;
+  text-align:center;
+}
 .chat-input-wrap {
   padding:14px 24px;
   border-top:1px solid var(--borde);

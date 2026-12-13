@@ -3,6 +3,7 @@
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
 
 from backend.rutas.decoradores import login_required
+from backend.servicios import cuentas
 from backend.servicios import social as servicio
 
 
@@ -98,8 +99,10 @@ def crear_blueprint(get_db, socketio):
         conn = get_db()
         usuario = servicio.obtener_usuario_activo(conn, usuario_id)
         if not usuario:
+            cuenta = cuentas.obtener_estado(conn, usuario_id)
             conn.close()
-            flash('No encontramos a esa persona.', 'error')
+            eliminada = cuenta and cuenta['eliminada']
+            flash('Esa persona eliminó su cuenta.' if eliminada else cuentas.USUARIO_NO_ENCONTRADO, 'error')
             return redirect(url_for('social.explorar'))
 
         # Las publicaciones anónimas solo las ve su autor en su propio perfil.

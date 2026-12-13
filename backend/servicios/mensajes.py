@@ -1,5 +1,7 @@
 """Consultas de conversaciones y mensajes privados."""
 
+from backend.servicios.cuentas import SQL_ELIMINADA
+
 
 def contar_no_leidos(conn, usuario_id):
     return conn.execute("""
@@ -36,10 +38,27 @@ def listar_conversaciones(conn, usuario_id):
     """, {'me': usuario_id}).fetchall()
 
 
-def obtener_destinatario(conn, usuario_id):
-    return conn.execute(
-        "SELECT id, nombre, carrera FROM usuarios WHERE id = ? AND activo = 1", (usuario_id,)
-    ).fetchone()
+def obtener_destinatario(conn, usuario_id, yo):
+    """Devuelve con quién se abre el chat, o None.
+
+    Una cuenta eliminada solo aparece si ya había conversación: el chat se puede leer,
+    pero no escribirle (Issue #286).
+    """
+    return conn.execute(f"""
+        SELECT id, nombre, carrera, {SQL_ELIMINADA} AS eliminada FROM usuarios
+        WHERE id = ? AND (activo = 1 OR ({SQL_ELIMINADA} AND EXISTS (
+            SELECT 1 FROM participantes_conversacion p1
+            JOIN participantes_conversacion p2 ON p2.conversacion_id = p1.conversacion_id
+            WHERE p1.usuario_id = usuarios.id AND p2.usuario_id = ?)))
+    """, (usuario_id, yo)).fetchone()
+
+
+def se_puede_escribir(conn, conversacion_id, usuario_id):
+    """False si la otra persona eliminó su cuenta: nadie leería el mensaje (Issue #286)."""
+    return conn.execute(f"""
+        SELECT 1 FROM participantes_conversacion JOIN usuarios ON id = usuario_id
+        WHERE conversacion_id = ? AND usuario_id <> ? AND {SQL_ELIMINADA}
+    """, (conversacion_id, usuario_id)).fetchone() is None
 
 
 def obtener_o_crear_conversacion(conn, usuario_id, otro_id):
