@@ -23,7 +23,6 @@
   margin-bottom: 20px;
   border: 1px solid var(--borde);
   border-radius: 12px;
-  overflow: hidden;
 }
 .busqueda-input {
   box-sizing: border-box;
@@ -31,6 +30,7 @@
   flex: 1;
   background: var(--superficie);
   border: none;
+  border-radius: 11px 0 0 11px;
   color: var(--texto);
   font-family: var(--fuente-body);
   font-size: 16px;
@@ -39,11 +39,13 @@
   min-width: 0;
 }
 .busqueda-input::placeholder { color: var(--texto-dim); }
-.busqueda-input:focus { background: var(--panel-alto); }
+/* El borde de foco de base.css va por dentro, para que no tape el botón (#298). */
+.busqueda-input:focus-visible { outline-offset: -3px; }
 .busqueda-btn {
   background: var(--acento);
   color: var(--acento-txt);
   border: none;
+  border-radius: 0 11px 11px 0;
   padding: 0 20px;
   font-family: var(--fuente-body);
   font-size: 15px;
@@ -84,20 +86,30 @@
 }
 .seccion-titulo:first-of-type { margin-top: 0; }
 
-/* ── TARJETA DE POST ───────────────────────────────── */
+/* ── TARJETAS DE POST Y DE FORO ────────────────────── */
+/* La misma caja del feed; al pasar el mouse cambia el borde, no el título (#298). */
+.post-card,
+.foro-card {
+  margin-bottom: 12px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--superficie);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.post-card:hover,
+.foro-card:hover { border-color: var(--borde-fuerte); }
+
 .post-card {
   display: block;
   position: relative;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--borde);
-  text-decoration: none;
-  transition: background 0.1s;
+  padding: 16px 20px;
 }
 /* El enlace del título cubre la tarjeta; el del autor queda por encima (#145) */
 .post-card-enlace { color: inherit; text-decoration: none; }
 .post-card-enlace::after { content: ''; position: absolute; inset: 0; }
 .post-card-autor { position: relative; z-index: 1; }
-.post-card:hover .post-card-titulo { color: var(--texto-dim); }
 .post-cat-badge {
   align-self: flex-start;
   margin-bottom: 6px;
@@ -108,7 +120,6 @@
   color: var(--texto);
   line-height: 1.4;
   margin-bottom: 6px;
-  transition: color 0.12s;
 }
 .post-card-meta {
   font-size: 14px;
@@ -193,11 +204,8 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--borde);
-  text-decoration: none;
+  padding: 14px 20px;
 }
-.foro-card:hover .foro-nombre { color: var(--texto-dim); }
 .foro-icono {
   width: 36px;
   height: 36px;
@@ -215,7 +223,6 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--texto);
-  transition: color 0.12s;
 }
 .foro-desc {
   font-size: 14px;
@@ -230,19 +237,6 @@
   color: var(--texto-dim);
   letter-spacing: 0;
   flex-shrink: 0;
-}
-
-/* ── LABEL DESTACADO (cuando no hay búsqueda) ──────── */
-.label-destacado {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--texto-dim);
-  border: 1px solid var(--borde);
-  padding: 3px 8px;
-  margin-bottom: 20px;
 }
 
 /* ── RESPONSIVE ────────────────────────────────────── */
