@@ -56,7 +56,9 @@
   color: var(--texto);
   margin-bottom: 16px;
   border: 2px solid var(--texto);
+  overflow: hidden;
 }
+.perfil-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .perfil-nombre {
   font-size: 20px;

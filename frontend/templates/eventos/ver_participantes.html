@@ -1,4 +1,5 @@
 {% extends "compartidos/base.html" %}
+{% from "compartidos/avatar.html" import avatar %}
 {% block title %}Participantes de {{ evento.titulo }} · Eventos{% endblock %}
 
 {% block extra_head %}
@@ -27,12 +28,7 @@
         <a class="part-card" href="{{ url_for('social.ver_perfil_usuario', usuario_id=p.id) }}">
 
           <div class="part-av">
-            {% if p.avatar_url %}
-              <img src="{{ p.avatar_url }}" alt="{{ p.nombre }}" data-avatar-alterno="siguiente">
-              <span class="u-oculto">{{ p.nombre[0].upper() }}</span>
-            {% else %}
-              {{ p.nombre[0].upper() }}
-            {% endif %}
+            {{ avatar(p.nombre, p.avatar_url) }}
           </div>
 
           <div class="part-info">

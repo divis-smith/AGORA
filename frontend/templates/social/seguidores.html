@@ -1,4 +1,5 @@
 {% extends "compartidos/base.html" %}
+{% from "compartidos/avatar.html" import avatar %}
 {% block title %}{{ 'Seguidores de' if modo == 'seguidores' else 'Personas que sigue' }} {{ usuario.nombre }} · {{ 'Perfil' if es_propio else 'Explorar' }}{% endblock %}
 
 {% block extra_head %}
@@ -41,12 +42,7 @@
 
           <!-- Avatar -->
           <div class="u-avatar">
-            {% if u.avatar_url %}
-              <img src="{{ u.avatar_url }}" alt="{{ u.nombre }}" data-avatar-alterno="siguiente">
-              <span class="u-oculto">{{ u.nombre[0].upper() }}</span>
-            {% else %}
-              {{ u.nombre[0].upper() }}
-            {% endif %}
+            {{ avatar(u.nombre, u.avatar_url) }}
           </div>
 
           <!-- Info -->

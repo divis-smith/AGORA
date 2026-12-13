@@ -1,0 +1,11 @@
+{# Círculo de una persona (Issue #310): su foto o, si no tiene o no carga, la inicial de su nombre.
+   Va dentro del elemento que da el tamaño. La foto es decorativa: el nombre siempre está al lado.
+   Uso: {% from "compartidos/avatar.html" import avatar %} … {{ avatar(u.nombre, u.avatar_url) }} #}
+{% macro avatar(nombre, foto, miniatura=true) -%}
+  {% if foto -%}
+    <img src="{{ foto|media(miniatura) }}" alt="" data-avatar-alterno="siguiente">
+    <span class="u-oculto">{{ nombre[0].upper() }}</span>
+  {%- else -%}
+    {{ nombre[0].upper() }}
+  {%- endif %}
+{%- endmacro %}
