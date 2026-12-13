@@ -1,0 +1,13 @@
+# language: es
+Característica: Refinamiento de Inicio, Eventos y Explorar
+  Como estudiante
+  Quiero que el Inicio no deje huecos, que las fechas se lean bien y que los filtros de Explorar filtren
+  Para encontrar lo que busco sin que la página parezca dañada
+
+  # Referencia: Issue #300, épica #71, cambio #239, RNF-01, RF-19, RF-20.
+  # Pruebas: tests/test_refinamiento.py.
+
+  Escenario: Tarjetas sin huecos
+    Dado que una publicación con imagen está al lado de una más corta
+    Cuando veo el Inicio o un hashtag en dos columnas
+    Entonces la tarjeta siguiente sube a llenar el espacio que deja la más corta
