@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════
    PÁGINA DE PRESENTACIÓN (#277): lo que ve en / quien no ha iniciado sesión.
-   Cabecera propia, portada en dos columnas y las secciones de la cabecera.
+   Cabecera propia, portada en dos columnas, las secciones de la cabecera
+   (qué es, cómo funciona y preguntas, #279) y el cierre con «Crear mi cuenta».
    Los botones son .btn-primary y .btn-secondary de componentes.css.
    ════════════════════════════════════════════ */
 
@@ -235,6 +236,119 @@
   line-height: 1.6;
 }
 
+/* ── QUÉ ES: lo que hay en Ágora (#279) ─── */
+.inicio-funciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.inicio-funcion {
+  padding: 24px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--superficie);
+}
+/* Íconos en gris: el acento queda para los botones y los pasos. */
+.inicio-funcion-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--panel-alto);
+  color: var(--texto);
+}
+.inicio-funcion h3,
+.inicio-paso h3 {
+  margin: 16px 0 6px;
+  font-family: var(--fuente-display);
+  font-size: 18px;
+  font-weight: 800;
+}
+.inicio-funcion p,
+.inicio-paso p {
+  color: var(--texto-suave);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── CÓMO FUNCIONA: tres pasos en orden (#279) ── */
+.inicio-pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.inicio-paso {
+  padding: 24px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--panel);
+}
+/* El número en un recuadro rojo suave, igual que en el registro (#242). */
+.inicio-paso-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  font-family: var(--fuente-display);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ── PREGUNTAS FRECUENTES (#279) ─────────── */
+.inicio-preguntas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  margin: 32px auto 0;
+}
+.inicio-preguntas .inicio-pregunta { margin: 0; }
+.inicio-pregunta[open] summary { color: var(--acento-texto); }
+
+/* ── CIERRE (#279) ───────────────────────── */
+/* Resplandor del acento al 22 %, el mismo de la portada y del inicio de sesión. */
+.inicio-cierre {
+  box-sizing: border-box;
+  max-width: 1136px;
+  margin: 72px auto 0;
+  padding: 56px 32px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%),
+    var(--panel);
+  text-align: center;
+}
+.inicio-cierre-titulo {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  font-family: var(--fuente-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.inicio-cierre-titulo span { color: var(--acento-texto); }
+.inicio-acciones--centro {
+  justify-content: center;
+  margin-top: 0;
+}
+
 /* ── PIE ─────────────────────────────────── */
 .inicio-pie {
   max-width: 1136px;
@@ -249,6 +363,8 @@
 /* ── RESPONSIVE ──────────────────────────── */
 @media (max-width: 960px) {
   .inicio-portada { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 32px; }
+  .inicio-funciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inicio-pasos { grid-template-columns: minmax(0, 1fr); }
   .inicio-titulo { font-size: 44px; }
   .vista-suelta--arriba { right: 0; }
   .vista-suelta--abajo { left: 0; }
@@ -275,4 +391,8 @@
   .inicio-vista { padding: 0; }
   .vista-feed { padding-block: 16px; }
   .vista-menu, .vista-suelta { display: none; }
+  .inicio-funciones { grid-template-columns: minmax(0, 1fr); }
+  .inicio-funcion, .inicio-paso { padding: 20px; }
+  .inicio-cierre { margin: 48px 16px 0; padding: 40px 20px; }
+  .inicio-cierre-titulo { font-size: 28px; }
 }

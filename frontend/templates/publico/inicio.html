@@ -1,6 +1,7 @@
 {# Página de presentación (#277): lo que ve en / quien no ha iniciado sesión.
    No lleva el menú de la app; su cabecera es solo de esta página. #}
 {% extends "compartidos/base.html" %}
+{% from 'compartidos/iconos.html' import icono %}
 {% block title %}La plaza de tu universidad{% endblock %}
 
 {% block extra_head %}
@@ -75,23 +76,103 @@
       </div>
     </section>
 
-    <!-- ══ SECCIONES: los destinos de la cabecera. El contenido completo es del #279 ══ -->
+    <!-- ══ QUÉ ES (#279): lo que hay en Ágora. Cada función existe en la app (#156) ══ -->
     <section class="inicio-seccion" id="que-es" aria-labelledby="que-es-titulo">
       <h2 class="inicio-subtitulo" id="que-es-titulo">Todo lo de tu campus, en un solo lugar</h2>
-      <p class="inicio-texto">Ágora reúne las publicaciones, los foros, los eventos, los proyectos y los mensajes de los estudiantes.</p>
+      <p class="inicio-texto">Lo que hoy se pierde entre grupos de WhatsApp y carteleras, aquí lo encuentras ordenado y lo puedes buscar.</p>
+
+      <ul class="inicio-funciones">
+        <li class="inicio-funcion">
+          <span class="inicio-funcion-icono" aria-hidden="true">{{ icono('inicio') }}</span>
+          <h3>Publicaciones</h3>
+          <p>Comparte apuntes, dudas, memes y noticias con texto e imagen. Reacciona, comenta y guarda lo que quieras leer después.</p>
+        </li>
+        <li class="inicio-funcion">
+          <span class="inicio-funcion-icono" aria-hidden="true">{{ icono('foros') }}</span>
+          <h3>Foros por materia</h3>
+          <p>Pregunta en el foro de tu materia y responde a otros. Suscríbete para enterarte cuando haya algo nuevo.</p>
+        </li>
+        <li class="inicio-funcion">
+          <span class="inicio-funcion-icono" aria-hidden="true">{{ icono('eventos') }}</span>
+          <h3>Eventos</h3>
+          <p>Mira qué charlas, ferias y encuentros vienen en el campus e inscríbete con un clic.</p>
+        </li>
+        <li class="inicio-funcion">
+          <span class="inicio-funcion-icono" aria-hidden="true">{{ icono('portafolio') }}</span>
+          <h3>Portafolio</h3>
+          <p>Muestra los proyectos que construyes y descubre lo que hacen otros estudiantes.</p>
+        </li>
+        <li class="inicio-funcion">
+          <span class="inicio-funcion-icono" aria-hidden="true">{{ icono('mensajes') }}</span>
+          <h3>Mensajes</h3>
+          <p>Escríbele directo a otro estudiante para cuadrar un grupo de estudio o seguir una conversación.</p>
+        </li>
+        <li class="inicio-funcion">
+          <span class="inicio-funcion-icono" aria-hidden="true">{{ icono('tendencias') }}</span>
+          <h3>Tendencias</h3>
+          <p>Entérate de qué se está hablando hoy y explora las publicaciones por hashtag.</p>
+        </li>
+      </ul>
     </section>
 
+    <!-- ══ CÓMO FUNCIONA (#279): es una secuencia real, por eso va numerada ══ -->
     <section class="inicio-seccion" id="como-funciona" aria-labelledby="como-funciona-titulo">
       <h2 class="inicio-subtitulo" id="como-funciona-titulo">Empieza en tres pasos</h2>
-      <p class="inicio-texto">Crea tu cuenta, suscríbete a los foros de tus materias y participa.</p>
+      <p class="inicio-texto">En un par de minutos ya estás adentro.</p>
+
+      <ol class="inicio-pasos">
+        <li class="inicio-paso">
+          <span class="inicio-paso-num" aria-hidden="true">1</span>
+          <h3>Crea tu cuenta</h3>
+          <p>Con tu correo, tu carrera y tu universidad.</p>
+        </li>
+        <li class="inicio-paso">
+          <span class="inicio-paso-num" aria-hidden="true">2</span>
+          <h3>Elige tus foros</h3>
+          <p>Suscríbete a los foros de tus materias y sigue a tus compañeros.</p>
+        </li>
+        <li class="inicio-paso">
+          <span class="inicio-paso-num" aria-hidden="true">3</span>
+          <h3>Participa</h3>
+          <p>Publica, pregunta, responde e inscríbete en los eventos que te interesen.</p>
+        </li>
+      </ol>
     </section>
 
+    <!-- ══ PREGUNTAS FRECUENTES (#279) ══ -->
     <section class="inicio-seccion" id="preguntas" aria-labelledby="preguntas-titulo">
       <h2 class="inicio-subtitulo" id="preguntas-titulo">Preguntas frecuentes</h2>
-      <details class="inicio-pregunta">
-        <summary>¿Tiene algún costo?</summary>
-        <p>No. Ágora es un proyecto de estudiantes y usarlo es gratis.</p>
-      </details>
+
+      <div class="inicio-preguntas">
+        <details class="inicio-pregunta">
+          <summary>¿Quién puede entrar?</summary>
+          <p>Estudiantes de la universidad. Al registrarte indicas tu carrera y tu universidad.</p>
+        </details>
+        <details class="inicio-pregunta">
+          <summary>¿Tiene algún costo?</summary>
+          <p>No. Ágora es un proyecto de estudiantes y usarlo es gratis.</p>
+        </details>
+        <details class="inicio-pregunta">
+          <summary>¿Puedo publicar sin que se vea mi nombre?</summary>
+          <p>Sí. Al crear una publicación marca «Publicar como anónimo» y en ningún lado aparecerá tu nombre, ni siquiera en tu perfil.</p>
+        </details>
+        <details class="inicio-pregunta">
+          <summary>¿Qué hago si veo algo que no debería estar?</summary>
+          <p>Repórtalo desde la publicación, el comentario o el perfil. El equipo de moderación lo revisa y puedes seguir el estado de tu reporte.</p>
+        </details>
+        <details class="inicio-pregunta">
+          <summary>¿Puedo usarlo desde el celular?</summary>
+          <p>Sí. Ágora funciona en el navegador del celular y del computador, en tema claro u oscuro.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ══ CIERRE (#279) ══ -->
+    <section class="inicio-cierre" aria-labelledby="cierre-titulo">
+      <h2 class="inicio-cierre-titulo" id="cierre-titulo">Tu campus ya está hablando. <span>Únete a la conversación.</span></h2>
+      <div class="inicio-acciones inicio-acciones--centro">
+        <a class="btn-primary" href="{{ url_for('autenticacion.registro') }}">Crear mi cuenta</a>
+      </div>
     </section>
 
   </main>
