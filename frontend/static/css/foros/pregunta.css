@@ -206,7 +206,7 @@
   text-align: center; padding: 40px 20px;
   border: 1px dashed var(--borde); border-radius: 16px; margin-bottom: 20px;
 }
-.sin-resp-icon { font-size: 28px; opacity: 0.4; margin-bottom: 12px; }
+.sin-resp-icon { font-size: 28px; color: var(--texto-dim); margin-bottom: 12px; }
 .sin-resp-txt  { font-size: 15px; color: var(--texto-dim); }
 
 /* Responsive */

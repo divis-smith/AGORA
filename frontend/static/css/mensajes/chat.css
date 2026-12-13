@@ -94,7 +94,7 @@
 }
 
 .msg-meta {
-  font-size:14px; opacity:.55; margin-top:3px; padding:0 2px;
+  font-size:14px; margin-top:3px; padding:0 2px;
 }
 .msg-wrap.propio .msg-meta { text-align:right; color:var(--texto-dim); }
 .msg-wrap.otro   .msg-meta { text-align:left;  color:var(--texto-dim); }

@@ -122,6 +122,8 @@
   border: 1px solid var(--borde);
   color: var(--texto-dim);
   border-radius: 999px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* Footer con links + aplausos */

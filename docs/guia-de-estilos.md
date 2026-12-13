@@ -33,7 +33,7 @@ Usa el token por función, no el código de color directamente. Los tonos de fon
 | `--peligro-fuerte` | Acción destructiva destacada | `#8B2020` | `#8B2020` |
 | `--info-fuerte` | Fondo del contador de mensajes | `#1F5F8B` | `#1F5F8B` |
 | `--texto-sobre-color` | Texto sobre `--peligro-fuerte` e `--info-fuerte` | `#FFFFFF` | `#FFFFFF` |
-| `--exito` | Éxito o estado completado | `#6FCF6F` | `#1E7B34` |
+| `--exito` | Éxito o estado completado | `#6FCF6F` | `#1B7030` |
 | `--exito-fondo` | Fondo de un estado exitoso | `#1A2E1A` | `#E6F4E9` |
 | `--exito-borde` | Borde de un estado exitoso | `#1A3A1A` | `#9CCFA8` |
 | `--aviso` | Aviso o estado pendiente | `#CFB06F` | `#855600` |
@@ -79,6 +79,7 @@ Reglas que revisa `tests/test_tipografia.py`:
 
 - Ningún texto mide menos de 12 px.
 - Los botones miden al menos 14 px.
+- Ningún texto se apaga con `opacity` por debajo de 0.85, porque pierde contraste: usa `--texto-dim`. Se exceptúan los botones desactivados o enviando (#140).
 - `letter-spacing` va en `em`: 0.06em en las etiquetas en mayúsculas y 0 en lo demás.
 - Las mayúsculas quedan solo en etiquetas cortas (categoría, tipo, estado, rol, encabezados de sección y de tabla). Botones, fechas, autores y títulos van en minúscula normal.
 

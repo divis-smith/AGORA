@@ -53,7 +53,7 @@
   transition: opacity 0.15s;
   flex-shrink: 0;
 }
-.busqueda-btn:hover { opacity: 0.85; }
+.busqueda-btn:hover { opacity: 0.88; }
 
 /* ── FILTROS DE TIPO: píldoras compartidas de #241 ─── */
 .filtros-row {
