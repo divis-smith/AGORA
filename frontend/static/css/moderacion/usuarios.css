@@ -20,3 +20,18 @@ tr:hover td{background:var(--panel)}
 .acc-btn{font-size:15px;font-weight:700;letter-spacing:0;padding:5px 10px;border:1px solid var(--borde);background:transparent;color:var(--texto-dim);cursor:pointer;font-family:var(--fuente-body);border-radius:8px}
 .acc-btn:hover{border-color:var(--borde-fuerte);color:var(--texto)}
 .acc-btn.danger{color:var(--peligro);border-color:var(--peligro-borde)}
+
+/* Ventana mediana (#226): la tabla se encoge en vez de sacar una barra horizontal.
+   En 640 px o menos cada fila ya es una tarjeta (componentes.css, #141). */
+@media (min-width: 641px) and (max-width: 1280px) {
+  th, td { padding: 12px 6px; font-size: 14px; }
+  th { letter-spacing: 0; }
+  td { overflow-wrap: normal; }
+  td[data-etiqueta="Correo"] { overflow-wrap: anywhere; }
+  .rol-badge { letter-spacing: 0; white-space: nowrap; padding: 3px 6px; }
+  .acc-form + .acc-form { margin-top: 6px; }
+}
+@media (min-width: 641px) and (max-width: 959px) {
+  .ad-layout > .ad-main { padding-inline: 16px; }
+  th { font-size: 13px; }
+}

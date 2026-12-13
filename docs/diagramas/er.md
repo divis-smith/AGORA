@@ -1,6 +1,6 @@
 # Modelo entidad-relación
 
-Sale de `scripts/esquema.sql` (26 tablas, SQLite). Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
+Sale de `scripts/esquema.sql` (27 tablas, SQLite). Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
 
 ```mermaid
 erDiagram
@@ -42,6 +42,8 @@ erDiagram
     USUARIOS ||--o{ SOLICITUDES_SOPORTE : "usuario_id"
     USUARIOS ||--o{ SUSCRIPCIONES_FORO : "usuario_id"
     FOROS ||--o{ SUSCRIPCIONES_FORO : "foro_id"
+    USUARIOS ||--o{ CAMBIOS_ROL : "usuario_id"
+    USUARIOS ||--o{ CAMBIOS_ROL : "cambiado_por"
 
     USUARIOS {
         int id PK
@@ -245,6 +247,14 @@ erDiagram
         int fallos "seguidos, hasta 5"
         datetime ultimo_fallo "UTC"
     }
+    CAMBIOS_ROL {
+        int id PK
+        int usuario_id FK "a quién"
+        int cambiado_por FK "qué administrador"
+        string rol_anterior
+        string rol_nuevo
+        datetime creado_en "UTC"
+    }
     SESIONES_CERRADAS {
         string sesion_id PK "identificador que va en la cookie"
         datetime cerrada_en "UTC"
@@ -258,6 +268,7 @@ erDiagram
 - `sesiones_cerradas` guarda el identificador de cada sesión que se cerró con «Salir», para que una copia de la cookie no sirva. No dice de quién era. Las filas de más de 31 días se borran solas, porque la cookie ya venció (#284).
 - `preferencias_notificacion` solo tiene filas de quien guardó sus preferencias en Ajustes; si no hay fila para un tipo, el usuario recibe esa notificación (#94).
 - `publicaciones.hashtags` guarda en JSON los hashtags que se escriben como #tema en el contenido, por ejemplo `["#cálculo","#python"]`, o NULL si no hay (#90). `publicaciones.visibilidad` existe pero el código todavía no la usa (RF-10).
+- `cambios_rol` guarda cada cambio de rol: a quién, quién lo hizo, el rol anterior, el nuevo y cuándo (#288). La app solo agrega filas. Todavía no hay pantalla para verlas; se consultan en la base de datos.
 - `usuarios.verificado` tampoco tiene un flujo que lo cambie (RF-03).
 - Los reportes (`reportes.referencia_id`) apuntan a una publicación, un comentario o un usuario según `reportes.tipo`, así que esa relación no la puede forzar la base de datos y no aparece como línea en el diagrama.
 - `ON DELETE CASCADE` está en casi todas las claves foráneas: borrar un usuario borra también sus publicaciones, comentarios, mensajes y reacciones.

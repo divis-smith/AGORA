@@ -16,12 +16,13 @@ from werkzeug.security import generate_password_hash
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 from backend import aplicacion as agora  # noqa: E402
-from backend.nucleo.cabeceras import registrar_cabeceras  # noqa: E402
+from backend.nucleo.cabeceras import CABECERAS, registrar_cabeceras  # noqa: E402
 
 ESPERADAS = {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'same-origin',
+    'Content-Security-Policy': CABECERAS['Content-Security-Policy'],  # detalle en test_content_security_policy.py
 }
 
 

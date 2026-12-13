@@ -17,6 +17,19 @@ ROLES = ('estudiante', 'moderador', 'admin')
 
 USUARIO_NO_ENCONTRADO = 'No encontramos a esa persona.'
 
+# Quién cambió el rol de quién y cuándo (Issue #288). Debe coincidir con
+# scripts/esquema.sql y scripts/migraciones/005_cambios_rol.sql.
+_ESQUEMA_CAMBIOS_ROL = """
+CREATE TABLE IF NOT EXISTS cambios_rol (
+    id            INTEGER  PRIMARY KEY AUTOINCREMENT,
+    usuario_id    INTEGER  NOT NULL REFERENCES usuarios(id),
+    cambiado_por  INTEGER  NOT NULL REFERENCES usuarios(id),
+    rol_anterior  TEXT     NOT NULL,
+    rol_nuevo     TEXT     NOT NULL,
+    creado_en     DATETIME DEFAULT CURRENT_TIMESTAMP
+)
+"""
+
 
 def errores_de_largo(nombre, carrera, universidad, bio=''):
     """Devuelve {campo: mensaje} con los textos del perfil que pasan de su largo máximo."""
@@ -110,13 +123,27 @@ def buscar_usuarios(conn, texto):
 
 
 def cambiar_rol(conn, admin_id, usuario_id, rol):
-    """Cambia el rol de un usuario. Devuelve el mensaje de error, o None si lo cambió."""
+    """Cambia el rol de un usuario. Devuelve el mensaje de error, o None si lo cambió.
+
+    Deja anotado en `cambios_rol` quién lo hizo, a quién y cuándo (Issue #288). Las dos
+    escrituras van en el mismo commit: no hay cambio sin registro. Elegir el rol que la
+    persona ya tiene no se anota, porque no cambió nada.
+    """
     if usuario_id == admin_id:
         return 'No puedes cambiar tu propio rol.'
     if rol not in ROLES:
         return 'Elige un rol de la lista: estudiante, moderador o administrador.'
-    if obtener_rol(conn, usuario_id) is None:
+    actual = obtener_rol(conn, usuario_id)
+    if actual is None:
         return USUARIO_NO_ENCONTRADO
+    if actual['rol'] == rol:
+        return None
+    conn.execute(_ESQUEMA_CAMBIOS_ROL)
+    conn.execute(
+        """INSERT INTO cambios_rol (usuario_id, cambiado_por, rol_anterior, rol_nuevo)
+           VALUES (?, ?, ?, ?)""",
+        (usuario_id, admin_id, actual['rol'], rol),
+    )
     conn.execute("UPDATE usuarios SET rol = ? WHERE id = ?", (rol, usuario_id))
     conn.commit()
     return None

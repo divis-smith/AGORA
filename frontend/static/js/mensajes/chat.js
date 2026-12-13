@@ -108,10 +108,10 @@ inputMsg.addEventListener('keydown', function (e) {
 
 /* ── Notificar "escribiendo…" al otro ── */
 inputMsg.addEventListener('input', function () {
-  socket.emit('escribiendo', { conv_id: CONV_ID, autor_id: ME });
+  socket.emit('escribiendo', { conv_id: CONV_ID });
   clearTimeout(escribiendoTimer);
   escribiendoTimer = setTimeout(() => {
-    socket.emit('dejo_escribir', { conv_id: CONV_ID, autor_id: ME });
+    socket.emit('dejo_escribir', { conv_id: CONV_ID });
   }, 1800);
 });
 

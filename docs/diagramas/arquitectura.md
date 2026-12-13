@@ -48,7 +48,7 @@ flowchart TB
         RT[tiempo_real.py<br/>eventos de Socket.IO]
     end
 
-    DB[(SQLite<br/>26 tablas)]
+    DB[(SQLite<br/>27 tablas)]
 
     B -->|HTTP| APP
     B <-->|WebSocket| RT
@@ -63,16 +63,19 @@ flowchart TB
 
 ## Cosas que tener en cuenta
 - Cada módulo funcional tiene un Blueprint en `backend/rutas/`, un servicio en `backend/servicios/` (con las consultas SQL) y su carpeta en `frontend/templates/` y `frontend/static/`. Así se agrega un módulo sin tocar el núcleo (RNF-05).
+- `/` muestra la página de presentación (`templates/publico/inicio.html`) a quien no tiene sesión y lleva al feed a quien sí. Su cabecera es solo de esa página: no usa el menú de la app (#277).
 - El menú lateral se define una sola vez en `frontend/static/css/compartidos/base.css`; las hojas de cada página solo contienen sus propios estilos y reglas de distribución.
 - `frontend/static/css/compartidos/componentes.css` es la fuente de estilos de modales, campos y estados vacíos. `frontend/static/js/compartidos/interaccion.js` centraliza abrirlos y cerrarlos con Cancelar, clic fuera o Escape.
 - Los colores viven solo como variables en `:root` de `compartidos/base.css`. `:root[data-tema="claro"]` y `:root[data-tema="automatico"]` (con `prefers-color-scheme: light`) cambian esos valores. `static/js/compartidos/tema.js` se carga en el `<head>` antes de los estilos, lee la elección guardada en `localStorage` y pone `data-tema` en `<html>`; si no hay elección, queda el tema oscuro (#113).
 - Las familias tipográficas se definen como `--fuente-body` y `--fuente-display` en el mismo archivo. La paleta, las clases de componentes y sus tamaños actuales están descritos en [`docs/guia-de-estilos.md`](../guia-de-estilos.md) (#138).
-- En pantallas de hasta 640 px, el menú compartido se abre como cajón superpuesto; en escritorio conserva su posición lateral fija.
+- En ventanas de menos de 900 px, el menú compartido se abre como cajón superpuesto; desde ese ancho queda fijo a la izquierda (#226).
 - Protección CSRF (`nucleo/csrf.py`): cada sesión tiene un token. Los formularios POST lo mandan en un campo oculto y los `fetch` en la cabecera `X-CSRFToken` (`static/js/compartidos/csrf.js`); antes de cada petición que cambia datos se compara con el de la sesión. Socket.IO solo acepta conexiones del mismo sitio. Cerrar sesión (`/logout`) también es POST con token.
+- Socket.IO (`tiempo_real.py`) rechaza a quien no tiene una sesión activa. Los avisos de «está escribiendo» usan el usuario de la sesión, no el que manda el navegador, y solo llegan entre participantes de la conversación (#285).
 - Los enlaces de repositorio y demo de proyectos se validan en `rutas/portafolio.py` y el filtro `url_http_valida` del núcleo oculta los esquemas no permitidos, incluso en proyectos guardados antes de la validación (#80).
+- `nucleo/cabeceras.py` agrega `Content-Security-Policy` a todas las respuestas: solo corren los scripts de `static/js` y el de Socket.IO. Las plantillas no pueden llevar `<script>` con código, `style="..."` ni `onclick="..."`; un recurso de otro sitio se agrega a `POLITICA_CONTENIDO` (#290).
 - La configuración viene de variables de entorno (`AGORA_ENTORNO`, `SECRET_KEY`, `DATABASE_PATH`, `FLASK_DEBUG`, `LOG_LEVEL`, `SITIO_HTTPS`, `ORIGENES_PERMITIDOS`); si existe un `.env` en la raíz, `nucleo/configuracion.py` lo carga sin pisar las variables ya definidas (#117). Con `AGORA_ENTORNO=produccion`, `nucleo/configuracion.py` detiene el arranque si `SECRET_KEY` no es segura o si `FLASK_DEBUG` está activo.
 - Las imágenes subidas se validan, se vuelven a codificar con Pillow y se guardan en `frontend/static/uploads/` (que Git ignora).
-- Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). `before_request` expulsa las sesiones de cuentas suspendidas, las que ya se cerraron y las que se abrieron con una contraseña anterior (`servicios/sesiones.py`, #284).
+- Los roles son estudiante, moderador y administrador (columna `usuarios.rol`). Cada cambio de rol hecho por un administrador queda en `cambios_rol` (#288). `before_request` expulsa las sesiones de cuentas suspendidas, las que ya se cerraron y las que se abrieron con una contraseña anterior (`servicios/sesiones.py`, #284).
 - Los tests (`tests/`) y el workflow de CI (`.github/workflows/tests.yml`) corren con `unittest`.
 - `nucleo/registro.py` agrega a `app.logger` el archivo `logs/agora.log`, que rota cada 1 MB y guarda 5 anteriores; los errores no manejados quedan con fecha, hora y traza (#118).
 - `nucleo/errores.py` muestra las páginas de 404 y 500 (`templates/errores/`), o JSON si la petición es del JavaScript. Las rutas nunca muestran el texto de una excepción inesperada: avisan con un mensaje genérico y la guardan con `current_app.logger.exception` (#81).

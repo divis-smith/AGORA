@@ -1,5 +1,6 @@
 """
-Pruebas del issue #19: el administrador busca usuarios y cambia su rol (RF-38).
+Pruebas de los issues #19 y #288: el administrador busca usuarios, cambia su rol
+y el cambio queda registrado (RF-38).
 Ejecutar desde la raíz del proyecto: python -m unittest discover -s tests -v
 
 Usan una base de datos temporal; no tocan agora.db.
@@ -10,10 +11,13 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from backend import aplicacion as agora  # noqa: E402
 from backend.servicios import cuentas  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
 
 ADMIN, MODERADOR, VALENTINA, PEDRO, ROSA = 1, 2, 3, 4, 5
 
@@ -176,6 +180,64 @@ class CambiarMiPropioRol(GestionBase):
         error = cuentas.cambiar_rol(self.conexion(), ADMIN, ADMIN, 'moderador')
         self.assertEqual(error, 'No puedes cambiar tu propio rol.')
         self.assertEqual(self.rol_de(ADMIN), 'admin')
+
+
+class RegistroDeCambios(GestionBase):
+    """Escenario: Cambio de rol (#288)."""
+
+    def registros(self):
+        conn = self.conexion()
+        conn.execute(cuentas._ESQUEMA_CAMBIOS_ROL)
+        return [dict(f) for f in conn.execute("SELECT * FROM cambios_rol ORDER BY id")]
+
+    def test_guarda_quien_a_quien_y_cuando(self):
+        # La base de estas pruebas no tiene la tabla: también prueba que el servicio la crea.
+        self.cambiar_rol(self.cliente(ADMIN), PEDRO, 'moderador')
+        [fila] = self.registros()
+        self.assertEqual((fila['cambiado_por'], fila['usuario_id']), (ADMIN, PEDRO))
+        self.assertEqual((fila['rol_anterior'], fila['rol_nuevo']), ('estudiante', 'moderador'))
+        ahora = self.conexion().execute("SELECT datetime('now', '-1 minute')").fetchone()[0]
+        self.assertGreaterEqual(fila['creado_en'], ahora)
+
+    def test_cada_cambio_agrega_una_fila(self):
+        admin = self.cliente(ADMIN)
+        self.cambiar_rol(admin, PEDRO, 'moderador')
+        self.cambiar_rol(admin, PEDRO, 'estudiante')
+        self.assertEqual([(f['rol_anterior'], f['rol_nuevo']) for f in self.registros()],
+                         [('estudiante', 'moderador'), ('moderador', 'estudiante')])
+
+    def test_lo_que_no_cambia_el_rol_no_se_anota(self):
+        admin = self.cliente(ADMIN)
+        self.cambiar_rol(admin, PEDRO, 'estudiante')  # ya lo era
+        self.cambiar_rol(admin, PEDRO, 'superadmin')
+        self.cambiar_rol(admin, 999, 'moderador')
+        self.cambiar_rol(admin, ADMIN, 'estudiante')
+        self.cambiar_rol(self.cliente(VALENTINA), PEDRO, 'admin')
+        self.assertEqual(self.registros(), [])
+
+    def test_si_el_cambio_falla_no_queda_registro(self):
+        conn = self.conexion()
+        conn.execute("""CREATE TRIGGER falla BEFORE UPDATE ON usuarios
+                        BEGIN SELECT RAISE(ABORT, 'falla'); END""")
+        with self.assertRaises(sqlite3.IntegrityError):
+            cuentas.cambiar_rol(conn, ADMIN, PEDRO, 'moderador')
+        conn.close()
+        self.assertEqual(self.registros(), [])
+        self.assertEqual(self.rol_de(PEDRO), 'estudiante')
+
+    def test_la_migracion_y_el_servicio_coinciden_con_esquema_sql(self):
+        def columnas(sql):
+            conn = sqlite3.connect(':memory:')
+            try:
+                conn.executescript(sql)
+                return conn.execute('PRAGMA table_info(cambios_rol)').fetchall()
+            finally:
+                conn.close()
+        esperadas = columnas((RAIZ / 'scripts' / 'esquema.sql').read_text(encoding='utf-8'))
+        migracion = RAIZ / 'scripts' / 'migraciones' / '005_cambios_rol.sql'
+        self.assertTrue(esperadas)
+        self.assertEqual(columnas(migracion.read_text(encoding='utf-8')), esperadas)
+        self.assertEqual(columnas(cuentas._ESQUEMA_CAMBIOS_ROL), esperadas)
 
 
 class SoloElAdministrador(GestionBase):

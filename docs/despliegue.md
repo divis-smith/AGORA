@@ -326,6 +326,11 @@ Se llena al hacer el primer despliegue (#129).
 
 - [ ] `curl -sI https://<dirección>/login` muestra `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` y `Referrer-Policy: same-origin`.
 
+**Comprobación de #290 (Content-Security-Policy):**
+
+- [ ] El mismo comando muestra `Content-Security-Policy`.
+- [ ] Con F12 → Consola abierta, se ve la letra Plus Jakarta Sans, un mensaje llega sin recargar y no sale ningún aviso de «Content Security Policy».
+
 **Problemas encontrados y su solución:**
 
 | Problema | Solución |

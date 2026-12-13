@@ -281,7 +281,18 @@ CREATE TABLE IF NOT EXISTS intentos_login (
     ultimo_fallo  DATETIME NOT NULL
 );
 
--- 25. SESIONES CERRADAS (Issue #284)
+-- 25. CAMBIOS DE ROL (Issue #288)
+-- Quién cambió el rol de quién y cuándo. Solo se agregan filas; la app nunca las edita ni borra.
+CREATE TABLE IF NOT EXISTS cambios_rol (
+    id            INTEGER  PRIMARY KEY AUTOINCREMENT,
+    usuario_id    INTEGER  NOT NULL REFERENCES usuarios(id),
+    cambiado_por  INTEGER  NOT NULL REFERENCES usuarios(id),
+    rol_anterior  TEXT     NOT NULL,
+    rol_nuevo     TEXT     NOT NULL,
+    creado_en     DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 26. SESIONES CERRADAS (Issue #284)
 -- La sesión vive en la cookie del navegador. Al salir, su identificador queda aquí para que
 -- una copia de la cookie no sirva. Las filas de más de 31 días se borran: la cookie ya venció.
 CREATE TABLE IF NOT EXISTS sesiones_cerradas (
@@ -289,7 +300,7 @@ CREATE TABLE IF NOT EXISTS sesiones_cerradas (
     cerrada_en  DATETIME NOT NULL
 );
 
--- 26. ÍNDICES (Issue #105, RNF-04)
+-- 27. ÍNDICES (Issue #105, RNF-04)
 -- Aceleran las consultas más repetidas. IF NOT EXISTS para poder volver a cargar el script.
 -- Una base ya creada los recibe con la migración 002_indices.sql (python scripts/migrar_db.py).
 -- Si agregas o cambias uno aquí, haz lo mismo en una migración nueva.
