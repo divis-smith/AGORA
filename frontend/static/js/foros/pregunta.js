@@ -17,6 +17,8 @@ async function votar(respId, valor, btnClicado) {
   const dnBtn = card.querySelector('.voto-btn.down');
   upBtn.classList.toggle('activo', data.mi_voto === 1);
   dnBtn.classList.toggle('activo', data.mi_voto === -1);
+  upBtn.setAttribute('aria-pressed', data.mi_voto === 1);
+  dnBtn.setAttribute('aria-pressed', data.mi_voto === -1);
 }
 
 delegar('click', '[data-votar-respuesta]', function (el) {

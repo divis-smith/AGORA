@@ -30,27 +30,27 @@
 
     <div class="menu-grid">
       <a href="{{ url_for('moderacion.admin_usuarios') }}" class="menu-card">
-        <div class="menu-card-icon">👥</div>
+        <div class="menu-card-icon" aria-hidden="true">👥</div>
         <div class="menu-card-titulo">Gestión de usuarios</div>
         <div class="menu-card-desc">Buscar usuarios y cambiar su rol.</div>
       </a>
       <a href="{{ url_for('moderacion.moderacion') }}" class="menu-card">
-        <div class="menu-card-icon">🛡</div>
+        <div class="menu-card-icon" aria-hidden="true">🛡</div>
         <div class="menu-card-titulo">Moderación</div>
         <div class="menu-card-desc">Revisar reportes pendientes y actuar sobre contenido.</div>
       </a>
       <a href="{{ url_for('moderacion.admin_foros') }}" class="menu-card">
-        <div class="menu-card-icon">💬</div>
+        <div class="menu-card-icon" aria-hidden="true">💬</div>
         <div class="menu-card-titulo">Gestión de foros</div>
         <div class="menu-card-desc">Crear y eliminar foros temáticos de la plataforma.</div>
       </a>
       <a href="{{ url_for('moderacion.admin_estadisticas') }}" class="menu-card">
-        <div class="menu-card-icon">📊</div>
+        <div class="menu-card-icon" aria-hidden="true">📊</div>
         <div class="menu-card-titulo">Estadísticas</div>
         <div class="menu-card-desc">Publicaciones por categoría, top publicadores y registros de la semana.</div>
       </a>
       <a href="{{ url_for('moderacion.admin_soporte') }}" class="menu-card">
-        <div class="menu-card-icon">📨</div>
+        <div class="menu-card-icon" aria-hidden="true">📨</div>
         <div class="menu-card-titulo">Solicitudes de soporte</div>
         <div class="menu-card-desc">
           {%- if solicitudes_pendientes == 1 %}1 solicitud pendiente.

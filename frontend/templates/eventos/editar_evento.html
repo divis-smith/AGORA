@@ -12,50 +12,50 @@
       {{ csrf_campo() }}
       <div class="card">
         <div class="campo">
-          <label>Título *</label>
-          <input type="text" name="titulo" value="{{ evento.titulo }}" required maxlength="120">
+          <label for="evento-titulo">Título *</label>
+          <input type="text" id="evento-titulo" name="titulo" value="{{ evento.titulo }}" required maxlength="120">
         </div>
         <div class="campo">
-          <label>Descripción</label>
-          <textarea name="descripcion" maxlength="1000">{{ evento.descripcion or '' }}</textarea>
+          <label for="evento-descripcion">Descripción</label>
+          <textarea id="evento-descripcion" name="descripcion" maxlength="1000">{{ evento.descripcion or '' }}</textarea>
         </div>
         <div class="campo-fila">
           <div class="campo">
-            <label>Categoría</label>
-            <select name="categoria">
+            <label for="evento-categoria">Categoría</label>
+            <select id="evento-categoria" name="categoria">
               {% for cat in ['academico','cultural','deportivo','bienestar'] %}
                 <option value="{{ cat }}" {% if evento.categoria==cat %}selected{% endif %}>{{ cat|capitalize }}</option>
               {% endfor %}
             </select>
           </div>
           <div class="campo">
-            <label>Organizador</label>
-            <input type="text" name="organizador" value="{{ evento.organizador or '' }}" maxlength="100">
+            <label for="evento-organizador">Organizador</label>
+            <input type="text" id="evento-organizador" name="organizador" value="{{ evento.organizador or '' }}" maxlength="100">
           </div>
         </div>
         <div class="campo-fila">
           <div class="campo">
-            <label>Fecha *</label>
-            <input type="date" name="fecha" value="{{ evento.fecha }}" required>
+            <label for="evento-fecha">Fecha *</label>
+            <input type="date" id="evento-fecha" name="fecha" value="{{ evento.fecha }}" required>
           </div>
           <div class="campo">
-            <label>Cupos (vacío = sin límite)</label>
-            <input type="number" name="cupos" value="{{ evento.cupos or '' }}" min="1">
+            <label for="evento-cupos">Cupos (vacío = sin límite)</label>
+            <input type="number" id="evento-cupos" name="cupos" value="{{ evento.cupos or '' }}" min="1">
           </div>
         </div>
         <div class="campo-fila">
           <div class="campo">
-            <label>Hora inicio</label>
-            <input type="time" name="hora_inicio" value="{{ evento.hora_inicio or '' }}">
+            <label for="evento-hora_inicio">Hora inicio</label>
+            <input type="time" id="evento-hora_inicio" name="hora_inicio" value="{{ evento.hora_inicio or '' }}">
           </div>
           <div class="campo">
-            <label>Hora fin</label>
-            <input type="time" name="hora_fin" value="{{ evento.hora_fin or '' }}">
+            <label for="evento-hora_fin">Hora fin</label>
+            <input type="time" id="evento-hora_fin" name="hora_fin" value="{{ evento.hora_fin or '' }}">
           </div>
         </div>
         <div class="campo">
-          <label>Lugar</label>
-          <input type="text" name="lugar" value="{{ evento.lugar or '' }}" maxlength="120">
+          <label for="evento-lugar">Lugar</label>
+          <input type="text" id="evento-lugar" name="lugar" value="{{ evento.lugar or '' }}" maxlength="120">
         </div>
         <div class="card-footer">
           <a href="{{ url_for('eventos.ver_evento', evento_id=evento.id) }}" class="btn-secondary">Cancelar</a>

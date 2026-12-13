@@ -13,6 +13,7 @@ async function reaccionar(postId) {
 
   total.textContent = data.total;
   btn.classList.toggle('activa', data.activa);
+  btn.setAttribute('aria-pressed', data.activa);
 }
 
 // ── Guardar / quitar de guardados (Issue #92) ────────────

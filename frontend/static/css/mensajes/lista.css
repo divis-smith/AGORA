@@ -21,13 +21,19 @@
 .conv-item:last-child { border-bottom:0; }
 
 .conv-item {
-  display:flex; align-items:center; gap:14px;
-  padding:16px 28px;
+  display:flex; align-items:center;
   border-bottom:1px solid var(--borde);
-  text-decoration:none; color:var(--texto);
   transition:background .12s;
   position:relative;
 }
+.conv-enlace {
+  flex:1; min-width:0;
+  display:flex; align-items:center; gap:14px;
+  padding:16px 28px;
+  text-decoration:none; color:var(--texto);
+}
+/* La lista recorta lo que se sale: el foco se dibuja por dentro */
+.conv-enlace:focus-visible { outline-offset:-4px; }
 .conv-item:hover { background:var(--superficie); }
 .conv-item.no-leido { background:var(--panel); }
 
@@ -69,13 +75,26 @@
   position:absolute; right:10px; top:50%; transform:translateY(-50%);
   font-size:15px; color:var(--texto-dim);
   background:none; border:none; cursor:pointer;
-  display:none; padding:4px 8px;
+  opacity:0; padding:4px 8px;
   transition:color .12s;
 }
 .conv-archivar:hover { color:var(--peligro); }
-.conv-item:hover .conv-archivar { display:block; }
-/* «Archivar» ocupa el lugar de la fecha al pasar el mouse, en vez de quedar encima (#152). */
-.conv-item:hover .conv-tiempo { visibility:hidden; }
+.conv-item:hover .conv-archivar, .conv-archivar:focus-visible { opacity:1; }
+/* «Archivar» ocupa el lugar de la fecha al pasar el mouse o llegar con el teclado, en vez de
+   quedar encima (#152). */
+.conv-item:hover .conv-tiempo, .conv-item:has(.conv-archivar:focus-visible) .conv-tiempo { visibility:hidden; }
+/* Sin mouse no hay "pasar por encima": el botón se ve siempre, junto a la fecha (#145). */
+@media (hover: none) {
+  .conv-archivar { position:static; transform:none; opacity:1; margin-right:12px; padding:12px 8px; }
+  .conv-enlace { padding-right:8px; }
+  .conv-item:hover .conv-tiempo { visibility:visible; }
+}
+/* En el celular la fecha baja a otra línea, para que el nombre quepa junto a «Archivar» */
+@media (max-width: 640px) {
+  .conv-enlace { flex-wrap:wrap; gap:2px 14px; padding:14px 8px 14px 16px; }
+  .conv-info { flex-basis:calc(100% - 58px); }
+  .conv-tiempo { margin-left:58px; }
+}
 
 /* Vacío */
 .msgs-vacio {

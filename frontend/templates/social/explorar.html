@@ -25,6 +25,7 @@
           class="busqueda-input"
           type="text"
           name="q"
+          aria-label="Buscar en Ágora"
           value="{{ q }}"
           placeholder="Busca publicaciones, personas, foros y proyectos…"
           autocomplete="off"
@@ -58,7 +59,7 @@
       {% if total == 0 %}
         <!-- Estado vacío -->
         <div class="vacio-wrap">
-          <div class="vacio-icono">⊘</div>
+          <div class="vacio-icono" aria-hidden="true">⊘</div>
           <div class="vacio-titulo">Sin resultados para "{{ q }}"</div>
           <div class="vacio-sub">
             Prueba con otras palabras clave<br/>
@@ -72,7 +73,7 @@
         {% if posts %}
           <div class="seccion-titulo">Publicaciones ({{ posts|length }})</div>
           {% for p in posts %}
-            <a class="post-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
+            <div class="post-card">
               <div class="post-cat-badge pildora">
                 {% if p.categoria == 'academico' %}ACADÉMICO
                 {% elif p.categoria == 'meme' %}MEME
@@ -80,12 +81,12 @@
                 {% elif p.categoria == 'portafolio' %}PORTAFOLIO
                 {% else %}GENERAL{% endif %}
               </div>
-              <div class="post-card-titulo">{{ p.titulo }}</div>
+              <div class="post-card-titulo"><a class="post-card-enlace" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">{{ p.titulo }}</a></div>
               <div class="post-card-snippet">{{ p.contenido }}</div>
               <div class="post-card-meta">
                 <span>
                   {% if p.es_anonimo %}Anónimo
-                  {% else %}<a class="u-enlace-limpio u-peso-600" href="{{ url_for('social.ver_perfil_usuario', usuario_id=p.autor_id) if p.autor_id else '#' }}">{{ p.autor_nombre }}</a>{% endif %}
+                  {% else %}<a class="post-card-autor u-enlace-limpio u-peso-600" href="{{ url_for('social.ver_perfil_usuario', usuario_id=p.autor_id) if p.autor_id else '#' }}">{{ p.autor_nombre }}</a>{% endif %}
                 </span>
                 <span>·</span>
                 <span>{{ p.tiempo_relativo }}</span>
@@ -94,7 +95,7 @@
                 <span>·</span>
                 <span>{{ p.total_comentarios }} comentarios</span>
               </div>
-            </a>
+            </div>
           {% endfor %}
         {% endif %}
 
@@ -106,7 +107,7 @@
               {# Por ahora el perfil solo es del usuario en sesión,
                  más adelante apuntará a /perfil/<id> ── Prioridad 2 #}
               <div class="persona-card">
-                <a class="u-sin-subrayado" href="{{ url_for('social.ver_perfil_usuario', usuario_id=u.id) }}">
+                <a class="u-sin-subrayado" href="{{ url_for('social.ver_perfil_usuario', usuario_id=u.id) }}" aria-label="Ver perfil de {{ u.nombre }}">
                   <div class="persona-avatar u-cursor-mano">{{ u.nombre[0].upper() }}</div>
                 </a>
                 <div class="persona-info">
@@ -125,7 +126,7 @@
           {% for f in foros %}
             {# Enlace a /foros/<id> — se activará en el módulo Foros (Prioridad 1) #}
             <div class="foro-card">
-              <div class="foro-icono">◉</div>
+              <div class="foro-icono" aria-hidden="true">◉</div>
               <div class="foro-info">
                 <div class="foro-nombre">{{ f.nombre }}</div>
                 {% if f.descripcion %}
@@ -168,7 +169,7 @@
       {% if posts %}
         <div class="seccion-titulo">Publicaciones recientes</div>
         {% for p in posts %}
-          <a class="post-card" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">
+          <div class="post-card">
             <div class="post-cat-badge pildora">
               {% if p.categoria == 'academico' %}ACADÉMICO
               {% elif p.categoria == 'meme' %}MEME
@@ -176,18 +177,18 @@
               {% elif p.categoria == 'portafolio' %}PORTAFOLIO
               {% else %}GENERAL{% endif %}
             </div>
-            <div class="post-card-titulo">{{ p.titulo }}</div>
+            <div class="post-card-titulo"><a class="post-card-enlace" href="{{ url_for('publicaciones.post_detalle', post_id=p.id) }}">{{ p.titulo }}</a></div>
             <div class="post-card-meta">
               <span>
                 {% if p.es_anonimo %}Anónimo
-                {% else %}<a class="u-enlace-limpio u-peso-600" href="{{ url_for('social.ver_perfil_usuario', usuario_id=p.autor_id) if p.autor_id else '#' }}">{{ p.autor_nombre }}</a>{% endif %}
+                {% else %}<a class="post-card-autor u-enlace-limpio u-peso-600" href="{{ url_for('social.ver_perfil_usuario', usuario_id=p.autor_id) if p.autor_id else '#' }}">{{ p.autor_nombre }}</a>{% endif %}
               </span>
               <span>·</span>
               <span>{{ p.tiempo_relativo }}</span>
               <span>·</span>
               <span>{{ p.total_reacciones }} reacciones</span>
             </div>
-          </a>
+          </div>
         {% endfor %}
       {% endif %}
 
@@ -213,7 +214,7 @@
         <div class="seccion-titulo">Foros populares</div>
         {% for f in foros %}
           <div class="foro-card">
-            <div class="foro-icono">◉</div>
+            <div class="foro-icono" aria-hidden="true">◉</div>
             <div class="foro-info">
               <div class="foro-nombre">{{ f.nombre }}</div>
               {% if f.descripcion %}

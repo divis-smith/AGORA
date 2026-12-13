@@ -83,9 +83,11 @@
           <div class="resp-acciones">
             <!-- Votos -->
             <div class="resp-votos">
-              <button class="voto-btn up {% if r.mi_voto == 1 %}activo{% endif %}" data-votar-respuesta="{{ r.id }}" data-voto="1">▲</button>
+              <button class="voto-btn up {% if r.mi_voto == 1 %}activo{% endif %}" data-votar-respuesta="{{ r.id }}" data-voto="1"
+                      aria-label="Votar a favor" aria-pressed="{{ 'true' if r.mi_voto == 1 else 'false' }}">▲</button>
               <span class="voto-total" id="votos-{{ r.id }}">{{ r.votos }}</span>
-              <button class="voto-btn down {% if r.mi_voto == -1 %}activo{% endif %}" data-votar-respuesta="{{ r.id }}" data-voto="-1">▼</button>
+              <button class="voto-btn down {% if r.mi_voto == -1 %}activo{% endif %}" data-votar-respuesta="{{ r.id }}" data-voto="-1"
+                      aria-label="Votar en contra" aria-pressed="{{ 'true' if r.mi_voto == -1 else 'false' }}">▼</button>
             </div>
 
             <!-- Marcar como correcta (solo el autor de la pregunta) -->
@@ -103,7 +105,7 @@
 
     {% else %}
       <div class="sin-resp">
-        <div class="sin-resp-icon">◉</div>
+        <div class="sin-resp-icon" aria-hidden="true">◉</div>
         <div class="sin-resp-txt">Sin respuestas aún. ¡Sé el primero en ayudar!</div>
       </div>
     {% endif %}

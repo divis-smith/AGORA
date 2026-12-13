@@ -79,6 +79,7 @@
             </div>
             <div class="proy-aplausos">
               <button class="aplauso-btn {% if p.yo_aplaudí %}activo{% endif %}" data-aplaudir="{{ p.id }}"
+                      aria-label="Aplaudir «{{ p.titulo }}»" aria-pressed="{{ 'true' if p.yo_aplaudí else 'false' }}"
                       title="Aplaudir proyecto">
                 ★
               </button>
@@ -91,7 +92,7 @@
     {% else %}
       <div class="seccion-label">Mis proyectos</div>
       <div class="vacio-wrap">
-        <div class="vacio-icono">◫</div>
+        <div class="vacio-icono" aria-hidden="true">◫</div>
         <div class="vacio-titulo">Aún no tienes proyectos</div>
         <div class="vacio-sub">
           Comparte tus trabajos académicos<br/>y proyectos personales con la comunidad.
@@ -149,7 +150,8 @@
               {% endif %}
             </div>
             <div class="proy-aplausos">
-              <button class="aplauso-btn {% if p.yo_aplaudí %}activo{% endif %}" data-aplaudir="{{ p.id }}">★</button>
+              <button class="aplauso-btn {% if p.yo_aplaudí %}activo{% endif %}" data-aplaudir="{{ p.id }}"
+                      aria-label="Aplaudir «{{ p.titulo }}»" aria-pressed="{{ 'true' if p.yo_aplaudí else 'false' }}">★</button>
               <span id="aplausos-{{ p.id }}">{{ p.total_aplausos }}</span>
             </div>
           </div>

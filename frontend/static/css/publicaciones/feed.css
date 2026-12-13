@@ -51,6 +51,9 @@
 
 /* Caja "¿Qué está pasando?" */
 .compose-box {
+  display: block;
+  width: 100%;
+  text-align: left;
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: 16px;

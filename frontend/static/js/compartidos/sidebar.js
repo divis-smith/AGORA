@@ -27,6 +27,7 @@
     conteoNotif++;
     setBadgeNotif(conteoNotif);
     mostrarToast('🔔 ' + data.mensaje, data.url);
+    anunciar('Notificación nueva: ' + data.mensaje);
   });
 
   /* ── Mensaje privado nuevo ── */

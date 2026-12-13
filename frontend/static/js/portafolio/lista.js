@@ -11,6 +11,7 @@ async function aplaudir(proyId, btn) {
   /* Actualiza todos los botones de ese proyecto (puede aparecer 2 veces) */
   document.querySelectorAll(`[data-aplaudir="${proyId}"]`).forEach(b => {
     b.classList.toggle('activo', data.activo);
+    b.setAttribute('aria-pressed', data.activo);
   });
 }
 

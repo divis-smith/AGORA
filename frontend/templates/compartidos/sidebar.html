@@ -15,62 +15,62 @@
   aria-label="Cerrar menú de navegación"
   hidden></button>
 
-<aside class="sidebar" id="main-sidebar" aria-label="Navegación principal">
+<aside class="sidebar" id="main-sidebar" aria-label="Menú">
   <div class="sidebar-top">
     <div class="sidebar-logo">
       {% with tamano = 28 %}{% include 'compartidos/logo.html' %}{% endwith %}
       Ágora
       <button type="button" class="sidebar-close" aria-label="Cerrar menú">×</button>
     </div>
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Navegación principal">
 
       <a class="nav-item {% if pagina_activa == 'feed' %}active{% endif %}"
-         href="{{ url_for('publicaciones.feed') }}">
-        <span class="nav-icon">◈</span> Inicio
+         href="{{ url_for('publicaciones.feed') }}"{% if pagina_activa == 'feed' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">◈</span> Inicio
       </a>
 
       <a class="nav-item {% if pagina_activa == 'explorar' %}active{% endif %}"
-         href="{{ url_for('social.explorar') }}">
-        <span class="nav-icon">⊕</span> Explorar
+         href="{{ url_for('social.explorar') }}"{% if pagina_activa == 'explorar' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">⊕</span> Explorar
       </a>
 
       <a class="nav-item {% if pagina_activa == 'tendencias' %}active{% endif %}"
-         href="{{ url_for('social.tendencias') }}">
-        <span class="nav-icon">▲</span> Tendencias
+         href="{{ url_for('social.tendencias') }}"{% if pagina_activa == 'tendencias' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">▲</span> Tendencias
       </a>
 
       <a class="nav-item {% if pagina_activa == 'foros' %}active{% endif %}"
-         href="{{ url_for('foros.foros') }}">
-        <span class="nav-icon">◉</span> Foros
+         href="{{ url_for('foros.foros') }}"{% if pagina_activa == 'foros' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">◉</span> Foros
       </a>
 
       <a class="nav-item {% if pagina_activa == 'portafolio' %}active{% endif %}"
-         href="{{ url_for('portafolio.portafolio') }}">
-        <span class="nav-icon">◫</span> Portafolio
+         href="{{ url_for('portafolio.portafolio') }}"{% if pagina_activa == 'portafolio' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">◫</span> Portafolio
       </a>
 
       <a class="nav-item {% if pagina_activa == 'eventos' %}active{% endif %}"
-         href="{{ url_for('eventos.eventos') }}">
-        <span class="nav-icon">◷</span> Eventos
+         href="{{ url_for('eventos.eventos') }}"{% if pagina_activa == 'eventos' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">◷</span> Eventos
       </a>
 
       <a class="nav-item {% if pagina_activa == 'perfil' %}active{% endif %}"
-         href="{{ url_for('social.perfil') }}">
-        <span class="nav-icon">◎</span> Perfil
+         href="{{ url_for('social.perfil') }}"{% if pagina_activa == 'perfil' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">◎</span> Perfil
       </a>
       <!-- Mis publicaciones guardadas (Issue #93) -->
       <a class="nav-item {% if pagina_activa == 'guardados' %}active{% endif %}"
-         href="{{ url_for('publicaciones.guardados') }}">
-        <span class="nav-icon">▤</span> Guardados
+         href="{{ url_for('publicaciones.guardados') }}"{% if pagina_activa == 'guardados' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">▤</span> Guardados
       </a>
       <a class="nav-item {% if pagina_activa == 'reportes' %}active{% endif %}"
-         href="{{ url_for('moderacion.reportes') }}">
-        <span class="nav-icon">⚑</span> Mis reportes
+         href="{{ url_for('moderacion.reportes') }}"{% if pagina_activa == 'reportes' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">⚑</span> Mis reportes
       </a>
 
       <!-- ── Notificaciones con badge ── -->
       <a class="nav-item {% if pagina_activa == 'notificaciones' %}active{% endif %} u-relativo"
-         href="{{ url_for('social.notificaciones') }}"
+         href="{{ url_for('social.notificaciones') }}"{% if pagina_activa == 'notificaciones' %} aria-current="page"{% endif %}
          id="nav-notificaciones">
         <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span> Notificaciones
         <span class="sidebar-contador sidebar-contador--notificaciones" id="notif-badge">0</span>
@@ -78,25 +78,25 @@
 
       <!-- ── Mensajes con badge ── -->
       <a class="nav-item {% if pagina_activa == 'mensajes' %}active{% endif %} u-relativo"
-         href="{{ url_for('mensajes.mensajes') }}"
+         href="{{ url_for('mensajes.mensajes') }}"{% if pagina_activa == 'mensajes' %} aria-current="page"{% endif %}
          id="nav-mensajes">
         <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Mensajes
         <span class="sidebar-contador sidebar-contador--mensajes" id="msgs-badge">0</span>
       </a>
 
       <a class="nav-item {% if pagina_activa == 'ajustes' %}active{% endif %}"
-         href="{{ url_for('ajustes.ajustes') }}">
-        <span class="nav-icon">◌</span> Ajustes
+         href="{{ url_for('ajustes.ajustes') }}"{% if pagina_activa == 'ajustes' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">◌</span> Ajustes
       </a>
 
       <a class="nav-item {% if pagina_activa == 'ayuda' %}active{% endif %}"
-         href="{{ url_for('ajustes.ayuda') }}">
-        <span class="nav-icon">◎</span> Ayuda
+         href="{{ url_for('ajustes.ayuda') }}"{% if pagina_activa == 'ayuda' %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">◎</span> Ayuda
       </a>
 
       {% if session.rol in ('admin', 'moderador') %}
         <a class="nav-item {% if pagina_activa == 'moderacion' %}active{% endif %} sidebar-enlace-separado"
-           href="{{ url_for('moderacion.moderacion') }}">
+           href="{{ url_for('moderacion.moderacion') }}"{% if pagina_activa == 'moderacion' %} aria-current="page"{% endif %}>
           <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></span> Moderación
         </a>
       {% endif %}
@@ -104,7 +104,7 @@
       {#- Solo oculta el enlace; el permiso real lo revisa admin_required en el servidor. #}
       {% if session.rol == 'admin' %}
         <a class="nav-item {% if pagina_activa == 'admin' %}active{% endif %}"
-           href="{{ url_for('moderacion.admin_panel') }}">
+           href="{{ url_for('moderacion.admin_panel') }}"{% if pagina_activa == 'admin' %} aria-current="page"{% endif %}>
           <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Administración
         </a>
       {% endif %}
@@ -121,7 +121,7 @@
           data-confirmar-boton="Cerrar sesión">
       {{ csrf_campo() }}
       <button type="submit" class="sidebar-logout">
-        <span class="nav-icon">⏻</span> Salir
+        <span class="nav-icon" aria-hidden="true">⏻</span> Salir
       </button>
     </form>
 

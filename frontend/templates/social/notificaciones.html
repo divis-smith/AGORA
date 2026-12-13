@@ -26,7 +26,7 @@
       {% for n in notificaciones %}
         <div class="notif-card {{ '' if n.leida else 'no-leida' }}" data-notificacion="{{ n.id }}">
           <a class="notif-enlace" href="{{ n.url or '#' }}" data-abrir-notificacion="{{ n.id }}">
-            <div class="notif-icono">{{ iconos.get(n.tipo, '🔔') }}</div>
+            <div class="notif-icono" aria-hidden="true">{{ iconos.get(n.tipo, '🔔') }}</div>
             <div class="notif-contenido">
               <div class="notif-mensaje">{{ n.mensaje }}</div>
               <div class="notif-tiempo">{{ n.creado_en }}</div>

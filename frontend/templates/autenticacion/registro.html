@@ -11,7 +11,7 @@
 <div class="registro-wrap">
 
   <!-- ══ PANEL IZQUIERDO: formulario ══ -->
-  <div class="registro-panel">
+  <main class="registro-panel">
 
     <div class="login-logo reg-logo">{% with tamano = 40 %}{% include 'compartidos/logo.html' %}{% endwith %}Ágora</div>
     <h1 class="reg-titulo">Crear cuenta</h1>
@@ -142,10 +142,10 @@
       <a href="{{ url_for('autenticacion.login') }}">Iniciar sesión</a>
     </p>
 
-  </div><!-- /registro-panel -->
+  </main><!-- /registro-panel -->
 
   <!-- ══ PANEL DERECHO: qué puedes hacer ══ -->
-  <div class="registro-deco">
+  <aside class="registro-deco" aria-label="Qué puedes hacer en Ágora">
     <div class="deco-contenido">
       <p class="deco-titular">Tu plaza<br/><span>académica.</span></p>
 
@@ -164,7 +164,7 @@
         </li>
       </ol>
     </div>
-  </div>
+  </aside>
 
 </div><!-- /registro-wrap -->
 {% endblock %}

@@ -80,7 +80,7 @@ def buscar(conn, q, tipo):
     if tipo in ('todo', 'posts'):
         filas = conn.execute(f"""
             SELECT p.id, p.titulo, p.contenido, p.categoria, p.es_anonimo, p.creado_en,
-                   u.nombre AS autor_nombre,
+                   p.autor_id, u.nombre AS autor_nombre,
                    {_SUBCONSULTAS_TOTALES}
             FROM publicaciones p JOIN usuarios u ON u.id = p.autor_id
             WHERE p.estado = 'publicado' AND (p.titulo LIKE ? OR p.contenido LIKE ?)
@@ -126,7 +126,7 @@ def destacados(conn, usuario_id):
     """Devuelve el contenido inicial de Explorar: (posts, personas, foros)."""
     filas = conn.execute(f"""
         SELECT p.id, p.titulo, p.categoria, p.es_anonimo, p.creado_en,
-               u.nombre AS autor_nombre,
+               p.autor_id, u.nombre AS autor_nombre,
                {_SUBCONSULTAS_TOTALES}
         FROM publicaciones p JOIN usuarios u ON u.id = p.autor_id
         WHERE p.estado = 'publicado' ORDER BY p.creado_en DESC LIMIT 6

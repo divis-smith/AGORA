@@ -17,12 +17,12 @@
         <input type="hidden" name="accion" value="crear">
         <div class="campo-fila">
           <div class="campo">
-            <label>Nombre *</label>
-            <input type="text" name="nombre" required maxlength="80" placeholder="Nombre del foro…">
+            <label for="foro-nombre">Nombre *</label>
+            <input type="text" id="foro-nombre" name="nombre" required maxlength="80" placeholder="Nombre del foro…">
           </div>
           <div class="campo">
-            <label>Categoría</label>
-            <select name="categoria">
+            <label for="foro-categoria">Categoría</label>
+            <select id="foro-categoria" name="categoria">
               {% for valor, etiqueta in categorias %}
                 <option value="{{ valor }}">{{ etiqueta }}</option>
               {% endfor %}
@@ -30,8 +30,8 @@
           </div>
         </div>
         <div class="campo">
-          <label>Descripción</label>
-          <input type="text" name="descripcion" maxlength="200" placeholder="Descripción breve…">
+          <label for="foro-descripcion">Descripción</label>
+          <input type="text" id="foro-descripcion" name="descripcion" maxlength="200" placeholder="Descripción breve…">
         </div>
         <div class="crear-footer">
           <button type="submit" class="btn-primary">Crear foro</button>
@@ -57,7 +57,7 @@
                 {{ csrf_campo() }}
                 <input type="hidden" name="accion" value="eliminar">
                 <input type="hidden" name="foro_id" value="{{ f.id }}">
-                <button type="submit" class="del-btn">✕ Eliminar</button>
+                <button type="submit" class="del-btn" aria-label="Eliminar el foro «{{ f.nombre }}»">✕ Eliminar</button>
               </form>
             </td>
           </tr>

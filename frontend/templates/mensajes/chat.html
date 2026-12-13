@@ -19,7 +19,7 @@
       <div class="chat-av">{{ otro.nombre[0].upper() }}</div>
 
       <div class="chat-info">
-        <div class="chat-nombre">{{ otro.nombre }}</div>
+        <h1 class="chat-nombre">{{ otro.nombre }}</h1>
         {% if otro.carrera %}
           <div class="chat-carrera">{{ otro.carrera }}</div>
         {% endif %}
@@ -37,11 +37,11 @@
     </div>
 
     <!-- ── Mensajes ── -->
-    <div class="chat-mensajes" id="chat-mensajes">
+    <div class="chat-mensajes" id="chat-mensajes" role="log" aria-label="Mensajes con {{ otro.nombre }}" tabindex="0">
 
       {% if not mensajes %}
         <div class="chat-vacio" id="chat-vacio">
-          <span>👋</span>
+          <span aria-hidden="true">👋</span>
           <p>Sé el primero en escribir algo.</p>
         </div>
       {% endif %}
@@ -72,12 +72,12 @@
     </div>
 
     <!-- ── "Escribiendo…" ── -->
-    <div class="escribiendo" id="escribiendo-label"></div>
+    <div class="escribiendo" id="escribiendo-label" role="status"></div>
 
     <!-- ── Input ── -->
     <div class="chat-input-wrap">
       <div class="chat-input-row">
-        <input type="text" id="inp-msg"
+        <input type="text" id="inp-msg" aria-label="Mensaje para {{ otro.nombre }}"
                placeholder="Escribe un mensaje…"
                maxlength="1000" autocomplete="off">
         <button class="btn-primary btn-enviar" id="btn-enviar" data-enviar-mensaje>Enviar mensaje</button>
