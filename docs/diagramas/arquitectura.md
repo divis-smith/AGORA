@@ -63,6 +63,7 @@ flowchart TB
 
 ## Cosas que tener en cuenta
 - Cada módulo funcional tiene un Blueprint en `backend/rutas/`, un servicio en `backend/servicios/` (con las consultas SQL) y su carpeta en `frontend/templates/` y `frontend/static/`. Así se agrega un módulo sin tocar el núcleo (RNF-05).
+- `/` muestra la página de presentación (`templates/publico/inicio.html`) a quien no tiene sesión y lleva al feed a quien sí. Su cabecera es solo de esa página: no usa el menú de la app (#277).
 - El menú lateral se define una sola vez en `frontend/static/css/compartidos/base.css`; las hojas de cada página solo contienen sus propios estilos y reglas de distribución.
 - `frontend/static/css/compartidos/componentes.css` es la fuente de estilos de modales, campos y estados vacíos. `frontend/static/js/compartidos/interaccion.js` centraliza abrirlos y cerrarlos con Cancelar, clic fuera o Escape.
 - Los colores viven solo como variables en `:root` de `compartidos/base.css`. `:root[data-tema="claro"]` y `:root[data-tema="automatico"]` (con `prefers-color-scheme: light`) cambian esos valores. `static/js/compartidos/tema.js` se carga en el `<head>` antes de los estilos, lee la elección guardada en `localStorage` y pone `data-tema` en `<html>`; si no hay elección, queda el tema oscuro (#113).
