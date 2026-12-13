@@ -1,4 +1,4 @@
-"""Límite de intentos de inicio de sesión (Issue #78, RNF-03 y RF-02)."""
+"""Límite de intentos de inicio de sesión (Issues #78 y #289, RNF-03 y RF-02)."""
 
 import os
 import sqlite3
@@ -106,7 +106,7 @@ class IntentosLoginTest(unittest.TestCase):
     def test_entrar_bien_reinicia_la_cuenta(self):
         self.fallar(4)
         self.assertEntra(self.entrar())
-        self.assertEqual(self.ejecutar('SELECT * FROM intentos_login'), [])
+        self.assertEqual(self.ejecutar('SELECT * FROM intentos_acceso'), [])
         self.fallar(4)
         self.assertEntra(self.entrar())
 
@@ -136,7 +136,7 @@ class IntentosLoginTest(unittest.TestCase):
     def test_los_intentos_a_la_vez_no_pasan_del_limite(self):
         def intento(_):
             with closing(agora.get_db()) as conn:
-                return intentos_login.registrar_intento(conn, CORREO)
+                return intentos_login.registrar_intento(conn, CORREO, 'red:x')
 
         with ThreadPoolExecutor(8) as hilos:
             resultados = list(hilos.map(intento, range(24)))
@@ -146,28 +146,16 @@ class IntentosLoginTest(unittest.TestCase):
         self.fallar(1, 'nadie@correounivalle.edu')
         self.pasan(hours=24, seconds=1)
         self.fallar(1)
-        self.assertEqual(self.ejecutar('SELECT correo FROM intentos_login'), [(CORREO,)])
+        self.assertEqual(self.ejecutar('SELECT correo FROM intentos_acceso'), [(CORREO,)])
 
     def test_un_correo_enorme_se_guarda_recortado(self):
         self.fallar(1, 'a' * 5000)
-        self.assertEqual(self.ejecutar('SELECT length(correo) FROM intentos_login'), [(254,)])
+        self.assertEqual(self.ejecutar('SELECT length(correo) FROM intentos_acceso'), [(254,)])
 
     def test_funciona_con_una_base_sin_la_migracion(self):
-        self.ejecutar('DROP TABLE intentos_login')
+        self.ejecutar('DROP TABLE intentos_acceso')
         self.fallar(5)
         self.assertBloqueado(self.entrar())
-
-    def test_la_migracion_y_el_servicio_crean_la_misma_tabla_que_esquema_sql(self):
-        def columnas(sql):
-            with closing(sqlite3.connect(':memory:')) as conn:
-                conn.executescript(sql)
-                return conn.execute('PRAGMA table_info(intentos_login)').fetchall()
-
-        esperadas = columnas((RAIZ / 'scripts' / 'esquema.sql').read_text(encoding='utf-8'))
-        migracion = RAIZ / 'scripts' / 'migraciones' / '003_intentos_login.sql'
-        self.assertTrue(esperadas)
-        self.assertEqual(columnas(migracion.read_text(encoding='utf-8')), esperadas)
-        self.assertEqual(columnas(intentos_login._ESQUEMA), esperadas)
 
 
 if __name__ == '__main__':

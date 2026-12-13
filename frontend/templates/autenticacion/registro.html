@@ -102,7 +102,7 @@
             name="password"
             placeholder="••••••••"
             required
-            minlength="{{ min_password or 6 }}"
+            minlength="{{ min_password }}"
             autocomplete="new-password"
             aria-describedby="password-regla{% if errores and errores.get('password') %} password-error{% endif %}"
             {% if errores and errores.get('password') %}aria-invalid="true" data-error-servidor="1"{% endif %}
@@ -110,7 +110,7 @@
           <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password"
                   aria-controls="password" aria-label="Mostrar contraseña">Mostrar</button>
         </div>
-        <div class="campo-hint" id="password-regla">Mínimo {{ min_password or 6 }} caracteres.</div>
+        <div class="campo-hint" id="password-regla">Mínimo {{ min_password }} caracteres.</div>
         {{ error_de('password') }}
       </div>
 

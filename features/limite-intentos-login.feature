@@ -4,7 +4,7 @@ Característica: Límite de intentos de inicio de sesión
   Quiero que se bloqueen los intentos repetidos con mi correo
   Para que nadie pueda adivinar mi contraseña probando muchas
 
-  # Referencia: Issue #78, RNF-03 y RF-02. Pruebas automáticas: tests/test_intentos_login.py
+  # Referencia: Issues #78 y #289 (desde #289 se cuenta por correo y origen), RNF-03 y RF-02. Pruebas automáticas: tests/test_intentos_login.py
 
   Escenario: Bloqueo después de 5 intentos fallidos
     Dado que escribí mal la contraseña 5 veces seguidas con el mismo correo

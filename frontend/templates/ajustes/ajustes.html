@@ -218,7 +218,7 @@
               <label for="password_nueva">Nueva contraseña</label>
               <div class="campo-contrasena">
                 <input type="password" id="password_nueva" name="password_nueva"
-                       placeholder="••••••••" required minlength="6"
+                       placeholder="••••••••" required minlength="{{ min_password }}"
                        autocomplete="new-password" data-validar-password>
                 <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password_nueva"
                         aria-controls="password_nueva" aria-label="Mostrar contraseña">Mostrar</button>
@@ -228,7 +228,7 @@
               <label for="password_conf2">Confirmar nueva contraseña</label>
               <div class="campo-contrasena">
                 <input type="password" id="password_conf2" name="password_conf"
-                       placeholder="••••••••" required minlength="6"
+                       placeholder="••••••••" required minlength="{{ min_password }}"
                        autocomplete="new-password" data-validar-password>
                 <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password_conf2"
                         aria-controls="password_conf2" aria-label="Mostrar contraseña">Mostrar</button>
@@ -242,7 +242,7 @@
         </div>
 
         <div class="seccion-footer">
-          <span>Mínimo 6 caracteres.</span>
+          <span>Mínimo {{ min_password }} caracteres.</span>
           <button type="submit" class="btn-primary" id="btn-cambiar-pwd">
             Cambiar contraseña
           </button>

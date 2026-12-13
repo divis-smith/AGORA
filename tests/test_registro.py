@@ -25,7 +25,7 @@ PASSWORD = 'clave-de-prueba'
 
 CUENTA_CREADA = '¡Cuenta creada! Ya puedes entrar.'
 CORREO_REPETIDO = 'Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.'
-PASSWORD_CORTA = 'La contraseña debe tener al menos 6 caracteres.'
+PASSWORD_CORTA = 'La contraseña debe tener al menos 8 caracteres.'
 PASSWORD_DISTINTA = 'Las contraseñas no coinciden.'
 CREDENCIALES = 'El correo o la contraseña no son correctos. Revísalos e intenta de nuevo.'
 SUSPENDIDA = 'Tu cuenta está suspendida. Contacta a un administrador.'
@@ -114,13 +114,13 @@ class RegistroTest(AutenticacionBase):
 
     def test_registro_con_una_contrasena_demasiado_corta(self):
         antes = self.total_usuarios()
-        respuesta = self.registrar('abcde')
+        respuesta = self.registrar('abcdefg')
         self.assertEqual(respuesta.status_code, 200)
         self.assertIn(PASSWORD_CORTA, respuesta.get_data(as_text=True))
         self.assertEqual(self.total_usuarios(), antes)
 
-    def test_registro_con_una_contrasena_de_6_caracteres(self):
-        respuesta = self.registrar('abcdef')
+    def test_registro_con_una_contrasena_de_8_caracteres(self):
+        respuesta = self.registrar('abcdefgh')
         self.assertEqual(respuesta.status_code, 302)
         self.assertTrue(respuesta.location.endswith('/login'))
         self.assertIn(CUENTA_CREADA, self.client.get('/login').get_data(as_text=True))

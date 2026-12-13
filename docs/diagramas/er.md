@@ -1,6 +1,6 @@
 # Modelo entidad-relación
 
-Sale de `scripts/esquema.sql` (27 tablas, SQLite). Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
+Sale de `scripts/esquema.sql` (28 tablas, SQLite). Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
 
 ```mermaid
 erDiagram
@@ -242,10 +242,16 @@ erDiagram
         int foro_id PK, FK
         datetime creado_en
     }
-    INTENTOS_LOGIN {
+    INTENTOS_ACCESO {
         string correo PK "puede no tener cuenta"
+        string origen PK "equipo conocido o red, resumidos"
         int fallos "seguidos, hasta 5"
         datetime ultimo_fallo "UTC"
+    }
+    REGISTROS_RECIENTES {
+        int id PK
+        string red "resumida, no la IP"
+        datetime creado_en "UTC"
     }
     CAMBIOS_ROL {
         int id PK
@@ -264,7 +270,8 @@ erDiagram
 ## Cosas que tener en cuenta
 - Hay 10 índices (`esquema.sql`, sección ÍNDICES, Issue #105): publicaciones por `(estado, creado_en)` y por `autor_id`, comentarios y reacciones por `publicacion_id`, notificaciones por `(usuario_id, leida)`, mensajes por `(conversacion_id, creado_en)`, preguntas de foro por `foro_id`, respuestas por `pregunta_id`, reportes por `estado` y eventos por `fecha`. No cambian las tablas ni el diagrama. Una base ya creada los recibe con `python scripts/migrar_db.py` (migración `002_indices.sql`); si agregas uno, hazlo en `esquema.sql` y en una migración nueva.
 - Al eliminar un foro, `eliminar_foro` borra también sus filas de `suscripciones_foro` (#97), porque el ON DELETE CASCADE no se aplica.
-- `intentos_login` no se relaciona con `usuarios`: también cuenta los fallos de correos sin cuenta, para que el bloqueo no revele cuáles existen. Con 5 fallos seguidos el correo espera 10 minutos; entrar bien borra la fila, y las que llevan 24 horas sin intentos se borran solas (#78).
+- `intentos_acceso` no se relaciona con `usuarios`: también cuenta los fallos de correos sin cuenta, para que el bloqueo no revele cuáles existen. Cuenta por correo y origen: con 5 fallos seguidos, ese origen espera 10 minutos y los demás no (#289). Entrar bien borra la fila, y las que llevan 24 horas sin intentos se borran solas (#78).
+- `registros_recientes` limita a 50 los registros por hora desde una misma red. Guarda un resumen de la IP, no la IP, y borra las filas de más de una hora (#289).
 - `sesiones_cerradas` guarda el identificador de cada sesión que se cerró con «Salir», para que una copia de la cookie no sirva. No dice de quién era. Las filas de más de 31 días se borran solas, porque la cookie ya venció (#284).
 - `preferencias_notificacion` solo tiene filas de quien guardó sus preferencias en Ajustes; si no hay fila para un tipo, el usuario recibe esa notificación (#94).
 - `publicaciones.hashtags` guarda en JSON los hashtags que se escriben como #tema en el contenido, por ejemplo `["#cálculo","#python"]`, o NULL si no hay (#90). `publicaciones.visibilidad` existe pero el código todavía no la usa (RF-10).

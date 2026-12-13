@@ -26,7 +26,7 @@ Los dos usan las mismas variables de entorno y los mismos scripts.
 | `DATABASE_PATH` | No | Ruta del archivo SQLite. Por defecto, `data/agora.db`. En Docker es `/app/data/agora.db`, dentro del volumen. |
 | `FLASK_DEBUG` | No | Debe quedar apagado (`0`) en producción. |
 | `LOG_LEVEL` | No | Qué se guarda en `logs/agora.log` (#118). Por defecto, `INFO`. |
-| `ADMIN_CORREO` y `ADMIN_PASSWORD` | Solo para crear la base | La cuenta de administrador de la base de producción (#73). La contraseña debe tener al menos 6 caracteres. |
+| `ADMIN_CORREO` y `ADMIN_PASSWORD` | Solo para crear la base | La cuenta de administrador de la base de producción (#73). La contraseña debe tener al menos 8 caracteres. |
 | `ADMIN_NOMBRE` | No | Nombre visible del administrador. Por defecto, "Administrador". |
 | `SITIO_HTTPS` | No | `1` cuando el sitio va por HTTPS detrás de un proxy, como en Render: la cookie de sesión lleva la marca `Secure`, la app lee `X-Forwarded-Proto` y responde con HSTS (#128). Por defecto es `1` en producción y `0` en desarrollo. `docker-compose.yml` lo pone en `0` para probar por `http://localhost`. Sin un proxy delante no se activa, porque cualquiera podría mandar esas cabeceras. |
 | `ORIGENES_PERMITIDOS` | No | Direcciones desde las que se acepta la conexión en tiempo real (Socket.IO), separadas por comas, por ejemplo `https://agora.example.com,https://www.agora.example.com`. Sin definirla, solo se acepta la del propio sitio, que es lo normal. Si la defines, incluye también la del sitio. No acepta `*` ni rutas (#79). |
@@ -208,7 +208,7 @@ Elige una de las dos formas. Las dos dan el mismo servicio.
 **Forma 1: Blueprint (la hace el dueño del repositorio, Divis).** Lee `render.yaml`, así que no hay que escribir nada a mano.
 
 1. En Render: **New → Blueprint**, conecta GitHub y elige `divis-smith/AGORA`. Render pide permiso para instalar su app de GitHub en el repositorio, y eso solo lo puede aprobar el dueño.
-2. Render muestra el servicio `agora` y pide `ADMIN_CORREO` y `ADMIN_PASSWORD` (al menos 6 caracteres). `SECRET_KEY` la genera Render.
+2. Render muestra el servicio `agora` y pide `ADMIN_CORREO` y `ADMIN_PASSWORD` (al menos 8 caracteres). `SECRET_KEY` la genera Render.
 3. **Apply.** La primera construcción tarda unos minutos.
 
 **Forma 2: a mano (la puede hacer cualquiera del equipo).** El repositorio es público, así que no hace falta instalar nada en GitHub.

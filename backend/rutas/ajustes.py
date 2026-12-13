@@ -16,6 +16,10 @@ def crear_blueprint(get_db, socketio):
     """Crea el Blueprint de ajustes de cuenta."""
     blueprint = Blueprint('ajustes', __name__)
 
+    @blueprint.context_processor
+    def largo_de_la_contrasena():
+        return {'min_password': servicio.MIN_PASSWORD}
+
     @blueprint.route('/ajustes')
     @login_required
     def ajustes():

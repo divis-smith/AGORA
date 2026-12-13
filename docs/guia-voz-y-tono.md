@@ -51,7 +51,7 @@ Sin culpa y sin tecnicismos. Si se puede, di la regla que no se cumplió.
 | Así sí | Así no |
 |---|---|
 | «El título no puede superar 120 caracteres.» | «Error de validación.» |
-| «La contraseña debe tener al menos 6 caracteres.» | «Contraseña inválida.» |
+| «La contraseña debe tener al menos 8 caracteres.» | «Contraseña inválida.» |
 | «Solo quien creó el evento puede editarlo.» | «Sin permiso.» |
 | «No pudimos publicar. Intenta de nuevo en un momento.» | «Error al publicar: database is locked» |
 

@@ -35,6 +35,8 @@ def configurar_https(app, activo):
     app.config['SESSION_COOKIE_HTTPONLY'] = True
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
     app.config['SESSION_COOKIE_SECURE'] = bool(activo)
+    # Lo usa nucleo/origen.py para saber si puede creer en X-Forwarded-For (#289).
+    app.config['DETRAS_DE_PROXY'] = bool(activo)
     if not activo:
         return
 

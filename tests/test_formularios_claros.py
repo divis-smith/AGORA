@@ -44,8 +44,8 @@ class ReglaVisible(unittest.TestCase):
 
     def test_la_plantilla_muestra_la_regla_y_la_aplica(self):
         html = (PLANTILLAS / 'autenticacion' / 'registro.html').read_text(encoding='utf-8')
-        self.assertIn('id="password-regla">Mínimo {{ min_password or 6 }} caracteres.', html)
-        self.assertIn('minlength="{{ min_password or 6 }}"', html)
+        self.assertIn('id="password-regla">Mínimo {{ min_password }} caracteres.', html)
+        self.assertIn('minlength="{{ min_password }}"', html)
         self.assertIn('aria-describedby="password-regla', html)
 
 
@@ -58,8 +58,8 @@ class RegistroConservaLoEscrito(RegistroBase):
         self.assertIn(f'minlength="{cuentas.MIN_PASSWORD}"', html)
 
     def test_correo_repetido_queda_debajo_del_correo(self):
-        self.registrar('abcdef')
-        html = self.registrar('abcdef').get_data(as_text=True)
+        self.registrar('abcdefgh')
+        html = self.registrar('abcdefgh').get_data(as_text=True)
         self.assertRegex(html, r'id="correo-error" role="alert">Ese correo ya tiene una cuenta')
         self.assertIn('value="Nueva Persona"', html)
         self.assertIn('value="Univalle"', html)
@@ -67,7 +67,7 @@ class RegistroConservaLoEscrito(RegistroBase):
 
     def test_contrasena_corta_queda_debajo_de_la_contrasena(self):
         html = self.registrar('abc').get_data(as_text=True)
-        self.assertRegex(html, r'id="password-error" role="alert">La contraseña debe tener al menos 6')
+        self.assertRegex(html, r'id="password-error" role="alert">La contraseña debe tener al menos 8')
         self.assertIn('value="Nueva Persona"', html)
 
     def test_las_contrasenas_no_vuelven_al_formulario(self):

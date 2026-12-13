@@ -272,13 +272,16 @@ CREATE TABLE IF NOT EXISTS suscripciones_foro (
     PRIMARY KEY (usuario_id, foro_id)
 );
 
--- 24. INTENTOS DE INICIO DE SESIÓN (Issue #78)
--- Fallos seguidos por correo: al quinto, ese correo espera 10 minutos. El correo puede no
--- tener cuenta, por eso no apunta a usuarios. Un inicio de sesión correcto borra la fila.
-CREATE TABLE IF NOT EXISTS intentos_login (
-    correo        TEXT     PRIMARY KEY,
+-- 24. INTENTOS DE INICIO DE SESIÓN (Issues #78 y #289)
+-- Fallos seguidos por correo y origen (el equipo conocido o la red, resumidos): al quinto hay
+-- que esperar 10 minutos. El correo puede no tener cuenta, por eso no apunta a usuarios. Un
+-- inicio de sesión correcto borra la fila.
+CREATE TABLE IF NOT EXISTS intentos_acceso (
+    correo        TEXT     NOT NULL,
+    origen        TEXT     NOT NULL,
     fallos        INTEGER  NOT NULL DEFAULT 0,
-    ultimo_fallo  DATETIME NOT NULL
+    ultimo_fallo  DATETIME NOT NULL,
+    PRIMARY KEY (correo, origen)
 );
 
 -- 25. CAMBIOS DE ROL (Issue #288)
@@ -300,7 +303,16 @@ CREATE TABLE IF NOT EXISTS sesiones_cerradas (
     cerrada_en  DATETIME NOT NULL
 );
 
--- 27. ÍNDICES (Issue #105, RNF-04)
+-- 27. REGISTROS RECIENTES (Issue #289)
+-- Un registro por fila, con la red resumida (no la IP): hasta 50 por hora desde la misma red.
+-- Las filas de más de una hora se borran solas.
+CREATE TABLE IF NOT EXISTS registros_recientes (
+    id         INTEGER  PRIMARY KEY AUTOINCREMENT,
+    red        TEXT     NOT NULL,
+    creado_en  DATETIME NOT NULL
+);
+
+-- 28. ÍNDICES (Issue #105, RNF-04)
 -- Aceleran las consultas más repetidas. IF NOT EXISTS para poder volver a cargar el script.
 -- Una base ya creada los recibe con la migración 002_indices.sql (python scripts/migrar_db.py).
 -- Si agregas o cambias uno aquí, haz lo mismo en una migración nueva.
