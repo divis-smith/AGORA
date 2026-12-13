@@ -93,6 +93,22 @@
   text-underline-offset: 3px;
 }
 
+/* Términos y privacidad (#283): presentes, sin competir con «Regístrate». */
+.login-legal {
+  margin-top: 8px;
+  color: var(--texto-dim);
+  font-size: 14px;
+  text-align: center;
+}
+.login-legal a {
+  display: inline-block;
+  padding: 12px 4px;
+  color: var(--texto-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.login-legal a:hover { color: var(--texto); }
+
 /* ── CIFRAS (pie del panel) ──────────────── */
 .login-stats {
   display: flex;

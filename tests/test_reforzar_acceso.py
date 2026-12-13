@@ -133,7 +133,7 @@ class LimiteDeRegistros(AccesoBase):
     def registrar(self, ip=CASA, **cambios):
         self.numero += 1
         datos = {'nombre': 'Nueva', 'correo': f'n{self.numero}@correounivalle.edu', 'carrera': 'Sistemas',
-                 'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD}
+                 'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD, 'terminos': '1'}
         return self.navegador(ip).post('/registro', data=dict(datos, **cambios))
 
     def test_al_pasar_el_maximo_no_se_crea_la_cuenta_y_se_conserva_lo_escrito(self):

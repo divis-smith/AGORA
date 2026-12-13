@@ -79,7 +79,7 @@ class RegistroTest(AutenticacionBase):
         datos = {
             'nombre': 'Nueva Persona', 'correo': CORREO_NUEVO,
             'carrera': 'Ingeniería de Sistemas', 'universidad': 'Univalle',
-            'password': password, 'confirmar': password if confirmar is None else confirmar,
+            'password': password, 'confirmar': password if confirmar is None else confirmar, 'terminos': '1',
         }
         datos.update(cambios)
         return self.client.post('/registro', data=datos)
@@ -213,7 +213,7 @@ class RegistroSeguidoDeInicioTest(AutenticacionBase):
     def test_la_cuenta_recien_creada_puede_iniciar_sesion(self):
         self.client.post('/registro', data={
             'nombre': 'Nueva Persona', 'correo': CORREO_NUEVO, 'carrera': 'Sistemas',
-            'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD})
+            'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD, 'terminos': '1'})
         respuesta = self.client.post('/login', data={'correo': CORREO_NUEVO, 'password': PASSWORD})
         self.assertTrue(respuesta.location.endswith('/feed'))
         self.assertIsNotNone(self.usuario_en_sesion())

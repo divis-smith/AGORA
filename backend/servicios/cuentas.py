@@ -3,6 +3,7 @@
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from backend.nucleo.validacion import CORREO_INVALIDO, correo_valido, supera_largo
+from backend.servicios import terminos
 
 # Largo mínimo de una contraseña nueva, al registrarse o al cambiarla (RF-01, Issue #289).
 # Las cuentas con una más corta siguen entrando: solo se revisa al crearla.
@@ -78,12 +79,14 @@ def verificar_password(usuario, password):
 
 
 def registrar(conn, nombre, correo, carrera, universidad, password):
-    conn.execute(
+    """Crea la cuenta y anota que aceptó los términos vigentes (Issue #283), en el mismo commit."""
+    cursor = conn.execute(
         """INSERT INTO usuarios
            (nombre, correo, password, carrera, universidad, rol)
            VALUES (?, ?, ?, ?, ?, 'estudiante')""",
         (nombre, correo, generate_password_hash(password), carrera, universidad),
     )
+    terminos.anotar_aceptacion(conn, cursor.lastrowid)
     conn.commit()
 
 

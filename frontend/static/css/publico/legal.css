@@ -1,0 +1,105 @@
+/* ════════════════════════════════════════════
+   TEXTOS LEGALES (#283): términos y política de privacidad.
+   Una sola columna angosta para leer sin cansarse, con o sin sesión.
+   ════════════════════════════════════════════ */
+
+.legal {
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* ── CABECERA ────────────────────────────── */
+.legal-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+.legal-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--fuente-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+.legal-enlaces {
+  display: flex;
+  gap: 4px;
+}
+.legal-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--texto-suave);
+  font-size: 15px;
+  font-weight: 600;
+}
+.legal-enlaces a:hover,
+.legal-enlaces a[aria-current="page"] {
+  background: var(--panel-alto);
+  color: var(--texto);
+}
+
+/* ── TEXTO ───────────────────────────────── */
+.legal-texto {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+}
+.legal-texto h1 {
+  margin: 0 0 8px;
+  font-family: var(--fuente-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.legal-version {
+  margin-bottom: 28px;
+}
+.legal-texto h2 {
+  margin: 36px 0 10px;
+  font-family: var(--fuente-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.legal-texto p,
+.legal-texto li {
+  color: var(--texto-suave);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.legal-texto .legal-version { color: var(--texto-dim); font-size: 15px; }
+.legal-texto p + p,
+.legal-texto ul + p { margin-top: 14px; }
+.legal-texto ul {
+  margin: 0;
+  padding-left: 22px;
+}
+.legal-texto p + ul { margin-top: 10px; }
+.legal-texto li + li { margin-top: 8px; }
+.legal-texto strong { color: var(--texto); }
+.legal-texto p a,
+.legal-texto li a {
+  color: var(--acento-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media (max-width: 640px) {
+  .legal-cabecera { padding: 12px 16px; }
+  .legal-enlaces a { padding-inline: 10px; }
+  .legal-texto { padding: 20px 16px 56px; }
+  .legal-texto h1 { font-size: 30px; }
+}

@@ -1,0 +1,55 @@
+{# Política de privacidad (#283). Describe lo que la app hace de verdad: si cambia qué se guarda o
+   quién lo ve, cambia este texto y sube VERSION en backend/servicios/terminos.py. #}
+{% extends "publico/_legal.html" %}
+{% block title %}Política de privacidad{% endblock %}
+
+{% block texto %}
+<p>Aquí te contamos qué datos guarda Ágora, para qué y quién los ve. El responsable es el equipo de estudiantes de la Universidad del Valle que desarrolla Ágora como proyecto académico. Seguimos la Ley 1581 de 2012, la ley colombiana de protección de datos personales.</p>
+
+<h2>Qué datos guardamos y para qué</h2>
+<ul>
+  <li><strong>Tu cuenta:</strong> nombre, correo, carrera y universidad, para crear tu perfil y que puedas entrar. La contraseña se guarda cifrada y nadie del equipo la puede leer.</li>
+  <li><strong>Tu perfil:</strong> la foto y la biografía, solo si las agregas.</li>
+  <li><strong>Lo que haces en Ágora:</strong> publicaciones, comentarios, preguntas, respuestas, proyectos, eventos, inscripciones, reacciones, votos, guardados, suscripciones y a quién sigues, para mostrar el contenido y avisarte de lo nuevo.</li>
+  <li><strong>Tus mensajes privados:</strong> para entregarlos y que los puedas volver a leer.</li>
+  <li><strong>Reportes y solicitudes de soporte:</strong> para revisarlos y atenderlos.</li>
+  <li><strong>Seguridad:</strong> los intentos fallidos de entrar y un resumen de tu dirección de internet (IP), no la IP, para frenar ataques. Los registros se borran después de una hora y los intentos, después de un día. También guardamos un registro técnico de errores.</li>
+  <li><strong>Tu autorización:</strong> la fecha y la versión de los términos que aceptaste.</li>
+</ul>
+<p>No vendemos tus datos, no los usamos para publicidad y no te pedimos datos sensibles, como tu salud, tu religión o tus ideas políticas.</p>
+
+<h2>Quién los ve</h2>
+<ul>
+  <li><strong>Cualquiera, sin cuenta:</strong> cuántas cuentas, foros, publicaciones y eventos hay, y una muestra con títulos, sin el nombre de nadie.</li>
+  <li><strong>Quien tiene cuenta:</strong> tu nombre, carrera, universidad, foto, biografía, seguidores, lo que publicas y los eventos a los que te inscribes. No ve tu correo.</li>
+  <li><strong>Si publicas como anónimo:</strong> los demás no ven tu nombre. Ágora sí guarda qué cuenta lo escribió.</li>
+  <li><strong>Los mensajes privados:</strong> las personas de la conversación.</li>
+  <li><strong>El equipo de moderación:</strong> los reportes, con el nombre de quien reporta.</li>
+  <li><strong>Los administradores:</strong> además, tu correo y tus solicitudes de soporte. Quien administra el servidor tiene acceso técnico a la base de datos, y la usa solo para mantener Ágora.</li>
+</ul>
+
+<h2>Otros servicios que intervienen</h2>
+<p>Ágora está alojada en Render, con servidores fuera de Colombia. Las letras se cargan de Google Fonts y el chat usa un archivo de Socket.IO: al abrir una página, esos servicios reciben tu IP, como con cualquier sitio web.</p>
+
+<h2>Cookies</h2>
+<p>Solo usamos las necesarias para que Ágora funcione. No hay cookies de publicidad ni de seguimiento.</p>
+<ul>
+  <li><strong>session:</strong> mantiene tu sesión abierta y protege los formularios. Se borra al cerrar el navegador.</li>
+  <li><strong>agora_equipo:</strong> recuerda que ya entraste desde ese navegador, para que los intentos fallidos de otra persona en tu misma red no te bloqueen. Dura 180 días.</li>
+</ul>
+<p>Tu navegador también guarda el tema claro u oscuro que eliges y, por un momento, lo que escribes en un formulario, para que no lo pierdas si hay un error.</p>
+
+<h2>Cómo corregir o borrar tus datos</h2>
+<ul>
+  <li><strong>Corregir:</strong> cambia tu nombre, carrera, universidad, biografía, foto y correo en Ajustes.</li>
+  <li><strong>Borrar tu cuenta o conocer tus datos:</strong> pídelo con el formulario «Enviar solicitud» de <a href="{{ url_for('ajustes.ayuda') }}">Ayuda</a> (necesitas iniciar sesión). Respondemos en máximo 15 días hábiles.</li>
+  <li><strong>Publicaciones eliminadas:</strong> al eliminar una publicación, nadie la vuelve a ver en Ágora, pero queda guardada en la base de datos. Si quieres que se borre del todo, pídelo en el mismo formulario.</li>
+</ul>
+<p>También puedes retirar tu autorización en cualquier momento; en ese caso borramos tu cuenta. Si crees que no cumplimos, puedes presentar una queja ante la Superintendencia de Industria y Comercio.</p>
+
+<h2>Cuánto tiempo los guardamos</h2>
+<p>Mientras tengas tu cuenta. Al terminar el proyecto académico, los datos se borran. Puede quedar una copia de seguridad por un tiempo.</p>
+
+<h2>Cambios en esta política</h2>
+<p>Si cambia, publicamos aquí la nueva versión con su fecha. Las reglas de uso están en los <a href="{{ url_for('legal.terminos') }}">términos de uso</a>.</p>
+{% endblock %}

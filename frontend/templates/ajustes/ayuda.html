@@ -16,7 +16,7 @@
       <div class="faq-sec-titulo">Cuenta y acceso</div>
       <div class="faq-item">
         <button class="faq-q" data-faq-alternar aria-expanded="false">¿Cómo creo una cuenta? <span class="faq-icono" aria-hidden="true">+</span></button>
-        <div class="faq-r">En la pantalla de inicio de sesión, pulsa <strong>Regístrate</strong>. Completa tu nombre, correo institucional, carrera, universidad y contraseña (mínimo {{ min_password }} caracteres). Después entra con tu correo y tu contraseña.</div>
+        <div class="faq-r">En la pantalla de inicio de sesión, pulsa <strong>Regístrate</strong>. Completa tu nombre, correo institucional, carrera, universidad y contraseña (mínimo {{ min_password }} caracteres) y acepta los términos y la política de privacidad. Después entra con tu correo y tu contraseña.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" data-faq-alternar aria-expanded="false">¿Cómo cambio mi contraseña? <span class="faq-icono" aria-hidden="true">+</span></button>
@@ -25,6 +25,10 @@
       <div class="faq-item">
         <button class="faq-q" data-faq-alternar aria-expanded="false">¿Puedo cambiar mi correo? <span class="faq-icono" aria-hidden="true">+</span></button>
         <div class="faq-r">Sí, en <strong>Ajustes → Correo electrónico</strong>. Por seguridad, te pedimos tu contraseña actual.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-faq-alternar aria-expanded="false">¿Qué datos guarda Ágora de mí? <span class="faq-icono" aria-hidden="true">+</span></button>
+        <div class="faq-r">La <a href="{{ url_for('legal.privacidad') }}">política de privacidad</a> dice qué datos guardamos, para qué, quién los ve y cómo pedir que se corrijan o se borren. Las reglas de uso están en los <a href="{{ url_for('legal.terminos') }}">términos de uso</a>.</div>
       </div>
     </section>
 

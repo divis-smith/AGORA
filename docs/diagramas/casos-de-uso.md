@@ -20,6 +20,7 @@ flowchart LR
         U13[Verificar cuenta]
         U14[Recuperar contraseña]
         U15[Ver la página de presentación]
+        U16[Leer los términos y la política de privacidad]
     end
     subgraph M2[Feed]
         direction TB
@@ -94,8 +95,8 @@ flowchart LR
         U122[Chatear en tiempo real]
     end
 
-    V --> U15 & U11
-    E --> U11 & U12 & U13 & U14 & U21 & U22 & U23 & U24 & U25 & U26
+    V --> U15 & U11 & U16
+    E --> U16 & U11 & U12 & U13 & U14 & U21 & U22 & U23 & U24 & U25 & U26
     E --> U31 & U32 & U33 & U34 & U41 & U42 & U43 & U44
     E --> U51 & U52 & U53 & U61 & U62 & U63 & U64
     E --> U71 & U72 & U73 & U74 & U75 & U76 & U81 & U82

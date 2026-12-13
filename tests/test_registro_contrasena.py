@@ -33,6 +33,7 @@ class RegistroBase(GestionBase):
             'universidad': 'Univalle',
             'password': password,
             'confirmar': password if confirmar is None else confirmar,
+            'terminos': '1',
         }
         datos.update(cambios)
         return self.cliente().post(self.url('autenticacion.registro'), data=datos)
@@ -79,7 +80,7 @@ class ContrasenaValidaTest(RegistroBase):
         resp = cliente.post(self.url('autenticacion.registro'), data={
             'nombre': 'Nueva Persona', 'correo': CORREO_NUEVO,
             'carrera': 'Ingeniería de Sistemas', 'universidad': 'Univalle',
-            'password': 'abcdefgh', 'confirmar': 'abcdefgh',
+            'password': 'abcdefgh', 'confirmar': 'abcdefgh', 'terminos': '1',
         }, follow_redirects=True)
         self.assertIn('¡Cuenta creada! Ya puedes entrar.', resp.get_data(as_text=True))
 

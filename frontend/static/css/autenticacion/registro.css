@@ -45,6 +45,34 @@
   flex-direction: column;
 }
 
+/* Casilla de los términos (#283) */
+.reg-terminos {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+.reg-terminos input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+.reg-terminos label {
+  color: var(--texto-suave);
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.reg-terminos a {
+  color: var(--acento-texto);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Botón crear cuenta: el rojo de marca, sólido */
 .btn-crear {
   width: 100%;

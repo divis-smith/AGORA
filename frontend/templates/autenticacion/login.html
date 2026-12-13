@@ -59,6 +59,10 @@
         ¿No tienes cuenta?
         <a href="{{ url_for('autenticacion.registro') }}">Regístrate</a>
       </p>
+      <p class="login-legal">
+        <a href="{{ url_for('legal.terminos') }}">Términos</a> ·
+        <a href="{{ url_for('legal.privacidad') }}">Privacidad</a>
+      </p>
     </div>
 
     {# Cifras reales (#112). Si no se pudieron contar, no se muestran. #}
