@@ -277,6 +277,43 @@
   line-height: 1.6;
 }
 
+/* ── CIFRAS: conteos reales de la comunidad (#278) ── */
+.inicio-cifras {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.inicio-cifras-lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--superficie);
+}
+.inicio-cifra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 16px;
+  text-align: center;
+}
+.inicio-cifra + .inicio-cifra { border-left: 1px solid var(--borde); }
+.inicio-cifra-num {
+  font-family: var(--fuente-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--texto);
+}
+.inicio-cifra-lbl {
+  font-size: 15px;
+  color: var(--texto-suave);
+}
+
 /* ── CÓMO FUNCIONA: tres pasos en orden (#279) ── */
 .inicio-pasos {
   display: grid;
@@ -393,6 +430,11 @@
   .vista-menu, .vista-suelta { display: none; }
   .inicio-funciones { grid-template-columns: minmax(0, 1fr); }
   .inicio-funcion, .inicio-paso { padding: 20px; }
+  .inicio-cifras { padding: 0 16px; }
+  .inicio-cifras-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inicio-cifra:nth-child(3) { border-left: 0; }
+  .inicio-cifra:nth-child(n + 3) { border-top: 1px solid var(--borde); }
+  .inicio-cifra-num { font-size: 28px; }
   .inicio-cierre { margin: 48px 16px 0; padding: 40px 20px; }
   .inicio-cierre-titulo { font-size: 28px; }
 }

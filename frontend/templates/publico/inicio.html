@@ -76,6 +76,30 @@
       </div>
     </section>
 
+    <!-- ══ CIFRAS (#278): conteos reales; si no se pueden contar, la sección no aparece ══ -->
+    {% if cifras %}
+    <section class="inicio-cifras" aria-label="Ágora en cifras">
+      <ul class="inicio-cifras-lista">
+        <li class="inicio-cifra">
+          <strong class="inicio-cifra-num">{{ cifras.estudiantes }}</strong>
+          <span class="inicio-cifra-lbl">{{ 'Estudiante' if cifras.estudiantes == 1 else 'Estudiantes' }}</span>
+        </li>
+        <li class="inicio-cifra">
+          <strong class="inicio-cifra-num">{{ cifras.foros_activos }}</strong>
+          <span class="inicio-cifra-lbl">{{ 'Foro activo' if cifras.foros_activos == 1 else 'Foros activos' }}</span>
+        </li>
+        <li class="inicio-cifra">
+          <strong class="inicio-cifra-num">{{ cifras.publicaciones }}</strong>
+          <span class="inicio-cifra-lbl">{{ 'Publicación' if cifras.publicaciones == 1 else 'Publicaciones' }}</span>
+        </li>
+        <li class="inicio-cifra">
+          <strong class="inicio-cifra-num">{{ cifras.eventos_proximos }}</strong>
+          <span class="inicio-cifra-lbl">{{ 'Evento próximo' if cifras.eventos_proximos == 1 else 'Eventos próximos' }}</span>
+        </li>
+      </ul>
+    </section>
+    {% endif %}
+
     <!-- ══ QUÉ ES (#279): lo que hay en Ágora. Cada función existe en la app (#156) ══ -->
     <section class="inicio-seccion" id="que-es" aria-labelledby="que-es-titulo">
       <h2 class="inicio-subtitulo" id="que-es-titulo">Todo lo de tu campus, en un solo lugar</h2>
