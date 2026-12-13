@@ -1,5 +1,4 @@
 {% extends "compartidos/base.html" %}
-{% from "compartidos/avatar.html" import avatar %}
 {% block title %}Mi perfil{% endblock %}
 
 {% block extra_head %}
@@ -66,7 +65,7 @@
     <!-- ── COLUMNA DERECHA FIJA: tarjeta de perfil ── -->
     <aside class="perfil-aside">
       <div class="perfil-card">
-        <div class="perfil-avatar">{{ avatar(usuario.nombre, usuario.avatar_url, miniatura=false) }}</div>
+        <div class="perfil-avatar">{{ session.nombre[0].upper() }}</div>
 
         <div class="perfil-rol {% if session.rol == 'moderador' %}moderador{% endif %}">
           {{ session.rol | upper }}

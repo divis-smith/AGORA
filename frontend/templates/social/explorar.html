@@ -1,5 +1,4 @@
 {% extends "compartidos/base.html" %}
-{% from "compartidos/avatar.html" import avatar %}
 {% block title %}Explorar{% endblock %}
 
 {# «1 reacción», «2 reacciones» (#298) #}
@@ -109,7 +108,7 @@
           <div class="personas-grid">
             {% for u in personas %}
               <a class="persona-card" href="{{ url_for('social.ver_perfil_usuario', usuario_id=u.id) }}">
-                <div class="persona-avatar" aria-hidden="true">{{ avatar(u.nombre, u.avatar_url) }}</div>
+                <div class="persona-avatar" aria-hidden="true">{{ u.nombre[0].upper() }}</div>
                 <div class="persona-info">
                   <div class="persona-nombre">{{ u.nombre }}</div>
                   <div class="persona-carrera">{{ u.carrera }}</div>
@@ -221,7 +220,7 @@
         <div class="personas-grid">
           {% for u in personas %}
             <a class="persona-card" href="{{ url_for('social.ver_perfil_usuario', usuario_id=u.id) }}">
-              <div class="persona-avatar" aria-hidden="true">{{ avatar(u.nombre, u.avatar_url) }}</div>
+              <div class="persona-avatar" aria-hidden="true">{{ u.nombre[0].upper() }}</div>
               <div class="persona-info">
                 <div class="persona-nombre">{{ u.nombre }}</div>
                 <div class="persona-carrera">{{ u.carrera }}</div>
