@@ -48,7 +48,7 @@ flowchart TB
         RT[tiempo_real.py<br/>eventos de Socket.IO]
     end
 
-    DB[(SQLite<br/>25 tablas)]
+    DB[(SQLite<br/>26 tablas)]
 
     B -->|HTTP| APP
     B <-->|WebSocket| RT

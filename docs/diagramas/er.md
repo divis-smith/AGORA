@@ -1,6 +1,6 @@
 # Modelo entidad-relación
 
-Sale de `scripts/esquema.sql` (25 tablas, SQLite). Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
+Sale de `scripts/esquema.sql` (26 tablas, SQLite). Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
 
 ```mermaid
 erDiagram
