@@ -4,7 +4,7 @@ Característica: Gestión de usuarios y roles
   Quiero buscar usuarios por nombre o correo y cambiar su rol
   Para nombrar moderadores sin tocar la base de datos
 
-  # Referencia: Issue #19 y RF-38.
+  # Referencia: Issues #19 y #288, RF-38.
   # Pruebas automáticas: tests/test_gestion_usuarios.py
 
   Escenario: Buscar un usuario
@@ -17,6 +17,10 @@ Característica: Gestión de usuarios y roles
     Cuando elijo el rol "Moderador" y pulso "Cambiar"
     Entonces veo el mensaje "Rol actualizado."
     Y esa persona puede abrir la pantalla de moderación
+
+  Escenario: Cambio de rol
+    Dado que un administrador cambia el rol de un usuario
+    Entonces queda guardado quién hizo el cambio, a quién se lo hizo y cuándo
 
   Escenario: Intentar cambiar mi propio rol
     Dado que soy administrador
