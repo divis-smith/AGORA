@@ -35,7 +35,7 @@ def crear_blueprint(get_db, socketio):
     def ver_chat(otro_id):
         """Abre (o crea) la conversación 1-a-1 con otro usuario."""
         conn = get_db()
-        otro = servicio.obtener_destinatario(conn, otro_id)
+        otro = servicio.obtener_destinatario(conn, otro_id, session['user_id'])
         if not otro:
             conn.close()
             flash('No encontramos a esa persona.', 'error')
@@ -89,7 +89,7 @@ def crear_blueprint(get_db, socketio):
         me = session['user_id']
         conn = get_db()
 
-        if not servicio.participa(conn, conv_id, me):
+        if not servicio.participa(conn, conv_id, me) or not servicio.se_puede_escribir(conn, conv_id, me):
             conn.close()
             return ('', 403)
 

@@ -250,6 +250,44 @@
       </form>
     </section>
 
+    <!-- ═══════════════════════════════════════
+         ELIMINAR MI CUENTA (Issue #286)
+    ════════════════════════════════════════ -->
+    <section class="ajustes-seccion zona-peligrosa" id="eliminar-cuenta">
+      <div class="seccion-titulo">Eliminar mi cuenta</div>
+
+      <form method="POST" action="{{ url_for('ajustes.eliminar_cuenta') }}"
+            data-confirmar="¿Eliminar tu cuenta?"
+            data-confirmar-detalle="No se puede deshacer. Se cierra tu sesión en todos los dispositivos."
+            data-confirmar-boton="Eliminar mi cuenta" data-confirmar-peligro>
+        {{ csrf_campo() }}
+        <div class="seccion-body">
+
+          <div class="aviso-eliminar">
+            <p><strong>Se borran</strong> tu nombre, correo, carrera, universidad, biografía y foto. Nadie podrá ver tu perfil.</p>
+            <p><strong>Se quedan</strong> tus publicaciones, comentarios, respuestas, proyectos, eventos y mensajes, firmados como «Cuenta eliminada».</p>
+            <p>Si quieres que una publicación o un evento desaparezca, elimínalo antes. Los comentarios, las respuestas, los proyectos y los mensajes no se pueden borrar.</p>
+          </div>
+
+          <div class="campo">
+            <label for="password_eliminar">Tu contraseña</label>
+            <div class="campo-contrasena">
+              <input type="password" id="password_eliminar" name="password"
+                     placeholder="Tu contraseña actual" required autocomplete="current-password">
+              <button type="button" class="btn-ver-contrasena" data-ver-contrasena="password_eliminar"
+                      aria-controls="password_eliminar" aria-label="Mostrar contraseña">Mostrar</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="seccion-footer">
+          <span>No se puede deshacer.</span>
+          <button type="submit" class="btn-primary u-boton-peligro">Eliminar mi cuenta</button>
+        </div>
+      </form>
+    </section>
+
   </main>
 </div>
 {% endblock %}
