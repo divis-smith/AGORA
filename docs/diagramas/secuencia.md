@@ -28,7 +28,7 @@ sequenceDiagram
                 I->>DB: DELETE FROM intentos_login WHERE correo = ?
             end
             alt credenciales correctas y cuenta activa
-                R->>R: session guarda user_id, nombre, carrera, universidad y rol
+                R->>R: session guarda user_id, nombre, carrera, universidad, rol, sesion_id y sesion_huella (#284)
                 R-->>U: redirige a /feed
             else cuenta suspendida
                 R-->>U: "Tu cuenta está suspendida. Contacta a un administrador."

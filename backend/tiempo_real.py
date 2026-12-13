@@ -6,7 +6,26 @@ from flask_socketio import join_room, leave_room
 from backend.servicios import mensajes
 
 
-def registrar_eventos(socketio, get_db, obtener_cuenta):
+def desconectar_sesion(socketio, sesion_id):
+    """Corta las conexiones abiertas con esa sesión (#284)."""
+    _desconectar(socketio, f'sesion_{sesion_id}')
+
+
+def desconectar_usuario(socketio, usuario_id):
+    """Corta todas las conexiones del usuario al cambiar su contraseña (#284).
+
+    Incluye las de la sesión actual, porque una copia tendría el mismo identificador.
+    La página se recarga al guardar y se conecta de nuevo con la sesión nueva.
+    """
+    _desconectar(socketio, f'user_{usuario_id}')
+
+
+def _desconectar(socketio, sala):
+    for sid, _ in list(socketio.server.manager.get_participants('/', sala)):
+        socketio.server.disconnect(sid, namespace='/')
+
+
+def registrar_eventos(socketio, get_db, obtener_cuenta, sesion_vigente):
     """Registra los manejadores de Socket.IO de la aplicación."""
 
     @socketio.on('connect')
@@ -14,8 +33,9 @@ def registrar_eventos(socketio, get_db, obtener_cuenta):
         # before_request no se ejecuta en las conexiones de Socket.IO
         if session.get('user_id'):
             cuenta = obtener_cuenta(session['user_id'])
-            if not cuenta or not cuenta['activo']:
+            if not cuenta or not cuenta['activo'] or not sesion_vigente():
                 return False
+            join_room(f"sesion_{session.get('sesion_id')}")
 
         if session.get('user_id'):
             join_room(f"user_{session['user_id']}")
