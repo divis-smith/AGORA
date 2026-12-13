@@ -176,8 +176,8 @@ class Eventos(unittest.TestCase):
     def setUp(self):
         self.css = leer(CSS / 'eventos' / 'lista.css')
 
-    def test_el_dia_tiene_28px(self):
-        self.assertEqual(px(regla(self.css, '.evento-dia'), 'font-size'), 28)
+    def test_el_dia_tiene_24px(self):
+        self.assertEqual(px(regla(self.css, '.evento-dia'), 'font-size'), 24)
 
     def test_las_categorias_conservan_su_color(self):
         colores = {'academico': '--info', 'cultural': '--aviso', 'deportivo': '--exito', 'bienestar': '--morado'}

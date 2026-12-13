@@ -76,6 +76,12 @@
   gap: 16px;
 }
 
+/* Sin huecos (#300): tarjetas.js mide cada tarjeta y le da tantas filas de 1 px como necesita,
+   así la siguiente sube a la columna que tenga espacio. Sin JavaScript queda el grid de arriba. */
+@media (min-width: 901px) {
+  .posts-grid--ajustada { grid-auto-rows: 1px; row-gap: 0; margin-bottom: -16px; }
+}
+
 /* ── TARJETA DE POST ───────────────────────────────── */
 .post-card {
   box-sizing: border-box;

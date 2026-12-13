@@ -44,8 +44,7 @@ def crear_blueprint(get_db, socketio):
         if q:
             posts, personas, foros, proyectos = servicio.buscar(conn, q, tipo)
         else:
-            posts, personas, foros = servicio.destacados(conn, session['user_id'])
-            proyectos = []
+            posts, personas, foros, proyectos = servicio.destacados(conn, session['user_id'], tipo)
         conn.close()
 
         return render_template('social/explorar.html', q=q, tipo=tipo, posts=posts, personas=personas, foros=foros,
