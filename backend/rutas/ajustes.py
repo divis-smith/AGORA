@@ -2,7 +2,7 @@
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 
-from backend.nucleo import imagenes, origen
+from backend.nucleo import imagenes
 from backend.nucleo.validacion import CORREO_INVALIDO, correo_valido
 from backend.rutas.decoradores import login_required
 from backend.servicios import cuentas as servicio
@@ -144,31 +144,6 @@ def crear_blueprint(get_db, socketio):
         desconectar_usuario(socketio, session['user_id'])
         flash('Contraseña actualizada. Cerramos tus sesiones en otros dispositivos.', 'success')
         return redirect(url_for('ajustes.ajustes'))
-
-    # Eliminar mi cuenta (Issue #286): pide la contraseña y no se puede deshacer.
-    @blueprint.route('/ajustes/eliminar-cuenta', methods=['POST'])
-    @login_required
-    def eliminar_cuenta():
-        user_id = session['user_id']
-        conn = get_db()
-        try:
-            usuario = servicio.obtener_por_id(conn, user_id)
-            if not servicio.verificar_password(usuario, request.form.get('password', '')):
-                error = 'La contraseña no es correcta. Tu cuenta no se eliminó.'
-            else:
-                error = servicio.eliminar(conn, usuario)
-        finally:
-            conn.close()
-        if error:
-            flash(error, 'error')
-            return redirect(url_for('ajustes.ajustes') + '#eliminar-cuenta')
-
-        imagenes.borrar_imagen(usuario['avatar_url'])
-        # Las sesiones de otros dispositivos se cierran en su siguiente petición (validar_sesion).
-        desconectar_usuario(socketio, user_id)
-        session.clear()
-        flash('Tu cuenta se eliminó.', 'success')
-        return origen.olvidar_equipo(redirect(url_for('autenticacion.login')))
 
     @blueprint.route('/ayuda')
     @login_required
