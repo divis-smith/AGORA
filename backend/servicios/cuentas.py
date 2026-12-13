@@ -182,3 +182,32 @@ def cifras_comunidad(conn):
                (SELECT COUNT(*) FROM foros) AS foros,
                (SELECT COUNT(*) FROM publicaciones WHERE estado = 'publicado') AS publicaciones
     """).fetchone())
+
+
+def cifras_presentacion(conn, hoy):
+    """Cuenta lo que se muestra en la página de presentación (Issue #278).
+
+    Reutiliza las cifras del inicio de sesión (#112) para los estudiantes activos y las
+    publicaciones vigentes, y agrega:
+    - foros activos: con al menos una pregunta o respuesta en los últimos 30 días;
+    - eventos próximos: con fecha de hoy en adelante. `hoy` es la fecha de hoy en
+      Colombia (eventos.hoy_colombia()), así a las 9 p. m. siguen contando los de hoy.
+    """
+    comunidad = cifras_comunidad(conn)
+    extra = conn.execute("""
+        SELECT (SELECT COUNT(*) FROM foros f
+                WHERE EXISTS (SELECT 1 FROM preguntas_foro p
+                              WHERE p.foro_id = f.id
+                                AND p.creado_en >= datetime('now', '-30 days'))
+                   OR EXISTS (SELECT 1 FROM respuestas_foro r
+                              JOIN preguntas_foro p ON p.id = r.pregunta_id
+                              WHERE p.foro_id = f.id
+                                AND r.creado_en >= datetime('now', '-30 days'))) AS foros_activos,
+               (SELECT COUNT(*) FROM eventos WHERE fecha >= ?) AS eventos_proximos
+    """, (hoy.isoformat(),)).fetchone()
+    return {
+        'estudiantes': comunidad['estudiantes'],
+        'foros_activos': extra[0],
+        'publicaciones': comunidad['publicaciones'],
+        'eventos_proximos': extra[1],
+    }

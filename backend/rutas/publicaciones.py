@@ -1,11 +1,14 @@
 """Rutas del feed y de las publicaciones."""
 
+import sqlite3
+
 from flask import (
     Blueprint, current_app, flash, jsonify, redirect, render_template, request, session, url_for,
 )
 
 from backend.nucleo import imagenes
 from backend.rutas.decoradores import login_required
+from backend.servicios import cuentas, eventos
 from backend.servicios import publicaciones as servicio
 
 
@@ -18,7 +21,16 @@ def crear_blueprint(get_db, socketio):
         """Con sesión va al feed; sin sesión muestra la página de presentación (Issue #277)."""
         if session.get('user_id'):
             return redirect(url_for('publicaciones.feed'))
-        return render_template('publico/inicio.html')
+        conn = get_db()
+        try:
+            cifras = cuentas.cifras_presentacion(conn, eventos.hoy_colombia())
+        except sqlite3.Error:
+            # Las cifras son un adorno: si fallan, se ocultan y la página carga igual (#278).
+            current_app.logger.exception('No se pudieron contar las cifras de la página de presentación')
+            cifras = None
+        finally:
+            conn.close()
+        return render_template('publico/inicio.html', cifras=cifras)
 
     @blueprint.route('/feed')
     @login_required
