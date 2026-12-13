@@ -8,7 +8,7 @@ from flask import (
 
 from backend.nucleo import imagenes
 from backend.rutas.decoradores import login_required
-from backend.servicios import cuentas, eventos
+from backend.servicios import cuentas, eventos, vista_previa
 from backend.servicios import publicaciones as servicio
 
 
@@ -21,16 +21,24 @@ def crear_blueprint(get_db, socketio):
         """Con sesión va al feed; sin sesión muestra la página de presentación (Issue #277)."""
         if session.get('user_id'):
             return redirect(url_for('publicaciones.feed'))
+        hoy = eventos.hoy_colombia()
         conn = get_db()
         try:
-            cifras = cuentas.cifras_presentacion(conn, eventos.hoy_colombia())
-        except sqlite3.Error:
-            # Las cifras son un adorno: si fallan, se ocultan y la página carga igual (#278).
-            current_app.logger.exception('No se pudieron contar las cifras de la página de presentación')
-            cifras = None
+            # Las cifras y la vista previa son un adorno: si una falla, se oculta solo
+            # esa parte y la página carga igual (#278, #280).
+            try:
+                cifras = cuentas.cifras_presentacion(conn, hoy)
+            except sqlite3.Error:
+                current_app.logger.exception('No se pudieron contar las cifras de la página de presentación')
+                cifras = None
+            try:
+                previa = vista_previa.muestra(conn, hoy)
+            except sqlite3.Error:
+                current_app.logger.exception('No se pudo armar la vista previa de la página de presentación')
+                previa = None
         finally:
             conn.close()
-        return render_template('publico/inicio.html', cifras=cifras)
+        return render_template('publico/inicio.html', cifras=cifras, previa=previa)
 
     @blueprint.route('/feed')
     @login_required

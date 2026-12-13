@@ -2,6 +2,20 @@
    No lleva el menú de la app; su cabecera es solo de esta página. #}
 {% extends "compartidos/base.html" %}
 {% from 'compartidos/iconos.html' import icono %}
+{% macro contador(n, uno, varios) %}{{ n }} {{ uno if n == 1 else varios }}{% endmacro %}
+
+{# Tarjeta de la vista previa (#280): todo el recuadro lleva a iniciar sesión. #}
+{% macro tarjeta(etiqueta, titulo, tema, dato, marca=false) %}
+<li class="inicio-previa">
+  <p class="inicio-etiqueta{{ ' inicio-etiqueta--marca' if marca }}">{{ etiqueta }}</p>
+  <h3><a href="{{ url_for('autenticacion.login') }}">{{ titulo }}</a></h3>
+  <p class="inicio-previa-tema">{{ tema }}</p>
+  <p class="inicio-previa-dato">{{ dato }}</p>
+</li>
+{% endmacro %}
+
+{% macro interacciones(p) %}{{ contador(p.reacciones, 'reacción', 'reacciones') }} · {{ contador(p.comentarios, 'comentario', 'comentarios') }}{% endmacro %}
+
 {% block title %}La plaza de tu universidad{% endblock %}
 
 {% block extra_head %}
@@ -44,7 +58,7 @@
         <p class="inicio-nota">Solo necesitas un correo. Es gratis.</p>
       </div>
 
-      <!-- Dibujo de la app con ejemplos; no son publicaciones reales (eso es del #280) -->
+      <!-- Dibujo de la app con ejemplos; el contenido real va en la vista previa (#280) -->
       <div class="inicio-vista" aria-hidden="true">
         <div class="vista-ventana">
           <div class="vista-barra"><span></span><span></span><span></span></div>
@@ -96,6 +110,22 @@
           <strong class="inicio-cifra-num">{{ cifras.eventos_proximos }}</strong>
           <span class="inicio-cifra-lbl">{{ 'Evento próximo' if cifras.eventos_proximos == 1 else 'Eventos próximos' }}</span>
         </li>
+      </ul>
+    </section>
+    {% endif %}
+
+    <!-- ══ VISTA PREVIA (#280): contenido real, sin nombres; lo que no hay no se muestra ══ -->
+    {% if previa and (previa.reciente or previa.evento or previa.tendencia or previa.pregunta) %}
+    <section class="inicio-seccion" aria-labelledby="previa-titulo">
+      <h2 class="inicio-subtitulo" id="previa-titulo">Lo que está pasando en Ágora</h2>
+      <p class="inicio-texto">Una muestra de lo último. Para leerlo completo y participar, inicia sesión o crea tu cuenta.</p>
+
+      <ul class="inicio-previas">
+        {% if previa.reciente %}{{ tarjeta('Lo más reciente', previa.reciente.titulo, previa.reciente.categoria, interacciones(previa.reciente)) }}{% endif %}
+        {% if previa.evento %}{{ tarjeta('Próximo evento', previa.evento.titulo, previa.evento.categoria,
+          [previa.evento.fecha_dia ~ ' ' ~ previa.evento.fecha_mes|capitalize, previa.evento.hora_inicio, previa.evento.lugar]|select|join(' · ')) }}{% endif %}
+        {% if previa.tendencia %}{{ tarjeta('En tendencia', previa.tendencia.titulo, previa.tendencia.categoria, interacciones(previa.tendencia), marca=true) }}{% endif %}
+        {% if previa.pregunta %}{{ tarjeta('Pregunta en un foro', previa.pregunta.titulo, previa.pregunta.foro, contador(previa.pregunta.respuestas, 'respuesta', 'respuestas')) }}{% endif %}
       </ul>
     </section>
     {% endif %}
