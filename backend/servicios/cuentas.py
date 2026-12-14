@@ -128,7 +128,7 @@ def cambiar_rol(conn, admin_id, usuario_id, rol):
 
     Deja anotado en `cambios_rol` quién lo hizo, a quién y cuándo (Issue #288). Las dos
     escrituras van en el mismo commit: no hay cambio sin registro. Elegir el rol que la
-    persona ya tiene no se anota, porque no cambió nada.
+    persona ya tiene no se anota y se avisa, porque no cambió nada (Issue #313).
     """
     if usuario_id == admin_id:
         return 'No puedes cambiar tu propio rol.'
@@ -138,7 +138,7 @@ def cambiar_rol(conn, admin_id, usuario_id, rol):
     if actual is None:
         return USUARIO_NO_ENCONTRADO
     if actual['rol'] == rol:
-        return None
+        return 'Esa persona ya tiene ese rol. Elige otro en la lista.'
     conn.execute(_ESQUEMA_CAMBIOS_ROL)
     conn.execute(
         """INSERT INTO cambios_rol (usuario_id, cambiado_por, rol_anterior, rol_nuevo)
