@@ -1,5 +1,6 @@
 """Reglas de dominio compartidas por la moderación."""
 
+from backend.servicios import eventos
 
 TIPOS_REPORTE = ('publicacion', 'comentario', 'usuario')
 ACCIONES_REPORTE = ('ignorar', 'eliminar', 'suspender')
@@ -160,7 +161,7 @@ def totales_panel(conn):
         ).fetchone()['n'],
         'total_reportes': contar_reportes_abiertos(conn),
         'total_eventos': conn.execute(
-            "SELECT COUNT(*) AS n FROM eventos WHERE fecha >= date('now')"
+            "SELECT COUNT(*) AS n FROM eventos WHERE fecha >= ?", (eventos.hoy_colombia().isoformat(),)
         ).fetchone()['n'],
     }
 

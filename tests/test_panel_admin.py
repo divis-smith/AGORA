@@ -93,7 +93,7 @@ class PanelBase(unittest.TestCase):
                 ESTUDIANTE, estado,
             )
         for desfase in ('+0 day', '+7 day', '-1 day'):
-            self.ejecutar("INSERT INTO eventos (fecha) VALUES (date('now', ?))", desfase)
+            self.ejecutar("INSERT INTO eventos (fecha) VALUES (date('now', '-5 hours', ?))", desfase)
         for estado in ('enviado', 'en_revision', 'resuelto'):
             self.ejecutar(
                 "INSERT INTO reportes (reportado_por, tipo, referencia_id, motivo, estado) "

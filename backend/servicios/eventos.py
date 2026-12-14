@@ -84,9 +84,9 @@ def _leer_hora(texto):
 
 
 def listar_proximos(conn, usuario_id, categoria):
-    """Devuelve los eventos futuros, opcionalmente de una categoría."""
+    """Devuelve los eventos desde hoy en Colombia (Issue #316), opcionalmente de una categoría."""
     where = ""
-    parametros = [usuario_id]
+    parametros = [usuario_id, hoy_colombia().isoformat()]
     if categoria in CATEGORIAS:
         where = "AND e.categoria = ?"
         parametros.append(categoria)
@@ -99,7 +99,7 @@ def listar_proximos(conn, usuario_id, categoria):
                     ELSE e.cupos - (SELECT COUNT(*) FROM inscripciones_evento i2 WHERE i2.evento_id = e.id)
                END AS cupos_libres
         FROM eventos e
-        WHERE e.fecha >= date('now') {where}
+        WHERE e.fecha >= ? {where}
         ORDER BY e.fecha ASC, e.hora_inicio ASC
     """, parametros).fetchall()
     return [procesar_evento(fila) for fila in filas]

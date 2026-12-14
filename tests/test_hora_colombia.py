@@ -14,11 +14,13 @@ import unittest
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 from backend import aplicacion as agora  # noqa: E402
 from backend.nucleo.utilidades import fecha_colombia, hora_colombia, tiempo_relativo  # noqa: E402
+from backend.servicios import eventos, moderacion  # noqa: E402
 
 ADMIN, ANA, BETO = 1, 2, 3
 CONVERSACION = 7
@@ -86,6 +88,15 @@ class HoraColombia(unittest.TestCase):
         [aviso] = [r['args'][0] for r in socket.get_received() if r['name'] == 'mensaje_nuevo']
         self.assertEqual(respuesta['hora'], hora_colombia(guardado))
         self.assertEqual((aviso['hora'], aviso['fecha']), (hora_colombia(guardado), fecha_colombia(guardado)))
+
+    def test_el_evento_de_hoy_sigue_en_la_lista_por_la_noche(self):
+        with closing(agora.get_db()) as conn, conn:
+            conn.executemany('INSERT INTO eventos (creador_id, titulo, fecha) VALUES (?, ?, ?)',
+                             [(ANA, 'Charla de ayer', '2026-12-12'), (ANA, 'Charla de hoy', '2026-12-13')])
+            ahora = datetime(2026, 12, 14, 1, 0, tzinfo=timezone.utc)  # las 8 p. m. del 13 en Colombia
+            with mock.patch.object(eventos, '_ahora_utc', return_value=ahora):
+                self.assertEqual([e['titulo'] for e in eventos.listar_proximos(conn, ANA, None)], ['Charla de hoy'])
+                self.assertEqual(moderacion.totales_panel(conn)['total_eventos'], 1)
 
     def test_tiempo_relativo_no_depende_de_la_hora_del_equipo(self):
         hace_dos_horas = datetime.now(timezone.utc) - timedelta(hours=2, minutes=1)

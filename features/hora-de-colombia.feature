@@ -14,3 +14,8 @@ Característica: Hora de Colombia
     Dado que en Colombia son las 8 p. m. del 13 de diciembre
     Cuando envío un mensaje, hago un reporte o creo una cuenta
     Entonces la fecha que se muestra es 13 de diciembre y no 14
+
+  Escenario: Eventos de hoy por la noche
+    Dado que hay un evento hoy a las 8 p. m.
+    Cuando abro Eventos a las 7:30 p. m. en Colombia
+    Entonces el evento de hoy sigue en la lista
