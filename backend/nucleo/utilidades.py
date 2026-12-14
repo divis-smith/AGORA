@@ -1,7 +1,7 @@
 """Transformaciones de datos compartidas por las rutas."""
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 
@@ -9,13 +9,37 @@ _MESES_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
              'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
 
 
-def tiempo_relativo(fecha_str):
-    """Convierte una fecha ISO a texto relativo legible."""
+# Colombia no usa horario de verano: siempre es UTC-5. Se usa un desfase fijo para
+# no depender de la base de datos de zonas horarias del sistema (Docker, Windows).
+ZONA_COLOMBIA = timezone(timedelta(hours=-5), 'America/Bogota')
+
+
+def _leer_utc(fecha_str):
+    """Lee una fecha guardada por SQLite, que siempre está en UTC. None si no se entiende."""
     try:
-        fecha = datetime.strptime(str(fecha_str), '%Y-%m-%d %H:%M:%S')
-    except (ValueError, TypeError):
+        return datetime.strptime(str(fecha_str), '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def fecha_colombia(fecha_str):
+    """'2026-12-14 01:00:00' (UTC) -> '2026-12-13', el día que es en Colombia (Issue #316)."""
+    fecha = _leer_utc(fecha_str)
+    return fecha.astimezone(ZONA_COLOMBIA).strftime('%Y-%m-%d') if fecha else ''
+
+
+def hora_colombia(fecha_str):
+    """'2026-12-13 20:41:00' (UTC) -> '15:41', la hora de Colombia (Issue #316)."""
+    fecha = _leer_utc(fecha_str)
+    return fecha.astimezone(ZONA_COLOMBIA).strftime('%H:%M') if fecha else ''
+
+
+def tiempo_relativo(fecha_str):
+    """Convierte una fecha de la base (UTC) a texto relativo legible."""
+    fecha = _leer_utc(fecha_str)
+    if fecha is None:
         return ''
-    delta = datetime.now() - fecha
+    delta = datetime.now(timezone.utc) - fecha
     segundos = int(delta.total_seconds())
     if segundos < 60:
         return 'ahora mismo'

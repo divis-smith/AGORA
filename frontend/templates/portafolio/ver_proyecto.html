@@ -41,7 +41,7 @@
           </div>
         </div>
         {% if proyecto.creado_en %}
-          <div class="vp-fecha">{{ proyecto.creado_en[:10] }}</div>
+          <div class="vp-fecha">{{ proyecto.creado_en|fecha_colombia }}</div>
         {% endif %}
       </div>
 
@@ -113,7 +113,7 @@
           <div class="com-header">
             <div class="com-avatar">{{ c.nombre_autor[0].upper() }}</div>
             <div class="com-autor">{{ c.nombre_autor }}</div>
-            <div class="com-fecha">{{ c.creado_en[:10] if c.creado_en else '' }}</div>
+            <div class="com-fecha">{{ c.creado_en|fecha_colombia }}</div>
           </div>
           <div class="com-contenido">{{ c.contenido }}</div>
         </div>

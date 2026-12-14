@@ -1,8 +1,8 @@
 """Consultas y reglas de eventos e inscripciones."""
 
-from datetime import datetime, time, timedelta, timezone
+from datetime import datetime, time, timezone
 
-from backend.nucleo.utilidades import procesar_evento
+from backend.nucleo.utilidades import ZONA_COLOMBIA, procesar_evento
 from backend.nucleo.validacion import supera_largo
 
 CATEGORIAS = ('academico', 'cultural', 'deportivo', 'bienestar')
@@ -14,10 +14,6 @@ MAX_ORGANIZADOR = 100
 MAX_LUGAR = 120
 
 EVENTO_NO_ENCONTRADO = 'No encontramos ese evento. Puede que lo hayan eliminado.'
-
-# Colombia no usa horario de verano: siempre es UTC-5. Se usa un desfase fijo para
-# no depender de la base de datos de zonas horarias del sistema (Docker, Windows).
-ZONA_COLOMBIA = timezone(timedelta(hours=-5), 'America/Bogota')
 
 
 def _ahora_utc():
@@ -88,9 +84,9 @@ def _leer_hora(texto):
 
 
 def listar_proximos(conn, usuario_id, categoria):
-    """Devuelve los eventos futuros, opcionalmente de una categoría."""
+    """Devuelve los eventos desde hoy en Colombia (Issue #316), opcionalmente de una categoría."""
     where = ""
-    parametros = [usuario_id]
+    parametros = [usuario_id, hoy_colombia().isoformat()]
     if categoria in CATEGORIAS:
         where = "AND e.categoria = ?"
         parametros.append(categoria)
@@ -103,7 +99,7 @@ def listar_proximos(conn, usuario_id, categoria):
                     ELSE e.cupos - (SELECT COUNT(*) FROM inscripciones_evento i2 WHERE i2.evento_id = e.id)
                END AS cupos_libres
         FROM eventos e
-        WHERE e.fecha >= date('now') {where}
+        WHERE e.fecha >= ? {where}
         ORDER BY e.fecha ASC, e.hora_inicio ASC
     """, parametros).fetchall()
     return [procesar_evento(fila) for fila in filas]
