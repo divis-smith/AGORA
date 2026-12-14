@@ -95,3 +95,10 @@ def recordar_equipo(respuesta, correo):
         COOKIE_EQUIPO, _firmador().dumps(datos), max_age=SEGUNDOS_EQUIPO, httponly=True,
         samesite='Lax', secure=current_app.config['SESSION_COOKIE_SECURE'])
     return respuesta
+
+
+def olvidar_equipo(respuesta):
+    """Quita la cookie de este navegador. Se llama al eliminar la cuenta (Issue #286)."""
+    respuesta.delete_cookie(COOKIE_EQUIPO, httponly=True, samesite='Lax',
+                            secure=current_app.config['SESSION_COOKIE_SECURE'])
+    return respuesta
