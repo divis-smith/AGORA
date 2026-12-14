@@ -190,8 +190,8 @@ class ListaVaciaConSalidaTest(BaseOrientacion):
         self.assertIn('href="/admin/foros">Crear foro</a>', self.abrir('/foros'))
 
     def test_en_el_perfil_ajeno_no_se_ofrece_buscar_personas(self):
-        self.entrar('luis@test.edu')
-        pagina = self.abrir('/seguidores/1')
+        self.entrar('ana@test.edu')
+        pagina = self.abrir('/seguidores/2')
         self.assertIn('Este usuario aún no tiene seguidores.', pagina)
         self.assertNotIn('>Buscar personas</a>', pagina)
 
