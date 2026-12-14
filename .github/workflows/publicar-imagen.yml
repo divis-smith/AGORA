@@ -1,18 +1,25 @@
 name: Publicar imagen
 
-# Publica la imagen de Docker en GitHub Container Registry (GHCR) cuando se sube un tag
-# sprint-N (Issue #133). Para el Sprint 3:
-#   git tag sprint-3 && git push origin sprint-3
-# Antes de publicar corre las pruebas sobre el commit del tag: si fallan, no se publica nada.
-# Un cambio fusionado en main sin tag no publica imagen.
-# El nombre es ghcr.io/divis-smith/agora (en minúsculas) con la etiqueta del tag y latest.
+# Publica la imagen de Docker en GitHub Container Registry (GHCR) en dos casos:
+#   - Al fusionar en main, con la etiqueta latest, para que siempre sea la versión de main (Issue #327).
+#   - Al subir un tag sprint-N, con la etiqueta del tag y latest (Issue #133). Para el Sprint 3:
+#       git tag sprint-3 && git push origin sprint-3
+# Antes de publicar corre las pruebas sobre ese commit: si fallan, no se publica nada.
+# El nombre es ghcr.io/divis-smith/agora (en minúsculas).
+# Render no usa esta imagen: construye la suya desde el repositorio (docs/despliegue.md, sección 8).
 
 on:
   push:
+    branches: [main]
     tags: ["sprint-*"]
 
 permissions:
   contents: read
+
+# Si fusionan dos PR seguidos, se cancela el primero: así latest queda con el último.
+concurrency:
+  group: publicar-imagen-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   pruebas:
@@ -39,6 +46,7 @@ jobs:
       packages: write
     steps:
       - name: Check the tag name
+        if: github.ref_type == 'tag'
         env:
           TAG: ${{ github.ref_name }}
         run: |
@@ -51,6 +59,15 @@ jobs:
         run: |
           # GHCR exige minúsculas y el repositorio se llama divis-smith/AGORA.
           echo "IMAGEN=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Choose the image tags
+        run: |
+          # Siempre latest. Si es un tag del sprint, también su etiqueta.
+          {
+            echo "ETIQUETAS<<FIN"
+            echo "${IMAGEN}:latest"
+            if [ "$GITHUB_REF_TYPE" = "tag" ]; then echo "${IMAGEN}:${GITHUB_REF_NAME}"; fi
+            echo "FIN"
+          } >> "$GITHUB_ENV"
       - name: Check out repository
         uses: actions/checkout@v7
       - name: Set up Docker Buildx
@@ -66,12 +83,14 @@ jobs:
         with:
           context: .
           push: true
-          tags: |
-            ${{ env.IMAGEN }}:${{ github.ref_name }}
-            ${{ env.IMAGEN }}:latest
-          # Enlaza el paquete con el repositorio.
-          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          tags: ${{ env.ETIQUETAS }}
+          # Enlaza el paquete con el repositorio y guarda de qué commit salió.
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Show the published image
-        run: echo "Imagen publicada ${IMAGEN}:${GITHUB_REF_NAME} y ${IMAGEN}:latest" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Imagen publicada desde ${GITHUB_SHA::7}:" >> "$GITHUB_STEP_SUMMARY"
+          echo "$ETIQUETAS" | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"

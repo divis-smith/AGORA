@@ -4,8 +4,8 @@
 # Construye la imagen con el Dockerfile de la raíz, el mismo que usa docker-compose.yml.
 #
 # No despliega solo en cada push (autoDeployTrigger: off): el despliegue continuo
-# es de #131, que llama al Deploy Hook cuando pasan lint y pruebas, y #133 cambia
-# esta construcción por la imagen publicada en GHCR.
+# es de #131, que llama al Deploy Hook cuando las pruebas pasan en main. La imagen que se
+# publica en GHCR (#133) es aparte: Render no la usa.
 
 services:
   - type: web

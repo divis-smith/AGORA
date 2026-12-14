@@ -16,12 +16,13 @@ flowchart LR
     H --> I[Fusión a main]
     I --> J[Tests en main]
     J -->|verde| K[Desplegar: Render]
+    I --> P[Publicar imagen en GHCR: latest]
     K --> L[Prueba de humo en línea]
     L --> M[Monitoreo cada 15 minutos]
-    I -.->|etiqueta sprint-N| N[Publicar imagen en GHCR y Release]
+    I -.->|etiqueta sprint-N| N[Imagen sprint-N en GHCR y Release]
 ```
 
-En palabras: cada rama corre cuatro checks al subirse y al abrir el PR. Con los checks en verde y la aprobación de un Code Owner se fusiona. Al fusionar, el workflow **Tests** vuelve a correr sobre `main`; si termina en verde, **Desplegar** publica en Render y comprueba que el sitio responda. Desde entonces **Monitoreo** pregunta cada 15 minutos si el sitio sigue en pie. Al cerrar un sprint, una etiqueta `sprint-N` publica la imagen y crea el release.
+En palabras: cada rama corre cuatro checks al subirse y al abrir el PR. Con los checks en verde y la aprobación de un Code Owner se fusiona. Al fusionar, el workflow **Tests** vuelve a correr sobre `main`; si termina en verde, **Desplegar** publica en Render y comprueba que el sitio responda. A la vez, **Publicar imagen** repite las pruebas y actualiza la imagen `latest` en GHCR. Desde entonces **Monitoreo** pregunta cada 15 minutos si el sitio sigue en pie. Al cerrar un sprint, una etiqueta `sprint-N` publica la imagen con ese nombre y crea el release.
 
 ## Qué hace cada workflow
 
@@ -33,7 +34,7 @@ En palabras: cada rama corre cuatro checks al subirse y al abrir el PR. Con los 
 | `docker.yml` | `docker` | Igual que Tests | Construye la imagen, la arranca con una clave de prueba, espera a que `/salud` responda y pasa `scripts/prueba_humo.py` |
 | `desplegar.yml` | `desplegar` | Cuando Tests termina en verde sobre `main`, o a mano desde Actions | Llama al Deploy Hook de Render, espera a `/salud` y pasa la prueba de humo (`docs/despliegue.md`, 8.3) |
 | `monitoreo.yml` | `monitoreo` | Cada 15 minutos, o a mano | Pregunta a `/salud` del sitio en línea y falla si no responde `ok` (8.4) |
-| `publicar-imagen.yml` | `pruebas` y `publicar` | Al subir una etiqueta `sprint-N` | Repite las pruebas y publica la imagen en `ghcr.io/divis-smith/agora` con la etiqueta del sprint y `latest` (8.2) |
+| `publicar-imagen.yml` | `pruebas` y `publicar` | Push a `main` (al fusionar) y al subir una etiqueta `sprint-N` | Repite las pruebas y publica la imagen en `ghcr.io/divis-smith/agora` como `latest`; con una etiqueta, también con el nombre del sprint (8.2) |
 | `release.yml` | `release` | Al subir una etiqueta `sprint-N` | Crea el release de GitHub con la lista de PR fusionados desde el sprint anterior |
 
 Los cuatro primeros son los checks del PR. Los nombres de `test (3.13)`, `test (3.14)`, `lint` y `audit` están en el ruleset `proteger-main` (ver `docs/configuracion-github.md`); si cambia el nombre de un job, hay que actualizar el ruleset. Dependabot abre cada lunes PR para las dependencias de Python y las acciones de GitHub, y pasan por estos mismos checks.
@@ -58,7 +59,7 @@ Entra al PR, pulsa **Details** junto al check en rojo y abre el paso que falló.
 - **El despliegue solo parte de `main`.** Una rama no despliega nada, aunque sus checks estén en verde.
 - **`/salud` no dice qué versión está en línea.** Si Render falla al construir y deja la versión anterior, el despliegue puede salir en verde. Después de una fusión importante, abre el sitio y comprueba el cambio.
 - **El monitoreo programado** solo corre desde `main` y GitHub lo desactiva tras 60 días sin actividad en el repositorio. Se reactiva en la pestaña **Actions** con **Enable workflow**.
-- **El paquete en GHCR** nace privado. Hay que hacerlo público en la página del paquete para que Render lo pueda descargar (`docs/despliegue.md`, 8.2).
+- **El paquete en GHCR** es público: cualquiera lo descarga con `docker pull ghcr.io/divis-smith/agora:latest`. Render no lo usa, construye su imagen desde el repositorio (`docs/despliegue.md`, 8.2).
 
 ## Dónde seguir
 

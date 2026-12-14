@@ -18,7 +18,7 @@ Característica: Guía de despliegue
     Entonces la guía ya me explicó qué mensaje veo y cómo corregirlo
 
   Escenario: Publicar en Render
-    Dado que la imagen está publicada en GHCR
+    Dado que el Dockerfile está en la rama main
     Cuando sigo la sección 8 de `docs/despliegue.md`
     Entonces el sitio de Render responde 200 en /salud
     Y el chat en tiempo real funciona por HTTPS
