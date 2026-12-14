@@ -1,5 +1,5 @@
 """
-Pruebas del Issue #312: el perfil de un administrador solo lo ven los administradores.
+Pruebas del Issue #312: el perfil de un administrador solo lo ve él mismo.
 Siguen los escenarios de features/perfil-administradores.feature.
 Ejecutar desde la raíz del proyecto: python -m unittest discover -s tests -v
 
@@ -52,16 +52,16 @@ class PerfilAdministradores(unittest.TestCase):
         return respuesta.get_data(as_text=True)
 
     def test_no_sale_en_explorar_ni_al_buscarlo(self):
-        for usuario_id in (ANA, MODERADOR):
+        for usuario_id in (ANA, MODERADOR, OTRO_ADMIN):
             for ruta in ('/explorar', '/explorar?tipo=personas'):
                 with self.subTest(usuario_id=usuario_id, ruta=ruta):
                     html = self.html(usuario_id, ruta)
                     self.assertIn('>Beto<', html)
-                    self.assertNotIn('Jefe', html)
+                    self.assertNotIn('Jefe Uno', html)
             self.assertNotIn('Jefe Uno', self.html(usuario_id, '/explorar?q=jefe&tipo=personas'))
 
     def test_no_se_puede_abrir(self):
-        for usuario_id in (ANA, MODERADOR):
+        for usuario_id in (ANA, MODERADOR, OTRO_ADMIN):
             for ruta in (f'/perfil/{JEFE}', f'/seguidores/{JEFE}', f'/siguiendo/{JEFE}'):
                 with self.subTest(usuario_id=usuario_id, ruta=ruta):
                     html = self.cliente(usuario_id).get(ruta, follow_redirects=True).get_data(as_text=True)
@@ -69,22 +69,27 @@ class PerfilAdministradores(unittest.TestCase):
                     self.assertNotIn('Jefe Uno', html)
 
     def test_no_se_puede_seguir(self):
-        respuesta = self.cliente(ANA).post(f'/seguir/{JEFE}')
-        self.assertEqual((respuesta.status_code, respuesta.get_json()), (404, {'ok': False, 'error': NO_ENCONTRADO}))
+        for usuario_id in (ANA, MODERADOR, OTRO_ADMIN):
+            with self.subTest(usuario_id=usuario_id):
+                respuesta = self.cliente(usuario_id).post(f'/seguir/{JEFE}')
+                self.assertEqual((respuesta.status_code, respuesta.get_json()),
+                                 (404, {'ok': False, 'error': NO_ENCONTRADO}))
         self.assertEqual(self.sql('SELECT * FROM seguidores') + self.sql('SELECT * FROM notificaciones'), [])
 
-    def test_entre_administradores_se_ven(self):
-        self.assertIn('Jefe Dos', self.html(JEFE, '/explorar?tipo=personas'))
-        self.assertIn('Jefe Dos', self.html(JEFE, '/explorar?q=jefe'))
-        for ruta in (f'/perfil/{OTRO_ADMIN}', f'/perfil/{JEFE}', '/perfil'):
-            self.assertIn('Jefe', self.html(JEFE, ruta))
-        self.assertTrue(self.cliente(JEFE).post(f'/seguir/{OTRO_ADMIN}').get_json()['ok'])
-        self.assertEqual(self.sql('SELECT usuario_id FROM notificaciones'), [(OTRO_ADMIN,)])
+    def test_cada_administrador_ve_solo_su_propio_perfil(self):
+        for ruta in (f'/perfil/{JEFE}', '/perfil', f'/seguidores/{JEFE}', f'/siguiendo/{JEFE}',
+                     '/explorar?q=jefe&tipo=personas'):
+            with self.subTest(ruta=ruta):
+                html = self.html(JEFE, ruta)
+                self.assertIn('Jefe Uno', html)
+                self.assertNotIn('Jefe Dos', html)
 
     def test_si_un_administrador_sigue_a_alguien_no_se_nota(self):
         self.assertEqual(self.cliente(JEFE).post(f'/seguir/{ANA}').get_json()['total_seguidores'], 1)
         self.assertEqual(self.sql('SELECT * FROM notificaciones'), [])
-        self.assertNotIn('Jefe', self.html(ANA, f'/seguidores/{ANA}'))
+        for usuario_id in (ANA, OTRO_ADMIN):
+            self.assertNotIn('Jefe Uno', self.html(usuario_id, f'/seguidores/{ANA}'))
+            self.assertIn('<span class="stat-num">0</span>', self.html(usuario_id, f'/perfil/{ANA}'))
         self.assertIn('Jefe Uno', self.html(JEFE, f'/seguidores/{ANA}'))
 
     def test_quien_pasa_a_ser_administrador_sale_de_las_listas_y_puede_volver(self):
