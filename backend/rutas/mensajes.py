@@ -25,10 +25,24 @@ def crear_blueprint(get_db, socketio):
         """Lista de conversaciones activas del usuario, con preview y no-leídos."""
         conn = get_db()
         convs = servicio.listar_conversaciones(conn, session['user_id'])
+        total_archivadas = servicio.contar_archivadas(conn, session['user_id'])
         conn.close()
         return render_template('mensajes/lista.html',
                                pagina_activa='mensajes',
-                               conversaciones=convs)
+                               conversaciones=convs,
+                               total_archivadas=total_archivadas)
+
+    @blueprint.route('/mensajes/archivadas')
+    @login_required
+    def archivadas():
+        """Lista de las conversaciones que el usuario archivó (Issue #311)."""
+        conn = get_db()
+        convs = servicio.listar_conversaciones(conn, session['user_id'], archivadas=True)
+        conn.close()
+        return render_template('mensajes/lista.html',
+                               pagina_activa='mensajes',
+                               conversaciones=convs,
+                               archivadas=True)
 
     @blueprint.route('/mensajes/<int:otro_id>')
     @login_required
@@ -120,11 +134,21 @@ def crear_blueprint(get_db, socketio):
     @blueprint.route('/mensajes/<int:conv_id>/archivar', methods=['POST'])
     @login_required
     def archivar_conversacion(conv_id):
-        """Oculta la conversación de la lista sin borrarla."""
+        """Pasa la conversación a «Archivadas» sin borrarla."""
         conn = get_db()
         servicio.archivar(conn, conv_id, session['user_id'])
         conn.close()
         flash('Conversación archivada.', 'success')
         return redirect(url_for('mensajes.mensajes'))
+
+    @blueprint.route('/mensajes/<int:conv_id>/desarchivar', methods=['POST'])
+    @login_required
+    def desarchivar_conversacion(conv_id):
+        """Devuelve la conversación a la lista de mensajes (Issue #311)."""
+        conn = get_db()
+        servicio.archivar(conn, conv_id, session['user_id'], archivada=False)
+        conn.close()
+        flash('La conversación volvió a Mensajes.', 'success')
+        return redirect(url_for('mensajes.archivadas'))
 
     return blueprint
