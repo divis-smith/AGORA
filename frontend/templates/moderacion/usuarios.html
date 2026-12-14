@@ -30,7 +30,7 @@
             <td class="u-texto-tenue" data-etiqueta="Correo">{{ u.correo }}</td>
             <td data-etiqueta="Rol"><span class="rol-badge rol-{{ u.rol }}">{{ u.rol }}</span></td>
             <td data-etiqueta="Estado"><span class="{% if u.activo %}activo-si{% else %}activo-no{% endif %}">{{ '✓ Activo' if u.activo else '✕ Suspendido' }}</span></td>
-            <td class="u-texto-tenue" data-etiqueta="Registro">{{ u.creado_en[:10] if u.creado_en else '—' }}</td>
+            <td class="u-texto-tenue" data-etiqueta="Registro">{{ u.creado_en|fecha_colombia or '—' }}</td>
             <td class="tabla-acciones" data-etiqueta="Acciones">
               {% if u.id == session.user_id %}
                 <span class="u-texto-tenue">Tú</span>

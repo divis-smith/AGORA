@@ -48,7 +48,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 | RF-40 | Notificaciones | El sistema debe generar notificaciones por eventos relevantes (seguidores nuevos, reacciones, comentarios, respuestas en foros, eventos, mensajes y reportes). | Parcial: se guarda una notificación cuando alguien te sigue, comenta tu publicación, reacciona a tu publicación (#98) o responde tu pregunta en un foro (no cuando es tu propia acción); cada usuario puede desactivar estos tipos en Ajustes (#94). Faltan eventos, mensajes y reportes |
 | RF-41 | Notificaciones | El sistema debe permitir consultar las notificaciones y marcarlas como leídas. | Sí: en `/notificaciones` se marca una sola (botón ✓ o al abrirla) o todas a la vez; abrir la página ya no las marca |
 | RF-42 | Notificaciones | El sistema debe permitir eliminar notificaciones. | Sí: botón ✕ en cada notificación de `/notificaciones` |
-| RF-43 | Mensajería | El sistema debe permitir consultar las conversaciones, con el contador de no leídos, y archivarlas. | Sí |
+| RF-43 | Mensajería | El sistema debe permitir consultar las conversaciones, con el contador de no leídos, y archivarlas. | Sí: las archivadas se ven en `/mensajes/archivadas` y vuelven a la lista al desarchivarlas o con un mensaje nuevo (#311) |
 | RF-44 | Mensajería | El sistema debe permitir enviar y recibir mensajes privados en tiempo real. | Sí: usa Socket.IO |
 | RF-45 | Feed | El sistema debe permitir al estudiante guardar una publicación para verla después, quitarla de sus guardados y consultar la lista de lo que guardó. | Sí: en el detalle de una publicación el botón "Guardar" la guarda y "Guardado" la quita (#92); la página "Guardados" del menú lista lo guardado, la última primero (#93) |
 

@@ -1,5 +1,6 @@
 (function () {
   const usuarioId = Number(document.currentScript.dataset.usuarioId);
+  const archivadas = 'archivadas' in document.currentScript.dataset;
   const socket = io({ transports: ['websocket', 'polling'] });
 
   // ── Cuando llega un mensaje nuevo, actualiza el preview en esta lista ──
@@ -10,6 +11,13 @@
     const badge    = document.getElementById('badge-' + conv_id);
     const tiempo   = document.getElementById('tiempo-' + conv_id);
     const lista    = document.getElementById('conv-lista');
+
+    // Con un mensaje nuevo la conversación pasa de «Archivadas» a Mensajes (#311): la página se
+    // recarga para quitarla de una lista o mostrarla en la otra.
+    if (archivadas ? item : !item) {
+      window.location.reload();
+      return;
+    }
 
     if (item && preview) {
       // Actualiza preview y hora
@@ -55,7 +63,7 @@ delegar('click', '[data-archivar-conversacion]', function (form, e) {
   e.preventDefault();
   confirmarAccion({
     pregunta: '¿Archivar esta conversación?',
-    detalle: 'Sale de tu lista de mensajes. Los mensajes no se borran y la otra persona la sigue viendo.',
+    detalle: 'Pasa a «Archivadas» y vuelve a tu lista si alguien escribe. Los mensajes no se borran y la otra persona la sigue viendo.',
     boton: 'Archivar conversación',
     origen: e.target.closest('button') || form,
   }).then(function (ok) {

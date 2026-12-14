@@ -9,6 +9,8 @@
 /* ── Encabezado ── */
 .msgs-header { margin-bottom:20px; flex-shrink:0; }
 .msgs-header p { font-size:15px; color:var(--texto-dim); margin-top:4px; }
+.msgs-volver { align-self:flex-start; }
+.msgs-archivadas { display:inline-flex; align-items:center; margin-top:14px; }
 
 /* ── Lista: una tarjeta de 16 px con una fila por conversación (#247) ── */
 .conv-lista {
@@ -79,6 +81,7 @@
   transition:color .12s;
 }
 .conv-archivar:hover { color:var(--peligro); }
+.conv-desarchivar, .conv-desarchivar:hover { color:var(--texto); }
 .conv-item:hover .conv-archivar, .conv-archivar:focus-visible { opacity:1; }
 /* «Archivar» ocupa el lugar de la fecha al pasar el mouse o llegar con el teclado, en vez de
    quedar encima (#152). */

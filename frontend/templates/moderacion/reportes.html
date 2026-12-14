@@ -41,7 +41,7 @@
             {% if r.descripcion %}
               <div class="rep-desc">{{ r.descripcion }}</div>
             {% endif %}
-            <div class="rep-fecha">{{ r.creado_en[:10] if r.creado_en else '—' }}</div>
+            <div class="rep-fecha">{{ r.creado_en|fecha_colombia or '—' }}</div>
             {% if r.resolucion %}
               <div class="rep-desc u-nota">
                 Resolución: {{ r.resolucion }}

@@ -1,5 +1,6 @@
 """Reglas de dominio compartidas por la moderación."""
 
+from backend.servicios import eventos
 
 TIPOS_REPORTE = ('publicacion', 'comentario', 'usuario')
 ACCIONES_REPORTE = ('ignorar', 'eliminar', 'suspender')
@@ -160,7 +161,7 @@ def totales_panel(conn):
         ).fetchone()['n'],
         'total_reportes': contar_reportes_abiertos(conn),
         'total_eventos': conn.execute(
-            "SELECT COUNT(*) AS n FROM eventos WHERE fecha >= date('now')"
+            "SELECT COUNT(*) AS n FROM eventos WHERE fecha >= ?", (eventos.hoy_colombia().isoformat(),)
         ).fetchone()['n'],
     }
 
@@ -193,10 +194,11 @@ def top_publicadores(conn, limite=5):
 def registros_ultimos_dias(conn, dias=7):
     """Cuenta los usuarios registrados por día en los últimos `dias` días, hoy incluido.
 
-    Solo aparecen los días con registros, del más antiguo al más reciente.
+    Solo aparecen los días con registros, del más antiguo al más reciente. Los días son los
+    de Colombia, 5 horas menos que la fecha guardada (Issue #316).
     """
     return conn.execute("""
-        SELECT date(creado_en) AS dia, COUNT(*) AS n FROM usuarios
-        WHERE date(creado_en) >= date('now', ?)
+        SELECT date(creado_en, '-5 hours') AS dia, COUNT(*) AS n FROM usuarios
+        WHERE date(creado_en, '-5 hours') >= date('now', '-5 hours', ?)
         GROUP BY dia ORDER BY dia
     """, (f'-{dias - 1} day',)).fetchall()

@@ -35,8 +35,8 @@ function crearBurbuja(data, esMio) {
   const vacio = document.getElementById('chat-vacio');
   if (vacio) vacio.remove();
 
-  // Separador de fecha (hoy)
-  const hoy = new Date().toISOString().slice(0, 10);
+  // Separador de fecha: la del mensaje en Colombia, que manda el servidor (#316)
+  const hoy = data.fecha;
   const ultimaSep = [...contenedor.querySelectorAll('.msg-fecha-sep')].pop();
   if (!ultimaSep || ultimaSep.textContent !== hoy) {
     const sep = document.createElement('div');
@@ -119,14 +119,34 @@ inputMsg.addEventListener('input', function () {
 /* ══ SOCKET.IO ══════════════════════════════════════ */
 const socket = io({ transports: ['websocket', 'polling'] });
 
+/* ── Estado de la otra persona (#316): lo dice el servidor, no la conexión propia ── */
+let salidaTimer = null;
+
+function mostrarEstado(texto, enLinea) {
+  clearTimeout(salidaTimer);
+  dotEstado.classList.toggle('online', enLinea);
+  labelEstado.textContent = texto;
+}
+
 socket.on('connect', function () {
-  dotEstado.classList.add('online');
-  labelEstado.textContent = 'en línea';
+  socket.emit('ver_presencia', { conv_id: CONV_ID });
+});
+
+socket.on('presencia', function (data) {
+  if (data.usuario_id !== OTRO_ID) return;
+  if (data.en_linea) {
+    mostrarEstado('en línea', true);
+  } else if (dotEstado.classList.contains('online')) {
+    // Al cambiar de página se desconecta un momento: se espera antes de decir que se fue.
+    clearTimeout(salidaTimer);
+    salidaTimer = setTimeout(() => mostrarEstado('desconectado', false), 4000);
+  } else {
+    mostrarEstado('desconectado', false);
+  }
 });
 
 socket.on('disconnect', function () {
-  dotEstado.classList.remove('online');
-  labelEstado.textContent = 'desconectado';
+  mostrarEstado('sin conexión', false);
 });
 
 /* ── Recibir mensaje nuevo ── */

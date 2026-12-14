@@ -13,7 +13,7 @@ from backend.nucleo.csrf import registrar_csrf
 from backend.nucleo.errores import registrar_errores
 from backend.nucleo.https import configurar_https
 from backend.nucleo.registro import configurar_registro
-from backend.nucleo.utilidades import url_http_valida
+from backend.nucleo.utilidades import fecha_colombia, hora_colombia, url_http_valida
 from backend.rutas.ajustes import crear_blueprint as crear_blueprint_ajustes
 from backend.rutas.autenticacion import crear_blueprint as crear_blueprint_autenticacion
 from backend.rutas.eventos import crear_blueprint as crear_blueprint_eventos
@@ -131,6 +131,9 @@ def filtro_media(ruta, miniatura=False):
 
 
 app.add_template_filter(url_http_valida)
+# La base guarda las fechas en UTC; las páginas las muestran en hora de Colombia (Issue #316).
+app.add_template_filter(fecha_colombia)
+app.add_template_filter(hora_colombia)
 
 
 @app.errorhandler(413)
