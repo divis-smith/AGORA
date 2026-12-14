@@ -90,7 +90,7 @@ def buscar(conn, q, tipo):
 
     if tipo in ('todo', 'personas'):
         filas = conn.execute("""
-            SELECT id, nombre, carrera, universidad FROM usuarios
+            SELECT id, nombre, carrera, universidad, avatar_url FROM usuarios
             WHERE activo = 1 AND (nombre LIKE ? OR carrera LIKE ? OR universidad LIKE ?)
             ORDER BY nombre ASC LIMIT 20
         """, (termino, termino, termino)).fetchall()
@@ -142,7 +142,7 @@ def destacados(conn, usuario_id, tipo='todo'):
 
     if tipo in ('todo', 'personas'):
         personas = [dict(r) for r in conn.execute("""
-            SELECT id, nombre, carrera, universidad FROM usuarios
+            SELECT id, nombre, carrera, universidad, avatar_url FROM usuarios
             WHERE activo = 1 AND id != ? ORDER BY creado_en DESC LIMIT ?
         """, (usuario_id, 6 if tipo == 'todo' else 20)).fetchall()]
 
