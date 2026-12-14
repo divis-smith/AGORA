@@ -52,7 +52,7 @@
       {% for m in mensajes %}
 
         {# Separador de fecha #}
-        {% set fecha_actual = m.creado_en[:10] if m.creado_en else '' %}
+        {% set fecha_actual = m.creado_en|fecha_colombia %}
         {% if fecha_actual != fecha_anterior.val %}
           <div class="msg-fecha-sep">{{ fecha_actual }}</div>
           {% set fecha_anterior.val = fecha_actual %}
@@ -63,7 +63,7 @@
              id="msg-{{ m.id }}">
           <div class="msg-burbuja">{{ m.contenido }}</div>
           <div class="msg-meta">
-            {{ m.creado_en[11:16] if m.creado_en else '' }}
+            {{ m.creado_en|hora_colombia }}
             {% if es_mio %}
               · {% if m.leido %}✓✓{% else %}✓{% endif %}
             {% endif %}

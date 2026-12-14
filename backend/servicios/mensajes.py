@@ -118,7 +118,7 @@ def obtener_otro_participante(conn, conversacion_id, usuario_id):
 
 
 def guardar_mensaje(conn, conversacion_id, autor_id, contenido):
-    """Guarda el mensaje. Devuelve (id del mensaje, hora, otro participante)."""
+    """Guarda el mensaje. Devuelve (id del mensaje, cuándo se guardó en UTC, otro participante)."""
     mensaje_id = conn.execute("""
         INSERT INTO mensajes (conversacion_id, autor_id, contenido)
         VALUES (?, ?, ?)
@@ -130,9 +130,8 @@ def guardar_mensaje(conn, conversacion_id, autor_id, contenido):
     )
     otro = obtener_otro_participante(conn, conversacion_id, autor_id)
     fila = conn.execute("SELECT creado_en FROM mensajes WHERE id = ?", (mensaje_id,)).fetchone()
-    hora = fila['creado_en'][11:16] if fila else ''
     conn.commit()
-    return mensaje_id, hora, otro
+    return mensaje_id, fila['creado_en'], otro
 
 
 def archivar(conn, conversacion_id, usuario_id):

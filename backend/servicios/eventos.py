@@ -1,8 +1,8 @@
 """Consultas y reglas de eventos e inscripciones."""
 
-from datetime import datetime, time, timedelta, timezone
+from datetime import datetime, time, timezone
 
-from backend.nucleo.utilidades import procesar_evento
+from backend.nucleo.utilidades import ZONA_COLOMBIA, procesar_evento
 from backend.nucleo.validacion import supera_largo
 
 CATEGORIAS = ('academico', 'cultural', 'deportivo', 'bienestar')
@@ -14,10 +14,6 @@ MAX_ORGANIZADOR = 100
 MAX_LUGAR = 120
 
 EVENTO_NO_ENCONTRADO = 'No encontramos ese evento. Puede que lo hayan eliminado.'
-
-# Colombia no usa horario de verano: siempre es UTC-5. Se usa un desfase fijo para
-# no depender de la base de datos de zonas horarias del sistema (Docker, Windows).
-ZONA_COLOMBIA = timezone(timedelta(hours=-5), 'America/Bogota')
 
 
 def _ahora_utc():

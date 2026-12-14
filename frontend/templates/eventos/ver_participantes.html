@@ -40,7 +40,7 @@
             {% endif %}
           </div>
 
-          <div class="part-fecha">{{ p.creado_en[:10] if p.creado_en else '' }}</div>
+          <div class="part-fecha">{{ p.creado_en|fecha_colombia }}</div>
 
         </a>
       {% endfor %}

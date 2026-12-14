@@ -42,7 +42,7 @@
 
             <!-- Tiempo -->
             <div class="conv-tiempo" id="tiempo-{{ c.id }}">
-              {{ c.ultimo_msg[:10] if c.ultimo_msg else '' }}
+              {{ c.ultimo_msg|fecha_colombia }}
             </div>
           </a>
 

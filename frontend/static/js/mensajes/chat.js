@@ -35,8 +35,8 @@ function crearBurbuja(data, esMio) {
   const vacio = document.getElementById('chat-vacio');
   if (vacio) vacio.remove();
 
-  // Separador de fecha (hoy)
-  const hoy = new Date().toISOString().slice(0, 10);
+  // Separador de fecha: la del mensaje en Colombia, que manda el servidor (#316)
+  const hoy = data.fecha;
   const ultimaSep = [...contenedor.querySelectorAll('.msg-fecha-sep')].pop();
   if (!ultimaSep || ultimaSep.textContent !== hoy) {
     const sep = document.createElement('div');

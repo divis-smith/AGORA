@@ -2,6 +2,7 @@
 
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
+from backend.nucleo.utilidades import fecha_colombia, hora_colombia
 from backend.rutas.decoradores import login_required
 from backend.servicios import mensajes as servicio
 
@@ -93,8 +94,9 @@ def crear_blueprint(get_db, socketio):
             conn.close()
             return ('', 403)
 
-        msg_id, hora, otro = servicio.guardar_mensaje(conn, conv_id, me, contenido)
+        msg_id, creado_en, otro = servicio.guardar_mensaje(conn, conv_id, me, contenido)
         conn.close()
+        hora = hora_colombia(creado_en)
 
         payload = {
             'msg_id':    msg_id,
@@ -103,6 +105,7 @@ def crear_blueprint(get_db, socketio):
             'nombre':    session['nombre'],
             'contenido': contenido,
             'hora':      hora,
+            'fecha':     fecha_colombia(creado_en),
         }
         # Cada quien recibe el mensaje con el id de la otra persona de la conversación (otro_id):
         # el menú lo usa para saber si ya tiene ese chat abierto y no sumar un no leído.
