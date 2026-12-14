@@ -91,7 +91,7 @@ flowchart LR
     end
     subgraph M12[Mensajería]
         direction TB
-        U121[Consultar y archivar conversaciones]
+        U121[Consultar, archivar y desarchivar conversaciones]
         U122[Chatear en tiempo real]
     end
 

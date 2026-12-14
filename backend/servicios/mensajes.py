@@ -12,8 +12,11 @@ def contar_no_leidos(conn, usuario_id):
     """, (usuario_id, usuario_id)).fetchone()[0]
 
 
-def listar_conversaciones(conn, usuario_id):
-    """Devuelve las conversaciones activas con su último texto y mensajes no leídos."""
+def listar_conversaciones(conn, usuario_id, archivadas=False):
+    """Devuelve las conversaciones del usuario con su último texto y mensajes no leídos.
+
+    Las que archivó van aparte: salen solo con `archivadas=True` (Issue #311).
+    """
     return conn.execute("""
         SELECT
             c.id,
@@ -30,12 +33,18 @@ def listar_conversaciones(conn, usuario_id):
         FROM conversaciones c
         JOIN participantes_conversacion pc  ON pc.conversacion_id = c.id
                                           AND pc.usuario_id = :me
-                                          AND pc.archivada = 0
+                                          AND pc.archivada = :archivadas
         JOIN participantes_conversacion pc2 ON pc2.conversacion_id = c.id
                                           AND pc2.usuario_id != :me
         JOIN usuarios u ON u.id = pc2.usuario_id
         ORDER BY c.ultimo_msg DESC
-    """, {'me': usuario_id}).fetchall()
+    """, {'me': usuario_id, 'archivadas': int(archivadas)}).fetchall()
+
+
+def contar_archivadas(conn, usuario_id):
+    return conn.execute(
+        'SELECT COUNT(*) FROM participantes_conversacion WHERE usuario_id = ? AND archivada = 1', (usuario_id,)
+    ).fetchone()[0]
 
 
 def obtener_destinatario(conn, usuario_id, yo):
@@ -128,17 +137,19 @@ def guardar_mensaje(conn, conversacion_id, autor_id, contenido):
         "UPDATE conversaciones SET ultimo_msg = CURRENT_TIMESTAMP WHERE id = ?",
         (conversacion_id,),
     )
+    # Con un mensaje nuevo la conversación vuelve a la lista de quien la había archivado (#311).
+    conn.execute("UPDATE participantes_conversacion SET archivada = 0 WHERE conversacion_id = ?", (conversacion_id,))
     otro = obtener_otro_participante(conn, conversacion_id, autor_id)
     fila = conn.execute("SELECT creado_en FROM mensajes WHERE id = ?", (mensaje_id,)).fetchone()
     conn.commit()
     return mensaje_id, fila['creado_en'], otro
 
 
-def archivar(conn, conversacion_id, usuario_id):
-    """Oculta la conversación de la lista del usuario sin borrarla."""
+def archivar(conn, conversacion_id, usuario_id, archivada=True):
+    """Pasa la conversación a «Archivadas» o la devuelve a la lista. Solo cambia para este usuario."""
     conn.execute("""
         UPDATE participantes_conversacion
-        SET archivada = 1
+        SET archivada = ?
         WHERE conversacion_id = ? AND usuario_id = ?
-    """, (conversacion_id, usuario_id))
+    """, (int(archivada), conversacion_id, usuario_id))
     conn.commit()
