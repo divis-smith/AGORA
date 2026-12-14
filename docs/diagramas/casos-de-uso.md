@@ -56,7 +56,6 @@ flowchart LR
         U62[Cambiar correo y contraseña]
         U63[Privacidad, notificaciones, apariencia e idioma]
         U64[Ayuda y soporte]
-        U65[Eliminar mi cuenta]
     end
     subgraph M7[Eventos]
         direction TB
@@ -98,7 +97,7 @@ flowchart LR
     V --> U15 & U11
     E --> U11 & U12 & U13 & U14 & U21 & U22 & U23 & U24 & U25 & U26
     E --> U31 & U32 & U33 & U34 & U41 & U42 & U43 & U44
-    E --> U51 & U52 & U53 & U61 & U62 & U63 & U64 & U65
+    E --> U51 & U52 & U53 & U61 & U62 & U63 & U64
     E --> U71 & U72 & U73 & U74 & U75 & U76 & U81 & U82
     E --> U111 & U112 & U121 & U122
     M --> U91 & U92 & U93

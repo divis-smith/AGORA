@@ -93,8 +93,7 @@ class MostrarContrasenaTest(unittest.TestCase):
         self.iniciar_sesion()
         self.revisar_pantalla(
             self.html('/ajustes'),
-            ['password_conf', 'password_actual', 'password_nueva', 'password_conf2',
-             'password_eliminar'])
+            ['password_conf', 'password_actual', 'password_nueva', 'password_conf2'])
 
     def test_interaccion_alterna_el_tipo_y_el_texto_del_boton(self):
         self.assertIn("delegar('click', '[data-ver-contrasena]'", INTERACCION)

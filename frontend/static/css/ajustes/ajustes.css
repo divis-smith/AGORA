@@ -110,12 +110,6 @@
   border-top-color: var(--peligro-borde);
 }
 
-/* Qué se borra y qué se queda al eliminar la cuenta (Issue #286) */
-.aviso-eliminar { max-width: 720px; margin-bottom: 20px; }
-.aviso-eliminar p { color: var(--texto-suave); font-size: 16px; line-height: 1.6; }
-.aviso-eliminar p + p { margin-top: 8px; }
-.aviso-eliminar strong { color: var(--texto); }
-
 /* Ajustes puntuales de la página */
 .mensaje-coincidencia { font-size: 14px; margin-top: -10px; display: none; }
 .avatar-img-previa { width: 100%; height: 100%; object-fit: cover; }

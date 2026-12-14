@@ -92,7 +92,6 @@ Reglas que revisa `tests/test_tipografia.py`:
 | Píldora de categoría y de hashtag | `.pildora` junto a la clase propia del elemento (`.post-cat`, `.foro-cat-badge`…) y `.post-etiquetas a` para los hashtags; fondo `--acento-suave` y letra `--acento-texto` | `compartidos/componentes.css` (#241) |
 | Marco de página | `.marco-pagina` (hasta 1180 px, `padding: 28px 36px 48px`) y `.titulo-pagina` (26 px sin mayúsculas) | `compartidos/componentes.css` (#241) |
 | Navegación lateral | `.sidebar`, `.sidebar-nav`, `.nav-item`, `.nav-icon`; los íconos salen de `icono()` en `compartidos/iconos.html` | `compartidos/base.css` y `compartidos/sidebar.css` |
-| Foto de una persona | `avatar(nombre, foto)`: la foto o, si no hay o no carga, la inicial | `compartidos/avatar.html`; el tamaño lo da la hoja de cada pantalla |
 | Mensaje temporal | `.toast-container`, `.toast`, `.toast--success`, `.toast--error`, `.toast--warning` | `compartidos/base.css` |
 | Aviso cuando falla una acción sin recargar | `enviarAccion(url, opciones)` hace el POST y, si falla, llama a `mostrarAviso(texto, categoria)`, que crea un `.toast` con `role="alert"`. Texto: «No se pudo completar la acción. Revisa tu conexión.» | `js/compartidos/interaccion.js` (#114) |
 | Campo de formulario | `.campo`, `.campo-fila`, `.campo-hint`, `.campo-error` | `compartidos/componentes.css` |

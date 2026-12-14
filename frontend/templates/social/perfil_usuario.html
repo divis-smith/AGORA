@@ -1,5 +1,4 @@
 {% extends "compartidos/base.html" %}
-{% from "compartidos/avatar.html" import avatar %}
 {% block title %}Perfil de {{ usuario.nombre }} · {{ 'Perfil' if es_propio else 'Explorar' }}{% endblock %}
 
 {% block extra_head %}
@@ -18,7 +17,12 @@
 
         <!-- Avatar -->
         <div class="perfil-avatar">
-          {{ avatar(usuario.nombre, usuario.avatar_url, miniatura=false) }}
+          {% if usuario.avatar_url %}
+            <img src="{{ usuario.avatar_url }}" alt="{{ usuario.nombre }}" data-avatar-alterno="siguiente">
+            <span class="u-oculto">{{ usuario.nombre[0].upper() }}</span>
+          {% else %}
+            {{ usuario.nombre[0].upper() }}
+          {% endif %}
         </div>
 
         <!-- Info + botón -->
