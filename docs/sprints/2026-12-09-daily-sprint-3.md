@@ -19,9 +19,10 @@
 | vie 2026-12-11 | Todos | José David fusionó 7 PR: identidad visual (#144), administración en el celular (#141), avisos de error (#114), cookie de sesión (#77), cabeceras de seguridad (#109), límite de intentos (#78) y validación en el servidor (#110). Abrió los PR #254 a #258. Carlos fusionó la paleta Piedra y rojo Univalle (#240). Michael fusionó los PR #233 a #236 (#152, #153, #155 y #157). Johan estuvo analizando sus otros Issues para continuar con el desarrollo y recibió los Issues #244 a #247. El PO creó el rediseño visual (#239) y sus Issues #240 a #248. | Johan: #244 a #247. José David: atender la revisión de los PR #254 a #258. Carlos: #241, #242 y #243. Michael: tipografía (#224) y #248. | Los PR #232, #237 y #238 tuvieron conflictos o correcciones pendientes; quedaron resueltos y fusionados. El despliegue automático terminaba en verde sin desplegar, porque faltaba configurar el Deploy Hook. El rediseño del menú (#226) esperaba la definición con el profesor. |
 | sáb 2026-12-12 | Todos | Johan fusionó 4 PR del rediseño (#244 a #247). José David fusionó 19 PR: los cinco que esperaban revisión, cifras y vista previa (#112 y #143), responsive y accesibilidad (#142, #225, #140 y #145), menú lateral (#226), seguridad (#284, #285, #288 y #290), página de presentación (#277) y mejoras de Inicio, Eventos y Explorar (#298 y #300, creados por él como Scrum Master). Carlos fusionó 4 PR: componentes, login y feed (#241, #242 y #243) y las secciones de la presentación (#279). Michael fusionó 6 PR: tipografía (#224), moderación y administración (#248), ancho de pantalla y evidencias (#160), y probó el sitio publicado (#128 y #129). | Johan: cifras de la presentación (#278). José David: #289, #146, #280, #283 y #286. Carlos: sin Issues abiertos al cierre del día. Michael: mantener al día las evidencias (#160). | Los PR #258 y #294 tuvieron conflictos con `main` y se resolvieron el mismo día. Verificar el correo y recuperar la contraseña (#287) necesita un servicio externo de correo. |
 | dom 2026-12-13 | Todos | Johan fusionó las cifras reales de la presentación (#278). José David fusionó 8 PR: acceso reforzado (#289), compatibilidad de navegadores (#146), contenido real en la presentación (#280), eliminar mi cuenta (#286), foto de perfil (#310), registro y aviso de rol (#313), hora de Colombia y estado en línea (#316) y conversaciones archivadas (#311). Los Issues #310, #311, #312, #313 y #316 los creó él como Scrum Master. Dejó en borrador los PR #308 (#283) y #324 (#312). Carlos y Michael estuvieron analizando sus otros Issues para continuar con el desarrollo. Carlos recibió el Issue #305. | José David: atender la respuesta del PO en el #324 y la revisión del profesor en el #308, y seguir con el #281. Carlos: #305. Michael: #160. | Los PR #309, #314 y #315 se fusionaron antes de la revisión del PO; se revirtieron con el PR #318 y se volvieron a presentar. El #308 espera la revisión del profesor, el #324 espera decisiones del PO y el #281 depende del #305. |
+| lun 2026-12-14 | Todos | José David subió las actas de Daily de las semanas 1 y 2 (PR #325), ajustó el #312 con la decisión del PO (PR #324), creó como Scrum Master el Issue #327 para publicar la imagen en GHCR al fusionar en `main` (PR #328) y terminó las pruebas de calidad de la página de presentación (#281, PR #329), con lo que quedó completo el rediseño visual (#239). Carlos abrió el PR #326 con el botón de tema claro u oscuro en la presentación (#305). El PO aprobó y fusionó los PR #324, #325, #326, #328 y #329. Johan, Michael y Carlos estuvieron probando Ágora como beta testers, recorriendo las pantallas para buscar fallos. | José David: cerrar el rediseño (#239) y presentar el #308 al profesor. Johan, Michael y Carlos: seguir probando y reportar como Issue los fallos que encuentren. Michael: #160. | Cada fusión en `main` vuelve a desplegar Render y borra sus datos, por lo que el día de la exposición no se fusiona nada. El #308 espera la revisión del profesor y el #287, la decisión del PO. |
 | mar 2026-12-15 | Provisional | Provisional: ese día se entrega el proyecto al profesor y es posible que no haya Daily. | Entrega y exposición del proyecto. | Por confirmar. |
 
-La fila del 2026-12-09 se hizo con la información reportada por el equipo. Las del 2026-12-10 al 2026-12-13 se reconstruyeron el 2026-12-14 con la actividad de GitHub (PR, revisiones, Issues y comentarios), por día calendario y en hora de Colombia. La asistencia y el trabajo de análisis que no queda en GitHub los informó el Scrum Master. El 2026-12-14 se completará después de su Daily. El 2026-12-15 queda provisional: ese día se entrega el proyecto al profesor y es posible que no haya Daily.
+Las horas y fechas están en hora de Colombia. El 2026-12-15 queda provisional: ese día se entrega el proyecto al profesor y es posible que no haya Daily.
 
 ## Detalles de la Daily
 
@@ -60,10 +61,17 @@ La fila del 2026-12-09 se hizo con la información reportada por el equipo. Las 
 - **Carlos Enrique Lizarazo:** estuvo analizando sus otros Issues para continuar con el desarrollo. El PO le asignó el Issue [#305](https://github.com/divis-smith/AGORA/issues/305), para cambiar entre tema claro y oscuro en la presentación.
 - **Michael Stivens Calderón Ulloa:** estuvo analizando sus otros Issues para continuar con el desarrollo. Sigue abierto su Issue [#160](https://github.com/divis-smith/AGORA/issues/160), con las evidencias de la exposición.
 
+### Daily lun 2026-12-14
+
+- **José David Vergara Zapata:** subió las actas de Daily de las semanas 1 y 2 (PR #325). El PO aceptó el [#312](https://github.com/divis-smith/AGORA/issues/312) con un ajuste: nadie ve el perfil de un administrador, ni siquiera otro administrador, y cada uno solo ve el suyo; José David lo aplicó en el PR #324, con sus pruebas y la documentación. Creó como Scrum Master, no el PO, el Issue [#327](https://github.com/divis-smith/AGORA/issues/327), para que la imagen `latest` de GHCR se publique en cada fusión en `main` y no solo con los tags del sprint, y corrigió la documentación que decía que Render usaba esa imagen (PR #328). Revisó la checklist del profesor para la exposición y comprobó que Ágora arranca con Docker Compose desde Ubuntu en WSL. Abrió el PR #329 del [#281](https://github.com/divis-smith/AGORA/issues/281), con 10 pruebas de calidad de la página de presentación y el botón de tema en 44 × 44 px en el celular; el PO lo aprobó y lo fusionó esa noche, y con eso se cerró el #281.
+- **Carlos Enrique Lizarazo:** abrió el PR #326 del Issue [#305](https://github.com/divis-smith/AGORA/issues/305), con el botón para cambiar entre tema claro y oscuro en la página de presentación, y se fusionó ese día. También estuvo probando Ágora como beta tester, recorriendo las pantallas para buscar fallos.
+- **Johan Andrés Vallecilla:** estuvo probando Ágora como beta tester, recorriendo las pantallas y las acciones de cada rol para buscar fallos.
+- **Michael Stivens Calderón Ulloa:** estuvo probando Ágora como beta tester para buscar fallos. Confirmó que Render construye la imagen desde el repositorio y que el Deploy Hook está configurado, y estuvo de acuerdo con el #327. Sigue abierto su Issue [#160](https://github.com/divis-smith/AGORA/issues/160), con las evidencias de la exposición.
+
 ## Issues y PR revisados
 
-- Issues: #11, #25, #72–#82, #84, #85, #90, #91, #93, #96–#101, #103–#119, #126–#146, #148–#160, #224–#226, #239–#248, #277–#281, #283–#290, #298, #300, #305, #310–#313 y #316.
-- PR: #180–#182, #184–#206, #208–#223, #227–#238, #249–#276, #291–#297, #299, #301–#304, #306–#309, #314, #315 y #317–#324.
+- Issues: #11, #25, #72–#82, #84, #85, #90, #91, #93, #96–#101, #103–#119, #126–#146, #148–#160, #224–#226, #239–#248, #277–#281, #283–#290, #298, #300, #305, #310–#313, #316 y #327.
+- PR: #180–#182, #184–#206, #208–#223, #227–#238, #249–#276, #291–#297, #299, #301–#304, #306–#309, #314, #315 y #317–#329.
 
 ## Acuerdos y decisiones
 
@@ -75,24 +83,27 @@ La fila del 2026-12-09 se hizo con la información reportada por el equipo. Las 
 6. Al eliminar una cuenta se borran los datos personales y el contenido se conserva firmado como «Cuenta eliminada» (decisión del PO en el #286).
 7. Ningún PR se fusiona sin la aprobación del Product Owner (2026-12-13).
 8. Los términos y la política de privacidad (PR #308) necesitan la aprobación del profesor. Se le muestran el 2026-12-15 y solo se fusionan después de su revisión.
-9. Durante el refinamiento, José David (Scrum Master) creó los Issues #298, #300, #310, #311, #312, #313 y #316; no los creó el Product Owner. El PO estuvo de acuerdo con #298, #300, #310, #311, #313 y #316, y aprobó sus PR. El #312 espera su decisión en el PR #324.
+9. Durante el refinamiento, José David (Scrum Master) creó los Issues #298, #300, #310, #311, #312, #313 y #316; no los creó el Product Owner. El PO estuvo de acuerdo con #298, #300, #310, #311, #313 y #316, y aprobó sus PR. El 2026-12-14 aceptó también el #312, con un ajuste, y aprobó su PR (#324). José David creó además el #327; Michael, que configuró Render, y el PO estuvieron de acuerdo, y el PO aprobó su PR (#328).
+10. Nadie ve el perfil de un administrador, ni siquiera otro administrador; cada uno solo ve el suyo. Quien pasa a ser administrador conserva sus seguidores, pero no aparece en las listas mientras tenga ese rol (decisión del PO en el PR #324, 2026-12-14).
+11. La imagen `latest` de GHCR se publica en cada fusión en `main`; Render sigue construyendo desde el repositorio (#327).
+12. El día de la exposición no se fusiona nada, porque cada fusión vuelve a desplegar Render y borra sus datos. Los datos de prueba se crean después de la última fusión.
 
 ## Impedimentos o riesgos
 
-- **Resueltos en la semana:** la plataforma y el dominio (#128 y #129) se definieron con Render; los Issues #80, #138 y #139 y el PR #190, que frenaban otros trabajos, se terminaron el 2026-12-10.
-- El plan gratis de Render borra la base de datos cada vez que el servicio se reinicia. Antes de la exposición hay que volver a crear las cuentas y los datos de prueba.
-- El PR #308 (#283) depende de la aprobación del profesor, y el PR #324 (#312), de dos decisiones del Product Owner: si los moderadores ven el perfil de los administradores y qué pasa con los seguidores de quien pasa a ser administrador.
-- El #281 depende de que se termine el #305.
+- **Resueltos en la semana:** la plataforma y el dominio (#128 y #129) se definieron con Render; los Issues #80, #138 y #139 y el PR #190, que frenaban otros trabajos, se terminaron el 2026-12-10. El 2026-12-14 el PO decidió las preguntas del PR #324, y se terminaron el #305 y el #281.
+- El plan gratis de Render borra la base de datos cada vez que el servicio se reinicia o se vuelve a desplegar, y cada fusión en `main` lo despliega. Antes de la exposición hay que volver a crear las cuentas y los datos de prueba.
+- El PR #308 (#283) depende de la aprobación del profesor.
 - El #287 necesita un servicio externo de correo; se propuso dejarlo como opcional.
 
 ## Qué sigue
 
 | Acción | Responsable | Fecha límite |
 | --- | --- | --- |
-| Decidir las dos preguntas del PR #324 | Product Owner | sin definir |
 | Presentar los términos y la política de privacidad al profesor y ajustar el PR #308 con lo que pida | José David Vergara Zapata | 2026-12-15 |
-| Cambiar entre tema claro y oscuro en la presentación (#305) | Carlos Enrique Lizarazo | sin definir |
-| Probar la página de presentación (#281) cuando el #305 esté fusionado, y cerrar el rediseño (#239) | José David Vergara Zapata | sin definir |
+| Cerrar el rediseño (#239), que ya tiene todos sus Issues terminados | José David Vergara Zapata | 2026-12-15 |
+| Seguir probando Ágora y reportar como Issue los fallos que encuentren | Johan Andrés Vallecilla, Carlos Enrique Lizarazo y Michael Stivens Calderón Ulloa | 2026-12-15 |
+| Decidir si el #287 queda como opcional | Product Owner | sin definir |
+| Crear los datos de prueba en Render después de la última fusión | Equipo | 2026-12-15 |
 | Dejar al día las evidencias de la exposición (#160) | Michael Stivens Calderón Ulloa | sin definir |
 | Entregar el proyecto al profesor | Equipo | 2026-12-15 |
-| Completar el reporte del 2026-12-14 y confirmar si hubo Daily el 2026-12-15 | José David Vergara Zapata | 2026-12-15 |
+| Confirmar si hubo Daily el 2026-12-15 | José David Vergara Zapata | 2026-12-15 |
