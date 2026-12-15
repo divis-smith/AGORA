@@ -165,6 +165,28 @@ Registrar cada cambio sin borrar el compromiso original: fecha, issue, aprobaci�
 | 2026-12-11 | Agregar: Rediseñar el menú deslizante (5 SP, José David) | 226 | El equipo (#239) | Animación suave e íconos nuevos. En espera hasta definir la navegación. |
 | 2026-12-11 | Agregar: Mejorar barras deslizantes (sliders y scroll) (3 SP, José David) | 225 | El equipo (#239) | Que todas las barras se vean igual. Se hace al final del rediseño. |
 | 2026-12-11 | Modificar el orden: la revisión responsive pasa al cierre del rediseño | 142 | El equipo (#239) | Revisar las pantallas cuando ya tengan el estilo nuevo, para no hacerlo dos veces. |
+| 2026-12-12 | Agregar: Página de presentación pública en / (5 SP, José David) | 277 | José David (SM); issue creado por Divis (PO) | Que quien llega sin sesión vea qué es Ágora antes de registrarse. Es parte de #71. |
+| 2026-12-12 | Agregar: Cifras reales en la página de presentación (sin estimar, Johan) | 278 | José David (SM); issue creado por Divis (PO) | Mostrar en la presentación cuánta actividad hay. Empieza cuando #277 esté en `main`. |
+| 2026-12-12 | Agregar: Secciones de la presentación: campus, tres pasos y preguntas frecuentes (sin estimar, Carlos) | 279 | José David (SM); issue creado por Divis (PO) | Completar el contenido de la presentación. Empieza cuando #277 esté en `main`. |
+| 2026-12-12 | Agregar: Invalidar las sesiones al salir y al cambiar la contraseña (4 SP, José David) | 284 | José David (SM); issue creado por Divis (PO) | Revisión de seguridad: una copia de la cookie seguía sirviendo después de salir. |
+| 2026-12-12 | Agregar: El chat acepta avisos de «está escribiendo» de quien no participa (3 SP, José David) | 285 | José David (SM); issue creado por Divis (PO) | Revisión de seguridad: cualquiera podía enviar un aviso falso a un chat ajeno. |
+| 2026-12-12 | Agregar: Registro de cambios de rol (2 SP, José David) | 288 | José David (SM); issue creado por Divis (PO) | Revisión de seguridad: no quedaba registro de quién cambiaba los permisos. |
+| 2026-12-12 | Agregar: Reforzar el acceso (3 SP, José David) | 289 | José David (SM); issue creado por Divis (PO) | Revisión de seguridad. Se hace después de #284, porque tocan el mismo código. |
+| 2026-12-12 | Agregar: Agregar la cabecera Content-Security-Policy (1 SP, José David) | 290 | José David (SM); issue creado por Divis (PO) | Revisión de seguridad: segunda barrera contra scripts no autorizados. |
+| 2026-12-12 | Agregar: Vista previa de la presentación con contenido real (3 SP, José David) | 280 | José David (SM); issue creado por Divis (PO) | Completar la página de presentación (#277) con contenido real. |
+| 2026-12-12 | Agregar: Pruebas, responsive y accesibilidad de la página de presentación (3 SP, José David) | 281 | José David (SM); issue creado por Divis (PO) | Revisar la calidad de la presentación. Empieza cuando #305 esté en `main`. |
+| 2026-12-12 | Agregar: Términos, política de privacidad y aceptación en el registro (2 SP, José David) | 283 | José David (SM); issue creado por Divis (PO) | Privacidad y datos personales (#282). Se fusiona después de la revisión del profesor. |
+| 2026-12-12 | Agregar: Eliminar mi cuenta (6 SP, José David) | 286 | José David (SM); issue creado por Divis (PO) | Privacidad y datos personales (#282). |
+| 2026-12-12 | Agregar: Verificar el correo y recuperar la contraseña (5 SP, José David) | 287 | José David (SM); issue creado por Divis (PO) | RF-03 y RF-04. Necesita un servicio externo de correo; se propuso dejarlo como opcional. |
+| 2026-12-12 | Agregar: Pulir la pantalla Explorar (1 SP, José David) | 298 | Divis (PO); issue creado por José David (SM) | Refinar lo que ya existía. |
+| 2026-12-12 | Agregar: Refinar Inicio, Eventos y los filtros de Explorar (2 SP, José David) | 300 | Divis (PO); issue creado por José David (SM) | Refinar lo que ya existía. |
+| 2026-12-13 | Agregar: Cambiar entre tema claro y oscuro en la página de presentación (5 SP, Carlos) | 305 | José David (SM); issue creado por Divis (PO) | Que la presentación tenga el mismo cambio de tema que el resto de Ágora. |
+| 2026-12-13 | Agregar: La foto de perfil no se ve en el perfil ni en las listas de personas (1 SP, José David) | 310 | Divis (PO); issue creado por José David (SM) | Error encontrado al probar Ágora en Render con una persona externa. |
+| 2026-12-13 | Agregar: Ver y recuperar las conversaciones archivadas (2 SP, José David) | 311 | Divis (PO); issue creado por José David (SM) | Refinamiento encontrado al probar Ágora en Render con una persona externa. |
+| 2026-12-13 | Agregar: Reservar el perfil de los administradores (1 SP, José David) | 312 | Divis (PO); issue creado por José David (SM) | Refinamiento encontrado al probar Ágora en Render. El PO lo aceptó con un ajuste: cada administrador solo ve su propio perfil. |
+| 2026-12-13 | Agregar: Refinar el registro y el aviso de cambio de rol (1 SP, José David) | 313 | Divis (PO); issue creado por José David (SM) | Refinamiento encontrado al probar Ágora en Render con una persona externa. |
+| 2026-12-13 | Agregar: La hora sale adelantada y «en línea» no muestra el estado real (1 SP, José David) | 316 | Divis (PO); issue creado por José David (SM) | Error encontrado al probar Ágora en Render con una persona externa. |
+| 2026-12-14 | Agregar: Publicar la imagen en GHCR al fusionar en main (3 SP, José David) | 327 | Divis (PO); issue creado por José David (SM) | Que la imagen `latest` de GHCR esté al día con `main`, como pide la checklist del profesor. Michael, que configuró Render, estuvo de acuerdo. |
 
-**Agregados después de la reunión:** 13 issues y 46 story points.  
-**Sprint Backlog actual:** 100 issues y 512 story points (Johan: 153; José David: 145; Carlos: 68; Michael: 146).
+**Agregados después de la reunión:** 35 issues y 100 story points; #278 y #279 están sin estimar.  
+**Sprint Backlog actual:** 122 issues y 566 story points (Johan: 153; José David: 194; Carlos: 73; Michael: 146).
