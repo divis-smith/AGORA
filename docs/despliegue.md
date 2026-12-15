@@ -29,6 +29,7 @@ Los dos usan las mismas variables de entorno y los mismos scripts.
 | `LOG_LEVEL` | No | Qué se guarda en `logs/agora.log` (#118). Por defecto, `INFO`. |
 | `ADMIN_CORREO` y `ADMIN_PASSWORD` | Solo para crear la base | La cuenta de administrador de la base de producción (#73). La contraseña debe tener al menos 8 caracteres. |
 | `ADMIN_NOMBRE` | No | Nombre visible del administrador. Por defecto, "Administrador". |
+| `EJEMPLO_PASSWORD` | No | Contraseña de las cuentas de ejemplo, de al menos 8 caracteres. Si está definida, la base nueva se crea con contenido de ejemplo (sección 8.5). Si no, solo con el administrador. Es una clave: no la pegues en Issues ni en el chat. |
 | `SITIO_HTTPS` | No | `1` cuando el sitio va por HTTPS detrás de un proxy, como en Render: la cookie de sesión lleva la marca `Secure`, la app lee `X-Forwarded-Proto` y responde con HSTS (#128). Por defecto es `1` en producción y `0` en desarrollo. `docker-compose.yml` lo pone en `0` para probar por `http://localhost`. Sin un proxy delante no se activa, porque cualquiera podría mandar esas cabeceras. |
 | `ORIGENES_PERMITIDOS` | No | Direcciones desde las que se acepta la conexión en tiempo real (Socket.IO), separadas por comas, por ejemplo `https://agora.example.com,https://www.agora.example.com`. Sin definirla, solo se acepta la del propio sitio, que es lo normal. Si la defines, incluye también la del sitio. No acepta `*` ni rutas (#79). |
 
@@ -304,6 +305,18 @@ El workflow `monitoreo.yml` le pregunta a `/salud` del sitio en línea cada 15 m
 - Un workflow programado se desactiva si el repositorio pasa 60 días sin actividad. Si pasa, se vuelve a activar en la pestaña **Actions**, con el botón **Enable workflow**.
 - Las corridas cuentan en los minutos gratis de Actions. El repositorio es público, así que no tienen costo.
 - Revisar cada 15 minutos puede mantener despierto el servicio de Render del plan gratis, que se duerme tras unos 15 minutos sin visitas. No está garantizado, pero ayuda en la demostración.
+
+### 8.5 Contenido de ejemplo (#334)
+
+En el plan gratis la base se borra cuando el servicio se duerme, se reinicia o se despliega. Para que el sitio no quede vacío, `iniciar_contenedor.py` carga el contenido de `scripts/contenido_ejemplo.py` cada vez que crea la base, si la variable `EJEMPLO_PASSWORD` está definida.
+
+- **Qué carga:** 7 estudiantes y un moderador inventados, 10 publicaciones, 5 foros con preguntas y respuestas, 5 proyectos, 4 eventos próximos, conversaciones y 2 reportes.
+- **Cómo se activa:** en Render, servicio **agora** → **Environment**, agrega `EJEMPLO_PASSWORD` con una contraseña de al menos 8 caracteres que solo conozca el equipo, y despliega. En el registro debe decir `Contenido de ejemplo cargado con 8 cuentas.`
+- **Cómo se entra:** con `camila@agora.example`, `mateo@agora.example` o `moderacion@agora.example` (la lista está en `USUARIOS`, en el archivo) y esa contraseña. El administrador sigue siendo el de `ADMIN_CORREO`.
+- **Qué no hace:** no conserva lo que se cree después, que se sigue borrando, y no toca una base que ya existe.
+- **Si algo falla**, por ejemplo una contraseña corta, el sitio arranca igual, solo con el administrador, y el registro dice por qué.
+
+No usa las cuentas de `scripts/datos_demo.py`, porque sus contraseñas están publicadas en el repositorio.
 
 ## 9. Primer despliegue: dirección y problemas encontrados
 

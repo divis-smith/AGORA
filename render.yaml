@@ -34,6 +34,10 @@ services:
         sync: false
       - key: ADMIN_NOMBRE
         value: Administrador
+      # Contraseña de las cuentas de ejemplo. Si está definida, la base nueva se crea con
+      # contenido de ejemplo; si se deja vacía, solo con el administrador (#334).
+      - key: EJEMPLO_PASSWORD
+        sync: false
       # Cookie Secure, cabeceras del proxy de Render y HSTS (#128). Ya es el valor
       # por defecto en producción; se deja escrito para que se vea.
       - key: SITIO_HTTPS

@@ -25,7 +25,7 @@ DOCKERFILE = (RAIZ / 'Dockerfile').read_text(encoding='utf-8')
 GUIA = (RAIZ / 'docs' / 'despliegue.md').read_text(encoding='utf-8')
 
 # Variables que son claves: nunca pueden tener su valor escrito en render.yaml.
-SECRETAS = ('SECRET_KEY', 'ADMIN_PASSWORD', 'ADMIN_CORREO')
+SECRETAS = ('SECRET_KEY', 'ADMIN_PASSWORD', 'ADMIN_CORREO', 'EJEMPLO_PASSWORD')
 
 
 def campo(nombre):

@@ -31,7 +31,7 @@ flowchart LR
         end
 
         DB[("/app/data<br/>agora.db (SQLite) y respaldos/<br/>disco de Render o efímero")]
-        ENV["Variables del servicio<br/>SECRET_KEY · ADMIN_CORREO · ADMIN_PASSWORD · PORT"]
+        ENV["Variables del servicio<br/>SECRET_KEY · ADMIN_CORREO · ADMIN_PASSWORD · EJEMPLO_PASSWORD · PORT"]
     end
 
     NAV["Navegador<br/>móvil o escritorio"]
