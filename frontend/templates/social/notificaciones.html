@@ -29,7 +29,7 @@
             <div class="notif-icono" aria-hidden="true">{{ iconos.get(n.tipo, '🔔') }}</div>
             <div class="notif-contenido">
               <div class="notif-mensaje">{{ n.mensaje }}</div>
-              <div class="notif-tiempo">{{ n.creado_en }}</div>
+              <div class="notif-tiempo">{{ n.creado_en|fecha_colombia }} {{ n.creado_en|hora_colombia }}</div>
             </div>
           </a>
           <div class="notif-acciones">
