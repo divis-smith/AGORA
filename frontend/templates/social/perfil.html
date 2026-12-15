@@ -73,8 +73,8 @@
         </div>
 
         <div class="perfil-nombre">{{ usuario.nombre }}</div>
-        <div class="perfil-carrera">{{ usuario.carrera }}</div>
-        <div class="perfil-uni">{{ usuario.universidad }}</div>
+        <div class="perfil-carrera">{{ usuario.carrera or '' }}</div>
+        <div class="perfil-uni">{{ usuario.universidad or '' }}</div>
         <div class="perfil-correo">{{ usuario.correo }}</div>
 
         <div class="sep"></div>

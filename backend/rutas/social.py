@@ -43,7 +43,7 @@ def crear_blueprint(get_db, socketio):
 
         conn = get_db()
         if q:
-            posts, personas, foros, proyectos = servicio.buscar(conn, q, tipo)
+            posts, personas, foros, proyectos = servicio.buscar(conn, q, tipo, session['user_id'])
         else:
             posts, personas, foros, proyectos = servicio.destacados(conn, session['user_id'], tipo)
         conn.close()
@@ -67,16 +67,21 @@ def crear_blueprint(get_db, socketio):
             return jsonify({'ok': False}), 400
         conn = get_db()
         try:
+            objetivo = servicio.obtener_usuario_activo(conn, objetivo_id)
+            if not servicio.perfil_visible(objetivo, user_id):
+                return jsonify({'ok': False, 'error': cuentas.USUARIO_NO_ENCONTRADO}), 404
             if not servicio.ya_sigue(conn, user_id, objetivo_id):
                 mensaje = f"{session['nombre']} comenzó a seguirte."
                 url = url_for('social.ver_perfil_usuario', usuario_id=user_id)
-                if servicio.seguir(conn, user_id, objetivo_id, mensaje, url):
+                # El perfil de un administrador no lo ve nadie más, así que no se avisa que siguió a alguien.
+                avisar = session.get('rol') != 'admin'
+                if servicio.seguir(conn, user_id, objetivo_id, mensaje, url, avisar):
                     socketio.emit('notificacion', {
                         'mensaje': mensaje,
                         'tipo': 'seguidor',
                         'url': url,
                     }, room=f'user_{objetivo_id}')
-            total = servicio.contar_seguidores(conn, objetivo_id)
+            total = servicio.contar_seguidores(conn, objetivo_id, session['user_id'])
             return jsonify({'ok': True, 'siguiendo': True, 'total_seguidores': total})
         finally:
             conn.close()
@@ -87,7 +92,7 @@ def crear_blueprint(get_db, socketio):
         conn = get_db()
         try:
             servicio.dejar_de_seguir(conn, session['user_id'], objetivo_id)
-            total = servicio.contar_seguidores(conn, objetivo_id)
+            total = servicio.contar_seguidores(conn, objetivo_id, session['user_id'])
             return jsonify({'ok': True, 'siguiendo': False, 'total_seguidores': total})
         finally:
             conn.close()
@@ -98,7 +103,7 @@ def crear_blueprint(get_db, socketio):
         viewer_id = session['user_id']
         conn = get_db()
         usuario = servicio.obtener_usuario_activo(conn, usuario_id)
-        if not usuario:
+        if not servicio.perfil_visible(usuario, viewer_id):
             cuenta = cuentas.obtener_estado(conn, usuario_id)
             conn.close()
             eliminada = cuenta and cuenta['eliminada']
@@ -109,8 +114,8 @@ def crear_blueprint(get_db, socketio):
         es_propio = viewer_id == usuario_id
         stats = {
             'total_posts': servicio.contar_publicaciones(conn, usuario_id, incluir_anonimas=es_propio),
-            'total_seguidores': servicio.contar_seguidores(conn, usuario_id),
-            'total_siguiendo': servicio.contar_siguiendo(conn, usuario_id),
+            'total_seguidores': servicio.contar_seguidores(conn, usuario_id, viewer_id),
+            'total_siguiendo': servicio.contar_siguiendo(conn, usuario_id, viewer_id),
         }
         ya_sigue = servicio.ya_sigue(conn, viewer_id, usuario_id)
         posts = servicio.publicaciones_recientes(conn, usuario_id, incluir_anonimas=es_propio)
@@ -127,10 +132,11 @@ def crear_blueprint(get_db, socketio):
         """Muestra los seguidores o seguidos de un usuario."""
         conn = get_db()
         usuario = servicio.obtener_usuario(conn, usuario_id)
-        if not usuario:
+        if not servicio.perfil_visible(usuario, session['user_id']):
             conn.close()
+            flash(cuentas.USUARIO_NO_ENCONTRADO, 'error')
             return redirect(url_for('social.explorar'))
-        lista = listar(conn, usuario_id)
+        lista = listar(conn, usuario_id, session['user_id'])
         viewer_siguiendo = servicio.ids_seguidos(conn, session['user_id'])
         conn.close()
         es_propio = session['user_id'] == usuario_id

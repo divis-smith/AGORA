@@ -11,6 +11,11 @@ _SUBCONSULTAS_TOTALES = """
 """
 
 
+# El perfil de un administrador solo lo ve su dueño, ni siquiera otro administrador (Issue #312).
+# El parámetro es el id de quien mira.
+_SIN_ADMINS = "(u.rol <> 'admin' OR u.id = ?)"
+
+
 def _contar(conn, consulta, parametros=()):
     return conn.execute(consulta, parametros).fetchone()['total']
 
@@ -23,6 +28,11 @@ def obtener_usuario_activo(conn, usuario_id):
     return conn.execute(
         "SELECT * FROM usuarios WHERE id = ? AND activo = 1", (usuario_id,)
     ).fetchone()
+
+
+def perfil_visible(usuario, viewer_id):
+    """Indica si quien mira puede ver ese perfil. El de un administrador solo lo ve él mismo (Issue #312)."""
+    return usuario is not None and (usuario['rol'] != 'admin' or usuario['id'] == viewer_id)
 
 
 def _filtro_anonimas(incluir_anonimas):
@@ -69,7 +79,7 @@ def publicaciones_recientes(conn, usuario_id, incluir_anonimas=True):
     return con_tiempo_relativo(filas)
 
 
-def buscar(conn, q, tipo):
+def buscar(conn, q, tipo, viewer_id=None):
     """Busca publicaciones, personas, foros y proyectos.
 
     Devuelve (posts, personas, foros, proyectos).
@@ -89,11 +99,12 @@ def buscar(conn, q, tipo):
         posts = con_tiempo_relativo(filas)
 
     if tipo in ('todo', 'personas'):
-        filas = conn.execute("""
-            SELECT id, nombre, carrera, universidad, avatar_url FROM usuarios
-            WHERE activo = 1 AND (nombre LIKE ? OR carrera LIKE ? OR universidad LIKE ?)
-            ORDER BY nombre ASC LIMIT 20
-        """, (termino, termino, termino)).fetchall()
+        filas = conn.execute(f"""
+            SELECT u.id, u.nombre, u.carrera, u.universidad, u.avatar_url FROM usuarios u
+            WHERE u.activo = 1 AND {_SIN_ADMINS}
+                  AND (u.nombre LIKE ? OR u.carrera LIKE ? OR u.universidad LIKE ?)
+            ORDER BY u.nombre ASC LIMIT 20
+        """, (viewer_id, termino, termino, termino)).fetchall()
         personas = [dict(r) for r in filas]
 
     if tipo in ('todo', 'foros'):
@@ -142,8 +153,8 @@ def destacados(conn, usuario_id, tipo='todo'):
 
     if tipo in ('todo', 'personas'):
         personas = [dict(r) for r in conn.execute("""
-            SELECT id, nombre, carrera, universidad, avatar_url FROM usuarios
-            WHERE activo = 1 AND id != ? ORDER BY creado_en DESC LIMIT ?
+            SELECT u.id, u.nombre, u.carrera, u.universidad, u.avatar_url FROM usuarios u
+            WHERE u.activo = 1 AND u.id != ? AND u.rol <> 'admin' ORDER BY u.creado_en DESC LIMIT ?
         """, (usuario_id, 6 if tipo == 'todo' else 20)).fetchall()]
 
     if tipo in ('todo', 'foros'):
@@ -182,15 +193,17 @@ def listar_tendencias(conn):
     return con_tiempo_relativo(filas)
 
 
-def contar_seguidores(conn, usuario_id):
+def contar_seguidores(conn, usuario_id, viewer_id):
     return conn.execute(
-        "SELECT COUNT(*) AS n FROM seguidores WHERE seguido_id = ?", (usuario_id,)
+        f"SELECT COUNT(*) AS n FROM seguidores s JOIN usuarios u ON u.id = s.seguidor_id "
+        f"WHERE s.seguido_id = ? AND {_SIN_ADMINS}", (usuario_id, viewer_id)
     ).fetchone()['n']
 
 
-def contar_siguiendo(conn, usuario_id):
+def contar_siguiendo(conn, usuario_id, viewer_id):
     return conn.execute(
-        "SELECT COUNT(*) AS n FROM seguidores WHERE seguidor_id = ?", (usuario_id,)
+        f"SELECT COUNT(*) AS n FROM seguidores s JOIN usuarios u ON u.id = s.seguido_id "
+        f"WHERE s.seguidor_id = ? AND {_SIN_ADMINS}", (usuario_id, viewer_id)
     ).fetchone()['n']
 
 
@@ -201,17 +214,18 @@ def ya_sigue(conn, seguidor_id, seguido_id):
     ).fetchone() is not None
 
 
-def seguir(conn, seguidor_id, seguido_id, mensaje, url):
+def seguir(conn, seguidor_id, seguido_id, mensaje, url, avisar=True):
     """Registra el seguimiento y su notificación.
 
     Devuelve True si se creó la notificación y False si el seguido desactivó
-    "Nuevos seguidores" en Ajustes (#94); en ese caso tampoco hay aviso en vivo.
+    "Nuevos seguidores" en Ajustes (#94) o si `avisar` es False; en esos casos tampoco
+    hay aviso en vivo.
     """
     conn.execute(
         "INSERT INTO seguidores (seguidor_id, seguido_id) VALUES (?, ?)",
         (seguidor_id, seguido_id),
     )
-    notificar = preferencias.quiere_recibir(conn, seguido_id, 'seguidor')
+    notificar = avisar and preferencias.quiere_recibir(conn, seguido_id, 'seguidor')
     if notificar:
         conn.execute(
             "INSERT INTO notificaciones (usuario_id, tipo, mensaje, url) VALUES (?, 'seguidor', ?, ?)",
@@ -229,20 +243,20 @@ def dejar_de_seguir(conn, seguidor_id, seguido_id):
     conn.commit()
 
 
-def listar_seguidores(conn, usuario_id):
-    return conn.execute("""
+def listar_seguidores(conn, usuario_id, viewer_id):
+    return conn.execute(f"""
         SELECT u.id, u.nombre, u.carrera, u.universidad, u.avatar_url, u.bio
         FROM seguidores s JOIN usuarios u ON u.id = s.seguidor_id
-        WHERE s.seguido_id = ? ORDER BY s.creado_en DESC
-    """, (usuario_id,)).fetchall()
+        WHERE s.seguido_id = ? AND {_SIN_ADMINS} ORDER BY s.creado_en DESC
+    """, (usuario_id, viewer_id)).fetchall()
 
 
-def listar_siguiendo(conn, usuario_id):
-    return conn.execute("""
+def listar_siguiendo(conn, usuario_id, viewer_id):
+    return conn.execute(f"""
         SELECT u.id, u.nombre, u.carrera, u.universidad, u.avatar_url, u.bio
         FROM seguidores s JOIN usuarios u ON u.id = s.seguido_id
-        WHERE s.seguidor_id = ? ORDER BY s.creado_en DESC
-    """, (usuario_id,)).fetchall()
+        WHERE s.seguidor_id = ? AND {_SIN_ADMINS} ORDER BY s.creado_en DESC
+    """, (usuario_id, viewer_id)).fetchall()
 
 
 def ids_seguidos(conn, usuario_id):
