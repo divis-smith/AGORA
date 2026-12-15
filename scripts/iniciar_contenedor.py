@@ -8,11 +8,13 @@ Lo usa el ENTRYPOINT del Dockerfile:
 1. Comprueba la configuración (#39). Si falta SECRET_KEY, o no sirve, escribe
    el mensaje y termina con código 1, sin arrancar nada.
 2. Si la base no existe, la crea sin datos de demostración con ADMIN_CORREO y
-   ADMIN_PASSWORD (#73). Si ya existe, le aplica las migraciones pendientes (#126).
+   ADMIN_PASSWORD (#73). Si EJEMPLO_PASSWORD está definida, le carga el contenido de
+   contenido_ejemplo.py (#334). Si la base ya existe, le aplica las migraciones pendientes (#126).
 3. Reemplaza este proceso por el comando recibido (el servidor de producción, #115).
 """
 
 import os
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -20,7 +22,26 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
 from backend.nucleo.configuracion import ConfiguracionInvalida, obtener_configuracion  # noqa: E402
-from scripts import crear_db, migrar_db  # noqa: E402
+from scripts import contenido_ejemplo, crear_db, migrar_db  # noqa: E402
+
+
+def cargar_ejemplo(db):
+    """Carga el contenido de ejemplo si EJEMPLO_PASSWORD está definida. Devuelve qué hizo, o ''.
+
+    Si algo falla no detiene el arranque: el sitio queda en línea, solo con el administrador.
+    """
+    password = os.environ.get('EJEMPLO_PASSWORD', '')
+    if not password:
+        return ''
+    conn = migrar_db.abrir(db)
+    try:
+        cuentas = contenido_ejemplo.insertar_contenido_ejemplo(conn, password)
+    except (contenido_ejemplo.PasswordEjemploInvalida, sqlite3.Error) as error:
+        print(f'No se cargó el contenido de ejemplo: {error}', file=sys.stderr, flush=True)
+        return ''
+    finally:
+        conn.close()
+    return f' Contenido de ejemplo cargado con {cuentas} cuentas.'
 
 
 def preparar():
@@ -33,7 +54,7 @@ def preparar():
 
     if not db.exists():
         crear_db.crear_base_produccion()
-        return f'Base de datos creada en {db} sin datos de demostración.'
+        return f'Base de datos creada en {db} sin datos de demostración.' + cargar_ejemplo(db)
 
     conn = migrar_db.abrir(db)
     try:
