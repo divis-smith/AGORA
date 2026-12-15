@@ -2,11 +2,12 @@
 
 Cómo publicar Ágora, paso a paso, para que cualquiera del equipo pueda hacerlo (Issue #72, RNF-02). El dibujo de cómo queda todo está en el [diagrama de despliegue](diagramas/despliegue.md).
 
-Ágora se publica en **Render** con la imagen de Docker que se guarda en **GitHub Container Registry (GHCR)**. Así queda el flujo:
+Ágora se publica en **Render**, que construye la imagen con el `Dockerfile` de este repositorio. La misma versión se publica también como imagen en **GitHub Container Registry (GHCR)**. Así es el flujo:
 
-1. Se fusiona un PR en `main` y pasan lint y pruebas.
-2. GitHub Actions construye la imagen y la publica en `ghcr.io/divis-smith/agora` (#132, #133). Desde #132, el workflow `docker.yml` construye la imagen en cada Pull Request, la arranca con variables de prueba y le pasa `scripts/prueba_humo.py`: si el `Dockerfile` se rompe, el check `docker` queda en rojo y no se puede fusionar. Ese workflow todavía no publica nada.
-3. Actions llama al Deploy Hook de Render y Render descarga la imagen nueva (#131).
+1. En cada Pull Request, el workflow `docker.yml` construye la imagen, la arranca con variables de prueba y le pasa `scripts/prueba_humo.py` (#132). Si el `Dockerfile` se rompe, el check `docker` queda en rojo. Ese workflow no publica nada.
+2. Se fusiona el PR en `main` y las pruebas vuelven a correr.
+3. Si pasan, Actions llama al Deploy Hook y Render construye y pone en línea la versión nueva desde `main` (#131).
+4. Al mismo tiempo, `publicar-imagen.yml` publica la imagen en `ghcr.io/divis-smith/agora:latest` (#133, #327).
 
 La sección 8 explica cómo se configura Render. Para probar en local o en otro servidor hay dos caminos:
 
@@ -15,7 +16,7 @@ La sección 8 explica cómo se configura Render. Para probar en local o en otro 
 
 Los dos usan las mismas variables de entorno y los mismos scripts.
 
-> **Estado (2026-12-10):** Ágora está publicada en **https://agora-rgtd.onrender.com** (#129). Mientras no exista la imagen en GHCR (#133), Render la construye desde el repositorio (sección 8.1). Los datos del primer despliegue están en la sección 9.
+> **Estado (2026-12-14):** Ágora está publicada en **https://agora-rgtd.onrender.com** (#129). Render la construye desde el repositorio (sección 8.1). Los datos del primer despliegue están en la sección 9.
 
 ## 1. Variables de entorno
 
@@ -196,10 +197,7 @@ docker compose start agora
 
 El servicio está descrito en [`render.yaml`](../render.yaml): Docker, plan gratis, `/salud` como Health Check y las variables de abajo.
 
-Hay dos momentos:
-
-- **Hoy (#129):** Render construye la imagen con el `Dockerfile` del repositorio.
-- **Cuando estén #133 y #131:** Render usa la imagen publicada en GHCR y Actions la despliega al fusionar en `main`.
+Render construye la imagen con el `Dockerfile` del repositorio, desde la rama `main` (#129). El Auto-Deploy está apagado: despliega cuando el workflow `desplegar.yml` llama al Deploy Hook (#131, sección 8.3).
 
 ### 8.1 Crear el servicio desde el repositorio
 
@@ -232,13 +230,24 @@ Elige una de las dos formas. Las dos dan el mismo servicio.
    ```
 3. En **Settings → Deploy Hook**, copia la URL y guárdala en GitHub (**Settings → Secrets and variables → Actions**) como `RENDER_DEPLOY_HOOK`. La usa el workflow de CD (#131). Es una clave: no la pegues en Issues ni en el chat.
 
-### 8.2 Cuando exista la imagen en GHCR (#133)
+### 8.2 La imagen en GHCR (#133, #327)
 
-**Publicar la imagen (#133).** La imagen se publica al subir un tag `sprint-N`, por ejemplo `git tag sprint-3 && git push origin sprint-3`. El workflow `publicar-imagen.yml` corre primero las pruebas sobre ese commit y, solo si pasan, publica `ghcr.io/divis-smith/agora` con la etiqueta del tag (`sprint-3`) y con `latest`. Un cambio fusionado en `main` sin tag no publica nada. Usa el `GITHUB_TOKEN` del workflow: no hay que guardar ninguna clave.
+El workflow `publicar-imagen.yml` publica `ghcr.io/divis-smith/agora` en dos casos:
 
-1. En GitHub, abre el paquete `agora` (pestaña Packages del repositorio) y ponlo en público. Así Render lo descarga sin credenciales.
-2. En el servicio de Render: **Settings → Image** y cambia a la imagen `ghcr.io/divis-smith/agora:latest`. Las variables y el Health Check se conservan.
-3. Actualiza `render.yaml` con `image: url: ghcr.io/divis-smith/agora:latest` en lugar de `dockerfilePath`, para que el archivo siga diciendo cómo está el servicio.
+| Cuándo | Etiquetas |
+|---|---|
+| Al fusionar en `main` | `latest` |
+| Al subir un tag `sprint-N`, por ejemplo `git tag sprint-3 && git push origin sprint-3` | `sprint-3` y `latest` |
+
+Antes de publicar corre las pruebas sobre ese commit: si fallan, no publica nada. Usa el `GITHUB_TOKEN` del workflow, así que no hay que guardar ninguna clave. El paquete es público y cualquiera lo puede descargar:
+
+```
+docker pull ghcr.io/divis-smith/agora:latest
+```
+
+**Render no usa esta imagen.** Construye la suya con el mismo `Dockerfile` y desde la misma rama `main`, así que las dos salen del mismo código. La de GHCR sirve para ejecutar Ágora en cualquier computador o servidor con Docker sin construirla.
+
+Si algún día se quiere que Render descargue la imagen de GHCR, se crea el servicio con **Existing Image** y la dirección `ghcr.io/divis-smith/agora:latest`, se actualiza `render.yaml` y el despliegue tiene que esperar a que la imagen esté publicada. Hoy `desplegar.yml` y `publicar-imagen.yml` corren a la vez.
 
 **La base en Render.** SQLite es un archivo dentro del contenedor:
 

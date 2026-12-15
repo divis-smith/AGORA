@@ -3,7 +3,7 @@ name: Docker
 # Construye la imagen de Docker en cada Pull Request y en cada push a las ramas de trabajo
 # (Issue #132). Si el Dockerfile se rompe, el job falla y el PR queda en rojo antes de fusionar.
 # Después arranca la imagen como en producción y le pasa la prueba de humo (scripts/prueba_humo.py).
-# Esto no publica nada: publicar en GHCR es el Issue #133.
+# Esto no publica nada: publicar en GHCR lo hace publicar-imagen.yml (#133).
 
 on:
   push:
