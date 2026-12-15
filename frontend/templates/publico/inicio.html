@@ -38,6 +38,11 @@
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="inicio-entrar">
+      {# Tema claro u oscuro sin cuenta (#305). tema.js cambia el nombre y el ícono según el tema que se ve. #}
+      <button type="button" class="inicio-tema" data-alternar-tema aria-label="Cambiar a tema claro">
+        <span class="inicio-tema-sol">{{ icono('sol') }}</span>
+        <span class="inicio-tema-luna">{{ icono('luna') }}</span>
+      </button>
       <a class="btn-secondary" href="{{ url_for('autenticacion.login') }}">Iniciar sesión</a>
       <a class="btn-primary" href="{{ url_for('autenticacion.registro') }}">Crear cuenta</a>
     </div>

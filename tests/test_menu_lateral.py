@@ -91,7 +91,12 @@ class Iconos(unittest.TestCase):
         usados = re.findall(r"<span class=\"nav-icon\" aria-hidden=\"true\">\{\{ icono\('(\w+)'\) \}\}</span>", SIDEBAR)
         self.assertEqual(len(usados), SIDEBAR.count('class="nav-icon"'))
         definidos = re.findall(r"nombre == '(\w+)'", (PLANTILLAS / 'iconos.html').read_text(encoding='utf-8'))
-        self.assertEqual(sorted(usados), sorted(definidos))
+        # El sol y la luna son del botón de tema de la presentación (#305), no del menú.
+        fuera_del_menu = {'sol', 'luna'}
+        self.assertEqual(sorted(usados), sorted(set(definidos) - fuera_del_menu))
+        inicio = (PLANTILLAS.parent / 'publico' / 'inicio.html').read_text(encoding='utf-8')
+        for nombre in fuera_del_menu:
+            self.assertIn(f"icono('{nombre}')", inicio)
 
 
 if __name__ == '__main__':

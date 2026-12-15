@@ -61,6 +61,32 @@
 }
 .inicio-entrar a { min-height: 44px; white-space: nowrap; }
 
+/* Botón de tema (#305): cuadrado de 44 px, fácil de tocar. Muestra el ícono
+   del tema al que va a cambiar: el sol en oscuro, la luna en claro. */
+.inicio-tema {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.inicio-tema:hover {
+  border-color: var(--borde-fuerte);
+  background: var(--superficie);
+}
+.inicio-tema .inicio-tema-sol { display: inline-flex; }
+.inicio-tema .inicio-tema-luna { display: none; }
+.inicio-tema[data-tema-visible="claro"] .inicio-tema-sol { display: none; }
+.inicio-tema[data-tema-visible="claro"] .inicio-tema-luna { display: inline-flex; }
+
 /* ── PORTADA ─────────────────────────────── */
 .inicio-portada {
   display: grid;
@@ -485,6 +511,7 @@
   .inicio-marca { gap: 8px; font-size: 20px; }
   .inicio-entrar { gap: 8px; }
   .inicio-entrar a { padding-inline: 10px; font-size: 14px; }
+  .inicio-tema { width: 40px; height: 44px; }
   .inicio-vista { padding: 0; }
   .vista-feed { padding-block: 16px; }
   .vista-menu, .vista-suelta { display: none; }
