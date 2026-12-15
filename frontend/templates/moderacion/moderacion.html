@@ -62,7 +62,7 @@
               {% endif %}
             </div>
             <div class="reporte-motivo">Motivo: {{ r.motivo }}</div>
-            <div class="reporte-info">{{ r.creado_en }}</div>
+            <div class="reporte-info">{{ r.creado_en|fecha_colombia }} {{ r.creado_en|hora_colombia }}</div>
           </div>
 
           <div class="reporte-acciones">
