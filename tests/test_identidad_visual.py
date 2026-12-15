@@ -73,7 +73,7 @@ class IdentidadVisualTest(unittest.TestCase):
         self.assertEqual(self.titulo(self.abrir('/registro')), 'Crear cuenta — Ágora')
 
         self.client.post('/login', data={'correo': 'ana@test.edu', 'password': 'clave-de-prueba'})
-        for ruta, esperado in (('/feed', 'Inicio — Ágora'), ('/ajustes', 'Ajustes — Ágora')):
+        for ruta, esperado in (('/feed', 'Inicio rápido — Ágora'), ('/ajustes', 'Ajustes — Ágora')):
             with self.subTest(ruta=ruta):
                 self.assertEqual(self.titulo(self.abrir(ruta)), esperado)
 
