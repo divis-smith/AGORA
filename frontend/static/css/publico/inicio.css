@@ -511,7 +511,7 @@
   .inicio-marca { gap: 8px; font-size: 20px; }
   .inicio-entrar { gap: 8px; }
   .inicio-entrar a { padding-inline: 10px; font-size: 14px; }
-  .inicio-tema { width: 40px; height: 44px; }
+  .inicio-tema { width: 44px; height: 44px; }
   .inicio-vista { padding: 0; }
   .vista-feed { padding-block: 16px; }
   .vista-menu, .vista-suelta { display: none; }

@@ -49,6 +49,16 @@ Todas las pantallas pasan. «Corregida» indica que falló en el recorrido y se 
 | Moderación | Corregida | «Suspender autor» se cortaba en pantallas de 360 px |
 | Administración: panel, usuarios, foros, estadísticas y solicitudes de soporte | Pasa | |
 | Página no encontrada | Pasa | |
+| Página de presentación (`/`) | Corregida | El botón de tema medía 40 px de ancho; quedó en 44 px (#281) |
+
+## Página de presentación (#281)
+
+Revisada el 2026-12-14 en Edge y Brave, con los datos de demostración, en los dos temas, a 320, 360, 375, 414, 640, 768 y 1280 px de ancho.
+
+- **Celular:** sin desplazamiento horizontal en ningún ancho. Los enlaces de la cabecera bajan a otra fila en vez de esconderse. Todo lo que se toca mide al menos 44 × 44 px: el botón de tema medía 40 px de ancho por debajo de 640 px y se corrigió sin cambiar el número de filas de la cabecera.
+- **Teclado:** los 19 elementos que reciben el foco lo muestran, en el orden de lectura. Las preguntas frecuentes se abren con Enter y el botón de tema cambia el tema con Enter.
+- **Accesibilidad:** un solo título principal y los demás en orden; axe no encontró problemas (reglas WCAG 2 A y AA y buenas prácticas) en ningún ancho ni tema.
+- **Temas:** los colores salen de las variables de la paleta, cuyo contraste ya está probado en los dos temas (#140, #157).
 
 ## Chat y formularios
 
