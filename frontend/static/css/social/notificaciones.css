@@ -67,3 +67,7 @@
 
 .notif-vacio { text-align: center; padding: 48px 0; color: var(--texto-dim); font-size: 16px; }
 .notif-vacio span { display: block; font-size: 32px; margin-bottom: 12px; }
+
+@media (max-width: 640px) {
+  .notif-header { flex-wrap: wrap; }
+}
