@@ -77,7 +77,7 @@ Abre http://localhost:5000 en el navegador. Te lleva al inicio de sesión.
 
 ### Cuentas de prueba
 
-Los datos de `scripts/datos_demo.py` son inventados y solo sirven para trabajar en local. No los uses en un sitio publicado.
+Los datos de `scripts/datos_demo.py` son inventados y solo sirven para trabajar en local. No los uses en un sitio publicado: ahí el contenido de ejemplo sale de `scripts/contenido_ejemplo.py` (ver la [guía de despliegue](docs/despliegue.md), sección 8.5).
 
 | Correo | Contraseña | Rol |
 |---|---|---|
