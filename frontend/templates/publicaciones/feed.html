@@ -1,5 +1,5 @@
 {% extends "compartidos/base.html" %}
-{% block title %}Inicio rápido{% endblock %}
+{% block title %}Inicio{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/publicaciones/feed.css') }}"/>
@@ -17,7 +17,7 @@
 
     <!-- Cabecera: título + filtros -->
     <div class="feed-header">
-      <h1 class="feed-titulo">Inicio rápido</h1>
+      <h1 class="feed-titulo">Inicio</h1>
       <div class="filtros">
         <button class="filtro-btn {% if not filtro or filtro == 'todo' %}active{% endif %}" data-filtrar="todo">Todas</button>
         <button class="filtro-btn {% if filtro == 'academico' %}active{% endif %}" data-filtrar="academico">Académico</button>
