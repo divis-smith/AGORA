@@ -1,0 +1,27 @@
+{# Base de los textos legales (#283): cabecera con la marca, el texto y el enlace al otro documento. #}
+{% extends "compartidos/base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/publico/legal.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="legal">
+  <header class="legal-cabecera">
+    <a class="legal-marca" href="{{ url_for('publicaciones.index') }}">
+      {% with tamano = 38 %}{% include 'compartidos/logo.html' %}{% endwith %}
+      <span>Ágora</span>
+    </a>
+    <nav class="legal-enlaces" aria-label="Documentos legales">
+      <a href="{{ url_for('legal.terminos') }}"{% if request.endpoint == 'legal.terminos' %} aria-current="page"{% endif %}>Términos</a>
+      <a href="{{ url_for('legal.privacidad') }}"{% if request.endpoint == 'legal.privacidad' %} aria-current="page"{% endif %}>Privacidad</a>
+    </nav>
+  </header>
+
+  <main class="legal-texto">
+    <h1>{{ self.title() }}</h1>
+    <p class="legal-version">Versión {{ version }} · Vigente desde el {{ vigente_desde }}</p>
+    {% block texto %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

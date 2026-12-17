@@ -1,0 +1,50 @@
+{# Términos (#283). Si cambia el texto, sube VERSION en backend/servicios/terminos.py. #}
+{% extends "publico/_legal.html" %}
+{% block title %}Términos de uso{% endblock %}
+
+{% block texto %}
+<p>Ágora es una red social para estudiantes universitarios, hecha por estudiantes de la Universidad del Valle como proyecto académico. No es un canal oficial de la universidad. Al crear una cuenta aceptas estas reglas.</p>
+
+<h2>Tu cuenta</h2>
+<ul>
+  <li>Regístrate con tus datos y con un correo tuyo. Cada cuenta es de una sola persona.</li>
+  <li>Cuida tu contraseña. Si crees que alguien entró a tu cuenta, cámbiala en Ajustes: las demás sesiones se cierran.</li>
+  <li>No uses la cuenta de otra persona ni te hagas pasar por alguien más.</li>
+</ul>
+
+<h2>Lo que publicas</h2>
+<ul>
+  <li>Lo que publicas sigue siendo tuyo. Nos permites guardarlo y mostrarlo dentro de Ágora para que la plataforma funcione.</li>
+  <li>Publica solo lo que puedas compartir. Si usas el trabajo de otra persona, pide permiso o cita la fuente.</li>
+  <li>Puedes editar o eliminar tus publicaciones cuando quieras.</li>
+  <li>El título de una publicación o de una pregunta, y los datos de un evento, pueden aparecer en la página de inicio pública, sin tu nombre.</li>
+</ul>
+
+<h2>Lo que no se permite</h2>
+<ul>
+  <li>Acosar, amenazar, insultar o discriminar a alguien.</li>
+  <li>Publicar datos personales, fotos o conversaciones de otra persona sin su permiso.</li>
+  <li>Compartir contenido sexual, violento o ilegal.</li>
+  <li>Ofrecer o pedir fraude académico, como vender trabajos o compartir un examen que aún no se presenta.</li>
+  <li>Enviar spam, engañar a otras personas o intentar dañar la plataforma.</li>
+</ul>
+
+<h2>Publicaciones anónimas</h2>
+<p>Publicar como anónimo oculta tu nombre a los demás, pero no te libra de estas reglas. Ágora guarda qué cuenta escribió cada publicación, y esa cuenta se puede suspender.</p>
+
+<h2>Reportes y sanciones</h2>
+<p>Cualquiera puede reportar una publicación, un comentario o un perfil. El equipo de moderación revisa los reportes y puede eliminar el contenido o suspender la cuenta.</p>
+
+<h2>El servicio</h2>
+<ul>
+  <li>Ágora es gratis.</li>
+  <li>Como es un proyecto académico, puede fallar, cambiar o dejar de funcionar, y sus datos se pueden perder. Guarda una copia de lo que sea importante para ti.</li>
+  <li>Cada persona responde por lo que publica.</li>
+</ul>
+
+<h2>Tus datos</h2>
+<p>La <a href="{{ url_for('legal.privacidad') }}">política de privacidad</a> explica qué datos guardamos, para qué y cómo corregirlos o borrarlos.</p>
+
+<h2>Cambios en estos términos</h2>
+<p>Si cambian, publicamos aquí la nueva versión con su fecha. Cada cuenta guarda la versión que aceptó. Estos términos se rigen por las leyes de Colombia.</p>
+{% endblock %}

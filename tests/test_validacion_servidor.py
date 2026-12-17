@@ -96,7 +96,7 @@ class FormulariosTest(unittest.TestCase):
 
     def registrar(self, **cambios):
         datos = {'nombre': 'Eva', 'correo': 'eva@correounivalle.edu', 'carrera': 'Sistemas',
-                 'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD}
+                 'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD, 'terminos': '1'}
         return self.enviar('/registro', dict(datos, **cambios))
 
     def test_registro_con_correo_invalido(self):

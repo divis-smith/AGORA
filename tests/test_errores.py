@@ -125,7 +125,7 @@ class ErroresAlGuardarTest(ErroresBase):
 
     def test_registro(self):
         datos = {'nombre': 'Eva', 'correo': 'eva@correounivalle.edu', 'carrera': 'Sistemas',
-                 'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD}
+                 'universidad': 'Univalle', 'password': PASSWORD, 'confirmar': PASSWORD, 'terminos': '1'}
         html = self.fallar(cuentas, 'registrar', '/registro', datos).get_data(as_text=True)
         self.assertIn('No se pudo crear la cuenta. Inténtalo de nuevo.', html)
         self.assertIn('value="eva@correounivalle.edu"', html)  # Lo escrito se conserva.

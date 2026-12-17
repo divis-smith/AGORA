@@ -134,6 +134,26 @@
         {{ error_de('confirmar') }}
       </div>
 
+      <!-- 7. Términos y privacidad (Issue #283). Se abren en otra pestaña para no perder lo escrito. -->
+      <div class="reg-terminos">
+        <input
+          type="checkbox"
+          id="terminos"
+          name="terminos"
+          value="1"
+          {% if valores and valores.get('terminos') %}checked{% endif %}
+          {{ marcar('terminos') }}
+          required
+          data-error-requerido="{{ falta_aceptar }}"
+        />
+        <label for="terminos">
+          Acepto los <a href="{{ url_for('legal.terminos') }}" target="_blank" rel="noopener">términos de uso<span class="u-solo-lector"> (se abre en otra pestaña)</span></a>
+          y autorizo el uso de mis datos según la <a href="{{ url_for('legal.privacidad') }}" target="_blank" rel="noopener">política de privacidad<span class="u-solo-lector"> (se abre en otra pestaña)</span></a>.
+        </label>
+      </div>
+      {% set error_terminos = errores.get('terminos') if errores else None %}
+      <div class="campo-error{{ ' campo-error--visible' if error_terminos }}" id="terminos-error"{% if error_terminos %} role="alert"{% endif %}>{{ error_terminos or '' }}</div>
+
       <button type="submit" class="btn-crear" id="btn-crear">Crear cuenta</button>
 
     </form>

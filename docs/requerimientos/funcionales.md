@@ -6,7 +6,7 @@ En la columna Estado anotamos si el requerimiento ya está hecho en `main`: "Sí
 
 | ID | Módulo | Descripción | Estado |
 |---|---|---|---|
-| RF-01 | Autenticación | El sistema debe permitir registrar una cuenta nueva con nombre, correo, carrera, universidad y contraseña. La cuenta nace con rol estudiante. La contraseña tiene al menos 8 caracteres y desde una misma red se aceptan hasta 50 registros por hora (#289). | Sí |
+| RF-01 | Autenticación | El sistema debe permitir registrar una cuenta nueva con nombre, correo, carrera, universidad y contraseña. La cuenta nace con rol estudiante. La contraseña tiene al menos 8 caracteres y desde una misma red se aceptan hasta 50 registros por hora (#289). Para crearla hay que aceptar los términos y la política de privacidad, y quedan guardadas la fecha y la versión aceptada (#283). | Sí |
 | RF-02 | Autenticación | El sistema debe permitir iniciar y cerrar sesión con correo y contraseña, asignando el rol de la cuenta (estudiante, moderador o administrador). Una cuenta suspendida no puede entrar y pierde su sesión abierta. Después de 5 intentos fallidos seguidos con un correo hay que esperar 10 minutos (#78); se cuentan por equipo o red, así que los fallos de otra persona no bloquean a la dueña de la cuenta (#289). Al cerrar sesión, esa sesión deja de servir aunque alguien tenga una copia (#284). | Sí |
 | RF-03 | Autenticación | El sistema debe permitir verificar la cuenta del usuario. | No: la tabla `usuarios` tiene el campo `verificado`, pero ningún flujo lo cambia |
 | RF-04 | Autenticación | El sistema debe permitir recuperar la contraseña. | No |
