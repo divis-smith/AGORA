@@ -312,7 +312,17 @@ CREATE TABLE IF NOT EXISTS registros_recientes (
     creado_en  DATETIME NOT NULL
 );
 
--- 28. ÍNDICES (Issue #105, RNF-04)
+-- 28. ACEPTACIONES DE LOS TÉRMINOS (Issue #283)
+-- Qué versión de los términos y la privacidad aceptó cada cuenta al registrarse, y cuándo.
+-- Las cuentas creadas antes de #283 y las de demostración no tienen fila.
+CREATE TABLE IF NOT EXISTS aceptaciones_terminos (
+    usuario_id   INTEGER  NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    version      TEXT     NOT NULL,
+    aceptado_en  DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (usuario_id, version)
+);
+
+-- 29. ÍNDICES (Issue #105, RNF-04)
 -- Aceleran las consultas más repetidas. IF NOT EXISTS para poder volver a cargar el script.
 -- Una base ya creada los recibe con la migración 002_indices.sql (python scripts/migrar_db.py).
 -- Si agregas o cambias uno aquí, haz lo mismo en una migración nueva.

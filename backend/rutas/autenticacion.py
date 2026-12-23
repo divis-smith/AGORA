@@ -5,14 +5,15 @@ import sqlite3
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 
 from backend.nucleo import origen
-from backend.servicios import cuentas, intentos_login, limite_registros, sesiones
+from backend.servicios import cuentas, intentos_login, limite_registros, sesiones, terminos
 from backend.tiempo_real import desconectar_sesion
 
 
 def mostrar_registro(valores=None, errores=None):
     """Muestra el registro con lo que ya se escribió y el error de cada campo (Issue #155)."""
     return render_template('autenticacion/registro.html', valores=valores or {},
-                           errores=errores or {}, min_password=cuentas.MIN_PASSWORD)
+                           errores=errores or {}, min_password=cuentas.MIN_PASSWORD,
+                           falta_aceptar=terminos.FALTA_ACEPTAR)
 
 
 def crear_blueprint(get_db, socketio):
@@ -97,12 +98,15 @@ def crear_blueprint(get_db, socketio):
             valores = {'nombre': nombre, 'correo': correo, 'carrera': carrera, 'universidad': universidad}
             campos = dict(valores, password=password, confirmar=confirmar)
             vacios = {campo: 'Completa este campo.' for campo, valor in campos.items() if not valor}
+            # La casilla de los términos se revisa aquí aunque el formulario se la salte (Issue #283).
+            valores['terminos'] = request.form.get('terminos') == '1'
+            falta_aceptar = {} if valores['terminos'] else {'terminos': terminos.FALTA_ACEPTAR}
             if vacios:
                 flash('Completa todos los campos.', 'error')
-                return mostrar_registro(valores, vacios)
+                return mostrar_registro(valores, vacios | falta_aceptar)
 
             # El HTML ya lo revisa, pero se puede saltar (Issue #110).
-            errores = cuentas.errores_de_registro(nombre, correo, carrera, universidad)
+            errores = cuentas.errores_de_registro(nombre, correo, carrera, universidad) | falta_aceptar
             if errores:
                 return mostrar_registro(valores, errores)
 

@@ -18,6 +18,7 @@ from backend.rutas.ajustes import crear_blueprint as crear_blueprint_ajustes
 from backend.rutas.autenticacion import crear_blueprint as crear_blueprint_autenticacion
 from backend.rutas.eventos import crear_blueprint as crear_blueprint_eventos
 from backend.rutas.foros import crear_blueprint as crear_blueprint_foros
+from backend.rutas.legal import crear_blueprint as crear_blueprint_legal
 from backend.rutas.mensajes import crear_blueprint as crear_blueprint_mensajes
 from backend.rutas.moderacion import crear_blueprint as crear_blueprint_moderacion
 from backend.rutas.portafolio import crear_blueprint as crear_blueprint_portafolio
@@ -169,4 +170,5 @@ app.register_blueprint(crear_blueprint_ajustes(get_db, socketio))
 app.register_blueprint(crear_blueprint_moderacion(get_db))
 app.register_blueprint(crear_blueprint_mensajes(get_db, socketio))
 app.register_blueprint(crear_blueprint_salud(lambda: DB))
+app.register_blueprint(crear_blueprint_legal())
 registrar_eventos(socketio, get_db, obtener_cuenta, sesion_vigente)
